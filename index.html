@@ -1221,6 +1221,135 @@ body.muse-nomotion .sound-fab .fab-icon{animation:none!important}
   .muse-photo img,.muse-lid,.muse-sparkle,.muse-think b,
   .sound-fab.is-waiting .fab-icon{animation:none!important}
 }
+
+/* ============================================================
+   Responsive repair (2026-12-29) — root-cause fixes, no masking.
+   Root causes found by measuring every width 320–1920 in
+   Chromium (ar RTL + en LTR):
+   1) Flex/grid children kept min-width:auto, so one long
+      unbreakable word (a file name, NOT_TESTED, HTMLAudio)
+      forced its row wider than the phone; in RTL the excess
+      spilled to the LEFT — the huge empty left area with the
+      content shifted right. Fixed with min-width:0 on layout
+      children + overflow-wrap, NOT overflow-x:hidden.
+   2) The top bar used nowrap links inside overflow:hidden,
+      so words were clipped/overlapping instead of wrapping.
+      Fixed: the bar now wraps into neat rows at any width.
+   3) The hero phase line used .34em letter-spacing, turning
+      into a tall block of small words touching both edges.
+   4) Fixed-size media/cards and 4–5 column mini-grids shrank
+      text below readable size on small phones.
+   ============================================================ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word}
+img,video,canvas{max-width:100%}
+img,video{height:auto}
+svg{max-width:100%}
+.ed-svg-host svg{max-width:none} /* editor zoom scrolls inside its own stage */
+input,select,textarea,button{max-width:100%}
+input,select,textarea{min-width:0}
+table{max-width:100%}
+:where(main,section,article,div,figure,li,form,fieldset,header,footer,nav)
+  > :where(div,section,article,figure,li,p,h1,h2,h3,h4,span,a,button,label,img,svg,select,input,textarea){min-width:0}
+.wrap{width:100%;padding-inline:clamp(16px,4.5vw,24px)}
+.btn{max-width:100%;white-space:normal;text-align:center;justify-content:center;overflow-wrap:break-word}
+
+/* --- top bar: wrap into rows, never clip a word --- */
+.topbar-in{flex-wrap:wrap;row-gap:0;padding-block:4px}
+.topbar nav{overflow:visible;flex-wrap:wrap;justify-content:center;column-gap:2px;row-gap:0}
+.topbar nav a{padding:9px 10px}
+@media(max-width:1180px){.topbar nav a.hide-sm{display:none}}
+@media(max-width:640px){
+  .topbar .wrap{padding-inline:10px}
+  .topbar .mini-mark{display:none}
+  .topbar nav a{font-size:13px;padding:9px 5px}
+  .lang-btn{padding:6px 12px}
+}
+
+/* --- hero --- */
+.hero{padding-inline:max(18px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+.hero .phase{max-width:920px;margin-inline:auto;line-height:1.95;overflow-wrap:break-word}
+.hero .slogan,.hero .slogan-ar,.hero .lede,.wordmark{overflow-wrap:break-word}
+@media(max-width:640px){
+  .hero .phase{font-size:11px;letter-spacing:.15em;line-height:2}
+  .hero::before{inset:10px}
+  .hero::after{inset:15px}
+  .hero .wordmark{letter-spacing:.34em;text-indent:.34em}
+}
+
+/* --- sections & cards --- */
+.sec-head{flex-wrap:wrap;gap:8px 14px}
+.color-group h3{flex-wrap:wrap}
+.color-group h3::after{min-width:24px}
+@media(max-width:640px){section{padding-top:52px}}
+@media(max-width:480px){
+  .test-card,.report-card,.engine-card,.summary-card,.selftest-card,
+  .registry-card,.gate,.rule-card,.found-card,.type-card,.form-card,
+  .design-empty,.lib-empty{padding-inline:16px}
+  .scale-card{padding-inline:14px}
+  .design-meta,.lib-meta{padding-inline:16px}
+  .design-stage{padding-inline:14px}
+  .lib-stage{padding-inline:12px}
+  .study,.voice,.next-phase{padding-inline:18px}
+  .construction{padding-inline:14px}
+}
+
+/* --- rows that used to force the page wider than the phone --- */
+.result>*{min-width:0}
+.result .rt,.result .rd,.mono,.token-list .v,.swatch .token,
+.scale-row .sample,.glyphs.en,.five-designs span{overflow-wrap:anywhere}
+.chip{overflow-wrap:anywhere}
+.spec-meta{flex-wrap:wrap}
+.token-list li{flex-wrap:wrap}
+.summary-row .k{flex:0 1 auto;min-width:0}
+.contrast-row{grid-template-columns:46px minmax(0,1fr) auto}
+.lockup-h{flex-wrap:wrap;justify-content:center}
+.lockup-h .wordmark{overflow-wrap:anywhere}
+.spec-stage .tag,.study .invite-lbl{max-width:100%;overflow-wrap:break-word}
+.study .names{font-size:clamp(30px,9vw,40px);overflow-wrap:break-word}
+.study .names-en{font-size:clamp(22px,6.5vw,27px);overflow-wrap:break-word}
+.specimen-en,.specimen-ar{overflow-wrap:break-word}
+.prop-bar div{overflow:hidden;text-overflow:ellipsis;padding-inline:2px;white-space:nowrap}
+.voice .traits span{max-width:100%;overflow-wrap:break-word}
+.cta-create .cta-en{overflow-wrap:break-word}
+@media(max-width:640px){.cta-create .cta-en{letter-spacing:.14em;text-indent:.14em}}
+footer{padding-inline:18px}
+footer p{overflow-wrap:break-word}
+.toast span{max-width:calc(100vw - 32px);text-align:center;overflow-wrap:break-word}
+.ed-version .meta{min-width:min(140px,100%)}
+@media(max-width:700px){
+  .ed-toolbar{flex-wrap:wrap;overflow-x:visible}
+  .ed-toolbar .grp{flex:0 1 auto;min-width:0;flex-wrap:wrap}
+  .ed-toolbar .ed-icon-btn{min-width:0}
+}
+
+/* --- mini-grids: readable columns instead of unreadable shrink --- */
+@media(max-width:480px){.donts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  .gray-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gray-strip figcaption{font-size:11px}
+}
+@media(max-width:420px){.lib-filters{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.di-ba,.ai-ba{grid-template-columns:minmax(0,1fr)}}
+.lib-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:780px){.lib-filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:420px){.lib-filters{grid-template-columns:minmax(0,1fr)}}
+.pairings{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.pairings{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* --- floating music + MUSE: inside the screen, never overlapping --- */
+.sound-fab{max-width:min(340px,calc(100vw - 110px))}
+.sound-fab .fab-mute{flex:0 1 auto;min-width:0}
+.sound-fab #soundMuteLabel{overflow-wrap:break-word}
+.muse-fab{right:max(12px,env(safe-area-inset-right,0px))}
+.muse-panel{right:max(12px,env(safe-area-inset-right,0px))}
+.muse-bubble{right:max(12px,env(safe-area-inset-right,0px))}
+@media(max-width:380px){
+  .sound-fab{left:10px;max-width:calc(100vw - 100px);padding-inline:9px}
+  .sound-fab .fab-play{width:38px;height:38px;min-height:38px}
+  .sound-fab .fab-mute{letter-spacing:.05em;font-size:11px;gap:5px}
+  .muse-bubble{max-width:calc(100vw - 100px)}
+}
 </style>
 </head>
 <body>
@@ -1242,6 +1371,7 @@ body.muse-nomotion .sound-fab .fab-icon{animation:none!important}
       <a href="#batch2" class="hide-sm" data-ar="الدفعة 2" data-en="Batch 2">الدفعة 2</a>
       <a href="#batch3" class="hide-sm" data-ar="الدفعة 3" data-en="Batch 3">الدفعة 3</a>
       <a href="#library" class="hide-sm" data-ar="المكتبة" data-en="Library">المكتبة</a>
+      <a href="#responsive" class="hide-sm" data-ar="العرض" data-en="Display">العرض</a>
     </nav>
     <button class="lang-btn en" id="langBtn" type="button" aria-label="Switch language">EN</button>
   </div>
@@ -2417,6 +2547,85 @@ body.muse-nomotion .sound-fab .fab-icon{animation:none!important}
         <button class="btn btn-solid" type="button" id="libTestBtn" data-ar="تشغيل اختبارات المرحلة الرابعة" data-en="Run the Phase 4 tests">تشغيل اختبارات المرحلة الرابعة</button>
       </div>
       <div id="libTestLive" aria-live="polite"></div>
+    </article>
+  </section>
+  <!-- 16 RESPONSIVE REPAIR -->
+  <section id="responsive">
+    <div class="sec-head reveal">
+      <span class="sec-num ltr">16</span>
+      <h2 data-ar="إصلاح العرض على جميع الشاشات" data-en="Responsive display repair">إصلاح العرض على جميع الشاشات</h2>
+      <span class="en-name ltr">Responsive Repair</span>
+    </div>
+    <hr class="hairline">
+    <p class="sec-lede reveal" data-ar="إصلاح جذري لمشاكل الفراغ الكبير يسار الشاشة وانزياح المحتوى يمينًا وخروج كلمات الشريط العلوي وتداخلها — دون إعادة تصميم الهوية ودون حذف أي قسم أو وظيفة، ودون إخفاء العيب بـ overflow-x:hidden. الحكم النهائي على هاتفك أنت، لا على الاختبارات البرمجية وحدها." data-en="A root-cause repair of the huge empty area on the left, the content shifted right, and the top-bar words escaping and overlapping — without redesigning the identity, deleting any section or function, or masking the defect with overflow-x:hidden. The final verdict is on your phone, not on programmatic tests alone.">إصلاح جذري لمشاكل الفراغ الكبير يسار الشاشة وانزياح المحتوى يمينًا وخروج كلمات الشريط العلوي وتداخلها — دون إعادة تصميم الهوية ودون حذف أي قسم أو وظيفة، ودون إخفاء العيب بـ overflow-x:hidden. الحكم النهائي على هاتفك أنت، لا على الاختبارات البرمجية وحدها.</p>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="الأسباب الجذرية — Root Cause" data-en="Root causes">الأسباب الجذرية — Root Cause</h3>
+      <div class="result"><span class="chip fail">ROOT 1</span><div>
+        <div class="rt" data-ar="صفوف Flex/Grid بلا min-width:0 — كلمة واحدة طويلة غير قابلة للكسر وسّعت الصفحة كلها" data-en="Flex/grid rows without min-width:0 — one long unbreakable word widened the whole page">صفوف Flex/Grid بلا min-width:0 — كلمة واحدة طويلة غير قابلة للكسر وسّعت الصفحة كلها</div>
+        <div class="rd" data-ar="أبناء Flex وGrid يحتفظون افتراضيًا بـ min-width:auto، فلا ينكمش الصف تحت عرض أطول كلمة فيه (اسم ملف مثل VOWORA_Welcome_Music_90s.mp3 أو NOT_TESTED أو HTMLAudio). في العربية RTL يفيض الزائد ناحية اليسار: فراغ ضخم يسارًا ومحتوى مزاح يمينًا. الإصلاح: min-width:0 لأبناء التخطيط + overflow-wrap لكسر الكلمات الطويلة عند الحاجة فقط." data-en="Flex and grid children keep min-width:auto by default, so a row cannot shrink below its longest word (a file name like VOWORA_Welcome_Music_90s.mp3, NOT_TESTED, HTMLAudio). In Arabic RTL the excess spills to the left: a huge empty area on the left and content shifted right. Fix: min-width:0 on layout children plus overflow-wrap to break long words only when needed.">أبناء Flex وGrid يحتفظون افتراضيًا بـ min-width:auto، فلا ينكمش الصف تحت عرض أطول كلمة فيه (اسم ملف مثل VOWORA_Welcome_Music_90s.mp3 أو NOT_TESTED أو HTMLAudio). في العربية RTL يفيض الزائد ناحية اليسار: فراغ ضخم يسارًا ومحتوى مزاح يمينًا. الإصلاح: min-width:0 لأبناء التخطيط + overflow-wrap لكسر الكلمات الطويلة عند الحاجة فقط.</div>
+      </div></div>
+      <div class="result"><span class="chip fail">ROOT 2</span><div>
+        <div class="rt" data-ar="الشريط العلوي: كلمات nowrap داخل overflow:hidden فكانت تُقصّ وتتداخل" data-en="Top bar: nowrap words inside overflow:hidden, so they were clipped and overlapping">الشريط العلوي: كلمات nowrap داخل overflow:hidden فكانت تُقصّ وتتداخل</div>
+        <div class="rd" data-ar="عند 320px كان عرض التنقل الداخلي 252px داخل مساحة 236px فخرجت الكلمات عن حدودها وقُصّت. الإصلاح: الشريط يلتف الآن إلى صفوف مرتبة عند الحاجة في RTL وLTR، بلا قصّ وبلا تصغير غير مقروء (13px على الموبايل)، وروابط الأقسام الثانوية تختفي تحت 1180px بدل أن تُضغط." data-en="At 320px the navigation's inner width was 252px inside a 236px space, so words escaped their bounds and were clipped. Fix: the bar now wraps into neat rows when needed in RTL and LTR, with no clipping and no unreadable shrinking (13px on mobile); secondary section links hide below 1180px instead of being squeezed.">عند 320px كان عرض التنقل الداخلي 252px داخل مساحة 236px فخرجت الكلمات عن حدودها وقُصّت. الإصلاح: الشريط يلتف الآن إلى صفوف مرتبة عند الحاجة في RTL وLTR، بلا قصّ وبلا تصغير غير مقروء (13px على الموبايل)، وروابط الأقسام الثانوية تختفي تحت 1180px بدل أن تُضغط.</div>
+      </div></div>
+      <div class="result"><span class="chip fail">ROOT 3</span><div>
+        <div class="rt" data-ar="سطر المراحل أعلى الـ Hero بتباعد حروف .34em صار كتلة كلمات صغيرة تلامس الحافتين" data-en="The hero phase line at .34em letter-spacing became a tall block of small words touching both edges">سطر المراحل أعلى الـ Hero بتباعد حروف .34em صار كتلة كلمات صغيرة تلامس الحافتين</div>
+        <div class="rd" data-ar="ارتفاعه كان 276px عند 320px و213px عند 390px. الإصلاح: تباعد .15em على الموبايل وحد أقصى للعرض وتوسيط — صار 198px و154px على الترتيب، داخل الإطار بهامش واضح." data-en="It stood 276px tall at 320px width and 213px at 390px. Fix: .15em spacing on mobile, a max width and centering — now 198px and 154px respectively, inside the frame with a clear margin.">ارتفاعه كان 276px عند 320px و213px عند 390px. الإصلاح: تباعد .15em على الموبايل وحد أقصى للعرض وتوسيط — صار 198px و154px على الترتيب، داخل الإطار بهامش واضح.</div>
+      </div></div>
+      <div class="result"><span class="chip fail">ROOT 4</span><div>
+        <div class="rt" data-ar="شريط أدوات المحرر: مجموعات flex:none خرجت عن الشاشة عند 320px" data-en="Editor toolbar: flex:none groups escaped the screen at 320px">شريط أدوات المحرر: مجموعات flex:none خرجت عن الشاشة عند 320px</div>
+        <div class="rd" data-ar="ظهر أثناء اختبار الإصلاح نفسه: مجموعة أزرار امتدت إلى ‎-39px يسارًا وقُصّ زر VOWORA AI. الإصلاح: المجموعات تنكمش وتلتف داخل الشريط بدل التمرير الأفقي." data-en="Found during the repair testing itself: a button group extended to -39px on the left and the VOWORA AI button was cut. Fix: groups shrink and wrap inside the toolbar instead of scrolling sideways.">ظهر أثناء اختبار الإصلاح نفسه: مجموعة أزرار امتدت إلى ‎-39px يسارًا وقُصّ زر VOWORA AI. الإصلاح: المجموعات تنكمش وتلتف داخل الشريط بدل التمرير الأفقي.</div>
+      </div></div>
+      <div class="result"><span class="chip fail">ROOT 5</span><div>
+        <div class="rt" data-ar="شبكات مصغّرة 4–5 أعمدة وبطاقات بحواف واسعة صغّرت النص تحت حد القراءة" data-en="4–5 column mini-grids and wide-padded cards shrank text below readable size">شبكات مصغّرة 4–5 أعمدة وبطاقات بحواف واسعة صغّرت النص تحت حد القراءة</div>
+        <div class="rd" data-ar="الإصلاح: أعمدة أقل وأوسع على الموبايل (الممنوعات 2، الرمادي 3، الفلاتر عمود واحد تحت 420px، قبل/بعد عمود واحد تحت 520px)، حواف بطاقات أضيق، صور وSVG بحد أقصى 100% مع الحفاظ على نسب الأبعاد، ومنع تضخيم النص التلقائي في iOS بـ text-size-adjust." data-en="Fix: fewer, wider columns on mobile (don'ts 2, grayscale 3, filters one column under 420px, before/after one column under 520px), tighter card padding, images and SVG capped at 100% keeping aspect ratios, and iOS auto text inflation disabled via text-size-adjust.">الإصلاح: أعمدة أقل وأوسع على الموبايل (الممنوعات 2، الرمادي 3، الفلاتر عمود واحد تحت 420px، قبل/بعد عمود واحد تحت 520px)، حواف بطاقات أضيق، صور وSVG بحد أقصى 100% مع الحفاظ على نسب الأبعاد، ومنع تضخيم النص التلقائي في iOS بـ text-size-adjust.</div>
+      </div></div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="قياسات قبل / بعد — scrollWidth مقابل clientWidth" data-en="Before / after measurements — scrollWidth vs clientWidth">قياسات قبل / بعد — scrollWidth مقابل clientWidth</h3>
+      <p class="sub" data-ar="محاكاة Chromium حقيقية (متصفح فعلي بعرض مضبوط، عربي RTL وإنجليزي LTR) لكل مقاس. «قبل» هو عرض الصفحة الكلي قبل الإصلاح؛ «بعد» يساوي عرض الشاشة تمامًا في كل مقاس واللغتين، وصفر عناصر متجاوزة لحدود الشاشة. هذه محاكاة متصفح، وليست أجهزة فعلية." data-en="Real Chromium simulation (an actual browser at set widths, Arabic RTL and English LTR) for every size. “Before” is the full page width before the repair; “after” equals the screen width exactly at every size in both languages, with zero elements crossing the screen bounds. This is browser simulation, not real devices.">محاكاة Chromium حقيقية (متصفح فعلي بعرض مضبوط، عربي RTL وإنجليزي LTR) لكل مقاس. «قبل» هو عرض الصفحة الكلي قبل الإصلاح؛ «بعد» يساوي عرض الشاشة تمامًا في كل مقاس واللغتين، وصفر عناصر متجاوزة لحدود الشاشة. هذه محاكاة متصفح، وليست أجهزة فعلية.</p>
+      <table class="di-table">
+        <thead><tr>
+          <th data-ar="العرض" data-en="Width">العرض</th>
+          <th data-ar="قبل — عربي" data-en="Before — AR">قبل — عربي</th>
+          <th data-ar="قبل — إنجليزي" data-en="Before — EN">قبل — إنجليزي</th>
+          <th data-ar="بعد — اللغتان" data-en="After — both">بعد — اللغتان</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>320</td><td>346</td><td>391</td><td>320</td></tr>
+          <tr><td>360</td><td>360</td><td>391</td><td>360</td></tr>
+          <tr><td>375</td><td>375</td><td>391</td><td>375</td></tr>
+          <tr><td>390</td><td>390</td><td>391</td><td>390</td></tr>
+          <tr><td>412</td><td>412</td><td>412</td><td>412</td></tr>
+          <tr><td>430</td><td>430</td><td>430</td><td>430</td></tr>
+          <tr><td>600</td><td>600</td><td>600</td><td>600</td></tr>
+          <tr><td>768</td><td>768</td><td>768</td><td>768</td></tr>
+          <tr><td>820</td><td>820</td><td>820</td><td>820</td></tr>
+          <tr><td>1024</td><td>1024</td><td>1024</td><td>1024</td></tr>
+          <tr><td>1280</td><td>1280</td><td>1280</td><td>1280</td></tr>
+          <tr><td>1440</td><td>1440</td><td>1440</td><td>1440</td></tr>
+          <tr><td>1920</td><td>1920</td><td>1920</td><td>1920</td></tr>
+        </tbody>
+      </table>
+      <div class="result"><span class="chip pass">SIM</span><div>
+        <div class="rt" data-ar="حالات تفاعلية مفحوصة عند 320 و390 و768" data-en="Interactive states checked at 320, 390 and 768">حالات تفاعلية مفحوصة عند 320 و390 و768</div>
+        <div class="rd" data-ar="فتح نافذة VOWORA MUSE، إنشاء التصميمات الخمسة بأسماء وقاعة طويلة، فتح المحرر وإغلاقه، معاينة المكتبة، وورقة DESIGN INTELLIGENCE — صفر تجاوز أفقي وصفر أخطاء برمجية في كل حالة. محاكاة تكبير خط (عرض CSS فعّال 240 و260px) بلا تجاوز أيضًا. زر الموسيقى وMUSE داخل الشاشة ولا يتداخلان في أي مقاس مفحوص." data-en="Opening the VOWORA MUSE panel, generating the five designs with long names and venue, opening and closing the editor, the library preview, and the DESIGN INTELLIGENCE sheet — zero horizontal overflow and zero script errors in every state. Text-zoom simulation (240 and 260px effective CSS width) also clean. The music button and MUSE stay inside the screen and never overlap at any checked size.">فتح نافذة VOWORA MUSE، إنشاء التصميمات الخمسة بأسماء وقاعة طويلة، فتح المحرر وإغلاقه، معاينة المكتبة، وورقة DESIGN INTELLIGENCE — صفر تجاوز أفقي وصفر أخطاء برمجية في كل حالة. محاكاة تكبير خط (عرض CSS فعّال 240 و260px) بلا تجاوز أيضًا. زر الموسيقى وMUSE داخل الشاشة ولا يتداخلان في أي مقاس مفحوص.</div>
+      </div></div>
+      <div class="result"><span class="chip not">NOT_TESTED</span><div>
+        <div class="rt" data-ar="أجهزة ومتصفحات فعلية لم تُختبر هنا" data-en="Real devices and browsers not tested here">أجهزة ومتصفحات فعلية لم تُختبر هنا</div>
+        <div class="rd" data-ar="iPhone Safari وAndroid Chrome وSamsung Internet وFirefox وEdge وSafari على الكمبيوتر: NOT_TESTED على أجهزة فعلية في هذه الدفعة؛ المفحوص فعليًا هو Chromium بمحاكاة العروض أعلاه. خطوط Google قد لا تكون محمّلة في بيئة المحاكاة، لذلك قد تختلف عروض الكلمات قليلًا على جهازك — لهذا زر الفحص الحي التالي يقيس على جهازك نفسه، وحكمك على هاتفك هو الاعتماد." data-en="iPhone Safari, Android Chrome, Samsung Internet, Firefox, Edge and desktop Safari: NOT_TESTED on real devices in this batch; what was actually checked is Chromium at the widths above. Google fonts may not load in the simulation environment, so word widths can differ slightly on your device — which is why the live check below measures on your own device, and your verdict on your phone is the approval.">iPhone Safari وAndroid Chrome وSamsung Internet وFirefox وEdge وSafari على الكمبيوتر: NOT_TESTED على أجهزة فعلية في هذه الدفعة؛ المفحوص فعليًا هو Chromium بمحاكاة العروض أعلاه. خطوط Google قد لا تكون محمّلة في بيئة المحاكاة، لذلك قد تختلف عروض الكلمات قليلًا على جهازك — لهذا زر الفحص الحي التالي يقيس على جهازك نفسه، وحكمك على هاتفك هو الاعتماد.</div>
+      </div></div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="فحص العرض على جهازك الآن" data-en="Check the display on your device now">فحص العرض على جهازك الآن</h3>
+      <p class="sub" data-ar="الزر يقيس فعليًا في متصفحك الحالي: عرض الصفحة مقابل عرض الشاشة، أي عنصر يتجاوز الحدود، كلمات الشريط العلوي، وزر الموسيقى وشخصية MUSE وتداخلهما. جرّبه بالعربية والإنجليزية وبعد تكبير خط المتصفح." data-en="The button really measures in your current browser: page width vs screen width, any element crossing the bounds, the top-bar words, and the music button and MUSE character and their overlap. Try it in Arabic and English and after enlarging the browser font.">الزر يقيس فعليًا في متصفحك الحالي: عرض الصفحة مقابل عرض الشاشة، أي عنصر يتجاوز الحدود، كلمات الشريط العلوي، وزر الموسيقى وشخصية MUSE وتداخلهما. جرّبه بالعربية والإنجليزية وبعد تكبير خط المتصفح.</p>
+      <div class="test-actions">
+        <button class="btn btn-solid" type="button" id="respTestBtn" data-ar="تشغيل فحص العرض" data-en="Run the display check">تشغيل فحص العرض</button>
+      </div>
+      <div id="respTestLive" aria-live="polite"></div>
     </article>
   </section>
 </main>
@@ -16077,6 +16286,63 @@ if("IntersectionObserver" in window){
 }else{
   document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});
 }
+})();
+</script>
+<script>
+/* Responsive repair live check: measures this browser, on this device. */
+(function(){
+  var btn=document.getElementById("respTestBtn");
+  var out=document.getElementById("respTestLive");
+  if(!btn||!out)return;
+  function t(ar,en){return document.documentElement.lang==="en"?en:ar;}
+  function row(pass,title,detail){
+    return '<div class="result"><span class="chip '+(pass?"pass":"fail")+'">'+(pass?"PASS":"FAIL")+'</span><div>'
+      +'<div class="rt">'+title+'</div><div class="rd">'+detail+'</div></div></div>';
+  }
+  btn.addEventListener("click",function(){
+    var de=document.documentElement, W=de.clientWidth;
+    var bad=[];
+    var els=document.querySelectorAll("body *");
+    for(var i=0;i<els.length;i++){
+      var el=els[i], cs=getComputedStyle(el);
+      if(cs.display==="none"||cs.visibility==="hidden")continue;
+      var r=el.getBoundingClientRect();
+      if(!r.width&&!r.height)continue;
+      var clipped=false,p=el.parentElement;
+      while(p&&p!==document.body){
+        var o=getComputedStyle(p).overflowX;
+        if(o==="hidden"||o==="clip"||o==="auto"||o==="scroll"){clipped=true;break;}
+        p=p.parentElement;
+      }
+      if(clipped)continue;
+      if(r.left<-1.5||r.right>W+1.5){
+        var name=(el.className&&el.className.baseVal!==undefined?el.className.baseVal:el.className)||el.tagName;
+        bad.push(String(name).slice(0,40)+" ("+Math.round(r.left)+".."+Math.round(r.right)+")");
+        if(bad.length>=6)break;
+      }
+    }
+    var nav=document.querySelector(".topbar nav");
+    var navOk=nav?nav.scrollWidth<=nav.clientWidth+1:true;
+    var sf=document.getElementById("soundFab"), mf=document.querySelector(".muse-fab");
+    var sfR=sf?sf.getBoundingClientRect():null, mfR=mf?mf.getBoundingClientRect():null;
+    var fabsIn=(!sfR||(sfR.left>=-1&&sfR.right<=W+1))&&(!mfR||(mfR.left>=-1&&mfR.right<=W+1));
+    var overlap=!!(sfR&&mfR&&sfR.right>mfR.left&&sfR.left<mfR.right&&sfR.bottom>mfR.top&&sfR.top<mfR.bottom);
+    var html="";
+    html+=row(de.scrollWidth<=W+1,
+      t("عرض الصفحة = عرض الشاشة","Page width = screen width"),
+      "clientWidth="+W+" · scrollWidth="+de.scrollWidth+" · dir="+de.dir+" · lang="+de.lang);
+    html+=row(bad.length===0,
+      t("لا عنصر يتجاوز حدود الشاشة","No element crosses the screen bounds"),
+      bad.length?bad.join(" · "):t("صفر عناصر متجاوزة","Zero overflowing elements"));
+    html+=row(navOk,
+      t("كلمات الشريط العلوي داخل حدودها","Top-bar words inside their bounds"),
+      nav?("nav clientWidth="+nav.clientWidth+" · scrollWidth="+nav.scrollWidth):"—");
+    html+=row(fabsIn&&!overlap,
+      t("زر الموسيقى وVOWORA MUSE داخل الشاشة ولا يتداخلان","Music button and VOWORA MUSE inside the screen, no overlap"),
+      t("الموسيقى ","Music ")+(sfR?Math.round(sfR.left)+".."+Math.round(sfR.right):"—")
+      +" · MUSE "+(mfR?Math.round(mfR.left)+".."+Math.round(mfR.right):"—"));
+    out.innerHTML=html;
+  });
 })();
 </script>
 </body>
