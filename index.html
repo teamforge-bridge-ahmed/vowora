@@ -15364,7 +15364,7 @@ function aiGenerateFromUI(forceSeed,answered){
         .map(function(q){return '<button class="ai-chip" type="button" data-ai-answer="'
           +esc(q[0])+'">'+esc(t(q[0],q[1]))+'</button>';}).join("")
       +'</div></div>';
-    return;
+    return {status:"question",text:text};
   }
   var data=aiCurrentData();
   var unique=document.getElementById("aiUnique").checked;
@@ -15378,9 +15378,14 @@ function aiGenerateFromUI(forceSeed,answered){
     out.innerHTML='<p class="di-note">'+esc(t(
       "فشل توليد المفاهيم داخل المساعد ("+run.error+") — المحرر والموقع لم يتأثرا. جرّب وصفًا آخر.",
       "Concept generation failed inside the assistant ("+run.error+") — the editor and site are unaffected. Try another description."))+'</p>';
-    return;
+    return {status:"error",error:run.error};
   }
   var result=run.value;
+  /* A successful generation answers any earlier vague-description
+     question: leaving AI.question set made MUSE show the stale
+     question (or judge the round by old state) after the engine had
+     already produced a new set visible in the page lists. */
+  AI.question=null;
   AI.lastBrief=brief;AI.lastDesc=text;
   aiRememberConcepts(result.concepts);
   var p8d=document.getElementById("p8Desc");if(p8d)p8d.value=text;
@@ -15399,6 +15404,12 @@ function aiGenerateFromUI(forceSeed,answered){
     +" Originality is compared against the VOWORA library only, with no worldwide claim.");
   out.innerHTML=aiBriefHTML(brief,extra);
   aiLog(t("وُلّدت خمسة مفاهيم أصلية من وصفك","Generated five original concepts from your description"));
+  /* Callers (MUSE) judge success from THIS returned set, never by
+     diffing AI.concepts against a snapshot taken before the round:
+     the snapshot diff reported “no concepts generated” whenever the
+     shared list had been replaced or re-read at the wrong moment,
+     even though the new set was already in the page lists. */
+  return {status:"ok",concepts:result.concepts,brief:brief,text:text};
 }
 function aiProposalHTML(p){
   if(p.protected)return '<p class="di-note"><b>'+esc(t(
@@ -17571,7 +17582,7 @@ function libRenderAll(){
    calls the actual assistant functions — no fake chat, no
    external AI provider claim, nothing removed. */
 var MUSE={state:"idle",timer:0,greeted:false,bubbleShown:false,lastCtx:"",
-  motionOff:false};
+  motionOff:false,genBusy:false,genQueue:[]};
 var MUSE_STATES=["idle","welcome","listening","thinking","analyzing",
   "creating","success","problem","error"];
 function museEl(id){return document.getElementById(id);}
@@ -17806,15 +17817,47 @@ function museProposal(p){
     museSetState("idle");
   });
 }
+/* The user's actual last description, wherever it lives: this
+   session's generation, either description field, or — after a
+   reload, when AI.lastDesc and the fields start empty — the brief
+   stored on the newest restored concept. Pressing “Create new
+   concepts” without retyping must reuse it and generate a new set,
+   never fall back to the instruction text. */
+function museLastDesc(){
+  var last=(AI.lastDesc||"").trim()
+    ||((museEl("aiDesc")||{}).value||"").trim()
+    ||((museEl("p8Desc")||{}).value||"").trim();
+  if(!last){
+    for(var i=AI.concepts.length-1;i>=0;i--){
+      var c=AI.concepts[i];
+      if(c&&c.kind==="concept"&&c.brief&&c.brief.text){
+        last=String(c.brief.text).trim();break;}
+    }
+  }
+  if(last)AI.lastDesc=last;
+  return last;
+}
 function museGenerate(text,answered){
+  text=String(text||"").trim();
+  if(!text)return;
+  /* Consecutive presses queue instead of racing: each press gets
+     its own round, its own seed and its own bubble with that
+     round's five concepts — a press during generation is never
+     merged into, or judged against, the previous set. */
+  if(MUSE.genBusy){MUSE.genQueue.push({text:text,answered:answered});return;}
+  MUSE.genBusy=true;
   var desc=museEl("aiDesc");
   if(desc)desc.value=text;
   museSetState("creating");
-  var before={};
-  AI.concepts.forEach(function(c){before[c.id]=true;});
   setTimeout(function(){
-    aiGenerateFromUI(aiNextSeed(),answered);
-    if(AI.question){
+    var seed=aiNextSeed(),round=AI.genCount;
+    var res=null,err=null;
+    try{res=aiGenerateFromUI(seed,answered);}
+    catch(e){err=(e&&e.message)?e.message:String(e);}
+    MUSE.genBusy=false;
+    var next=MUSE.genQueue.shift();
+    function proceed(){if(next)museGenerate(next.text,next.answered);}
+    if(res&&res.status==="question"){
       museSetState("thinking");
       museSay("<b>"+esc(t(
         "وصفك غامض قليلًا — سؤال واحد فقط: أي إحساس تريده أولًا؟",
@@ -17825,21 +17868,29 @@ function museGenerate(text,answered){
           .map(function(q){return '<button class="ai-chip" type="button" data-muse-answer="'
             +esc(q[0])+'">'+esc(t(q[0],q[1]))+"</button>";}).join("")
         +"</div>");
-      return;
+      proceed();return;
     }
-    var fresh=AI.concepts.filter(function(c){return !before[c.id];});
+    /* Success is the set this round actually returned — never a
+       diff against a pre-round snapshot of the shared list, which
+       is what produced the false "no concepts generated" bubble
+       while the new set sat in the page lists. The apology is now
+       reachable only on a genuine engine failure. */
+    var fresh=(res&&res.status==="ok"&&res.concepts)?res.concepts:[];
     if(!fresh.length){
+      var why=err||(res&&res.error)||"";
       museSetState("error",3400);
-      museSay(esc(t("عذرًا، لم تُولَّد مفاهيم هذه المرة — التفاصيل في قسم المساعد، والمحرر لم يتأثر. جرّب وصفًا آخر.",
-        "Sorry, no concepts were generated this time — details are in the assistant section, and the editor is unaffected. Try another description.")));
-      return;
+      museSay(esc(t("عذرًا، لم تُولَّد مفاهيم هذه المرة"+(why?" ("+why+")":"")
+          +" — التفاصيل في قسم المساعد، والمحرر لم يتأثر. جرّب وصفًا آخر.",
+        "Sorry, no concepts were generated this time"+(why?" ("+why+")":"")
+          +" — details are in the assistant section, and the editor is unaffected. Try another description.")));
+      proceed();return;
     }
     /* Real previews inside the MUSE window itself (FIX PHASE 8):
        the user sees five different designs, not a repeated list of
        words, and can open any of them in the editor from here. */
-    museSay("<b>"+esc(t("جولة #"+AI.genCount+" — ولّدت "+fresh.length
+    museSay("<b>"+esc(t("جولة #"+round+" — ولّدت "+fresh.length
         +" مفاهيم جديدة مختلفة التكوين من وصفك:",
-        "Round #"+AI.genCount+" — I generated "+fresh.length
+        "Round #"+round+" — I generated "+fresh.length
         +" new, differently-composed concepts from your description:"))
       +"</b>"
       +'<div class="muse-concepts">'+fresh.map(function(c){
@@ -17861,6 +17912,7 @@ function museGenerate(text,answered){
       +"</div>");
     museSetState("success",3600);
     museSuggest();
+    proceed();
   },MUSE.motionOff?0:420);
 }
 function museSend(raw){
@@ -18060,17 +18112,26 @@ function museSetMotion(off){
     var text=inp.value.trim();
     if(text){
       /* keep the description in the field: pressing again must
-         generate a NEW set from it, not repeat instructions */
+         generate a NEW set from it, not repeat instructions. If the
+         field still holds the vague original the user already
+         answered, the answered description is their actual last
+         one — generate from it instead of re-asking the question. */
+      var answeredDesc=museLastDesc();
+      if(answeredDesc&&answeredDesc!==text
+         &&answeredDesc.indexOf(text+" — ")===0){
+        inp.value=answeredDesc;
+        museUserSay(answeredDesc);museGenerate(answeredDesc,true);
+        return;
+      }
       museUserSay(text);museGenerate(text,false);
       return;
     }
-    /* FIX PHASE 8: an empty field after a previous generation used
-       to repeat the same instruction text forever. Reuse the actual
-       last description (MUSE / section 14 / section 20) and generate
-       a genuinely new set from it. */
-    var last=(AI.lastDesc||"").trim()
-      ||((museEl("aiDesc")||{}).value||"").trim()
-      ||((museEl("p8Desc")||{}).value||"").trim();
+    /* An empty field after a previous generation must reuse the
+       user's actual last description — this session's, either
+       section field's, or the brief on the newest restored concept
+       after a reload — and generate a genuinely new set from it,
+       never repeat the instruction text. */
+    var last=museLastDesc();
     if(last){
       inp.value=last;
       museSay(esc(t("أولّد مجموعة جديدة مختلفة تمامًا من وصفك الأخير: «"+last+"»",
@@ -18108,7 +18169,8 @@ function museSetMotion(off){
       return;
     }
     if(chip.dataset.museAgain){
-      if(AI.lastDesc)museGenerate(AI.lastDesc,true);
+      var againDesc=museLastDesc();
+      if(againDesc)museGenerate(againDesc,true);
       return;
     }
     if(chip.dataset.museSend){
@@ -19529,6 +19591,7 @@ var VOWORA_EXECUTION_LEDGER=[
   {at:"2026-12-30",kind:"FIX PHASE 8 — IMPLEMENTED",ar:"إصلاح جذري دون استبدال المحرك ودون حذف قائم: aiNextSeed بذرة جديدة لكل ضغطة مستخدم (عداد متصاعد × زمن، لا تُصفَّر أبدًا) في MUSE وقسمي 14 و20 والرقائق والتطوير والدمج والأوامر المحادثية، مع بقاء الاستدعاء المباشر ببذرة صريحة حتميًا للاختبارات؛ سجل منع تكرار (بصمات بنيوية + IDs لكل ما عُرض في الجلسة) يرفض المرشح المكرر ويعيد توليده بقفزة بذرة ويسجل السبب في سجل المحاولات؛ Layout Mutation Engine حقيقي: معاملات هندسية مستمرة لكل بذرة (ارتفاع شريط/حقل، موضع وحجم الفكرة، حجم الأسماء وموضعها، إدخال الإطار، موضع التقسيم، نصف قطر الميدالية، قلب الجوانب) + طفرة درجة لون محروسة بالتباين، بوصفات بصمة صادقة وكود Mutation على كل بطاقة؛ فهم «الأسماء جزء من التصميم/مش في المنتصف» = integrated وتُنفَّذ بصريًا (أسماء تعبر حد الشريط/الحقل، داخل قوس الميدالية، بجانب الفكرة في الفراغ، على حد التقسيم)؛ زر MUSE يحتفظ بالوصف ويعيد استخدام آخر وصف عند فراغ الحقل بدل تكرار الإرشاد؛ معاينات المفاهيم الخمسة الحقيقية داخل نافذة MUSE نفسها مع فتح المحرر وزر مجموعة أخرى، فلا تتداخل النتائج خلف النافذة على الهاتف. محلي بقواعد معلنة، لا نموذج خارجي ولا مدفوع ولا مفاتيح، والبيانات المحمية والآيات حرفية ببواباتها.",en:"Root fix without replacing the engine or deleting anything: aiNextSeed gives every user press a fresh seed (monotonic counter mixed with the clock, never reset) across MUSE, sections 14 and 20, chips, develop, merge and conversational commands, while direct calls with an explicit seed stay deterministic for tests; an anti-duplication registry (structural fingerprints + IDs of everything shown this session) rejects a repeated candidate, regenerates it with a seed jump and records the reason in the attempt log; a real Layout Mutation Engine derives continuous geometry per seed (band/field height, motif position and scale, name size and placement, frame inset, split position, medallion radius, side mirroring) plus a contrast-guarded palette shade mutation, with truthful fingerprint descriptors and a Mutation code on every card; “names part of the design / not in the centre” parses as integrated and renders that way (names straddling the band/field edge, inside the medallion arc, beside the motif in the quiet field, on the split boundary); the MUSE button keeps the description and reuses the last one when the field is empty instead of repeating instructions; the five real concept previews render inside the MUSE window itself with open-in-editor and another-set actions, so results never hide behind the panel on a phone. Local declared rules, no external model, nothing paid, no keys, protected data and verses verbatim behind their gates."},
   {at:"2026-12-30",kind:"FIX PHASE 8 — TESTED / NOT_TESTED",ar:"مركز اختبارات MUSE أضيف إليه: فهم الوصف الكاشف حرفيًا، ثلاث ضغطات بنفس الوصف = 15 مفهومًا بلا ID أو بصمة مكررة، وخمسة الوصف الكاشف بتكوينات مختلفة وبيانات محمية وقابلية تحرير وبوابة جودة. التحقق الفعلي من الزر (ضغطات متكررة، معاينات، فتح محرر) يتم في متصفح البناء بمحاكاة هاتف، ويُفصل عن الجهاز الفعلي: Android Chrome الفعلي بيد أحمد NOT_TESTED حتى يجرب النسخة المنشورة، ولا اعتماد نهائي قبل أدلته وموافقته. لا Phase 9.",en:"The MUSE test centre gained: verbatim understanding of the revealing description, three presses with the same description = 15 concepts with no repeated ID or fingerprint, and the revealing five with distinct compositions, protected data, editability and a passed quality gate. Actual button verification (repeated presses, previews, opening the editor) runs in the build browser with phone simulation, kept separate from a real device: real Android Chrome is Ahmed's to test, NOT_TESTED until he tries the published build, and no final acceptance before his evidence and approval. No Phase 9."},
   {at:"2026-12-29",kind:"PHASE 8 HARDENING — TESTED / NOT_TESTED",ar:"مركز اختبارات قسم 20: 50 وصفًا (20 عربي، 10 مصري، 10 إنجليزي، 5 مختلط، 5 تجريبي صعب) × 5 = 250 نتيجة بسجل Input/Intent/ID/Fingerprint/Quality/Similarity/Generation/Editor ومحاولات، قابل تنزيل JSON/Markdown، مع أوامر سياق وحماية وتكرار وجودة سلبية وفشل وUndo/Redo/Save-Reload ومحرر لكل وصف. PASS/FAIL كما يظهر بعد تشغيل فعلي في متصفحك؛ لا نجاح غير مشغل. NOT_TESTED: أجهزة Android/iPhone/iPad فعلية، عروض 320–1920 على عتاد حقيقي (Chromium ليس هاتفًا)، والنشر على GitHub Pages يتم خارجيًا بعد التسليم فلا Commit/وقت نشر مدعى مسبقًا؛ Local ليس Production. توقف تام — لا Phase 9 دون موافقة صريحة.",en:"Section 20 test centre: 50 descriptions (20 Arabic, 10 Egyptian, 10 English, 5 mixed, 5 hard experimental) × 5 = 250 results recorded with Input/Intent/ID/Fingerprint/Quality/Similarity/Generation/Editor and attempts, downloadable JSON/Markdown, plus context commands, protection, duplicate, negative quality, failure, Undo/Redo/Save-Reload and an editor probe per description. PASS/FAIL as shown after an actual run in your browser; no unrun success. NOT_TESTED: real Android/iPhone/iPad devices, 320–1920 widths on real hardware (Chromium is not a phone), and GitHub Pages deployment happens externally after delivery so no commit/publish time is claimed in advance; local is not production. Full stop — no Phase 9 without explicit approval."},
+  {at:"2026-12-30",kind:"FIX PHASE 8 — MUSE BUBBLE FALSE FAILURE",ar:"عطل متبقٍّ من اختبار النسخة المنشورة: فقاعة MUSE تعرض «عذرًا، لم تُولَّد مفاهيم هذه المرة» في محاولات لاحقة رغم توليد مجموعات جديدة بIDs مختلفة في قوائم الصفحة. السبب الجذري: museGenerate كانت تحكم على نجاح الجولة بمقارنة AI.concepts بلقطة IDs ملتقطة قبل التوليد (fresh = ما ليس في اللقطة) وتقرأ AI.question وAI.genCount من حالة مشتركة بعد التوليد؛ أي استبدال أو إعادة قراءة للقائمة المشتركة، أو سؤال غموض قديم لم يُمسح بعد نجاح لاحق (AI.question لا يُصفَّر في مسار النجاح)، يجعل الفقاعة تنفي نجاحًا حدث فعلًا. ووصف المستخدم الأخير كان يضيع بعد إعادة التحميل (AI.lastDesc وحقول الوصف تبدأ فارغة رغم استرجاع المفاهيم المحفوظة) فتعود رسالة الإرشاد، وبقاء الوصف الغامض الأصلي في الحقل بعد الإجابة يعيد سؤال الغموض بدل توليد مجموعة جديدة. الإصلاح جذري بلا وظائف جديدة: aiGenerateFromUI تُرجع نتيجة الجولة نفسها (status: ok/question/error مع concepts) وتمسح AI.question عند النجاح، وMUSE تعرض الخمسة المُرجعة مع IDs داخل فقاعتها ورقم جولة ملتقط عند البذرة، والاعتذار لا يظهر إلا عند فشل محرك حقيقي مع سببه؛ museLastDesc يسترجع آخر وصف فعلي من الجلسة أو حقلي القسمين أو brief أحدث مفهوم مسترجع بعد إعادة التحميل، فكل ضغطة «إنشاء مفاهيم جديدة» دون إعادة كتابة تولّد مجموعة جديدة مختلفة بدل الإرشاد، والوصف الغامض المُجاب عنه يُستخدم بصيغته المُجابة؛ الضغطات المتتالية أثناء التوليد تُصفّ في طابور فلكل ضغطة جولتها وبذرتها وفقاعتها. اختبار متصفح فعلي (Chromium headless، محاكاة هاتف 390px، لا جهاز فعلي): كتابة الوصف الكاشف مرة وثلاث ضغطات دون إعادة كتابة = 15 مفهومًا في فقاعات MUSE بIDs فريدة كلها وصفر اعتذار؛ ضغطتان إضافيتان بحقل فارغ = +10 فريدة وصفر إرشاد؛ ثلاث ضغطات سريعة متزامنة = +15 فريدة؛ بعد إعادة تحميل وضغطة بحقل فارغ = خمسة جديدة من الوصف المسترجع؛ غامض ثم إجابة ثم ضغط إنشاء = مجموعة جديدة دون تكرار السؤال؛ سؤال غموض قديم من قسم 14 ثم توليد MUSE = خمسة في الفقاعة دون سؤال قديم. Regression سريع: توليد قسم 14 و«خمسة جديدة» يعرضان خمس بطاقات بIDs جديدة. الجهاز الفعلي NOT_TESTED حتى تجربة أحمد على المنشورة.",en:"Remaining bug from the published-build test: the MUSE bubble showed “Sorry, no concepts were generated this time” on later attempts although new sets with different IDs appeared in the page lists. Root cause: museGenerate judged a round by diffing AI.concepts against an ID snapshot taken before generation (fresh = whatever was not in the snapshot) and read AI.question and AI.genCount from shared state after generation; any replacement or re-read of the shared list, or a stale vague-description question never cleared after a later success (AI.question was not reset on the success path), made the bubble deny a success that had actually happened. The user's last description was also lost after reload (AI.lastDesc and the description fields start empty although saved concepts are restored), bringing back the instruction text, and the vague original left in the field after answering re-asked the question instead of generating a new set. Root fix, no new functions: aiGenerateFromUI returns the round's own result (status: ok/question/error with concepts) and clears AI.question on success; MUSE displays the returned five with IDs inside its bubble and a round number captured at seed time; the apology is reachable only on a genuine engine failure, with its reason; museLastDesc recovers the actual last description from the session, either section field, or the brief on the newest restored concept after reload, so every “Create new concepts” press without retyping generates a new different set instead of instructions, and an answered vague description is used in its answered form; consecutive presses during generation queue, each with its own round, seed and bubble. Actual browser test (headless Chromium, 390px phone simulation, not a real device): typing the revealing description once and pressing three times without retyping = 15 concepts in MUSE bubbles, all IDs unique, zero apologies; two more presses with an empty field = +10 unique, zero instructions; three rapid simultaneous presses = +15 unique; after reload, one empty-field press = five new from the recovered description; vague, answer, then create = a new set without repeating the question; a stale vague question from section 14 then MUSE generation = five in the bubble with no stale question. Quick regression: section 14 generation and “Five new ones” each show five cards with new IDs. Real device NOT_TESTED until Ahmed tries the published build."},
 ];
 function pxRenderLedger(){
   var host=pxEl("pxLedgerTable");if(!host)return;
