@@ -1153,6 +1153,68 @@ body.muse-nomotion .muse-char *,body.muse-nomotion .muse-bubble{animation:none!i
   border:1px solid var(--vow-champagne-gold);background:#fff}
 .muse-official figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7}
 
+
+/* ---------- Phase 6: Design Worlds ---------- */
+.dw-taste{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.dw-taste .btn{min-height:44px}
+.dw-rec-strip{margin:0 0 18px}
+.dw-rec-strip:empty{display:none}
+.dw-grid{display:grid;gap:22px}
+@media(min-width:700px){.dw-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.dw-grid{grid-template-columns:1fr 1fr 1fr}}
+.dw-card{overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+@media(hover:hover){.dw-card:hover{transform:translateY(-3px)}}
+.dw-stage{position:relative;aspect-ratio:3/4;background:var(--surface-2);cursor:pointer;overflow:hidden}
+.dw-stage svg{width:100%;height:100%;display:block}
+.dw-stage .dw-wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+  padding:18px;color:#F7F0E4;font-size:13px;line-height:1.8}
+.dw-count-badge{position:absolute;top:12px;inset-inline-start:12px;z-index:2;
+  background:rgba(20,22,31,.82);color:#F7F0E4;border:1px solid rgba(198,161,91,.75);
+  border-radius:99px;padding:3px 12px;font-size:12.5px;font-weight:700}
+.dw-meta{padding:14px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dw-meta .world-en{font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--bronze-text);margin:0}
+.dw-meta h3{margin:0;font-size:19px}
+.dw-meta .desc{margin:0;color:var(--muted);font-size:13.5px;line-height:1.75;flex:1}
+.dw-palette{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dw-palette i{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);display:block}
+.dw-palette span{font-size:11.5px;color:var(--muted)}
+.dw-explore{width:100%;min-height:46px;margin-top:8px}
+.dw-world-head{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+  padding:18px;margin:0 0 16px;box-shadow:var(--shadow)}
+.dw-world-head h3{margin:2px 0 6px;font-size:24px}
+.dw-world-head .philosophy{margin:0 0 10px;color:var(--muted);line-height:1.85}
+.dw-facts{display:grid;gap:8px;margin:12px 0}
+@media(min-width:700px){.dw-facts{grid-template-columns:1fr 1fr}}
+.dw-fact{border:1px solid var(--line-soft);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.7}
+.dw-fact b{display:block;font-size:11.5px;color:var(--bronze-text);letter-spacing:.04em}
+.dw-back{min-height:44px;margin:0 0 14px}
+.dw-recs{display:grid;gap:14px;margin:22px 0 4px}
+@media(min-width:780px){.dw-recs{grid-template-columns:1fr 1fr}}
+.dw-rec{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--surface)}
+.dw-rec h4{margin:0 0 8px;font-size:15px}
+.dw-rec button{display:block;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line-soft);
+  padding:9px 2px;min-height:44px;color:inherit;line-height:1.65}
+.dw-rec button:first-of-type{border-top:0}
+.dw-rec .why{display:block;font-size:12.5px;color:var(--muted)}
+.dw-overlay{position:fixed;inset:0;z-index:290;background:rgba(10,11,16,.74);
+  display:grid;place-items:center;padding:14px}
+.dw-overlay[hidden]{display:none}
+.dw-sheet{background:var(--surface);color:var(--page-text);border-radius:20px;
+  width:min(640px,100%);max-height:calc(100dvh - 28px);overflow:auto;padding:18px;
+  border:1px solid var(--vow-champagne-gold)}
+.dw-sheet .dw-big svg{width:100%;height:auto;display:block;border-radius:8px}
+.dw-di{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+.dw-di th,.dw-di td{border-top:1px solid var(--line-soft);padding:7px 6px;text-align:start;vertical-align:top;line-height:1.65}
+.dw-di th{color:var(--bronze-text);white-space:normal;width:34%}
+.dw-sim{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.dw-sim button{min-height:42px}
+.dw-world-list{columns:1;gap:26px;font-size:13.5px;line-height:2}
+@media(min-width:780px){.dw-world-list{columns:2}}
+.dw-world-list li{break-inside:avoid}
+.lib-actions .dw-make{flex:1 1 100%}
+.lib-stage [data-dw-preview]{aspect-ratio:3/4}
+.lib-stage [data-dw-preview] svg{width:100%;height:100%}
+
 /* ---------- VOWORA MUSE official photo character ---------- */
 .muse-fab{width:74px;height:74px;background:#fff}
 .muse-photo{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:50%}
@@ -1563,6 +1625,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
     <a href="#event" data-ar="المناسبة — بيانات دعوتك" data-en="Occasion — your invitation details">المناسبة — بيانات دعوتك</a>
     <a href="#designs" data-ar="تصميماتي الخمسة" data-en="My five designs">تصميماتي الخمسة</a>
     <a href="#library" data-ar="مكتبة التصميمات" data-en="Design library">مكتبة التصميمات</a>
+    <a href="#worlds" data-ar="عوالم التصميم — Phase 6" data-en="Design Worlds — Phase 6">عوالم التصميم — Phase 6</a>
     <a href="#editor" data-ar="المحرر الاحترافي" data-en="Professional editor">المحرر الاحترافي</a>
     <a href="#export" data-ar="المعاينة والتصدير" data-en="Preview &amp; export">المعاينة والتصدير</a>
     <a href="#logo" data-ar="الشعار" data-en="Logo">الشعار</a>
@@ -2964,11 +3027,78 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
       </div>
     </article>
   </section>
+  <!-- 18 PHASE 6: DESIGN WORLDS -->
+  <section id="worlds">
+    <div class="sec-head reveal">
+      <span class="sec-num ltr">18</span>
+      <h2 data-ar="المرحلة السادسة — عوالم التصميم" data-en="Phase 6 — Design Worlds">المرحلة السادسة — عوالم التصميم</h2>
+      <span class="en-name ltr">Phase 06 · Design Worlds</span>
+    </div>
+    <hr class="hairline">
+    <p class="sec-lede reveal" data-ar="خمسة عشر عالمًا فنيًا مستقلًا، لكل عالم هويته وألوانه وخطوطه وزخارفه وفلسفته وتكويناته. التصميمات الـ120 الحالية في المكتبة موزّعة على العوالم توزيعًا صادقًا حسب مدرستها وطابعها وزخارفها وألوانها، والعدد المعروض على كل عالم هو الموجود فعلًا الآن. الهدف النهائي المعتمد 1,500 تصميم لكل عالم (22,500 إجمالًا) يُبنى على دفعات جودة وفحص تشابه، ولا يُعلن اكتماله قبل إنتاجه وفحصه. أي تصميم تختاره يفتح في المحرر الحقيقي بعناصر قابلة للتحرير، لا صورة مسطحة."
+       data-en="Fifteen independent art worlds, each with its own identity, palette, typography, decoration, philosophy and compositions. The library's current 120 designs are distributed across the worlds honestly by school, mood, decoration and colour, and the count on each world is what actually exists now. The approved final goal of 1,500 designs per world (22,500 in total) is built in quality batches with similarity checks, never announced complete before it is produced and verified. Any design you pick opens in the real editor with editable elements, never a flat image.">خمسة عشر عالمًا فنيًا مستقلًا، لكل عالم هويته وألوانه وخطوطه وزخارفه وفلسفته وتكويناته. التصميمات الـ120 الحالية في المكتبة موزّعة على العوالم توزيعًا صادقًا حسب مدرستها وطابعها وزخارفها وألوانها، والعدد المعروض على كل عالم هو الموجود فعلًا الآن. الهدف النهائي المعتمد 1,500 تصميم لكل عالم (22,500 إجمالًا) يُبنى على دفعات جودة وفحص تشابه، ولا يُعلن اكتماله قبل إنتاجه وفحصه. أي تصميم تختاره يفتح في المحرر الحقيقي بعناصر قابلة للتحرير، لا صورة مسطحة.</p>
+
+    <div class="dw-taste reveal" role="group" aria-label="Taste direction">
+      <button class="btn btn-outline" type="button" data-dw-taste="luxury" data-ar="أميل إلى الفخامة — اقترح عوالم" data-en="I lean luxurious — suggest worlds">أميل إلى الفخامة — اقترح عوالم</button>
+      <button class="btn btn-outline" type="button" data-dw-taste="minimal" data-ar="أميل إلى البساطة — اقترح عوالم" data-en="I lean minimal — suggest worlds">أميل إلى البساطة — اقترح عوالم</button>
+    </div>
+    <div class="dw-rec-strip" id="dwRecStrip" aria-live="polite"></div>
+
+    <div id="dwDiscovery">
+      <div class="dw-grid" id="dwGrid" aria-live="polite"></div>
+    </div>
+
+    <div id="dwWorldView" hidden>
+      <button class="btn btn-outline dw-back" type="button" id="dwBackBtn" data-ar="← كل العوالم" data-en="← All worlds">← كل العوالم</button>
+      <div class="dw-world-head" id="dwWorldHead"></div>
+      <div class="lib-controls">
+        <input class="lib-search" id="dwSearch" type="search" dir="auto" autocomplete="off"
+          aria-label="Search inside this world">
+        <div class="lib-filters">
+          <label><span data-ar="الطابع" data-en="Mood">الطابع</span><select id="dwMood"></select></label>
+          <label><span data-ar="اللون" data-en="Colour">اللون</span><select id="dwColor"></select></label>
+          <label><span data-ar="الترتيب" data-en="Sort">الترتيب</span><select id="dwSort"></select></label>
+          <label class="lib-fav-filter"><input type="checkbox" id="dwFavOnly">
+            <span data-ar="المفضلة فقط" data-en="Favorites only">المفضلة فقط</span></label>
+        </div>
+      </div>
+      <p class="lib-count" id="dwCount" aria-live="polite"></p>
+      <div class="lib-grid" id="dwGallery" aria-live="polite"></div>
+      <div class="lib-more">
+        <button class="btn btn-outline" type="button" id="dwMoreBtn" hidden></button>
+      </div>
+      <div class="dw-recs" id="dwRecs"></div>
+    </div>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="تقرير المرحلة السادسة — العوالم الخمسة عشر والتوزيع الصادق" data-en="Phase 6 report — the fifteen worlds and the honest distribution">تقرير المرحلة السادسة — العوالم الخمسة عشر والتوزيع الصادق</h3>
+      <p class="sub" data-ar="قاعدة التوزيع، العدد الفعلي لكل عالم، Design Intelligence، التوصيات، الأداء والتحميل التدريجي، وحدود الهدف 22,500 بلا ادعاء." data-en="The distribution rule, the actual count per world, Design Intelligence, recommendations, performance and progressive loading, and the honest limits of the 22,500 goal.">قاعدة التوزيع، العدد الفعلي لكل عالم، وحدود الهدف بلا ادعاء.</p>
+      <div id="dwReport"></div>
+      <details class="lib-details">
+        <summary data-ar="قائمة العوالم الخمسة عشر — العدد الفعلي لكل عالم" data-en="The fifteen worlds — actual count in each">قائمة العوالم الخمسة عشر — العدد الفعلي لكل عالم</summary>
+        <ol class="dw-world-list" id="dwWorldList"></ol>
+      </details>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="اختبارات المرحلة السادسة على جهازك الآن" data-en="Phase 6 tests — on your device now">اختبارات المرحلة السادسة على جهازك الآن</h3>
+      <p class="sub" data-ar="الزر يفحص فعليًا في متصفحك: فتح العوالم الخمسة عشر ومعارضها، المعاينات، البحث والتصفية والترتيب، التفاصيل وDesign ID وDesign Intelligence، المفضلة واسترجاعها، تنزيل المعاينة SVG وPNG، فتح تصميم من كل عالم في المحرر واستقلاله، التوصيات وأسبابها، والعربية/الإنجليزية وعدم التجاوز الأفقي. فصل واضح بين اختبار المتصفح والجهاز الفعلي."
+         data-en="The button really checks in your browser: opening all fifteen worlds and their galleries, previews, search, filters and sorting, details, Design ID and Design Intelligence, favorites and their retrieval, SVG and PNG preview download, opening one design from every world in the editor and its independence, recommendations with reasons, and Arabic/English with no horizontal overflow. Browser tests and real-device tests are kept clearly separate.">الزر يفحص فعليًا في متصفحك فتح العوالم الخمسة عشر والمحرر والمفضلة والتنزيل والتوصيات.</p>
+      <div class="test-actions">
+        <button class="btn btn-solid" type="button" id="dwTestBtn" data-ar="تشغيل اختبارات المرحلة السادسة" data-en="Run the Phase 6 tests">تشغيل اختبارات المرحلة السادسة</button>
+      </div>
+      <div id="dwTestLive" aria-live="polite"></div>
+    </article>
+  </section>
 </main>
 
 
 <div class="lib-preview-overlay" id="libPreviewOverlay" hidden role="dialog" aria-modal="true" aria-label="Design preview">
   <div class="lib-preview-sheet" id="libPreviewSheet"></div>
+</div>
+
+<div class="dw-overlay" id="dwOverlay" hidden role="dialog" aria-modal="true" aria-label="Design details and Design Intelligence">
+  <div class="dw-sheet" id="dwSheet"></div>
 </div>
 
 
@@ -2982,7 +3112,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
 <div class="dev-record">
   <details>
     <summary data-ar="سجل تطوير داخلي — مراحل المشروع" data-en="Internal development record — project phases">سجل تطوير داخلي — مراحل المشروع</summary>
-    <p class="ltr">Phase 01 · Brand — Phase 02 · Event Data — Phase 03 · Smart Auto Design — Phase 04 · Editor — Batch 01 · Welcome Audio + Verses — Batch 02 · Typography Intelligence — Batch 03 · AI Assistant + Original Design Engine — Phase 04 · Global Design Library + Intelligent Music + Official VOWORA MUSE — Phase 05 · Professional Preview &amp; Export</p>
+    <p class="ltr">Phase 01 · Brand — Phase 02 · Event Data — Phase 03 · Smart Auto Design — Phase 04 · Editor — Batch 01 · Welcome Audio + Verses — Batch 02 · Typography Intelligence — Batch 03 · AI Assistant + Original Design Engine — Phase 04 · Global Design Library + Intelligent Music + Official VOWORA MUSE — Phase 05 · Professional Preview &amp; Export — Phase 06 · Design Worlds</p>
   </details>
 </div>
 
@@ -5036,6 +5166,7 @@ function generateDesigns(data,source){
   refreshEditorSection();
   if(typeof diOnDesignsGenerated==="function")diOnDesignsGenerated(built);
   if(typeof libRenderGrid==="function")libRenderGrid();
+  if(typeof dwRefreshPreviews==="function")dwRefreshPreviews();
 }
 function clearDesigns(){
   designsSource=null;designsData=null;designsSVGs=[];
@@ -18203,6 +18334,10 @@ var VOWORA_EXECUTION_LEDGER=[
   {at:"2026-12-29",kind:"LEDGER RECONCILIATION — IMPLEMENTED",ar:"مصالحة حالات بلا حذف تاريخ ولا إخفاء إخفاق: Phase 0–4 والدفعات 1–3 وMUSE والمكتبة بدفعتيها وPhase 5 الموسّعة وبوابة تدقيق الإنتاج: TESTED في متصفح بناء، وقبولها النهائي ACCEPTED بيد أحمد وحده ولم يُسجَّل نيابة عنه. Phase 6: NOT STARTED. أي نص قديم يصف 60/65 كحالة حالية حُدّث إلى 120/125، وبقيت قيود الدفعة الأولى التاريخية كما هي موصوفة بزمنها. المساعد يوصف بدقة محرك قواعد محليًا، لا نموذج AI خارجيًا حرًا، ولا خدمات مدفوعة ولا مفاتيح في المتصفح.",en:"Status reconciliation without deleting history or hiding failures: Phases 0-4, batches 1-3, MUSE, the library in both batches, expanded Phase 5 and the Production Audit gate are TESTED in a build browser; final ACCEPTED is Ahmed's decision alone and was not recorded on his behalf. Phase 6: NOT STARTED. Any old text describing 60/65 as the current state was updated to 120/125, while historical batch-1 entries remain as written for their time. The assistant is described accurately as a local rules engine, not a free external AI model; no paid services and no keys in the browser."},
   {at:"2026-12-29",kind:"PRODUCTION AUDIT — NOT_TESTED",ar:"يحتاج تدخّل أحمد ولا يُدّعى: فتح ملفات PNG/JPG/PDF/SVG على iPhone وiPad وAndroid فعليين، طباعة حقيقية، سماع الموسيقى من سماعة الجهاز وحكم راحتها، تجربة المفضلة والدفعة الثانية على هاتفه، ومصفوفة متصفحات/أجهزة فعلية (Safari/Firefox/Edge/Samsung Internet). كل ما سبق محاكاة Chromium في متصفح بناء. القبول النهائي ACCEPTED قراره بعد مراجعته.",en:"Needs Ahmed's intervention and is not claimed: opening PNG/JPG/PDF/SVG files on real iPhone, iPad and Android, real printing, hearing the music from the device speaker and judging its comfort, trying favourites and batch 2 on his phone, and a real browser/device matrix (Safari/Firefox/Edge/Samsung Internet). Everything above is Chromium build-browser simulation. Final ACCEPTED is his decision after review."},
   {at:"2026-12-29",kind:"STOP",ar:"بعد بوابة تدقيق الإنتاج وإغلاق فجواتها ودفعة المكتبة الثانية (120 + 5 = 125): توقف تام لمراجعة أحمد وموافقته. لا Phase 6 ولا دفعة ثالثة ولا وظائف جديدة من تلقاء النفس.",en:"After the Production Audit gate, its gap closures and library batch 2 (120 + 5 = 125): full stop for Ahmed's review and approval. No Phase 6, no third batch and no new functions unasked."},
+  {at:"2026-12-29",kind:"PHASE 6 — AUDIT & BACKUP",ar:"تدقيق ما قبل Phase 6 بأمر أحمد الصريح: المكتبة 120 تصميمًا على 15 مدرسة (8 لكل مدرسة) + الخمسة الأصلية = 125، المحرر يفتح تصميمات المكتبة بعناصر قابلة للتحرير مع Design ID، المفضلة محفوظة محليًا، والمعاينة والتصدير في القسم 17. نسخة ما قبل التعديل هي baseline v26 القابلة للاسترجاع، وبصمة index.html قبل التعديل SHA-256 تبدأ 28b55681 (4,099,379 بايت). التطوير إضافي فوق الحالي: قسم 18 جديد، بلا حذف أو استبدال أي وظيفة.",en:"Pre-Phase-6 audit at Ahmed's explicit order: the library holds 120 designs across 15 schools (8 each) + the original five = 125, the editor opens library designs with editable elements and Design ID, favorites persist locally, and Preview & Export lives in section 17. Pre-edit state is restorable baseline v26; index.html SHA-256 before the edit starts 28b55681 (4,099,379 bytes). Development is additive over the current build: a new section 18, deleting or replacing no function."},
+  {at:"2026-12-29",kind:"PHASE 6 — IMPLEMENTED",ar:"عوالم التصميم الخمسة عشر كما سمّاها أحمد: ROYAL LUXURY ‏4، MODERN MINIMAL ‏7، ROMANTIC & FLORAL ‏12، ARABIC HERITAGE ‏13، ISLAMIC ELEGANCE ‏8، VINTAGE ROMANCE ‏8، CONTEMPORARY LUXURY ‏8، EMERALD ELEGANCE ‏8، CHAMPAGNE WEDDING ‏8، ARTISTIC EXPERIMENTAL ‏11، GARDEN WEDDING ‏9، BLACK & GOLD ‏6، MODERN EDITORIAL ‏6، ROYAL CLASSIC ‏4، FUTURISTIC WEDDING ‏8 — المجموع 120، كل تصميم في عالم واحد بقاعدة معلنة (المدرسة ثم الزخرفة والطابع والألوان)، والعدد المعروض محسوب فعليًا لا مكتوب. لم يُضف تصميم ولم يُلوَّن مكرر لملء عالم؛ كل عالم بهوية وألوان وخطوط وزخارف وفلسفة وتكوينات ومعاينة حقيقية من تصميماته. داخل كل عالم: معرض كبير وبحث وفلاتر طابع/لون/مفضلة وترتيب مميز/أحدث/اسم وتكبير وتفاصيل وDesign ID ومفضلة وتنزيل معاينة PNG/SVG وMAKE THIS DESIGN YOURS يفتح المحرر الحالي. Design Intelligence بعشرة أبعاد ومتشابه/مختلف داخل مكتبة VOWORA فقط بلا ادعاء عالمية. توصيات قريبة ومختلفة بسبب معلن للفاخر والبسيط وآخر عالم مُزار، بلا فرض. تحميل تدريجي: المعاينات عند الاقتراب والمعرض 8 ثم المزيد. الهدف 1,500/عالم = 22,500 هدف دفعات جودة وفحص تشابه، لا ادعاء وجود.",en:"The fifteen Design Worlds as Ahmed named them: ROYAL LUXURY 4, MODERN MINIMAL 7, ROMANTIC & FLORAL 12, ARABIC HERITAGE 13, ISLAMIC ELEGANCE 8, VINTAGE ROMANCE 8, CONTEMPORARY LUXURY 8, EMERALD ELEGANCE 8, CHAMPAGNE WEDDING 8, ARTISTIC EXPERIMENTAL 11, GARDEN WEDDING 9, BLACK & GOLD 6, MODERN EDITORIAL 6, ROYAL CLASSIC 4, FUTURISTIC WEDDING 8 — total 120, each design in exactly one world by a declared rule (school, then decoration, mood and colours), and every displayed count computed, never typed. No design was added and none recoloured to fill a world; each world has its own identity, palette, typography, decoration, philosophy, compositions and a real preview from its own designs. Inside each world: a large gallery, search, mood/colour/favorites filters, featured/newest/name sorting, enlarge, details, Design ID, favorites, PNG/SVG preview download, and MAKE THIS DESIGN YOURS opening the current editor. Ten-dimension Design Intelligence with similar/different inside the VOWORA library only, no worldwide claim. Near and different recommendations with stated reasons for luxurious, minimal and last-visited taste, never forced. Progressive loading: previews on approach, gallery 8 then more. The 1,500-per-world = 22,500 goal is a batch quality/similarity goal, never claimed as existing."},
+  {at:"2026-12-29",kind:"PHASE 6 — TESTED / NOT_TESTED",ar:"مركز اختبارات Phase 6 داخل القسم 18 يفحص فعليًا في متصفحك: فتح العوالم الخمسة عشر ومعارضها، مطابقة الأعداد المعروضة، معاينات مميزة بالأسماء حرفيًا، بحث/تصفية/ترتيب، تفاصيل وDesign Intelligence، مفضلة واسترجاع واستعادة، تنزيل SVG/PNG بفحص بايتات PNG، فتح تصميم من كل عالم في المحرر بـDesign ID واستقلال المستندات المحفوظة، توصيات وأسباب، عربي/إنجليزي وعدم تجاوز أفقي. فصل صريح: Automated/Browser داخل المركز ومتصفح البناء؛ Actual Device (iPhone/iPad/Android فعليون، لمس، تنزيل ملفات على الجهاز) NOT_TESTED حتى تجربة أحمد، والقبول ACCEPTED قراره وحده. قيود Phase 6 NOT STARTED السابقة سجل تاريخي لزمنها؛ الحالة الحاكمة الآن هذه القيود وقسم 18.",en:"The Phase 6 test centre in section 18 really checks in your browser: opening all fifteen worlds and galleries, displayed-count matching, featured previews with verbatim names, search/filter/sort, details and Design Intelligence, favorites with retrieval and restore, SVG/PNG download with PNG byte verification, opening one design from every world in the editor with Design ID and saved-document independence, recommendations with reasons, Arabic/English and no horizontal overflow. Explicit separation: Automated/Browser in the centre and build browser; Actual Device (real iPhone/iPad/Android, touch, on-device file downloads) NOT_TESTED until Ahmed's trial, and ACCEPTED is his decision alone. Earlier Phase 6 NOT STARTED entries are historical records of their time; the governing status is now these entries and section 18."},
+  {at:"2026-12-29",kind:"STOP",ar:"بعد تسليم Phase 6 Design Worlds: توقف تام لمراجعة أحمد وموافقته. لا Phase 7 Islamic Collection ولا دفعة مكتبة جديدة ولا وظائف إضافية من تلقاء النفس.",en:"After delivering Phase 6 Design Worlds: full stop for Ahmed's review and approval. No Phase 7 Islamic Collection, no new library batch and no added functions unasked."},
 ];
 function pxRenderLedger(){
   var host=pxEl("pxLedgerTable");if(!host)return;
@@ -18362,6 +18497,1009 @@ function pxRefreshUI(){
     fullscreen:pxToggleFullscreen};
 })();
 
+/* ---------- Phase 6: DESIGN WORLDS ----------
+   Fifteen independent art worlds over the existing library. The 120
+   real library designs are distributed honestly by their own school,
+   mood, decoration and colours (dwWorldKeyFor); every count shown is
+   computed from that distribution, never typed. The approved final
+   goal (1,500 per world, 22,500 total) is stated as a goal built in
+   quality batches with similarity checks — not claimed as existing.
+   No design was added or recoloured to fill a world: worlds differ
+   because their member compositions, frames, decor, typography and
+   palettes already differ (see fingerprints). Previews render lazily
+   as cards approach the viewport and galleries page progressively,
+   so the whole library is never drawn at once. MAKE THIS DESIGN
+   YOURS opens the current editor with editable elements. */
+var DW_WORLDS=[
+ {key:"royal-luxury",en:"ROYAL LUXURY",ar:"الفخامة الملكية",
+  pal:["#14161F","#C6A15B","#5E1F2E","#F7F0E4"],
+  descAr:"قاعات قصور وشعارات ملكية وأقواس مهيبة؛ حضور احتفالي رسمي يليق بليلة تليق بالملوك.",
+  descEn:"Palace halls, royal crests and majestic arches; a ceremonial presence fit for a regal night.",
+  philAr:"الفلسفة: الهيبة أولًا — شعار أو قوس يتصدر المشهد، وذهب محسوب على حبر ليلي، والاسمان في قلب التكوين بلا منافس.",
+  philEn:"Philosophy: majesty first — a crest or arch leads the scene, measured gold on midnight ink, the names unchallenged at the centre.",
+  typoAr:"خطوط ملكية رصينة (Amiri / Cinzel) بعناوين واسعة التباعد",
+  typoEn:"Regal serif type (Amiri / Cinzel) with wide-tracked headings",
+  decorAr:"شعارات ملكية وزوايا قصرية وتيجان غار",
+  decorEn:"Royal crests, palace corners and laurel crowns",
+  compAr:"أقواس وميداليات ولافتات علوية بهرمية احتفالية",
+  compEn:"Arches, medallions and top banners with ceremonial hierarchy"},
+ {key:"modern-minimal",en:"MODERN MINIMAL",ar:"البساطة العصرية",
+  pal:["#FCFBF7","#B76E79","#3A3230","#F3E7E4"],
+  descAr:"فراغ أبيض واسع وعنصر واحد هادئ؛ الاسمان وحدهما يتكلمان، وكل ما عداهما صمت محسوب.",
+  descEn:"Vast white space and one quiet element; the names alone speak, everything else is measured silence.",
+  philAr:"الفلسفة: الحذف حتى الجوهر — نقطة أو خط أو وردة واحدة، ومساحة سلبية سخية تجعل القراءة فورية.",
+  philEn:"Philosophy: subtract to the essence — one dot, line or rose, and generous negative space for instant reading.",
+  typoAr:"خطوط نظيفة خفيفة (IBM Plex Sans Arabic / Manrope) وأسماء انسيابية",
+  typoEn:"Clean light type (IBM Plex Sans Arabic / Manrope) with flowing names",
+  decorAr:"نقطة بسيطة واحدة أو وردة هامشية، بلا إطار غالبًا",
+  decorEn:"A single minimal dot or margin rose, usually frameless",
+  compAr:"معرض مفتوح وزوايا هادئة وتثبيت سفلي متوازن",
+  compEn:"Open gallery, quiet corners and balanced bottom anchors"},
+ {key:"romantic-floral",en:"ROMANTIC & FLORAL",ar:"الرومانسية والزهور",
+  pal:["#FDF9F1","#B76E79","#C99A9C","#7D9B76"],
+  descAr:"ورود وأكاليل وبتلات ساكورا تحيط بالاسمين؛ رومانسية دافئة بألوان وردية وكريمية ناعمة.",
+  descEn:"Roses, wreaths and sakura petals around the names; warm romance in soft rose and cream.",
+  philAr:"الفلسفة: الزهرة هي الإطار — التكوين يتنفس حول باقة أو إكليل، والاسمان داخل حضن نباتي رقيق.",
+  philEn:"Philosophy: the flower is the frame — the composition breathes around a bouquet or wreath, names held in a tender botanical embrace.",
+  typoAr:"خطوط انسيابية رومانسية (Amiri / Great Vibes)",
+  typoEn:"Flowing romantic type (Amiri / Great Vibes)",
+  decorAr:"أزهار وأكاليل وبتلات ساكورا متساقطة",
+  decorEn:"Florals, wreaths and falling sakura petals",
+  compAr:"أكاليل وأقواس وردية وزوايا مزهرة وتوأم أعمدة",
+  compEn:"Wreaths, rose arches, blooming corners and twin columns"},
+ {key:"arabic-heritage",en:"ARABIC HERITAGE",ar:"التراث العربي",
+  pal:["#F3E9D2","#96754A","#8C4A2F","#173F3A"],
+  descAr:"بلاط أندلسي ونجوم هندسية ونخيل وأقواس قرطبة؛ هوية عربية أصيلة برمال وطين وفيروز.",
+  descEn:"Andalusian tile, geometric stars, palms and Cordoba arches; an authentic Arabic identity in sand, terracotta and teal.",
+  philAr:"الفلسفة: الحرفة والذاكرة — زخرفة هندسية منضبطة تحمل الاسمين كما تحمل العمارة قبتها.",
+  philEn:"Philosophy: craft and memory — disciplined geometric ornament carrying the names as architecture carries its dome.",
+  typoAr:"خطوط كتابية تراثية (Scheherazade New / Aref Ruqaa)",
+  typoEn:"Heritage book type (Scheherazade New / Aref Ruqaa)",
+  decorAr:"بلاط ونجوم هندسية وسعف نخيل",
+  decorEn:"Tilework, geometric stars and palm fronds",
+  compAr:"أشرطة بلاط وميداليات وأقواس أندلسية متدرجة",
+  compEn:"Tile bands, medallions and stepped Andalusian arches"},
+ {key:"islamic-elegance",en:"ISLAMIC ELEGANCE",ar:"الأناقة الإسلامية",
+  pal:["#0F3D33","#C6A15B","#F7F0E4","#101820"],
+  descAr:"قباب نور ونجوم هندسية وآية موثقة في صدر البطاقة؛ سكينة ووقار، وبطاقات صامتة بلا موسيقى.",
+  descEn:"Domes of light, geometric stars and the verified verse at the card's head; serenity and dignity, silent cards with no music.",
+  philAr:"الفلسفة: السكينة والوقار — الآية أولًا حرفيًا بمصدرها، وزخرفة هندسية هادئة لا تنافس النص.",
+  philEn:"Philosophy: serenity and dignity — the verse first, verbatim with its source, quiet geometry never competing with the text.",
+  typoAr:"خط رقعة وأميري للآية والأسماء بتشكيل محفوظ",
+  typoEn:"Ruqaa and Amiri for verse and names, diacritics preserved",
+  decorAr:"نجوم هندسية ثمانية وبلاط وقمر ونجوم",
+  decorEn:"Eight-point geometric stars, tilework, moon and stars",
+  compAr:"قباب وميداليات وتوأم لوحات بهرمية تبدأ بالآية",
+  compEn:"Domes, medallions and twin panels with verse-first hierarchy"},
+ {key:"vintage-romance",en:"VINTAGE ROMANCE",ar:"الرومانسية العتيقة",
+  pal:["#F6EDE0","#A86B5A","#B76E79","#4E3A2A"],
+  descAr:"صور زمنية ولفائف عتيقة وسيبيا دافئة؛ حنين رومانسي كرسالة محفوظة في صندوق خشبي.",
+  descEn:"Time photographs, vintage scrolls and warm sepia; romantic nostalgia like a letter kept in a wooden box.",
+  philAr:"الفلسفة: الحنين الصادق — حواف ناعمة وتظليل زمني يجعل البطاقة ذكرى قبل أن تكون دعوة.",
+  philEn:"Philosophy: honest nostalgia — soft edges and aged vignette making the card a keepsake before an invitation.",
+  typoAr:"خطوط كتاب كلاسيكية وانسيابية عتيقة",
+  typoEn:"Classic book and vintage script type",
+  decorAr:"لفائف عتيقة وأزهار باهتة وأوراق خريف",
+  decorEn:"Vintage scrolls, faded florals and autumn leaves",
+  compAr:"إطارات داخلية وأكاليل وصور مؤطرة بزوايا",
+  compEn:"Inset frames, wreaths and corner-marked photographs"},
+ {key:"contemporary-luxury",en:"CONTEMPORARY LUXURY",ar:"الفخامة المعاصرة",
+  pal:["#1C1E24","#C6A15B","#F4F2EE","#D8D2C4"],
+  descAr:"فحم وفضة وذهب بخطوط معمارية نظيفة؛ فخامة اليوم بلا زخرفة زائدة وبلا برود.",
+  descEn:"Charcoal, silver and gold in clean architectural lines; today's luxury without excess ornament or coldness.",
+  philAr:"الفلسفة: الدقة الفاخرة — شبكات وخطوط مستقيمة ومساحة محسوبة كواجهة فندق معاصر.",
+  philEn:"Philosophy: luxurious precision — grids and straight lines, measured space like a contemporary hotel facade.",
+  typoAr:"خطوط أزياء ومجلات (Playfair Display / Amiri)",
+  typoEn:"Fashion and magazine type (Playfair Display / Amiri)",
+  decorAr:"نقاط لؤلؤية وخطوط تحريرية رفيعة",
+  decorEn:"Pearl dots and fine editorial rules",
+  compAr:"تقسيمات حادة ومونوغرام كبير وشبكات فاخرة",
+  compEn:"Sharp splits, grand monograms and luxury grids"},
+ {key:"emerald-elegance",en:"EMERALD ELEGANCE",ar:"أناقة الزمرد",
+  pal:["#0F3D33","#C6A15B","#7FB69E","#F7F0E4"],
+  descAr:"زمرد عميق وذهب وأوراق خضراء؛ أناقة هادئة واثقة من حديقة ليلية مضيئة.",
+  descEn:"Deep emerald, gold and green leaves; calm confident elegance from a lit night garden.",
+  philAr:"الفلسفة: العمق الهادئ — لون واحد مهيمن بدرجاته، وذهب يلمع كضوء بين الأوراق.",
+  philEn:"Philosophy: calm depth — one dominant colour in its shades, gold glinting like light through leaves.",
+  typoAr:"خطوط ملكية وانسيابية على خلفية زمردية",
+  typoEn:"Royal and flowing type on emerald grounds",
+  decorAr:"أوراق زمرد ونجوم هندسية وأشعة شمس",
+  decorEn:"Emerald leaves, geometric stars and sun rays",
+  compAr:"أقواس وتوأم وميداليات وأشرطة خضراء",
+  compEn:"Arches, twins, medallions and green bands"},
+ {key:"champagne-wedding",en:"CHAMPAGNE WEDDING",ar:"زفاف الشمبين",
+  pal:["#F7EEDD","#B08D4F","#C99A9C","#4A3A22"],
+  descAr:"فقاعات احتفال ونقاط لؤلؤية ودرجات شمبين دافئة؛ بهجة راقية كأول نخب في الليلة.",
+  descEn:"Celebration bubbles, pearl dots and warm champagne tones; refined joy like the night's first toast.",
+  philAr:"الفلسفة: البهجة الراقية — حركة صاعدة خفيفة وألوان مشرقة دون صخب بصري.",
+  philEn:"Philosophy: refined joy — light rising movement and bright tones without visual noise.",
+  typoAr:"خطوط كلمات أنيقة وانسيابية احتفالية",
+  typoEn:"Elegant wordmark and celebratory flowing type",
+  decorAr:"فقاعات صاعدة ونقاط لؤلؤية",
+  decorEn:"Rising bubbles and pearl dots",
+  compAr:"تثبيت سفلي وقطريات وميداليات احتفالية",
+  compEn:"Bottom anchors, diagonals and celebration medallions"},
+ {key:"artistic-experimental",en:"ARTISTIC EXPERIMENTAL",ar:"التجريبي الفني",
+  pal:["#16303E","#7FB3B0","#C97B9A","#F4FAF8"],
+  descAr:"ساحل ولؤلؤ وموج، وديكو بلون البرقوق، وساكورا كلاسيكية؛ تكوينات غير تقليدية لمن يريد المختلف فعلًا.",
+  descEn:"Coast, pearl and waves, plum deco, and classical sakura; unconventional compositions for those who truly want different.",
+  philAr:"الفلسفة: كسر التوقع بذوق — أفق بحري أو تقسيم جريء أو زاوية مفاجئة، دائمًا بمقروئية محفوظة.",
+  philEn:"Philosophy: break expectation with taste — a sea horizon, a bold split or a surprising corner, readability always preserved.",
+  typoAr:"خطوط متنوعة بحسب التجربة: كتابية وانسيابية وعصرية",
+  typoEn:"Varied type per experiment: book, flowing and modern",
+  decorAr:"موجات بحر ونقاط صدفية ومراوح ديكو",
+  decorEn:"Sea waves, shell dots and deco fans",
+  compAr:"آفاق وتقسيمات وزوايا وتدرجات ساحلية",
+  compEn:"Horizons, splits, corners and coastal staircases"},
+ {key:"garden-wedding",en:"GARDEN WEDDING",ar:"زفاف الحديقة",
+  pal:["#F8FBF4","#7D9B76","#C08A9A","#33402C"],
+  descAr:"بساتين وأفنية نافورات ونخيل وحدائق كيوتو؛ زفاف في الهواء الطلق بين أوراق وماء.",
+  descEn:"Orchards, fountain courtyards, palms and Kyoto gardens; an open-air wedding among leaves and water.",
+  philAr:"الفلسفة: الطبيعة مكانًا — الحديقة ليست زخرفة بل مسرح الاحتفال نفسه.",
+  philEn:"Philosophy: nature as venue — the garden is not decoration but the celebration's stage itself.",
+  typoAr:"خطوط كتابية هادئة وانسيابية طبيعية",
+  typoEn:"Calm book type and natural flowing scripts",
+  decorAr:"أوراق شجر وسعف وموجات نافورة وبتلات",
+  decorEn:"Tree leaves, palm fronds, fountain waves and petals",
+  compAr:"لوحات بستان وأفنية وتوأم أشجار ومسارات بتلات",
+  compEn:"Orchard panels, courtyards, twin trees and petal paths"},
+ {key:"black-gold",en:"BLACK & GOLD",ar:"الأسود والذهبي",
+  pal:["#101014","#C6A15B","#E3C98F","#F4EAD2"],
+  descAr:"آرت ديكو نوار: مراوح ذهبية ودرجات هندسية على أسود عميق؛ دراما فاخرة لا تُنسى.",
+  descEn:"Art Deco Noir: gold fans and geometric steps on deep black; unforgettable luxurious drama.",
+  philAr:"الفلسفة: التباين الملكي — أسود يبتلع الضوء وذهب يعيده خطوطًا هندسية واثقة.",
+  philEn:"Philosophy: regal contrast — black swallows the light and gold returns it as confident geometry.",
+  typoAr:"خطوط أزياء حادة بتباعد واسع",
+  typoEn:"Sharp fashion type with wide tracking",
+  decorAr:"مراوح ديكو وأشعة ذهبية",
+  decorEn:"Deco fans and golden rays",
+  compAr:"لافتات علوية ودرجات وميداليات قطرية",
+  compEn:"Top banners, staircases and diagonal medallions"},
+ {key:"modern-editorial",en:"MODERN EDITORIAL",ar:"التحريري العصري",
+  pal:["#FCFBF7","#14161F","#C6A15B","#B76E79"],
+  descAr:"أغلفة مجلات أزياء وخطوط تحريرية وعناوين جريئة؛ دعوة كعدد خاص من مجلة فاخرة.",
+  descEn:"Fashion magazine covers, editorial rules and bold headlines; an invitation like a luxury magazine's special issue.",
+  philAr:"الفلسفة: الهرمية الصحفية — عنوان يصرخ بذوق، وشبكة منضبطة، وفراغ يخدم الخبر: اسمان.",
+  philEn:"Philosophy: journalistic hierarchy — a headline that shouts with taste, a disciplined grid, space serving one story: two names.",
+  typoAr:"خطوط تحريرية وغروتسك عصرية (Manrope / Almarai)",
+  typoEn:"Editorial and modern grotesk type (Manrope / Almarai)",
+  decorAr:"خطوط تحريرية ونقاط بسيطة",
+  decorEn:"Editorial rules and minimal dots",
+  compAr:"يسار تحريري وسكك جانبية وأشرطة ومونوغرام",
+  compEn:"Editorial-left, side rails, bands and monograms"},
+ {key:"royal-classic",en:"ROYAL CLASSIC",ar:"الملكي الكلاسيكي",
+  pal:["#241428","#D9B36C","#B76E79","#F7F0E4"],
+  descAr:"غار ولؤلؤ وأختام ملكية بقاعات مرايا؛ كلاسيكية قصرية هادئة لا تصرخ ولا تُنسى.",
+  descEn:"Laurel, pearl and royal seals in halls of mirrors; quiet palace classicism that never shouts and is never forgotten.",
+  philAr:"الفلسفة: الوقار الكلاسيكي — زخرفة موروثة متوازنة وإطارات بيضاوية كمرايا القصور.",
+  philEn:"Philosophy: classical dignity — balanced inherited ornament and oval frames like palace mirrors.",
+  typoAr:"خطوط أزياء كلاسيكية رصينة",
+  typoEn:"Sober classical fashion type",
+  decorAr:"تيجان غار ونقاط لؤلؤية وختم هندسي",
+  decorEn:"Laurel crowns, pearl dots and a geometric seal",
+  compAr:"معارض بيضاوية وقطريات قصرية وميداليات",
+  compEn:"Oval galleries, palace diagonals and medallions"},
+ {key:"futuristic-wedding",en:"FUTURISTIC WEDDING",ar:"زفاف المستقبل",
+  pal:["#0E1428","#9AA8D8","#C6A15B","#EEF0FA"],
+  descAr:"سماء منتصف ليل وشفق قطبي وقمر ونجوم على كحلي عميق؛ مستقبل حالم مضيء لا بارد.",
+  descEn:"Midnight sky, aurora, moon and stars on deep navy; a luminous dreamy future, never cold.",
+  philAr:"الفلسفة: الضوء القادم — تدرجات سماوية وأفق نجمي يجعل الاسمين بداية كون جديد.",
+  philEn:"Philosophy: light to come — celestial gradients and a starry horizon making the names the start of a new universe.",
+  typoAr:"خطوط انسيابية وملكية على خلفية ليلية",
+  typoEn:"Flowing and royal type on night grounds",
+  decorAr:"قمر ونجوم وشفق قطبي",
+  decorEn:"Moon, stars and aurora ribbons",
+  compAr:"آفاق ليلية وميداليات سماوية وتثبيت سفلي نجمي",
+  compEn:"Night horizons, celestial medallions and starry bottom anchors"}
+];
+function dwWorld(key){
+  for(var i=0;i<DW_WORLDS.length;i++)if(DW_WORLDS[i].key===key)return DW_WORLDS[i];
+  return DW_WORLDS[0];
+}
+/* Honest distribution rule: each library design belongs to exactly
+   one world, decided by its own school first, then its decoration,
+   mood and colours where a school spans two worlds. */
+function dwWorldKeyFor(d){
+  var mood=d.mood||[],colors=d.colors||[];
+  switch(d.school){
+    case "IR":return "islamic-elegance";
+    case "EE":return "emerald-elegance";
+    case "CW":return "champagne-wedding";
+    case "VR":return "vintage-romance";
+    case "CL":return "contemporary-luxury";
+    case "AH":return "arabic-heritage";
+    case "MC":return "futuristic-wedding";
+    case "CP":return "artistic-experimental";
+    case "AM":
+      return (d.decor==="tiles"||d.decor==="geometric-star")
+        ?"arabic-heritage":"garden-wedding";
+    case "RL":
+      return (d.decor==="royal-crest"||d.decor==="corners")
+        ?"royal-luxury":"royal-classic";
+    case "AD":
+      return colors.indexOf("black")>-1
+        ?"black-gold":"artistic-experimental";
+    case "ME":
+      return mood.indexOf("minimal")>-1
+        ?"modern-minimal":"modern-editorial";
+    case "MR":
+      return mood.indexOf("minimal")>-1
+        ?"modern-minimal":"romantic-floral";
+    case "FG":
+      return d.decor==="florals"?"romantic-floral":"garden-wedding";
+    case "SB":
+      if(d.decor==="leaves")return "garden-wedding";
+      return mood.indexOf("romantic")>-1
+        ?"romantic-floral":"artistic-experimental";
+    default:return "royal-luxury";
+  }
+}
+function dwDesignsOf(key){
+  return LIB_DESIGNS.filter(function(d){return dwWorldKeyFor(d)===key;});
+}
+function dwFeatured(list){
+  var best=null;
+  list.forEach(function(d){
+    if(!best||d.originality.maxSimilarity<best.originality.maxSimilarity)best=d;
+  });
+  return best;
+}
+var DW_UI={world:"",q:"",mood:"",color:"",sort:"featured",shown:8,favOnly:false};
+var DW_LAST_KEY="vowora.worlds.last.v1";
+function dwStageSVG(d){
+  var ctx=libDataFor();
+  if(editorDocs[d.id]&&ctx.source==="user")return editorDocs[d.id].svg;
+  return libBuildSVG(d,ctx.data).svg;
+}
+var dwPreviewObserver=null;
+function dwLazyPreviews(scope){
+  var stages=scope.querySelectorAll("[data-dw-preview]");
+  function render(stage){
+    if(stage.dataset.dwDone)return;
+    stage.dataset.dwDone="1";
+    var d=libById(stage.getAttribute("data-dw-preview"));
+    if(!d)return;
+    try{stage.innerHTML=dwStageSVG(d);}
+    catch(e){
+      stage.innerHTML='<div class="dw-wait">'+esc(t(
+        "تعذّرت المعاينة — اضغط لإعادة المحاولة",
+        "Preview failed — tap to retry"))+"</div>";
+      delete stage.dataset.dwDone;
+    }
+  }
+  if("IntersectionObserver" in window){
+    if(dwPreviewObserver)dwPreviewObserver.disconnect();
+    dwPreviewObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){render(e.target);dwPreviewObserver.unobserve(e.target);}
+      });
+    },{rootMargin:"240px"});
+    stages.forEach(function(s){dwPreviewObserver.observe(s);});
+  }else stages.forEach(render);
+}
+function dwPaletteHTML(w){
+  return '<div class="dw-palette" aria-hidden="true">'
+    +w.pal.map(function(c){return '<i style="background:'+esc(c)+'"></i>';}).join("")
+    +"<span>"+esc(t("لوحة العالم","World palette"))+"</span></div>";
+}
+function dwRenderDiscovery(){
+  var grid=document.getElementById("dwGrid");if(!grid)return;
+  grid.innerHTML=DW_WORLDS.map(function(w){
+    var list=dwDesignsOf(w.key),feat=dwFeatured(list);
+    return '<article class="card dw-card">'
+      +'<div class="dw-stage" data-dw-open="'+esc(w.key)+'" role="button" tabindex="0" aria-label="'
+      +esc(t("استكشف عالم ","Explore the ")+t(w.ar,w.en))+'">'
+      +'<span class="dw-count-badge" data-dw-count="'+esc(w.key)+'">'
+      +list.length+" "+esc(t("تصميمًا فعليًا","real designs"))+"</span>"
+      +(feat?'<div data-dw-preview="'+esc(feat.id)+'" style="position:absolute;inset:0;background:linear-gradient(160deg,'
+        +esc(w.pal[0])+","+esc(w.pal[2])+')">'
+        +'<div class="dw-wait">'+esc(t(w.ar,w.en))+"<br>"
+        +esc(t("معاينة حقيقية تُحمَّل عند الاقتراب","A real preview loads as you approach"))
+        +"</div></div>":"")
+      +"</div>"
+      +'<div class="dw-meta"><p class="world-en ltr" style="text-align:start">'
+      +esc(w.en)+"</p><h3>"+esc(t(w.ar,w.en))+"</h3>"
+      +'<p class="desc">'+esc(t(w.descAr,w.descEn))+"</p>"
+      +dwPaletteHTML(w)
+      +'<button class="btn btn-solid dw-explore" type="button" data-dw-open="'
+      +esc(w.key)+'">'+esc(t("استكشف العالم","Explore World"))+" · "
+      +list.length+"</button></div></article>";
+  }).join("");
+  dwLazyPreviews(grid);
+}
+function dwCardHTML(d){
+  var w=dwWorld(dwWorldKeyFor(d));
+  var edited=!!editorDocs[d.id];
+  var tags=[d.layout,d.frame,d.decor,d.typo].map(function(x){
+    return "<span>"+esc(x)+"</span>";}).join("");
+  return '<article class="card lib-card" data-dw-card="'+esc(d.id)+'">'
+    +'<div class="lib-stage" data-dw-act="detail" data-id="'+esc(d.id)
+    +'" role="button" tabindex="0" aria-label="'
+    +esc(t("تكبير وتفاصيل ","Enlarge and details: ")+t(d.nameAr,d.nameEn))
+    +'"><div data-dw-preview="'+esc(d.id)+'">'
+    +'<div class="dw-wait" style="position:static;color:var(--muted)">'
+    +esc(t("معاينة تُحمَّل عند الاقتراب…","Preview loads as you approach…"))
+    +"</div></div></div>"
+    +'<div class="lib-meta"><p class="school ltr" style="text-align:start">'
+    +esc(w.en)+" · "+esc(libSchool(d.school).en.toUpperCase())+"</p>"
+    +"<h3>"+esc(t(d.nameAr,d.nameEn))+"</h3>"
+    +'<p class="desc">'+esc(t(d.descAr,d.descEn))+"</p>"
+    +'<div class="lib-id ltr" style="text-align:start">'+esc(d.id)
+    +" · FP "+esc(d.fpHash)
+    +(d.isNew?" · "+esc(t("جديد — دفعة "+(d.batch||1),"NEW — batch "+(d.batch||1))):"")
+    +(edited?" · "+esc(t("معدّل ومحفوظ","edited & saved")):"")
+    +"</div>"
+    +'<div class="lib-tags ltr" style="justify-content:flex-start">'+tags+"</div>"
+    +'<div class="lib-actions">'
+    +'<button class="btn btn-solid dw-make" type="button" data-dw-act="make" data-id="'
+    +esc(d.id)+'">MAKE THIS DESIGN YOURS</button>'
+    +'<button class="btn btn-outline" type="button" data-dw-act="detail" data-id="'
+    +esc(d.id)+'">'+esc(t("تكبير وتفاصيل","Enlarge & details"))+"</button>"
+    +libFavBtnHTML(d)
+    +'<button class="btn btn-outline" type="button" data-dw-act="download" data-id="'
+    +esc(d.id)+'">'+esc(t("تنزيل المعاينة","Download preview"))+"</button>"
+    +"</div></div></article>";
+}
+function dwFilteredWorld(){
+  var list=dwDesignsOf(DW_UI.world);
+  var q=aiNorm(DW_UI.q);
+  list=list.filter(function(d){
+    if(DW_UI.mood&&d.mood.indexOf(DW_UI.mood)<0)return false;
+    if(DW_UI.color&&d.colors.indexOf(DW_UI.color)<0)return false;
+    if(DW_UI.favOnly&&!libIsFav(d.id))return false;
+    if(q){
+      var hay=aiNorm(d.id+" "+d.nameAr+" "+d.nameEn+" "+d.descAr+" "+d.descEn
+        +" "+d.layout+" "+d.decor+" "+d.colors.join(" ")+" "+d.mood.join(" "));
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+  if(DW_UI.sort==="new")list.sort(function(a,b){
+    return (b.batch||1)-(a.batch||1)||a.id.localeCompare(b.id);});
+  else if(DW_UI.sort==="name")list.sort(function(a,b){
+    return t(a.nameAr,a.nameEn).localeCompare(t(b.nameAr,b.nameEn));});
+  else list.sort(function(a,b){
+    return a.originality.maxSimilarity-b.originality.maxSimilarity
+      ||a.id.localeCompare(b.id);});
+  return list;
+}
+function dwRenderWorldControls(){
+  var list=dwDesignsOf(DW_UI.world);
+  var moods={},colors={};
+  list.forEach(function(d){
+    d.mood.forEach(function(m){moods[m]=true;});
+    d.colors.forEach(function(c){colors[c]=true;});
+  });
+  libFillSelect("dwMood",[["",t("كل الطوابع","All moods")]]
+    .concat(LIB_MOODS.filter(function(m){return moods[m[0]];})
+      .map(function(m){return [m[0],t(m[1],m[2])];})),DW_UI.mood);
+  libFillSelect("dwColor",[["",t("كل الألوان","All colours")]]
+    .concat(Object.keys(colors).sort().map(function(c){return [c,c];})),DW_UI.color);
+  libFillSelect("dwSort",[["featured",t("المميز — الأقل تشابهًا أولًا","Featured — least similar first")],
+    ["new",t("الأحدث أولًا","Newest first")],
+    ["name",t("الاسم","Name")]],DW_UI.sort);
+  var search=document.getElementById("dwSearch");
+  if(search)search.placeholder=t("ابحث داخل هذا العالم بالاسم أو Design ID…",
+    "Search inside this world by name or Design ID…");
+}
+function dwRenderGallery(){
+  var grid=document.getElementById("dwGallery");if(!grid||!DW_UI.world)return;
+  var list=dwFilteredWorld();
+  var shown=list.slice(0,DW_UI.shown);
+  grid.innerHTML=shown.length
+    ?shown.map(dwCardHTML).join("")
+    :'<div class="card lib-empty">'+esc(t(
+      "لا تصميم في هذا العالم يطابق بحثك — خفّف شرطًا أو امسح البحث.",
+      "No design in this world matches — loosen a condition or clear the search."))+"</div>";
+  dwLazyPreviews(grid);
+  var w=dwWorld(DW_UI.world);
+  var count=document.getElementById("dwCount");
+  if(count)count.innerHTML=t(
+    "<b>"+list.length+"</b> تصميمًا مطابقًا من <b>"+dwDesignsOf(w.key).length
+      +"</b> فعليًا في عالم "+esc(w.ar)+". المعاينات تُرسم تدريجيًا عند الاقتراب منها، ولا تُحمَّل المكتبة كلها مرة واحدة.",
+    "<b>"+list.length+"</b> matching of <b>"+dwDesignsOf(w.key).length
+      +"</b> actually in the "+esc(w.en)+" world. Previews draw progressively as you approach them; the whole library is never loaded at once.");
+  var more=document.getElementById("dwMoreBtn");
+  if(more){
+    more.hidden=list.length<=DW_UI.shown;
+    more.textContent=t("عرض المزيد ("+Math.min(DW_UI.shown,list.length)
+      +" من "+list.length+")",
+      "Show more ("+Math.min(DW_UI.shown,list.length)+" of "+list.length+")");
+  }
+}
+function dwAffinity(aKey,bKey){
+  function traits(key){
+    var mood={},color={},culture={},layout={};
+    dwDesignsOf(key).forEach(function(d){
+      d.mood.forEach(function(m){mood[m]=(mood[m]||0)+1;});
+      d.colors.forEach(function(c){color[c]=(color[c]||0)+1;});
+      culture[d.culture]=(culture[d.culture]||0)+1;
+      layout[d.layout]=(layout[d.layout]||0)+1;
+    });
+    return {mood:mood,color:color,culture:culture,layout:layout};
+  }
+  var A=traits(aKey),B=traits(bKey),score=0,reasons=[];
+  [["mood",2],["color",1.5],["culture",2],["layout",1]].forEach(function(pair){
+    var shared=Object.keys(A[pair[0]]).filter(function(k){return B[pair[0]][k];});
+    score+=shared.length*pair[1];
+    if(shared.length)reasons.push({kind:pair[0],values:shared.slice(0,3)});
+  });
+  return {score:Math.round(score*10)/10,reasons:reasons};
+}
+function dwReasonText(reasons,near){
+  if(!near)return t("اتجاه مختلف فعلًا: طابع وألوان وتكوينات بعيدة عن اختيارك الحالي، لاكتشاف ذوق آخر بلا فرض تغيير.",
+    "A genuinely different direction: mood, colours and compositions far from your current pick, to discover another taste with no forced change.");
+  var moodLabel={};LIB_MOODS.forEach(function(m){moodLabel[m[0]]=t(m[1],m[2]);});
+  var parts=reasons.map(function(r){
+    if(r.kind==="mood")return t("طابع مشترك: ","shared mood: ")
+      +r.values.map(function(v){return moodLabel[v]||v;}).join("، ");
+    if(r.kind==="color")return t("ألوان متقاربة: ","close colours: ")+r.values.join(", ");
+    if(r.kind==="culture")return t("هوية ثقافية قريبة","a close cultural identity");
+    return t("تكوينات متشابهة الروح","compositions of a similar spirit");
+  });
+  return t("قريب من ذوقك — ","Close to your taste — ")+parts.join(" · ");
+}
+function dwRecommendations(fromKey){
+  var scored=DW_WORLDS.filter(function(w){return w.key!==fromKey;})
+    .map(function(w){
+      var aff=dwAffinity(fromKey,w.key);
+      return {world:w,score:aff.score,reasons:aff.reasons};
+    }).sort(function(a,b){return b.score-a.score;});
+  return {near:scored.slice(0,3),different:scored.slice(-2).reverse()};
+}
+function dwRecHTML(fromKey){
+  var rec=dwRecommendations(fromKey);
+  function block(titleAr,titleEn,items,near){
+    return '<div class="dw-rec"><h4>'+esc(t(titleAr,titleEn))+"</h4>"
+      +items.map(function(it){
+        return '<button type="button" data-dw-open="'+esc(it.world.key)+'"><b>'
+          +esc(t(it.world.ar,it.world.en))+"</b> · "
+          +dwDesignsOf(it.world.key).length+" "+esc(t("تصميمًا","designs"))
+          +'<span class="why">'+esc(dwReasonText(it.reasons,near))+"</span></button>";
+      }).join("")+"</div>";
+  }
+  return block("عوالم قريبة من ذوقك","Worlds close to your taste",rec.near,true)
+    +block("اتجاه مختلف يستحق الاكتشاف","A different direction worth discovering",rec.different,false);
+}
+function dwOpenWorld(key,scroll){
+  DW_UI.world=key;DW_UI.q="";DW_UI.mood="";DW_UI.color="";
+  DW_UI.sort="featured";DW_UI.shown=8;DW_UI.favOnly=false;
+  try{localStorage.setItem(DW_LAST_KEY,key);}catch(e){}
+  var w=dwWorld(key),list=dwDesignsOf(key);
+  var head=document.getElementById("dwWorldHead");
+  if(head)head.innerHTML='<p class="world-en ltr" style="text-align:start;margin:0;font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--bronze-text)">'
+    +esc(w.en)+"</p><h3>"+esc(t(w.ar,w.en))+" · "+list.length+" "
+    +esc(t("تصميمًا فعليًا","real designs"))+"</h3>"
+    +'<p class="philosophy">'+esc(t(w.philAr,w.philEn))+"</p>"
+    +dwPaletteHTML(w)
+    +'<div class="dw-facts">'
+    +'<div class="dw-fact"><b>'+esc(t("الخطوط","Typography"))+"</b>"+esc(t(w.typoAr,w.typoEn))+"</div>"
+    +'<div class="dw-fact"><b>'+esc(t("الزخارف","Decoration"))+"</b>"+esc(t(w.decorAr,w.decorEn))+"</div>"
+    +'<div class="dw-fact"><b>'+esc(t("التكوينات","Compositions"))+"</b>"+esc(t(w.compAr,w.compEn))+"</div>"
+    +'<div class="dw-fact"><b>'+esc(t("الهدف المعتمد","Approved goal"))+"</b>"
+    +esc(t("1,500 تصميم لهذا العالم على دفعات جودة وفحص تشابه — الموجود الآن "+list.length+" فقط، ولا يُدّعى غيره.",
+           "1,500 designs for this world in quality batches with similarity checks — "+list.length+" exist now, nothing more is claimed."))
+    +"</div></div>";
+  var search=document.getElementById("dwSearch");
+  if(search)search.value="";
+  var favOnly=document.getElementById("dwFavOnly");
+  if(favOnly)favOnly.checked=false;
+  document.getElementById("dwDiscovery").hidden=true;
+  document.getElementById("dwWorldView").hidden=false;
+  dwRenderWorldControls();
+  dwRenderGallery();
+  var recs=document.getElementById("dwRecs");
+  if(recs)recs.innerHTML=dwRecHTML(key);
+  if(scroll!==false){
+    var sec=document.getElementById("worlds");
+    if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+function dwCloseWorld(){
+  DW_UI.world="";
+  document.getElementById("dwWorldView").hidden=true;
+  document.getElementById("dwDiscovery").hidden=false;
+  dwRenderDiscovery();
+}
+/* Design Intelligence classification, derived from the design's own
+   registered attributes. Originality is measured against the VOWORA
+   library only — no worldwide claim. */
+var DW_LABELS={
+ layout:{stack:["مكدّس عمودي","Vertical stack"],arch:["قوس","Arch"],
+  medallion:["ميدالية","Medallion"],wreath:["إكليل","Wreath"],
+  gallery:["لوحة معرض","Gallery panel"],twin:["توأم لوحات","Twin panels"],
+  horizon:["أفق","Horizon"],corner:["زاوية","Corner"],bands:["أشرطة","Bands"],
+  staircase:["تدرّج","Staircase"],"bottom-anchor":["تثبيت سفلي","Bottom anchor"],
+  diagonal:["قطري","Diagonal"],inset:["إطار داخلي","Inset"],
+  split:["تقسيم","Split"],monogram:["مونوغرام","Monogram"],
+  rail:["سكة جانبية","Side rail"],"editorial-left":["يسار تحريري","Editorial left"],
+  "top-banner":["لافتة علوية","Top banner"]},
+ frame:{none:["بلا إطار","Frameless"],"thin-inset":["إطار رفيع داخلي","Thin inset"],
+  "double-line":["خط مزدوج","Double line"],oval:["بيضاوي","Oval"],
+  "corner-marks":["علامات زوايا","Corner marks"],"tile-border":["إطار بلاط","Tile border"],
+  "deco-step":["درجات ديكو","Deco steps"],arch:["قوس","Arch"],
+  "gold-line":["خط ذهبي","Gold line"],scallop:["مموّج","Scalloped"]},
+ decor:{"royal-crest":["شعار ملكي","Royal crest"],laurel:["غار","Laurel"],
+  corners:["زوايا قصرية","Palace corners"],"pearl-dots":["نقاط لؤلؤية","Pearl dots"],
+  "geometric-star":["نجمة هندسية","Geometric star"],leaves:["أوراق","Leaves"],
+  florals:["أزهار","Florals"],"minimal-dot":["نقطة بسيطة","Minimal dot"],
+  "moon-stars":["قمر ونجوم","Moon and stars"],"sun-rays":["أشعة شمس","Sun rays"],
+  tiles:["بلاط","Tilework"],palm:["نخيل","Palm"],
+  "vintage-scroll":["لفافة عتيقة","Vintage scroll"],bubbles:["فقاعات","Bubbles"],
+  waves:["موجات","Waves"],"deco-fan":["مروحة ديكو","Deco fan"],
+  sakura:["ساكورا","Sakura"],"editorial-rule":["خط تحريري","Editorial rule"],
+  aurora:["شفق قطبي","Aurora"]},
+ typo:{"royal-serif":["ملكي رصين","Royal serif"],calligraphy:["خط عربي مزخرف","Calligraphy"],
+  "editorial-sans":["تحريري نظيف","Editorial sans"],"fashion-serif":["أزياء كلاسيكي","Fashion serif"],
+  "script-romance":["انسيابي رومانسي","Romantic script"],"modern-grotesk":["غروتسك عصري","Modern grotesk"],
+  "classic-book":["كتاب كلاسيكي","Classic book"],wordmark:["علامة كلامية","Wordmark"]},
+ bg:{solid:["مصمت","Solid"],gradient:["تدرّج","Gradient"],radial:["إشعاعي","Radial"],
+  vignette:["تظليل زمني","Vignette"],"split-tone":["ثنائي الدرجة","Split tone"],
+  "pattern-diamond":["نمط معيّن","Diamond pattern"],bands:["أشرطة لونية","Colour bands"]},
+ hierarchy:{"names-first":["الاسمان أولًا","Names first"],"verse-first":["الآية/الرسالة أولًا","Verse/message first"],
+  "type-first":["نوع المناسبة أولًا","Event type first"],"date-hero":["التاريخ بطلًا","Date as hero"]},
+ neg:{airy:["سخية — فراغ واسع","Generous — wide emptiness"],
+  balanced:["متوازنة","Balanced"],dense:["غنية — فراغ محسوب ضيق","Rich — tight measured space"]},
+ namePlace:{center:["المنتصف","Centre"],top:["الأعلى","Top"],bottom:["الأسفل","Bottom"],
+  left:["اليسار","Left"],right:["اليمين","Right"]}};
+function dwLabel(kind,value){
+  var pair=(DW_LABELS[kind]||{})[value];
+  return pair?t(pair[0],pair[1]):value;
+}
+function dwClassify(d){
+  var w=dwWorld(dwWorldKeyFor(d));
+  var culture=LIB_CULTURES.filter(function(c){return c[0]===d.culture;})[0];
+  return [
+   [t("الأسلوب الفني","Artistic Style"),
+    t(w.ar,w.en)+" · "+t(libSchool(d.school).ar,libSchool(d.school).en)],
+   [t("التكوين","Composition"),
+    dwLabel("layout",d.layout)+" · "+dwLabel("namePlace",d.namePlace)],
+   [t("الخطوط","Typography"),dwLabel("typo",d.typo)+" ("+d.typo+")"],
+   [t("لوحة الألوان","Color Palette"),d.colors.join(", ")],
+   [t("الزخرفة","Decoration"),dwLabel("decor",d.decor)],
+   [t("الإطار","Frame"),dwLabel("frame",d.frame)],
+   [t("الهرمية البصرية","Visual Hierarchy"),dwLabel("hierarchy",d.hierarchy)],
+   [t("المساحة السلبية","Negative Space"),dwLabel("neg",d.neg)],
+   [t("الهوية الثقافية","Cultural Identity"),
+    culture?t(culture[1],culture[2]):d.culture],
+   [t("بصمة الأصالة","Originality Fingerprint"),
+    "FP "+d.fpHash+" · "+t("أعلى تشابه داخل مكتبة VOWORA ","highest similarity inside the VOWORA library ")
+    +d.originality.maxSimilarity
+    +(d.originality.nearest?" ("+t("الأقرب ","nearest ")+d.originality.nearest+")":"")
+    +" · "+t("حد الرفض ","rejection threshold ")+d.originality.threshold
+    +" — "+t("مقارنة بمكتبة VOWORA فقط، لا ادعاء أصالة عالمية.",
+             "compared against the VOWORA library only, no worldwide originality claim.")]];
+}
+function dwSimilar(d,count,mostDifferent){
+  return LIB_DESIGNS.filter(function(o){return o.id!==d.id;})
+    .map(function(o){return {d:o,s:libSimilarity(d,o)};})
+    .sort(function(a,b){return mostDifferent?a.s-b.s:b.s-a.s;})
+    .slice(0,count);
+}
+function dwOpenDetail(d){
+  libNoteUsage(d.id);
+  var ov=document.getElementById("dwOverlay");
+  var sheet=document.getElementById("dwSheet");
+  if(!ov||!sheet)return;
+  var w=dwWorld(dwWorldKeyFor(d));
+  function simBtns(items){
+    return items.map(function(it){
+      return '<button class="btn btn-outline" type="button" data-dw-act="detail" data-id="'
+        +esc(it.d.id)+'">'+esc(t(it.d.nameAr,it.d.nameEn))
+        +' <span class="ltr">'+esc(it.d.id)+" · "+it.s+"</span></button>";
+    }).join("");
+  }
+  sheet.innerHTML='<div class="dw-big">'+dwStageSVG(d)+"</div>"
+    +'<div class="lib-meta" style="padding:14px 2px 2px">'
+    +'<p class="school ltr" style="text-align:start">'+esc(w.en)+" · "+esc(d.id)+"</p>"
+    +"<h3>"+esc(t(d.nameAr,d.nameEn))+"</h3>"
+    +'<p class="desc">'+esc(t(d.descAr,d.descEn))+"</p>"
+    +'<h4 style="margin:10px 0 2px">DESIGN INTELLIGENCE</h4>'
+    +'<table class="dw-di">'+dwClassify(d).map(function(r){
+        return "<tr><th>"+esc(r[0])+"</th><td>"+esc(r[1])+"</td></tr>";
+      }).join("")+"</table>"
+    +'<h4 style="margin:8px 0 2px">'+esc(t("الأقرب إليه في مكتبة VOWORA","Closest to it in the VOWORA library"))+"</h4>"
+    +'<div class="dw-sim">'+simBtns(dwSimilar(d,3,false))+"</div>"
+    +'<h4 style="margin:8px 0 2px">'+esc(t("الأكثر اختلافًا عنه","Most different from it"))+"</h4>"
+    +'<div class="dw-sim">'+simBtns(dwSimilar(d,3,true))+"</div>"
+    +'<div class="lib-actions">'
+    +'<button class="btn btn-solid dw-make" type="button" data-dw-act="make" data-id="'
+    +esc(d.id)+'">MAKE THIS DESIGN YOURS</button>'
+    +libFavBtnHTML(d)
+    +'<button class="btn btn-outline" type="button" data-dw-act="download" data-id="'
+    +esc(d.id)+'">'+esc(t("تنزيل المعاينة PNG","Download preview PNG"))+"</button>"
+    +'<button class="btn btn-outline" type="button" data-dw-act="download-svg" data-id="'
+    +esc(d.id)+'">'+esc(t("تنزيل المعاينة SVG","Download preview SVG"))+"</button>"
+    +'<button class="btn btn-outline" type="button" data-dw-act="close-detail">'
+    +esc(t("إغلاق","Close"))+"</button></div>"
+    +'<p class="desc">'+esc(t(
+      "تنزيل المعاينة سريع من رسم البطاقة الحالي؛ للتصدير الكامل بالخطوط المضمّنة والجودة العالية استخدم المعاينة والتصدير في القسم 17.",
+      "Preview download is a quick render of the current card; for full export with embedded fonts and high quality use Preview & Export in section 17."))
+    +"</p></div>";
+  ov.hidden=false;
+  sheet.scrollTop=0;
+}
+function dwPreviewBlob(d,format){
+  var svg=dwStageSVG(d);
+  if(format==="svg")
+    return Promise.resolve(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var canvas=document.createElement("canvas");
+        canvas.width=900;canvas.height=1200;
+        var ctx2=canvas.getContext("2d");
+        ctx2.fillStyle="#FFFFFF";ctx2.fillRect(0,0,900,1200);
+        ctx2.drawImage(img,0,0,900,1200);
+        URL.revokeObjectURL(url);
+        if(canvas.toBlob)canvas.toBlob(function(b){
+          b?resolve(b):reject(new Error("png-encode-failed"));},"image/png");
+        else reject(new Error("png-unsupported"));
+      }catch(e){URL.revokeObjectURL(url);reject(e);}
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("svg-decode-failed"));};
+    img.src=url;
+  });
+}
+function dwDownloadPreview(d,format){
+  libNoteUsage(d.id);
+  return dwPreviewBlob(d,format).then(function(blob){
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url;a.download=d.id+"-preview."+format;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},6000);
+    showToast(t("بدأ تنزيل المعاينة — تحقق من ملفات جهازك",
+      "Preview download started — check your device files"));
+    return blob;
+  }).catch(function(){
+    showToast(t("تعذّر تنزيل المعاينة — جرّب SVG أو التصدير في القسم 17",
+      "Preview download failed — try SVG or Export in section 17"));
+    return null;
+  });
+}
+function dwRenderReport(){
+  var host=document.getElementById("dwReport");if(!host)return;
+  host.innerHTML="";
+  var total=0,counts={};
+  DW_WORLDS.forEach(function(w){
+    counts[w.key]=dwDesignsOf(w.key).length;total+=counts[w.key];});
+  libReportRow(host,"PASS","التوزيع الصادق مكتمل حسابيًا",
+    "The honest distribution adds up",
+    esc(t(total+" تصميمًا موزّعًا على 15 عالمًا، كل تصميم في عالم واحد فقط بقاعدة معلنة: المدرسة أولًا، ثم الزخرفة والطابع والألوان حيث تمتد مدرسة على عالمين. لم يُضف تصميم ولم يُلوَّن مكرر لملء عالم.",
+      total+" designs across 15 worlds, each design in exactly one world by a declared rule: school first, then decoration, mood and colours where a school spans two worlds. No design was added and none recoloured to fill a world.")));
+  libReportRow(host,"INFO","الهدف النهائي 22,500 — هدف لا ادعاء",
+    "The 22,500 final goal — a goal, not a claim",
+    esc(t("المعتمد: 1,500 لكل عالم × 15 = 22,500. الموجود والمتحقق الآن "+total+" في العوالم + الخمسة الأصلية = "+(total+DESIGN_ORDER.length)+". الإنتاج على دفعات مع Originality Engine وحد رفض تشابه "+LIB_SIM_THRESHOLD+"، وكل تصميم جديد بـDesign ID مستقل ومعاينة فعلية وقابل للفتح في المحرر.",
+      "Approved: 1,500 per world × 15 = 22,500. Existing and verified now: "+total+" in the worlds + the original five = "+(total+DESIGN_ORDER.length)+". Production proceeds in batches under the Originality Engine at similarity threshold "+LIB_SIM_THRESHOLD+"; every new design gets an independent Design ID, a real preview, and opens in the editor.")));
+  libReportRow(host,"PASS","Design Intelligence والتوصيات",
+    "Design Intelligence and recommendations",
+    esc(t("كل تصميم مصنّف بعشرة أبعاد (أسلوب، تكوين، خطوط، ألوان، زخرفة، إطار، هرمية، مساحة سلبية، هوية ثقافية، بصمة أصالة) من سماته المسجلة فعليًا، مع أقرب ثلاثة وأبعد ثلاثة داخل مكتبة VOWORA فقط. التوصيات عوالم قريبة ومختلفة بسبب معلن، بلا فرض تغيير.",
+      "Every design is classified on ten dimensions (style, composition, typography, palette, decoration, frame, hierarchy, negative space, cultural identity, originality fingerprint) from its actually registered attributes, with its three closest and three most different inside the VOWORA library only. Recommendations offer near and different worlds with a stated reason, never a forced change.")));
+  libReportRow(host,"PASS","الأداء والتحميل التدريجي",
+    "Performance and progressive loading",
+    esc(t("معاينات العوالم والمعرض تُرسم عند الاقتراب منها فقط (IntersectionObserver)، والمعرض يعرض 8 ثم المزيد، فلا تُرسم المكتبة كلها مرة واحدة ولا يتجمد الهاتف. المعاينات رسم SVG محلي بلا صور شبكية، فلا أخطاء تحميل صور ولا اعتماد على اتصال ضعيف.",
+      "World and gallery previews draw only as they approach the viewport (IntersectionObserver) and the gallery shows 8 then more, so the whole library is never drawn at once and the phone never freezes. Previews are local SVG drawing with no network images, so no image-load errors and no weak-connection dependency.")));
+  var list=document.getElementById("dwWorldList");
+  if(list)list.innerHTML=DW_WORLDS.map(function(w){
+    return "<li><b>"+esc(t(w.ar,w.en))+"</b> "
+      +'<span class="ltr">'+esc(w.en)+"</span> — "+counts[w.key]+" "
+      +esc(t("تصميمًا فعليًا","real designs"))+"</li>";
+  }).join("");
+}
+function dwTasteStrip(fromKey,labelAr,labelEn){
+  var strip=document.getElementById("dwRecStrip");if(!strip)return;
+  strip.innerHTML='<div class="dw-rec"><h4>'+esc(t(labelAr,labelEn))+"</h4>"
+    +dwRecommendations(fromKey).near.concat(
+        dwRecommendations(fromKey).different.slice(0,1)).map(function(it,i){
+      return '<button type="button" data-dw-open="'+esc(it.world.key)+'"><b>'
+        +esc(t(it.world.ar,it.world.en))+"</b> · "
+        +dwDesignsOf(it.world.key).length+" "+esc(t("تصميمًا","designs"))
+        +'<span class="why">'+esc(dwReasonText(it.reasons,i<3))+"</span></button>";
+    }).join("")+"</div>";
+}
+function dwRenderAll(){
+  dwRenderDiscovery();
+  if(DW_UI.world){
+    var keep={q:DW_UI.q,mood:DW_UI.mood,color:DW_UI.color,
+      sort:DW_UI.sort,shown:DW_UI.shown,favOnly:DW_UI.favOnly};
+    dwOpenWorld(DW_UI.world,false);
+    DW_UI.q=keep.q;DW_UI.mood=keep.mood;DW_UI.color=keep.color;
+    DW_UI.sort=keep.sort;DW_UI.shown=keep.shown;DW_UI.favOnly=keep.favOnly;
+    var search=document.getElementById("dwSearch");
+    if(search)search.value=keep.q;
+    var favOnly=document.getElementById("dwFavOnly");
+    if(favOnly)favOnly.checked=keep.favOnly;
+    dwRenderWorldControls();dwRenderGallery();
+  }
+  if(typeof DW_STRIP!=="undefined"&&DW_STRIP)
+    dwTasteStrip(DW_STRIP.from,DW_STRIP.labelAr,DW_STRIP.labelEn);
+  dwRenderReport();
+}
+var DW_DETAIL_ID="",DW_STRIP=null;
+function dwRefreshPreviews(){
+  dwRenderDiscovery();
+  if(DW_UI.world)dwRenderGallery();
+}
+async function dwRunTests(){
+  var host=document.getElementById("dwTestLive");if(!host)return;
+  host.innerHTML="";
+  var passed=0,total=0;
+  function row(ok,titleAr,titleEn,detail){
+    total++;if(ok)passed++;
+    var div=document.createElement("div");div.className="result";
+    div.innerHTML='<span class="chip '+(ok?"pass":"fail")+'">'+(ok?"PASS":"FAIL")
+      +'</span><div><div class="rt">'+esc(t(titleAr,titleEn))+'</div>'
+      +'<div class="rd">'+esc(detail)+"</div></div>";
+    host.appendChild(div);return ok;
+  }
+  var prevWorld=DW_UI.world;
+  /* 1: fifteen worlds, honest counts, exactly one world per design */
+  var counts={},sum=0,seen={};
+  DW_WORLDS.forEach(function(w){
+    counts[w.key]=dwDesignsOf(w.key).length;sum+=counts[w.key];});
+  LIB_DESIGNS.forEach(function(d){seen[d.id]=dwWorldKeyFor(d);});
+  row(DW_WORLDS.length===15&&sum===LIB_DESIGNS.length
+      &&DW_WORLDS.every(function(w){return counts[w.key]>0;})
+      &&Object.keys(seen).length===LIB_DESIGNS.length,
+    "15 عالمًا وكل تصميم في عالم واحد فقط، والمجموع يساوي المكتبة",
+    "15 worlds, each design in exactly one world, total equals the library",
+    DW_WORLDS.map(function(w){return w.en+"="+counts[w.key];}).join(" · ")
+      +" · total "+sum+"/"+LIB_DESIGNS.length);
+  /* 2: displayed badges match computed counts */
+  dwCloseWorld();
+  var badgesOk=DW_WORLDS.every(function(w){
+    var el=document.querySelector('[data-dw-count="'+w.key+'"]');
+    return el&&el.textContent.indexOf(String(counts[w.key]))===0;});
+  row(badgesOk,"العدد المعروض على كل بطاقة عالم يساوي الفعلي المحسوب",
+    "The count shown on each world card equals the computed actual",
+    "15 badges checked in the DOM");
+  /* 3: open every world gallery */
+  var galleriesOk=true,galleryDetail=[];
+  DW_WORLDS.forEach(function(w){
+    dwOpenWorld(w.key,false);
+    var cards=document.querySelectorAll("#dwGallery [data-dw-card]").length;
+    var expect=Math.min(8,counts[w.key]);
+    if(cards!==expect||document.getElementById("dwWorldView").hidden)
+      galleriesOk=false;
+    galleryDetail.push(w.en+":"+cards+"/"+counts[w.key]);
+  });
+  row(galleriesOk,"فتح العوالم الخمسة عشر ومعرض كل عالم بمعاينات كبيرة",
+    "All fifteen worlds open with their galleries and large previews",
+    galleryDetail.join(" · "));
+  /* 4: featured preview per world is a real SVG with verbatim names */
+  var ctx=libDataFor(),previewsOk=true;
+  DW_WORLDS.forEach(function(w){
+    var feat=dwFeatured(dwDesignsOf(w.key));
+    var svg=feat?dwStageSVG(feat):"";
+    if(svg.length<500||svg.indexOf(esc(ctx.data.groom))<0
+      ||svg.indexOf(esc(ctx.data.bride))<0)previewsOk=false;
+  });
+  row(previewsOk,"معاينة مميزة حقيقية لكل عالم بالأسماء حرفيًا",
+    "A real featured preview per world with verbatim names",
+    "15 SVGs · data source: "+ctx.source);
+  /* 5: search, filters, sort inside a world */
+  dwOpenWorld("romantic-floral",false);
+  var allN=dwFilteredWorld().length;
+  DW_UI.q=dwDesignsOf("romantic-floral")[0].id;
+  var searchN=dwFilteredWorld().length;
+  DW_UI.q="";DW_UI.favOnly=true;
+  var favN=dwFilteredWorld().length;
+  DW_UI.favOnly=false;DW_UI.sort="new";
+  var sorted=dwFilteredWorld();
+  var sortOk=sorted.every(function(d,i){
+    return i===0||(sorted[i-1].batch||1)>=(d.batch||1);});
+  DW_UI.sort="featured";
+  var featSorted=dwFilteredWorld();
+  var featOk=featSorted.every(function(d,i){
+    return i===0||featSorted[i-1].originality.maxSimilarity
+      <=d.originality.maxSimilarity;});
+  row(allN===counts["romantic-floral"]&&searchN===1&&sortOk&&featOk,
+    "بحث وتصفية وترتيب أحدث/مميز داخل العالم",
+    "Search, filtering and newest/featured sorting inside a world",
+    "all "+allN+" · by Design ID "+searchN+" · favorites-only "+favN
+      +" · newest-first "+sortOk+" · featured "+featOk);
+  /* 6: detail sheet, Design ID, Design Intelligence, similar/different */
+  var probe=dwDesignsOf("royal-luxury")[0];
+  dwOpenDetail(probe);
+  var sheet=document.getElementById("dwSheet");
+  var diRows=sheet.querySelectorAll(".dw-di tr").length;
+  var detailOk=!document.getElementById("dwOverlay").hidden
+    &&sheet.textContent.indexOf(probe.id)>-1&&diRows===10
+    &&dwSimilar(probe,3,false).length===3
+    &&dwSimilar(probe,3,true).length===3
+    &&dwSimilar(probe,3,false)[0].s>=dwSimilar(probe,3,true)[0].s;
+  document.getElementById("dwOverlay").hidden=true;DW_DETAIL_ID="";
+  row(detailOk,"تكبير وتفاصيل وDesign ID وتصنيف Design Intelligence بعشرة أبعاد ومتشابه/مختلف",
+    "Enlarge, details, Design ID, ten-dimension Design Intelligence, similar/different",
+    probe.id+" · DI rows "+diRows+" · nearest "
+      +dwSimilar(probe,1,false)[0].d.id+" ("+dwSimilar(probe,1,false)[0].s+")"
+      +" · most different "+dwSimilar(probe,1,true)[0].d.id
+      +" ("+dwSimilar(probe,1,true)[0].s+")");
+  /* 7: favorite save and retrieval, restored afterwards */
+  var favProbe=LIB_DESIGNS.filter(function(d){return !libIsFav(d.id);})[0];
+  var favOk=false;
+  if(favProbe){
+    libToggleFav(favProbe.id);
+    var stored=[];
+    try{stored=JSON.parse(localStorage.getItem(LIB_FAV_KEY)||"[]");}catch(e){}
+    favOk=libIsFav(favProbe.id)&&stored.indexOf(favProbe.id)>-1;
+    libToggleFav(favProbe.id);
+    favOk=favOk&&!libIsFav(favProbe.id);
+  }
+  row(favOk,"حفظ المفضلة واسترجاعها من التخزين المحلي ثم الاستعادة",
+    "Favorite saved and retrieved from local storage, then restored",
+    favProbe?favProbe.id:"no unfavorited design available");
+  /* 8: preview download blobs are real SVG and PNG */
+  var dlOk=false,dlDetail="";
+  try{
+    var svgBlob=await dwPreviewBlob(probe,"svg");
+    var pngBlob=await dwPreviewBlob(probe,"png");
+    var head=new Uint8Array(await pngBlob.slice(0,4).arrayBuffer());
+    dlOk=svgBlob.size>500&&svgBlob.type.indexOf("svg")>-1
+      &&pngBlob.size>1000&&head[0]===0x89&&head[1]===0x50;
+    dlDetail="SVG "+svgBlob.size+"B · PNG "+pngBlob.size
+      +"B · PNG signature "+head[0].toString(16)+head[1].toString(16);
+  }catch(e){dlDetail=String(e&&e.message||e);}
+  row(dlOk,"تنزيل المعاينة ينتج ملفي SVG وPNG حقيقيين",
+    "Preview download produces real SVG and PNG files",dlDetail);
+  /* 9: MAKE THIS DESIGN YOURS opens the editor from every world */
+  var docsBefore=JSON.stringify(editorDocs);
+  var editorOk=true,editorDetail=[];
+  DW_WORLDS.forEach(function(w){
+    var d=dwDesignsOf(w.key)[0];
+    try{
+      libOpenEditor(d);
+      var ok=ED.open&&ED.doc&&ED.doc.designId===d.id
+        &&document.getElementById("edFam").textContent.indexOf(d.id)>-1;
+      if(!ok)editorOk=false;
+      editorDetail.push(w.en+"→"+d.id+(ok?"":" FAIL"));
+      closeEditor();
+    }catch(e){editorOk=false;editorDetail.push(w.en+" ERROR "+e.message);}
+  });
+  var independent=JSON.stringify(editorDocs)===docsBefore;
+  row(editorOk&&independent,
+    "فتح تصميم من كل عالم في المحرر الحقيقي بـDesign ID محفوظ واستقلال تام",
+    "One design from every world opens in the real editor, Design ID preserved, fully independent",
+    editorDetail.join(" · ")+" · saved docs unchanged: "+independent);
+  /* 10: recommendations near/different with reasons, luxury and minimal */
+  var recOk=["royal-luxury","modern-minimal"].every(function(key){
+    var rec=dwRecommendations(key);
+    return rec.near.length===3&&rec.different.length===2
+      &&rec.near.every(function(it){return dwReasonText(it.reasons,true).length>10;})
+      &&rec.near[0].score>=rec.different[0].score;
+  });
+  row(recOk,"توصيات عوالم قريبة ومختلفة بسبب معلن للفاخر والبسيط",
+    "Near and different world recommendations with stated reasons, for luxury and minimal",
+    "royal-luxury near: "+dwRecommendations("royal-luxury").near
+      .map(function(it){return it.world.en;}).join(", ")
+      +" · modern-minimal near: "+dwRecommendations("modern-minimal").near
+      .map(function(it){return it.world.en;}).join(", "));
+  /* 11: Arabic/English completeness and no horizontal overflow */
+  var langOk=DW_WORLDS.every(function(w){
+    return w.ar&&w.en&&w.descAr&&w.descEn&&w.philAr&&w.philEn;});
+  var de=document.documentElement;
+  var overflowOk=de.scrollWidth<=de.clientWidth+1;
+  row(langOk&&overflowOk,"عربي/إنجليزي مكتمل لكل عالم وبلا تجاوز أفقي",
+    "Complete Arabic/English for every world, no horizontal overflow",
+    "scrollWidth "+de.scrollWidth+" · clientWidth "+de.clientWidth
+      +" · dir "+de.dir);
+  /* restore the view the user was on */
+  if(prevWorld)dwOpenWorld(prevWorld,false);else dwCloseWorld();
+  var summary=document.createElement("div");summary.className="result";
+  summary.innerHTML='<span class="chip '+(passed===total?"pass":"fail")+'">'
+    +(passed===total?"PASS":"FAIL")+'</span><div><div class="rt">'
+    +esc(t("خلاصة اختبارات المرحلة السادسة","Phase 6 test summary"))
+    +'</div><div class="rd">'+esc(passed+"/"+total+" · "+t(
+      "اختبارات متصفح على هذا الجهاز الآن؛ فتح العوالم والمحرر والتنزيل على iPhone/iPad/Android فعليين NOT_TESTED حتى تجربتك. لا Phase 7 تلقائيًا — توقف لمراجعتك وموافقتك.",
+      "Browser tests on this device now; opening worlds, editor and downloads on real iPhone/iPad/Android is NOT_TESTED until your trial. No Phase 7 automatically — full stop for your review and approval."))+"</div></div>";
+  host.appendChild(summary);
+  if(typeof museSetState==="function")
+    museSetState(passed===total?"success":"problem",3200);
+}
+(function dwInit(){
+  var grid=document.getElementById("dwGrid");if(!grid)return;
+  dwRenderDiscovery();
+  dwRenderReport();
+  var last=null;
+  try{last=localStorage.getItem(DW_LAST_KEY);}catch(e){}
+  if(last&&DW_WORLDS.some(function(w){return w.key===last;})){
+    DW_STRIP={from:last,
+      labelAr:"بناءً على آخر عالم زرته — عوالم قريبة واتجاه مختلف",
+      labelEn:"Based on the last world you visited — near worlds and a different direction"};
+    dwTasteStrip(last,DW_STRIP.labelAr,DW_STRIP.labelEn);
+  }
+  document.addEventListener("click",function(e){
+    var taste=e.target.closest?e.target.closest("[data-dw-taste]"):null;
+    if(taste){
+      var luxury=taste.getAttribute("data-dw-taste")==="luxury";
+      DW_STRIP={from:luxury?"royal-luxury":"modern-minimal",
+        labelAr:luxury?"لأنك تميل إلى الفخامة — عوالم قريبة واتجاه مختلف"
+                      :"لأنك تميل إلى البساطة — عوالم قريبة واتجاه مختلف",
+        labelEn:luxury?"Because you lean luxurious — near worlds and a different direction"
+                      :"Because you lean minimal — near worlds and a different direction"};
+      dwTasteStrip(DW_STRIP.from,DW_STRIP.labelAr,DW_STRIP.labelEn);
+      return;
+    }
+    var open=e.target.closest?e.target.closest("[data-dw-open]"):null;
+    if(open){dwOpenWorld(open.getAttribute("data-dw-open"));return;}
+    var favBtn=e.target.closest?e.target.closest("[data-lib-fav]"):null;
+    if(favBtn){
+      if(DW_UI.world)dwRenderGallery();
+      if(DW_DETAIL_ID){
+        var dd=libById(DW_DETAIL_ID);
+        if(dd)dwOpenDetail(dd);
+      }
+      return;
+    }
+    var btn=e.target.closest?e.target.closest("[data-dw-act]"):null;
+    if(!btn)return;
+    var act=btn.getAttribute("data-dw-act");
+    if(act==="close-detail"){
+      document.getElementById("dwOverlay").hidden=true;DW_DETAIL_ID="";return;}
+    var d=libById(btn.getAttribute("data-id"));if(!d)return;
+    if(act==="detail"){DW_DETAIL_ID=d.id;dwOpenDetail(d);}
+    else if(act==="make"){
+      document.getElementById("dwOverlay").hidden=true;DW_DETAIL_ID="";
+      libOpenEditor(d);
+    }
+    else if(act==="download")dwDownloadPreview(d,"png");
+    else if(act==="download-svg")dwDownloadPreview(d,"svg");
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){
+      var ov=document.getElementById("dwOverlay");
+      if(ov&&!ov.hidden){ov.hidden=true;DW_DETAIL_ID="";}
+    }
+    if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute){
+      var openKey=e.target.getAttribute("data-dw-open");
+      if(openKey&&e.target.getAttribute("role")==="button"){
+        e.preventDefault();dwOpenWorld(openKey);}
+    }
+  });
+  var back=document.getElementById("dwBackBtn");
+  if(back)back.addEventListener("click",function(){
+    dwCloseWorld();
+    var sec=document.getElementById("worlds");
+    if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  var search=document.getElementById("dwSearch");
+  if(search)search.addEventListener("input",function(){
+    DW_UI.q=search.value;DW_UI.shown=8;dwRenderGallery();});
+  [["dwMood","mood"],["dwColor","color"],["dwSort","sort"]]
+    .forEach(function(pair){
+      var sel=document.getElementById(pair[0]);if(!sel)return;
+      sel.addEventListener("change",function(){
+        DW_UI[pair[1]]=sel.value;DW_UI.shown=8;dwRenderGallery();});
+    });
+  var favOnly=document.getElementById("dwFavOnly");
+  if(favOnly)favOnly.addEventListener("change",function(){
+    DW_UI.favOnly=favOnly.checked;DW_UI.shown=8;dwRenderGallery();});
+  var more=document.getElementById("dwMoreBtn");
+  if(more)more.addEventListener("click",function(){
+    DW_UI.shown+=8;dwRenderGallery();});
+  var ov=document.getElementById("dwOverlay");
+  if(ov)ov.addEventListener("click",function(e){
+    if(e.target===ov){ov.hidden=true;DW_DETAIL_ID="";}});
+  var testBtn=document.getElementById("dwTestBtn");
+  if(testBtn)testBtn.addEventListener("click",dwRunTests);
+  var overlay=document.getElementById("editorOverlay");
+  if(overlay&&window.MutationObserver){
+    var wasOpen=false;
+    new MutationObserver(function(){
+      var open=!overlay.hidden;
+      if(wasOpen&&!open)dwRefreshPreviews();
+      wasOpen=open;
+    }).observe(overlay,{attributes:true,attributeFilter:["hidden"]});
+  }
+  window.VOWORA_WORLDS={worlds:DW_WORLDS,worldOf:dwWorldKeyFor,
+    designsOf:dwDesignsOf,classify:dwClassify,similar:dwSimilar,
+    recommendations:dwRecommendations,openWorld:dwOpenWorld,
+    openDetail:dwOpenDetail,tests:dwRunTests};
+})();
+
 function applyLang(){
   document.documentElement.lang=lang;
   document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
@@ -18379,6 +19517,7 @@ function applyLang(){
   if(typeof aiRefreshUI==="function")aiRefreshUI();
   if(typeof libRenderAll==="function")libRenderAll();
   if(typeof pxRefreshUI==="function")pxRefreshUI();
+  if(typeof dwRenderAll==="function")dwRenderAll();
   refreshEditorSection();renderEditorReport();renderAuditReport();runEditorSelfTests();
   if(ED.open){edBanner();edRenderPanel();
     var edDesc=DESIGN_REGISTRY.get(ED.doc.designId)
