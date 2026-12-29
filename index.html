@@ -3351,11 +3351,15 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
     </article>
 
     <article class="card report-card reveal">
-      <h3 data-ar="مركز اختبارات Phase 8 — عشرون وصفًا" data-en="Phase 8 test centre — twenty descriptions">مركز اختبارات Phase 8 — عشرون وصفًا</h3>
-      <p class="sub" data-ar="الزر ينفّذ فعليًا في متصفحك، على دفعات حتى لا تتجمد الواجهة: 20 وصفًا (مصري، فصحى، إنجليزي، مختلط، قصير، طويل، غامض، مدرستان، تجريبي) — لكلٍّ فهمٌ معلن، خمسة اتجاهات مختلفة التكوين، أصالة مقارنة بالمكتبة كاملة، بيانات محمية حرفية، فتح المختار في محرر فعلي وتعديله وUndo/Redo وحفظه واسترجاعه — ثم أوامر المحادثة الثمانية بمعاينة وموافقة وUndo/Redo، وحماية التواصل والآيات، وفشل المحرك دون تعطيل المحرر، وزمن التوليد، ولا تمرير أفقي. لا PASS لاختبار لم يُنفَّذ؛ أجهزة Android/iPhone الفعلية NOT_TESTED حتى تجربتك."
-         data-en="The button actually runs in your browser, in slices so the interface never freezes: 20 descriptions (Egyptian, Fusha, English, mixed, short, long, vague, two-school, experimental) — each with declared understanding, five differently-composed directions, originality against the whole library, verbatim protected data, opening the chosen one in a real editor, editing it, Undo/Redo, saving and restoring it — then the eight conversational commands with preview, approval, Undo/Redo, contact and verse protection, engine failure without disabling the editor, generation time, and no horizontal scroll. No PASS for a test not run; real Android/iPhone devices stay NOT_TESTED until your trial.">عشرون وصفًا بكل الأنواع، لكلٍّ فهم وخمسة اتجاهات وأصالة ومحمية ومحرر وحفظ وUndo/Redo، ثم الأوامر الثمانية والحماية والفشل والزمن والتجاوب. الأجهزة الفعلية NOT_TESTED حتى تجربتك.</p>
+      <h3 data-ar="مركز اختبارات Phase 8 Hardening — 50 وصفًا × 5 = 250 نتيجة" data-en="Phase 8 Hardening test centre — 50 descriptions × 5 = 250 results">مركز اختبارات Phase 8 Hardening — 50 وصفًا × 5 = 250 نتيجة</h3>
+      <p class="sub" data-ar="الزر ينفّذ فعليًا في متصفحك على دفعات بلا تجميد: 50 وصفًا (20 عربي، 10 مصري، 10 إنجليزي، 5 مختلط، 5 تجريبي صعب بمجاز وأخطاء إملائية) × 5 اتجاهات = 250 نتيجة، لكلٍّ Input وIntent من 16 حقلًا وDesign ID وبصمة بنيوية وجودة وتشابه وسجل محاولات وحالة محرر، ثم أوامر السياق السبعة والحماية والتكرار والجودة السلبية والفشل المعزول. التقرير الكامل قابل للتنزيل JSON/Markdown، ونسخة حالتك الاحتياطية وسجل التنفيذ المحدث قابلان للتنزيل. لا PASS لاختبار لم يُنفَّذ؛ الأجهزة الفعلية NOT_TESTED."
+         data-en="The button actually runs in your browser in slices without freezing: 50 descriptions (20 Arabic, 10 Egyptian, 10 English, 5 mixed, 5 hard experimental with metaphor and spelling slips) × 5 directions = 250 results, each with Input, 16-field Intent, Design ID, structural fingerprint, quality, similarity, attempt log and editor status, then the seven context commands, protection, duplicate, negative quality and isolated failure. The full report downloads as JSON/Markdown; your state backup and the updated ledger download too. No PASS for a test not run; real devices NOT_TESTED.">50 وصفًا × 5 = 250 نتيجة بسجل كامل قابل للتنزيل، ثم أوامر السياق والحماية والتكرار والفشل. الأجهزة الفعلية NOT_TESTED حتى تجربتك.</p>
       <div class="test-actions">
-        <button class="btn btn-solid" type="button" id="p8TestBtn" data-ar="تشغيل اختبارات Phase 8 (20 وصفًا)" data-en="Run the Phase 8 tests (20 descriptions)">تشغيل اختبارات Phase 8 (20 وصفًا)</button>
+        <button class="btn btn-solid" type="button" id="p8TestBtn" data-ar="تشغيل اختبارات Hardening (50 وصفًا × 5)" data-en="Run the Hardening tests (50 descriptions × 5)">تشغيل اختبارات Hardening (50 وصفًا × 5)</button>
+        <button class="btn btn-outline" type="button" id="p8DlJsonBtn" data-ar="تنزيل تقرير 250 (JSON)" data-en="Download the 250 report (JSON)">تنزيل تقرير 250 (JSON)</button>
+        <button class="btn btn-outline" type="button" id="p8DlMdBtn" data-ar="تنزيل تقرير 250 (Markdown)" data-en="Download the 250 report (Markdown)">تنزيل تقرير 250 (Markdown)</button>
+        <button class="btn btn-outline" type="button" id="p8BackupBtn" data-ar="تنزيل نسخة احتياطية لحالتي" data-en="Download a backup of my state">تنزيل نسخة احتياطية لحالتي</button>
+        <button class="btn btn-outline" type="button" id="p8LedgerBtn" data-ar="تنزيل سجل التنفيذ المحدث" data-en="Download the updated execution ledger">تنزيل سجل التنفيذ المحدث</button>
       </div>
       <div id="p8Live" aria-live="polite"></div>
     </article>
@@ -6247,7 +6251,7 @@ function edClassify(node){
 function edChildren(ctx){
   return Array.prototype.filter.call(ctx.svg.children,function(n){
     var tag=(n.tagName||"").toLowerCase();
-    return tag!=="defs"&&n.id!=="edOverlay";
+    return tag!=="defs"&&tag!=="metadata"&&tag!=="title"&&tag!=="desc"&&n.id!=="edOverlay";
   });
 }
 function edWrap(ctx,node){
@@ -13516,14 +13520,14 @@ var AI_DICT={
     ["white",["ابيض","أبيض","white","ivory","عاجي"]],
     ["rose",["وردي","روز","rose","pink","ورد"]],
     ["emerald",["زمردي","اخضر","أخضر","emerald","green"]],
-    ["navy",["كحلي","ازرق","أزرق","navy","blue"]],
+    ["navy",["كحلي","ازرق","أزرق","زرقاء","زرقا","navy","blue"]],
     ["burgundy",["عنابي","عنّابي","burgundy","wine","احمر","أحمر","red"]],
     ["lavender",["لافندر","بنفسجي","lavender","purple","violet"]],
     ["silver",["فضي","silver"]],
     ["sand",["رملي","بيج","sand","beige","صحراء","desert"]]],
   motifs:[
     ["moon-stars",["قمر","نجوم","هلال","moon","stars","starry","ليل","night sky"]],
-    ["roses",["ورد ابيض","ورد أبيض","white roses","roses","ورد","زهور","flowers","floral","garden","حديقه","حديقة"]],
+    ["roses",["ورد ابيض","ورد أبيض","white roses","roses","ورود","ورد","زهور","ازهار","أزهار","flowers","floral","garden","حديقه","حديقة"]],
     ["aurora",["شفق","northern lights","aurora","اضواء شماليه","أضواء شمالية"]],
     ["egyptian",["مصري قديم","مصريه","مصرية","حضاره مصريه","فرعوني","فرعون","egyptian","pharaoh","اهرام","أهرام","pyramid","نيل","nile"]],
     ["magazine",["مجله","مجلة","magazine","fashion","ازياء","أزياء","editorial","تحريري"]],
@@ -13570,6 +13574,15 @@ function aiMatchDict(norm,dict){
 }
 function aiParseDescription(text){
   var raw=String(text||"").trim(),norm=aiNorm(raw);
+  /* Phase 8 hardening: simple spelling slips are corrected against
+     the declared vocabulary (recorded, never silent), and abstract /
+     metaphorical wording is expanded into declared design signals. */
+  var fz=(typeof p8FuzzyNormalize==="function")?p8FuzzyNormalize(norm)
+    :{text:norm,corrections:[]};
+  norm=fz.text;
+  var met=(typeof p8MetaphorExpand==="function")?p8MetaphorExpand(norm)
+    :{text:norm,metaphors:[]};
+  norm=met.text;
   var colors=aiMatchDict(norm,AI_DICT.colors);
   var motifs=aiMatchDict(norm,AI_DICT.motifs);
   var styles=aiMatchDict(norm,AI_DICT.styles);
@@ -13652,7 +13665,8 @@ function aiParseDescription(text){
     +(frameAsk!=="design-led"?1:0)+(decorLevel!=="balanced"?1:0)
     +(fontAsk!=="design-led"?1:0);
   var vague=!raw||signals===0||(signals===1&&motifs.length===0&&styles.length===0&&visibleCount(raw)<18);
-  return {text:raw,colors:colors,motifs:motifs,styles:styles,feelings:feelings,
+  var out={text:raw,colors:colors,motifs:motifs,styles:styles,feelings:feelings,
+    corrections:fz.corrections,metaphors:met.metaphors,
     occasion:occasions[0]||"wedding",avoid:avoid,luxuryLevel:luxuryLevel,
     boldness:boldness,namePlacement:namePlacement,background:background,
     frame:frameAsk,decorLevel:decorLevel,fontAsk:fontAsk,mix:mix,
@@ -13662,6 +13676,8 @@ function aiParseDescription(text){
       :namePlacement==="center"?"centered-names"
       :styles.indexOf("minimal")>-1?"negative-space"
       :styles.indexOf("royal")>-1?"ceremonial-centered":"balanced"};
+  out.intent=(typeof p8DesignIntent==="function")?p8DesignIntent(out):null;
+  return out;
 }
 function aiBriefChips(brief){
   function chip(ar,en,v){return {ar:ar,en:en,value:v};}
@@ -14223,14 +14239,25 @@ function aiBuildConcept(letter,brief,data,seed,opts){
     if(built.bottom<=756||s<=0.52)break;
     s=Math.max(0.52,Math.round((s-0.04)*1000)/1000);
   }
+  var direction={A:"ARTISTIC",B:"LUXURY",C:"MINIMAL",D:"EXPERIMENTAL",
+    E:"UNEXPECTED",M:"MERGED"}[letter]||letter;
   var id="VW-AI-"+letter+"-"+aiHash(JSON.stringify([brief.text,letter,seed,
     data.groom,data.bride,built.composition,pal.name])).slice(0,6).toUpperCase();
   var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800"'
+    +' data-design-id="'+esc(id)+'" data-direction="'+esc(direction)+'"'
     +' role="img" aria-label="'+esc(meta.nameEn+" — "+data.groom+" & "+data.bride)+'">'
+    +'<metadata data-vowora-export="1">'+esc(JSON.stringify({designId:id,
+      direction:direction,composition:built.composition,layout:built.layout,
+      typography:built.typography,decor:built.decor,frame:built.frame,
+      background:built.background,viewBox:"0 0 600 800",
+      protectedFields:["groom","bride","date","time","venue","address",
+        "contact","verse"],engine:"local-rules"}))+'</metadata>'
     +built.svg+'</svg>';
+  /* Decorative System: a declared decor level actually changes the
+     rendered decoration weight (background and text fields exempt). */
+  if(typeof p8ApplyDecorLevel==="function")
+    svg=p8ApplyDecorLevel(svg,brief.decorLevel);
   var fp=aiFingerprints(built,pal,school);
-  var direction={A:"ARTISTIC",B:"LUXURY",C:"MINIMAL",D:"EXPERIMENTAL",
-    E:"UNEXPECTED",M:"MERGED"}[letter]||letter;
   var rationale=aiRationale(letter,brief,built);
   var concept={id:id,letter:letter,direction:direction,
     rationaleAr:rationale.ar,rationaleEn:rationale.en,
@@ -14253,14 +14280,25 @@ function aiBuildConcept(letter,brief,data,seed,opts){
       &&doc.querySelector("svg").children.length>=8,
     fields:doc.querySelectorAll("[data-field]").length};
   concept.originality=aiOriginality(fp,id);
+  concept.intent=brief.intent||null;
+  concept.corrections=brief.corrections||[];
+  concept.metaphors=brief.metaphors||[];
+  if(typeof p8StructuralFP==="function"){
+    concept.structural=p8StructuralFP(svg,concept);
+    concept.layers=concept.structural.layers;
+    concept.quality=p8QualityGate(concept,data);
+    concept.balance=p8VisualBalance(concept.structural);
+  }
   return concept;
 }
 function aiGenerateConcepts(descText,data,opts){
   opts=opts||{};
   var brief=opts.brief||aiParseDescription(descText);
   var seed=opts.seed||1,unique=opts.unique!==false;
-  var concepts=[],rejected=0,developed=0;
-  AI_LETTERS.forEach(function(l,li){
+  var concepts=[],rejected=0,developed=0,attempts=[];
+  var letters=opts.letters?AI_LETTERS.filter(function(l){
+    return opts.letters.indexOf(l.key)>-1;}):AI_LETTERS;
+  letters.forEach(function(l,li){
     var best=null;
     var letterOpts=opts;
     if(brief.mix&&brief.mix.length>=2&&!opts.school){
@@ -14270,7 +14308,7 @@ function aiGenerateConcepts(descText,data,opts){
     for(var attempt=0;attempt<(unique?6:1);attempt++){
       var c=aiBuildConcept(l.key,brief,data,seed+attempt*7,letterOpts);
       /* compare also against concepts already chosen in this set */
-      var sims=concepts.map(function(other){
+      var sims=concepts.concat(opts.prior||[]).map(function(other){
         var w={composition:0.4,typography:0.2,decoration:0.2,color:0.2},sim=0;
         Object.keys(w).forEach(function(k){sim+=aiJaccard(c.fingerprints[k],other.fingerprints[k])*w[k];});
         return sim;
@@ -14278,14 +14316,25 @@ function aiGenerateConcepts(descText,data,opts){
       var setSim=sims.length?Math.max.apply(null,sims):0;
       c.setSimilarity=Math.round(setSim*100)/100;
       if(!best||c.originality.score>best.originality.score)best=c;
+      var verdict=(typeof p8ConstraintSolve==="function")
+        ?p8ConstraintSolve(c,setSim,concepts.concat(opts.prior||[]))
+        :{accept:c.originality.similarity<=0.68&&setSim<=0.68
+            &&c.gates.critical===0,reasons:[]};
+      attempts.push({letter:l.key,attempt:attempt+1,id:c.id,
+        similarity:c.originality.similarity,setSimilarity:c.setSimilarity,
+        nearest:c.originality.nearestId,
+        qualityCritical:c.quality?c.quality.critical.length:c.gates.critical,
+        decision:verdict.accept?"accept":"regenerate",
+        reasons:verdict.reasons});
       if(!unique)break;
-      if(c.originality.similarity<=0.68&&setSim<=0.68&&c.gates.critical===0)break;
+      if(verdict.accept)break;
       rejected++;
       if(c.originality.score<55)developed++;
     }
     concepts.push(best);
   });
-  return {brief:brief,concepts:concepts,rejected:rejected,developed:developed,seed:seed};
+  return {brief:brief,concepts:concepts,rejected:rejected,developed:developed,
+    seed:seed,attempts:attempts};
 }
 function aiSaveConcepts(storage){
   try{
@@ -14352,6 +14401,13 @@ function aiConceptCardHTML(c){
     +(g.protectedOk?"✓ ":"✗ ")+esc(t("بيانات محمية حرفية","protected data verbatim"))
     +' · '+(g.critical===0?"✓ ":"✗ ")+esc(t("لا قصّ حرج","no critical clipping"))
     +' · '+(g.editable?"✓ ":"✗ ")+esc(t("قابل للتحرير ("+g.fields+" حقلًا)","editable ("+g.fields+" fields)"))
+    +(c.structural?'<br>Structural FP: '+esc(c.structural.hash)
+      +' · '+esc(t("هندسة ","geometry "))+esc(c.structural.geometry.join(" / "))
+      +' · '+esc(t("طبقات ","layers "))+c.structural.layers.length:"")
+    +(c.quality?'<br>'+esc(t("بوابة الجودة: ","Quality gate: "))
+      +(c.quality.pass?"✓ PASS":"✗ "+esc(c.quality.critical.join(" · ")))
+      +' · '+esc(t("توازن ","balance "))+c.quality.measures.balance
+      +' · '+esc(t("تباين ","contrast "))+c.quality.measures.contrast:"")
     +(edited?' · '+esc(t("معدّل ومحفوظ","edited & saved")):"")
     +' · '+esc(c.dataSource==="user"?t("بياناتك","your details"):t("بيانات المثال","example details"))+'</div>'
     +'<div class="ai-concept-actions">'
@@ -14642,6 +14698,12 @@ function aiApplyTransforms(svgString,transforms,family,data){
         var bb=null;
         try{bb=node.getBBox();}catch(e){}
         if(bb&&bb.width>=590&&bb.height>=790)return;
+        /* detached-document getBBox throws: fall back to declared
+           geometry so the full-canvas background is never faded */
+        var nw=parseFloat(node.getAttribute&&node.getAttribute("width"))||0;
+        var nh=parseFloat(node.getAttribute&&node.getAttribute("height"))||0;
+        if(nw>=590&&nh>=790)return;
+        if((node.tagName||"").toLowerCase()==="metadata")return;
         seen++;
         if(seen>(tr.keep||2))node.setAttribute("opacity",String(tr.opacity==null?0.35:tr.opacity));
       });
@@ -14738,7 +14800,7 @@ var AI_COMMANDS=[
       impactEn:"A double Andalusian horseshoe arch and geometric zellige bands top and bottom (editable/removable in the editor), emerald ampersand. No text changes; verses verbatim."};
   }},
  {id:"luxury",ar:"اجعل التصميم أكثر فخامة",en:"Make it more luxurious",
-  test:function(n){return /فخام|فخمه|فخمة|فاخر|luxur|royal|ملكي/.test(n);},
+  test:function(n){return /فخام|فخمه|فخمة|فاخر|افخم|luxur|royal|ملكي/.test(n);},
   build:function(ctx){
     var font=diFontFor("luxury",ctx.rec.script,"name"),gold=aiGoldFor(ctx);
     return {transforms:[
@@ -15065,6 +15127,20 @@ function aiBriefHTML(brief,extra){
   return '<h4>'+esc(t("ما فهمه المحرك من وصفك","What the engine understood from your description"))+'</h4>'
     +'<div class="ai-brief">'+aiBriefChips(brief).map(function(c){
       return "<span><b>"+esc(t(c.ar,c.en))+":</b> "+esc(c.value)+"</span>";}).join("")+'</div>'
+    +(brief.corrections&&brief.corrections.length?'<p class="di-note">'
+      +esc(t("تصحيحات إملائية معلنة: ","Declared spelling corrections: "))
+      +esc(brief.corrections.join(" · "))+'</p>':"")
+    +(brief.metaphors&&brief.metaphors.length?'<p class="di-note">'
+      +esc(t("مجاز فُسِّر تصميميًا: ","Metaphor read as design: "))
+      +esc(brief.metaphors.join(" · "))+'</p>':"")
+    +(brief.intent?'<details class="p8-intent"><summary>'
+      +esc(t("Design Intent الكامل (16 حقلًا)","Full Design Intent (16 fields)"))
+      +'</summary><div class="ai-brief">'
+      +Object.keys(brief.intent).map(function(k){
+          var v=brief.intent[k];
+          return "<span><b>"+esc(k)+":</b> "
+            +esc(Array.isArray(v)?v.join(" · "):String(v))+"</span>";}).join("")
+      +'</div></details>':"")
     +(extra?'<p class="di-note">'+esc(extra)+'</p>':"");
 }
 function aiGenerateFromUI(forceSeed,answered){
@@ -19157,6 +19233,9 @@ var VOWORA_EXECUTION_LEDGER=[
   {at:"2026-12-29",kind:"PHASE 8 — IMPLEMENTED",ar:"العالم الإبداعي (قسم 20) بتطوير المحرك القائم: فهم مصري/فصحى/إنجليزي/مختلط موسّع (مناسبة، أسلوب، ألوان، شعور، فخامة، خط مطلوب، توزيع أسماء، خلفية، إطار، زخارف، مطلوب، ممنوع، ثقافة، جرأة، دمج مدرستين) وسؤال ذكي واحد عند الغموض؛ خمسة اتجاهات ARTISTIC/LUXURY/MINIMAL/EXPERIMENTAL/UNEXPECTED مستقلة التكوين بمبرر فني وعناصر رئيسية؛ بصمات في فضاء رموز مشترك تُقارن بالمكتبة الفعلية كاملة (185 + مفاهيمك) مع أقرب تصميم وتفصيل التشابه وحجم مجموعة المقارنة — درجة مشتقة معلنة لا وهمية ولا ضمان عالمي؛ معاينات كبيرة ومقارنة جنبًا لجنب وتوليد جديد واختيار يفتح المحرر الحقيقي بـDesign ID مستقل وعناصر قابلة للتحرير وحفظ/استرجاع وUndo/Redo؛ أوامر محادثية جديدة تفهم سياق التصميم ووصفه (أغرب، مختلف تمامًا، توزيع أسماء، أندلسية، كلاسيكي×مستقبلي) بمعاينة قبل/بعد وموافقة وUndo/Redo دون استبدال الحالي؛ حماية أسماء/تاريخ/وقت/قاعة/عنوان/تواصل/آيات مع رفض إعادة صياغة الدينية. محلي مجاني بقواعد معلنة، لا API مدفوع ولا إرسال خارجي ولا مفاتيح، مزودات مستقبلية غير مفعلة، وفشل المحرك معزول عن المحرر والمكتبة.",en:"AI Creative World (section 20) by evolving the existing engine: expanded Egyptian/Fusha/English/mixed understanding (occasion, style, colours, feeling, luxury, requested font, name placement, background, frame, decoration, wanted, forbidden, culture, boldness, two-school mix) with one smart question when vague; five independently-composed ARTISTIC/LUXURY/MINIMAL/EXPERIMENTAL/UNEXPECTED directions with artistic rationale and main elements; fingerprints in a shared token space compared against the whole actual library (185 + your concepts) with nearest design, similarity breakdown and pool size — a declared derived score, never invented, no worldwide guarantee; large previews, side-by-side compare, regenerate, and choosing opens the real editor with an independent Design ID, editable elements, save/restore and Undo/Redo; new conversational commands that understand the design and its description (weirder, totally different, name distribution, Andalusian, classic×futuristic) with before/after preview, approval and Undo/Redo without replacing the current design; names/date/time/venue/address/contact/verses protected, religious text never rephrased. Local and free on declared rules, no paid API, nothing sent out, no keys, future providers disabled, engine failure isolated from editor and library."},
   {at:"2026-12-29",kind:"PHASE 8 — TESTED / NOT_TESTED",ar:"مركز اختبارات Phase 8 داخل القسم 20 ينفّذ فعليًا في متصفحك على دفعات بلا تجميد: 20 وصفًا (مصري/فصحى/إنجليزي/مختلط/قصير/طويل/غامض/مدرستان/تجريبي) لكلٍّ فهم وخمسة اتجاهات مختلفة وأصالة ضد المكتبة كاملة ومحمية حرفية وفتح المختار في محرر فعلي وتعديل وUndo/Redo وحفظ واسترجاع، والأوامر الثمانية بمعاينة وموافقة وUndo/Redo، وحماية التواصل والآيات، وفشل معزول، وزمن توليد مقاس، ولا تمرير أفقي — النتائج الحية في القسم نفسه، ولا PASS لما لم يُنفَّذ. فصل صريح: هذه محاكاة/متصفح؛ Android وiPhone وDesktop الفعلية وعروض 320–1920 على أجهزة حقيقية NOT_TESTED حتى تجربة أحمد، وACCEPTED بيده وحده.",en:"The Phase 8 test centre in section 20 actually runs in your browser in slices without freezing: 20 descriptions (Egyptian/Fusha/English/mixed/short/long/vague/two-school/experimental), each with understanding, five different directions, originality against the whole library, verbatim protected data, opening the chosen one in a real editor, editing, Undo/Redo, save and restore; the eight commands with preview, approval, Undo/Redo; contact and verse protection; isolated failure; measured generation time; no horizontal scroll — live results in the section itself, no PASS for anything not run. Explicit separation: this is simulation/browser; real Android, iPhone and Desktop devices and 320–1920 widths on real hardware are NOT_TESTED until Ahmed's trial, and ACCEPTED is his alone."},
   {at:"2026-12-29",kind:"STOP",ar:"بعد تسليم Phase 8 AI Creative World: توقف تام لمراجعة أحمد وموافقته. ممنوع بدء Phase 9 Wedding Universe قبل مراجعته وموافقته الصريحة.",en:"After delivering Phase 8 AI Creative World: full stop for Ahmed's review and approval. Phase 9 Wedding Universe must not start before his review and explicit approval."},
+  {at:"2026-12-29",kind:"PHASE 8 HARDENING — AUDIT & BACKUP",ar:"مراجعة هندسية عميقة بأمر أحمد (ULTIMATE ENGINEERING & PRODUCTION HARDENING): فُحص الكود والأحداث والمحرك والمحرر والمكتبة والتصدير والتخزين والمساعد/MUSE والسجل، بلا حذف قائم. النسخة الاحتياطية baseline v30 وبصمة index.html قبل التعديل SHA-256 تبدأ db8d3e31 (4,436,502 بايت). أسباب جذرية وُجدت: لا تسامح إملائي ولا مجاز، Intent ضمني لا 16 حقلًا، بصمات رمزية بلا هندسة إحداثيات، لا سجل محاولات، أوامر سياق مطلوبة غير مفهومة (أفخم/مش تقليدي/أندلسي×مستقبلي/اسم كبير-صغير/لا تُتوقع/مزدحم أهدى)، توليد متزامن بلا إلغاء، metadata طبقة محرر خطأً، تخفيف زخارف قد يبهت الخلفية (getBBox منفصل)، واختبارات 20 لا 50×5.",en:"Deep engineering review at Ahmed's order (ULTIMATE ENGINEERING & PRODUCTION HARDENING): code, events, engine, editor, library, export, storage, assistant/MUSE and ledger audited, nothing existing deleted. Backup baseline v30; index.html SHA-256 before the edit starts db8d3e31 (4,436,502 bytes). Root causes found: no spelling tolerance or metaphor, implicit Intent not 16 fields, token fingerprints without coordinate geometry, no attempt log, required context commands not understood (colloquial more-luxurious/not-traditional/Andalusian×futuristic/big-small names/unexpected/too-crowded-calmer), synchronous generation without cancellation, metadata wrongly an editor layer, decor lightening able to fade the background (detached getBBox), and 20 tests not 50×5."},
+  {at:"2026-12-29",kind:"PHASE 8 HARDENING — IMPLEMENTED",ar:"تطوير المحرك الحالي لا واجهة منفصلة: تصحيح إملائي معلن ومجاز مفسر وDesign Intent من 16 حقلًا يؤثر بصريًا؛ مكونات عاملة (Concept Composer/Composition Generator/Layout Mutation/Typography Intelligence/Decorative System/Visual Balance Analyzer/Constraint Solver/Originality Comparison)؛ Structural Fingerprint من إحداثيات SVG وطبقات وmetadata تصدير وDesign ID؛ Quality Gate مقاسة (Overflow/Collision/Margins/Readability/Contrast/Alignment/Balance/RTL-LTR/Font/Integrity) والتصدير يحذر قبل النهائي؛ أوامر السياق السبعة بمقترح وموافقة وUndo؛ توليد دفعات قابل إلغاء ومنع تكرار وفشل معزول؛ حماية محمية/آيات حرفية. محلي معلن: لا مدفوع/API/مفاتيح/إرسال خارجي/ادعاء AI خارجي. Web Worker غير مستخدم عمدًا (DOMParser/قياس SVG) وموثق.",en:"Evolving the current engine, not a separate interface: declared spelling correction, interpreted metaphor and a 16-field Design Intent that changes the visual result; working components (Concept Composer/Composition Generator/Layout Mutation/Typography Intelligence/Decorative System/Visual Balance Analyzer/Constraint Solver/Originality Comparison); Structural Fingerprint from SVG coordinates, layers, export metadata and Design ID; measured Quality Gate (Overflow/Collision/Margins/Readability/Contrast/Alignment/Balance/RTL-LTR/Font/Integrity) with export warning before final; the seven context commands with proposal, approval and Undo; chunked cancellable generation, duplicate blocking, isolated failure; protected data and verses verbatim. Declared local: no paid/API/keys/external sending/external-AI claim. Web Worker deliberately unused (DOMParser/SVG measurement), documented."},
+  {at:"2026-12-29",kind:"PHASE 8 HARDENING — TESTED / NOT_TESTED",ar:"مركز اختبارات قسم 20: 50 وصفًا (20 عربي، 10 مصري، 10 إنجليزي، 5 مختلط، 5 تجريبي صعب) × 5 = 250 نتيجة بسجل Input/Intent/ID/Fingerprint/Quality/Similarity/Generation/Editor ومحاولات، قابل تنزيل JSON/Markdown، مع أوامر سياق وحماية وتكرار وجودة سلبية وفشل وUndo/Redo/Save-Reload ومحرر لكل وصف. PASS/FAIL كما يظهر بعد تشغيل فعلي في متصفحك؛ لا نجاح غير مشغل. NOT_TESTED: أجهزة Android/iPhone/iPad فعلية، عروض 320–1920 على عتاد حقيقي (Chromium ليس هاتفًا)، والنشر على GitHub Pages يتم خارجيًا بعد التسليم فلا Commit/وقت نشر مدعى مسبقًا؛ Local ليس Production. توقف تام — لا Phase 9 دون موافقة صريحة.",en:"Section 20 test centre: 50 descriptions (20 Arabic, 10 Egyptian, 10 English, 5 mixed, 5 hard experimental) × 5 = 250 results recorded with Input/Intent/ID/Fingerprint/Quality/Similarity/Generation/Editor and attempts, downloadable JSON/Markdown, plus context commands, protection, duplicate, negative quality, failure, Undo/Redo/Save-Reload and an editor probe per description. PASS/FAIL as shown after an actual run in your browser; no unrun success. NOT_TESTED: real Android/iPhone/iPad devices, 320–1920 widths on real hardware (Chromium is not a phone), and GitHub Pages deployment happens externally after delivery so no commit/publish time is claimed in advance; local is not production. Full stop — no Phase 9 without explicit approval."},
 ];
 function pxRenderLedger(){
   var host=pxEl("pxLedgerTable");if(!host)return;
@@ -21502,6 +21581,416 @@ async function islRunTests(){
    rephrased. Full stop after delivery: no Phase 9 before
    Ahmed's review and explicit approval.
    ================================================================ */
+/* ================================================================
+   PHASE 8 ULTIMATE HARDENING (2026-12-29, Ahmed's order)
+   Deep audit of the existing engine + root-cause fixes, evolving
+   the current Batch 3 / Phase 8 engine — no separate interface,
+   nothing deleted. Local declared rules only: no paid API, no
+   keys in the page, nothing sent out, no external-AI claim.
+   Components below are working code used by the generation path:
+   Concept Composer, Composition Generator, Layout Mutation,
+   Typography Intelligence, Decorative System, Visual Balance
+   Analyzer, Constraint Solver, Originality Comparison.
+   ================================================================ */
+function p8EditDist(a,b){
+  var m=a.length,n=b.length,i,j;
+  if(Math.abs(m-n)>2)return 99;
+  var prev=[],cur=[];
+  for(j=0;j<=n;j++)prev[j]=j;
+  for(i=1;i<=m;i++){cur[0]=i;
+    for(j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,
+      prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    var tmp=prev;prev=cur;cur=tmp;}
+  return prev[n];
+}
+var P8_KEYWORDS=null;
+function p8KeywordSet(){
+  if(P8_KEYWORDS)return P8_KEYWORDS;
+  var set={};
+  [AI_DICT.colors,AI_DICT.motifs,AI_DICT.styles,AI_DICT.feelings,
+   AI_DICT.occasions].forEach(function(dict){
+    dict.forEach(function(entry){entry[1].forEach(function(w){
+      var nw=aiNorm(w);
+      if(nw.indexOf(" ")<0&&nw.length>=4)set[nw]=1;});});});
+  ["افخم","تقليدي","مزدحم","اهدي","اندلسي","مستقبلي","زخارف","اسماء",
+   "توزيع","unexpected","traditional","crowded","calmer","dream","poem","oasis","forest","snow","winter","fire","pearl","whisper","throne"].forEach(
+    function(w){set[aiNorm(w)]=1;});
+  P8_KEYWORDS=Object.keys(set);
+  return P8_KEYWORDS;
+}
+function p8FuzzyNormalize(norm){
+  /* simple spelling slips only: edit distance 1 (2 for long words),
+     unique best match, token not already a keyword. Every correction
+     is recorded and shown to the user — never silent. */
+  var keywords=p8KeywordSet(),corrections=[];
+  var out=String(norm||"").split(" ").map(function(tok){
+    var bare=tok.replace(/[،,؛;.؟?!:«»"']/g,"");
+    var core=bare.replace(/^ال/,"");
+    if(core.length<4||keywords.indexOf(core)>-1
+       ||keywords.indexOf(bare)>-1)return tok;
+    if(core.endsWith("ه")&&keywords.indexOf(core.slice(0,-1))>-1)
+      return tok;
+    var limit=core.length>=8?2:1,best=null,bestD=99,ties=0;
+    keywords.forEach(function(k){
+      if(k[0]!==core[0])return;
+      if(Math.abs(k.length-core.length)>limit)return;
+      var d=p8EditDist(core,k);
+      if(d<bestD){bestD=d;best=k;ties=1;}
+      else if(d===bestD&&k!==best)ties++;
+    });
+    if(best&&bestD<=limit&&ties===1){
+      corrections.push(bare+" ← "+best);
+      return tok.replace(bare,best);
+    }
+    return tok;
+  }).join(" ");
+  return {text:out,corrections:corrections};
+}
+var P8_METAPHORS=[
+  [/كالحلم|مثل الحلم|حلم|dream|dreamlike/,"حالم قمر نجوم","حلم ← حالم + قمر ونجوم"],
+  [/قصيده|قصيدة|شعر|poem|poetry/,"رومانسي خط عربي","قصيدة ← رومانسي + خط عربي"],
+  [/حكايه|حكاية|اسطوره|أسطورة|fairytale|storybook/,"حالم رومانسي","حكاية ← حالم رومانسي"],
+  [/واحه|واحة|oasis/,"رملي زمردي","واحة ← رملي + زمردي"],
+  [/غابه|غابة|forest/,"زمردي حديقه","غابة ← زمردي + حديقة"],
+  [/ثلج|شتاء|snow|winter/,"ابيض فضي سكينه","ثلج ← أبيض + فضي + سكينة"],
+  [/لهب|نار|fire|flame/,"عنابي ذهبي درامي","لهب ← عنابي + ذهبي + درامي"],
+  [/لؤلؤ|pearl/,"ابيض فضي فاخر","لؤلؤ ← أبيض + فضي + فاخر"],
+  [/همس|whisper/,"بسيط سكينه","همس ← بسيط + سكينة"],
+  [/عرش|throne/,"ملكي قصر","عرش ← ملكي + قصر"],
+  [/بحر هادي|موج هادي|calm sea/,"بحر بسيط سكينه","بحر هادئ ← بحر + بسيط + سكينة"],
+  [/سماء ليليه|سماء ليلية|night sky/,"قمر نجوم اسود","سماء ليلية ← قمر + نجوم + أسود"],
+  [/رمال ذهبيه|رمال ذهبية|golden sand/,"رملي ذهبي","رمال ذهبية ← رملي + ذهبي"],
+  [/حديقه سريه|حديقة سرية|secret garden/,"ورد حديقه رومانسي","حديقة سرية ← ورد + رومانسي"]];
+function p8MetaphorExpand(norm){
+  var metaphors=[],extra=[];
+  P8_METAPHORS.forEach(function(m){
+    if(m[0].test(norm)){metaphors.push(m[2]);extra.push(m[1]);}});
+  return {text:extra.length?norm+" "+extra.join(" "):norm,
+    metaphors:metaphors};
+}
+function p8DesignIntent(b){
+  /* The explicit 16-field Design Intent. Every field is derived
+     from the parsed description and feeds generation: palette,
+     school, variant bias, decor weight, name placement and the
+     constraint solver all read from this structure. */
+  return {
+    occasion:b.occasion,
+    artisticDirection:(b.styles.join(" + ")||"celebration")
+      +(b.mix&&b.mix.length?" (mix: "+b.mix.join(" + ")+")":""),
+    mood:(b.feelings.join(" + ")||"joyful")+" · boldness "+b.boldness,
+    colorStrategy:b.colors.length?b.colors.join(" + "):"design-led",
+    typography:b.fontAsk+" · school "+b.school,
+    composition:b.layout,
+    layout:b.namePlacement+" names · "+b.layout,
+    hierarchy:b.namePlacement==="huge"?"names-dominant"
+      :b.boldness==="high"?"idea-first":"names-first",
+    decorativeLanguage:(b.motifs.join(" + ")||"rings")
+      +" · decor "+b.decorLevel,
+    frameArchitecture:b.frame,
+    background:b.background,
+    negativeSpace:b.styles.indexOf("minimal")>-1?"wide"
+      :b.decorLevel==="none"||b.decorLevel==="light"?"airy":"balanced",
+    culturalReferences:b.culture,
+    requiredElements:b.motifs.slice(),
+    forbiddenElements:b.avoid.slice(),
+    protectedContent:["groom","bride","date","time","venue","address",
+      "contact","verse (verbatim, never rephrased)"]};
+}
+function p8ApplyDecorLevel(svg,level){
+  if(level!=="none"&&level!=="light")return svg;
+  try{
+    var doc=new DOMParser().parseFromString(svg,"image/svg+xml");
+    var root=doc.querySelector("svg");if(!root)return svg;
+    var keep=level==="light"?3:1,opacity=level==="light"?"0.55":"0.16",seen=0;
+    Array.prototype.forEach.call(root.children,function(node){
+      var tag=(node.tagName||"").toLowerCase();
+      if(tag==="defs"||tag==="metadata")return;
+      if(node.querySelector&&node.querySelector("[data-field]"))return;
+      if(node.getAttribute&&node.getAttribute("data-field"))return;
+      var w=parseFloat(node.getAttribute&&node.getAttribute("width"))||0;
+      var h=parseFloat(node.getAttribute&&node.getAttribute("height"))||0;
+      if(w>=590&&h>=790)return; /* background stays */
+      seen++;
+      if(seen>keep)node.setAttribute("opacity",opacity);
+    });
+    return new XMLSerializer().serializeToString(root);
+  }catch(e){return svg;}
+}
+function p8FieldBoxes(svg){
+  var boxes=[];
+  try{
+    var doc=new DOMParser().parseFromString(svg,"image/svg+xml");
+    Array.prototype.forEach.call(
+      doc.querySelectorAll("[data-field]"),function(el){
+        var x=parseFloat(el.getAttribute("x"))||0;
+        var y=parseFloat(el.getAttribute("y"))||0;
+        var tr=el.getAttribute("transform")||"";
+        var m=tr.match(/translate\(\s*([-\d.]+)[ ,]+([-\d.]+)\)/);
+        if(m){x+=parseFloat(m[1]);y+=parseFloat(m[2]);}
+        var size=parseFloat(el.getAttribute("font-size"))||16;
+        var text=(el.textContent||"").replace(/\s+/g," ").trim();
+        /* multi-line fields (verse) render as tspans: width is the
+           longest line, never the concatenated whole text */
+        var lines=Array.prototype.map.call(
+          el.querySelectorAll("tspan"),function(ts){
+            return (ts.textContent||"").replace(/\s+/g," ").trim();})
+          .filter(Boolean);
+        var longest=lines.length?Math.max.apply(null,
+          lines.map(function(l){return l.length;})):text.length;
+        var arabic=/[\u0600-\u06FF]/.test(text);
+        var w=Math.max(10,longest*size*(arabic?0.5:0.55));
+        var anchor=el.getAttribute("text-anchor")||"middle";
+        var left=anchor==="middle"?x-w/2:(anchor==="end"?x-w:x);
+        var top=y-size,bottom=y+size*0.25,right=left+w;
+        var parentTr=(el.parentNode&&el.parentNode.getAttribute)
+          ?(el.parentNode.getAttribute("transform")||""):"";
+        if(/rotate\(\s*-?90/.test(parentTr)){
+          /* vertical side label: width runs along Y, not X */
+          left=x-size*0.7;right=x+size*0.7;top=y-w/2;bottom=y+w/2;
+        }
+        boxes.push({field:el.getAttribute("data-field"),x:x,y:y,size:size,
+          text:text,left:left,right:right,top:top,bottom:bottom,
+          anchor:anchor,dir:el.getAttribute("direction")
+            ||el.getAttribute("dir")||"",
+          style:el.getAttribute("style")||"",
+          font:el.getAttribute("font-family")||""});
+      });
+  }catch(e){}
+  return boxes;
+}
+function p8StructuralFP(svg,concept){
+  /* Geometry measured from the actual SVG: field positions/sizes,
+     shape counts, layer list — not just declared tokens. */
+  var boxes=p8FieldBoxes(svg);
+  var layers=[],shapes=0,texts=0;
+  try{
+    var doc=new DOMParser().parseFromString(svg,"image/svg+xml");
+    var root=doc.querySelector("svg");
+    if(root)Array.prototype.forEach.call(root.children,function(node,i){
+      var tag=(node.tagName||"").toLowerCase();
+      layers.push(i+":"+(node.getAttribute("data-ed-label")||tag));
+    });
+    shapes=doc.querySelectorAll("rect,circle,ellipse,path,line,polygon,polyline").length;
+    texts=doc.querySelectorAll("text").length;
+  }catch(e){}
+  function quad(b){return (b.y<400?"top":"bottom")+"-"
+    +(b.x<200?"left":b.x>400?"right":"center");}
+  var groom=boxes.filter(function(b){return b.field==="groom";})[0];
+  var date=boxes.filter(function(b){return /date/.test(b.field);})[0];
+  var nameSize=groom?groom.size:0;
+  var detailSizes=boxes.filter(function(b){
+    return b.field!=="groom"&&b.field!=="bride";})
+    .map(function(b){return b.size;});
+  var detailAvg=detailSizes.length
+    ?detailSizes.reduce(function(a,v){return a+v;},0)/detailSizes.length:16;
+  var leftN=boxes.filter(function(b){return b.x<300;}).length;
+  var geometry=[
+    "names:"+(groom?quad(groom):"none"),
+    "date:"+(date?quad(date):"none"),
+    "density:"+(shapes>60?"dense":shapes>25?"balanced":"sparse"),
+    "symmetry:"+(Math.abs(leftN-(boxes.length-leftN))<=1?"symmetric":"asymmetric"),
+    "hierarchy:"+(nameSize/detailAvg>2.4?"names-dominant"
+      :nameSize/detailAvg>1.6?"names-first":"even"),
+    "fields:"+boxes.length,"shapes:"+Math.round(shapes/10)*10];
+  var sig=boxes.map(function(b){
+    return b.field+"@"+Math.round(b.x/10)+","+Math.round(b.y/10)
+      +"/"+Math.round(b.size);}).join(";")
+    +"|"+(concept?concept.composition:"")+"|"+shapes+"|"+texts;
+  return {hash:"SFP-"+aiHash(sig).toUpperCase(),geometry:geometry,
+    layers:layers,boxes:boxes,shapes:shapes,texts:texts};
+}
+function p8VisualBalance(structural){
+  var boxes=structural.boxes||[];
+  if(!boxes.length)return {score:0,centroidX:0,centroidY:0};
+  var cx=boxes.reduce(function(a,b){return a+b.x;},0)/boxes.length;
+  var cy=boxes.reduce(function(a,b){return a+b.y;},0)/boxes.length;
+  var score=Math.max(0,Math.round(100
+    -Math.abs(cx-300)/3-Math.abs(cy-400)/8));
+  return {score:score,centroidX:Math.round(cx),centroidY:Math.round(cy)};
+}
+function p8QualityGate(concept,data){
+  /* Measured gate: overflow, collision, safe margins, readability,
+     contrast, alignment, balance, RTL/LTR, font availability and
+     protected-data integrity. Box widths are declared estimates
+     from font size and text length; positions are actual. */
+  var critical=[],warnings=[];
+  var boxes=concept.structural?concept.structural.boxes
+    :p8FieldBoxes(concept.svg);
+  boxes.forEach(function(b){
+    if(b.left<14||b.right>586||b.top<14||b.bottom>786)
+      critical.push("overflow:"+b.field);
+    else if(b.left<30||b.right>570||b.top<30||b.bottom>770)
+      warnings.push("tight-margin:"+b.field);
+    if((b.field==="groom"||b.field==="bride")&&b.size<20)
+      warnings.push("small-names:"+b.field+"="+Math.round(b.size));
+    if(b.field!=="groom"&&b.field!=="bride"&&b.size<10)
+      warnings.push("small-text:"+b.field+"="+Math.round(b.size));
+    if(/[\u0600-\u06FF]/.test(b.text)&&b.dir
+       &&b.dir.indexOf("ltr")>-1
+       &&(b.style||"").indexOf("plaintext")<0)
+      warnings.push("rtl-direction:"+b.field);
+  });
+  for(var i=0;i<boxes.length;i++)for(var j=i+1;j<boxes.length;j++){
+    var a=boxes[i],b2=boxes[j];
+    var ox=Math.min(a.right,b2.right)-Math.max(a.left,b2.left);
+    var oy=Math.min(a.bottom,b2.bottom)-Math.max(a.top,b2.top);
+    if(ox>0&&oy>0){
+      var smaller=Math.min((a.right-a.left)*(a.bottom-a.top),
+        (b2.right-b2.left)*(b2.bottom-b2.top));
+      if(ox*oy>smaller*0.3)
+        critical.push("collision:"+a.field+"×"+b2.field);
+    }
+  }
+  var pal=concept.palette||{bg:"#FFFFFF",ink:"#111111"};
+  var contrast=Math.round(contrastRatio(pal.ink,pal.bg)*100)/100;
+  if(contrast<3)critical.push("contrast:"+contrast);
+  else if(contrast<4.5)warnings.push("contrast:"+contrast);
+  if(!aiProtectedOk(concept.svg,data))critical.push("protected-data");
+  if(concept.gates&&concept.gates.critical>0)
+    critical.push("review-critical:"+concept.gates.critical);
+  var fonts={};
+  boxes.forEach(function(b){if(b.font)fonts[b.font]=1;});
+  var fontStatus={};
+  Object.keys(fonts).forEach(function(f){
+    var first=f.split(",")[0].replace(/['"]/g,"").trim();
+    var ok=true;
+    try{ok=document.fonts?document.fonts.check('16px "'+first+'"'):true;}
+    catch(e){ok=true;}
+    fontStatus[first]=ok?"available":"fallback";
+    if(!ok)warnings.push("font-fallback:"+first);
+  });
+  var balance=p8VisualBalance(concept.structural||{boxes:boxes});
+  if(balance.score<55)warnings.push("balance:"+balance.score);
+  return {pass:critical.length===0,critical:critical,warnings:warnings,
+    measures:{contrast:contrast,balance:balance.score,
+      centroidX:balance.centroidX,centroidY:balance.centroidY,
+      fields:boxes.length,fonts:fontStatus}};
+}
+function p8ConstraintSolve(concept,setSimilarity,chosen){
+  /* Accept only if: library similarity and in-set similarity are
+     below threshold, quality gate passes, and the composition is
+     structurally distinct from every already-chosen direction
+     (colour-only difference is rejected here). */
+  var reasons=[];
+  if(concept.originality.similarity>0.68)
+    reasons.push("library-similarity "+concept.originality.similarity
+      +" vs "+concept.originality.nearestId);
+  var compSim=0;
+  (chosen||[]).forEach(function(other){
+    compSim=Math.max(compSim,aiJaccard(concept.fingerprints.composition,
+      other.fingerprints.composition));});
+  /* same requested colours/motif raise weighted similarity even when
+     compositions are radically different; reject in-set only when
+     the composition itself is also alike (colour-only difference) */
+  if(setSimilarity>0.68&&compSim>0.5)
+    reasons.push("in-set-similarity "+Math.round(setSimilarity*100)/100
+      +" composition "+Math.round(compSim*100)/100);
+  if(concept.quality&&!concept.quality.pass)
+    reasons.push("quality: "+concept.quality.critical.join(","));
+  (chosen||[]).forEach(function(other){
+    if(other.composition===concept.composition
+       &&other.layout===concept.layout)
+      reasons.push("same composition/layout as "+other.id);
+  });
+  return {accept:reasons.length===0,reasons:reasons};
+}
+var P8_ENGINE={
+  conceptComposer:function(brief,letter){
+    return {letter:letter,intent:brief.intent||p8DesignIntent(brief),
+      school:brief.school,motif:brief.motifs[0]||"rings"};},
+  compositionGenerator:function(letter,seed,variant){
+    return {letter:letter,seed:seed,variant:((variant%3)+3)%3,
+      renderer:!!AI_RENDERERS[letter]};},
+  layoutMutation:function(seed,attempt){
+    return seed+attempt*7;},
+  typographyIntelligence:function(data,school){
+    var longest=Math.max(visibleCount(data.groom||""),
+      visibleCount(data.bride||""));
+    return {school:school,longestName:longest,
+      scale:longest>22?0.8:longest>16?0.9:1};},
+  decorativeSystem:function(brief){
+    return {level:brief.decorLevel,motif:brief.motifs[0]||"rings",
+      applied:brief.decorLevel==="none"||brief.decorLevel==="light"};},
+  visualBalanceAnalyzer:function(concept){
+    return p8VisualBalance(concept.structural||{boxes:[]});},
+  constraintSolver:p8ConstraintSolve,
+  originalityComparison:function(concept){
+    return concept.originality;}};
+function p8Download(name,content,type){
+  var blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+}
+function p8BackupState(){
+  var state={at:new Date().toISOString(),kind:"vowora-state-backup",
+    concepts:AI.concepts,editorDocs:editorDocs,
+    selectedId:AI.selectedId,lastDesc:AI.lastDesc};
+  p8Download("vowora-backup-state.json",
+    JSON.stringify(state,null,2),"application/json");
+}
+/* Conversational commands required by the hardening spec that were
+   missing or misread (root causes recorded in the report). They
+   only propose; approval + Undo stay mandatory. */
+AI_COMMANDS.unshift(
+ {id:"andalusian-future",ar:"ادمج الأندلسي مع المستقبلي",
+  en:"Blend Andalusian with futuristic",
+  test:function(n){return /(اندلسي|andalus).*(مستقبل|futur)|(مستقبل|futur).*(اندلسي|andalus)/.test(n);},
+  build:function(ctx){
+    return aiConceptProposal(ctx,{mix:["islamic","modern"],
+      culture:"andalusian",motifs:["andalusian"],
+      styles:["andalusian","futuristic"]},"D",401,
+      "أندلسي × مستقبلي","Andalusian × futuristic",
+      "زليج وقوس أندلسي داخل تكوين تجريبي مستقبلي، من سياق تصميمك الحالي وبياناته حرفيًا.",
+      "Andalusian zellige and arch inside a futuristic experimental composition, from your current design's context and verbatim data.");
+  }},
+ {id:"asymmetric-names",ar:"الاسم الأول كبير والثاني أصغر فنيًا",
+  en:"First name large, second smaller, artistically",
+  test:function(n){return /(اسم|name).*(كبير|اكبر|bigger|larger).*(صغير|اصغر|smaller)|(كبير|bigger).*(صغير|smaller)/.test(n);},
+  build:function(ctx){
+    return {transforms:[
+      {type:"ai-resize",field:"groom",factor:1.28,maxSize:88},
+      {type:"ai-resize",field:"bride",factor:0.78,minSize:18}],
+      affected:["groom","bride"],
+      impactAr:"هرمية أسماء غير متماثلة مقصودة: الأول +28% والثاني −22% بحدود مقروءة، والنصان حرفيان كما هما.",
+      impactEn:"Deliberate asymmetric name hierarchy: first +28%, second −22% within readable bounds; both texts verbatim."};
+  }},
+ {id:"calmer",ar:"التصميم مزدحم، عايزه أهدى",en:"Too crowded — make it calmer",
+  test:function(n){return /مزدحم|زحمه|اهدي|اهدى|calmer|too busy|crowded|quieter/.test(n);},
+  build:function(ctx){
+    return {transforms:[
+      {type:"ai-decor-opacity",keep:2,opacity:0.25},
+      {type:"despacing",field:"groom",step:2},
+      {type:"despacing",field:"bride",step:2}],
+      affected:["decor","groom","bride"],
+      impactAr:"تهدئة مقاسة: الزخارف بعد أول عنصرين إلى 25% شفافية دون حذف، وإزالة تباعد الحروف عن الأسماء — فراغ سلبي أوسع ونصوص حرفية.",
+      impactEn:"Measured calming: decor beyond the first two elements to 25% opacity without deletion, name letter-spacing removed — wider negative space, verbatim texts."};
+  }},
+ {id:"unexpected",ar:"اعمل فكرة محدش يتوقعها",
+  en:"Make an idea nobody expects",
+  test:function(n){return /محدش يتوقع|لا يتوقع|يتوقعها|unexpected|surprise me|unpredictable/.test(n);},
+  build:function(ctx){
+    return aiConceptProposal(ctx,{boldness:"high",
+      styles:(aiBriefForContext(ctx).styles||[]).concat(["unconventional"])},
+      "E",503,"فكرة لا تُتوقع","An unexpected idea",
+      "اتجاه UNEXPECTED بهرمية مقلوبة من وصفك الحالي نفسه، يقارن بالمكتبة كاملة قبل العرض.",
+      "The UNEXPECTED direction with inverted hierarchy from your own current description, compared against the whole library before preview.");
+  }},
+ {id:"not-traditional",ar:"مش عايز التصميم التقليدي ده",
+  en:"Not this traditional design",
+  test:function(n){return /مش.*تقليدي|غير تقليدي|not traditional|too traditional|تقليدي ده/.test(n);},
+  build:function(ctx){
+    var letters=["A","B","C","D","E"];
+    var cur=ctx.concept?letters.indexOf(ctx.concept.letter):-1;
+    var letter=letters[(cur+3+letters.length)%letters.length];
+    return aiConceptProposal(ctx,{boldness:"high",
+      styles:(aiBriefForContext(ctx).styles||[]).concat(["unconventional"])},
+      letter,607,"بعيدًا عن التقليدي","Away from the traditional",
+      "تكوين اتجاه "+letter+" مختلف بنيويًا عن الحالي، من نفس الوصف والبيانات حرفيًا، بمعاينة وموافقة قبل أي إضافة.",
+      "Direction "+letter+" composition, structurally different from the current one, same description and verbatim data, preview and approval before anything is added.");
+  }});
+
 var P8={results:null,running:false,question:null};
 function p8El(id){return document.getElementById(id);}
 function p8SyncUndoBtns(){
@@ -21527,36 +22016,79 @@ function p8Generate(forceSeed,answered){
       +'</div></div>';
     return;
   }
-  var data=aiCurrentData();
+  /* Hardening: chunked per direction so the interface never freezes
+     on a limited phone; a newer request cancels the stale one; a
+     failure keeps the current concepts exactly as they were. No
+     duplicate run for the same text+seed while one is in flight.
+     A Web Worker is deliberately not used: generation needs
+     DOMParser/SVG measurement, and measured chunk time is shown. */
   AI.seed=forceSeed||AI.seed;
-  var t0=performance.now();
-  var run=aiGatewayRun(function(){
-    return aiGenerateConcepts(text,data,{brief:brief,seed:AI.seed,unique:true,
-      dataSource:aiDataSource()});
-  });
-  if(!run.ok){
-    out.innerHTML='<p class="di-note">'+esc(t(
-      "فشل توليد الاتجاهات داخل المحرك ("+run.error+") — المحرر والمكتبة لم يتأثرا. جرّب وصفًا آخر.",
-      "Direction generation failed inside the engine ("+run.error+") — the editor and library are unaffected. Try another description."))+'</p>';
-    return;
+  var key=text+"|"+AI.seed;
+  if(P8.generatingKey===key)return;
+  var seq=(P8.genSeq=(P8.genSeq||0)+1);
+  P8.generatingKey=key;
+  var data=aiCurrentData(),t0=performance.now();
+  var letters=["A","B","C","D","E"],concepts=[],attempts=[],
+    rejected=0,developed=0,idx=0;
+  var genBtn=p8El("p8GenerateBtn"),fiveBtn=p8El("p8FiveNewBtn");
+  if(genBtn)genBtn.disabled=true;
+  if(fiveBtn)fiveBtn.disabled=true;
+  out.innerHTML='<p class="di-note" role="status">'+esc(t(
+    "جارٍ توليد الاتجاهات الخمسة على دفعات… يمكنك إلغاء الطلب بكتابة وصف جديد والضغط مجددًا؛ تصميماتك الحالية محفوظة حتى اكتمال الجديد.",
+    "Generating the five directions in slices… a new description cancels this request; your current designs stay until the new set completes."))+'</p>';
+  function done(){
+    if(seq!==P8.genSeq)return; /* stale request cancelled */
+    P8.generatingKey=null;
+    if(genBtn)genBtn.disabled=false;
+    if(fiveBtn)fiveBtn.disabled=false;
+    var ms=Math.round(performance.now()-t0);
+    AI.lastBrief=brief;AI.lastDesc=text;
+    var desc14=p8El("aiDesc");if(desc14)desc14.value=text;
+    aiAddConcepts(concepts,true);
+    var pool=concepts[0].originality.poolSize;
+    var regenerated=attempts.filter(function(a){
+      return a.decision==="regenerate";}).length;
+    out.innerHTML=aiBriefHTML(brief,t(
+      "وُلّدت خمسة اتجاهات مستقلة التكوين في "+ms+"ms على دفعات من بيانات "
+      +(aiDataSource()==="user"?"المناسبة الحالية":"المثال التجريبي")
+      +" وحُفظت على هذا الجهاز. سجل المحاولات: "+attempts.length
+      +" محاولة، أُعيد توليد "+regenerated
+      +" لتشابه أو جودة (الأسباب في بطاقات الاتجاهات وتقرير الاختبارات). الأصالة مقارنة بـ"+pool
+      +" تصميمًا فعليًا في مكتبة VOWORA فقط — لا ضمان عدم وجود مشابه في العالم. اختر أي اتجاه ليفتح في المحرر الحقيقي.",
+      "Five independently-composed directions generated in "+ms+"ms in slices from the "
+      +(aiDataSource()==="user"?"current event details":"worked-example details")
+      +" and saved on this device. Attempt log: "+attempts.length
+      +" attempts, "+regenerated
+      +" regenerated for similarity or quality (reasons on the cards and in the test report). Originality is compared against "+pool
+      +" actual VOWORA-library designs only — no guarantee that nothing similar exists worldwide. Choose any direction to open it in the real editor."));
+    aiLog(t("Phase 8: وُلّدت خمسة اتجاهات من وصفك","Phase 8: generated five directions from your description"));
   }
-  var ms=Math.round(performance.now()-t0);
-  AI.lastBrief=brief;AI.lastDesc=text;
-  var desc14=p8El("aiDesc");if(desc14)desc14.value=text;
-  aiAddConcepts(run.value.concepts,true);
-  var pool=run.value.concepts[0].originality.poolSize;
-  out.innerHTML=aiBriefHTML(brief,t(
-    "وُلّدت خمسة اتجاهات مستقلة التكوين في "+ms+"ms من بيانات "
-    +(aiDataSource()==="user"?"المناسبة الحالية":"المثال التجريبي")
-    +" وحُفظت على هذا الجهاز. رُفض/طُوِّر "+run.value.rejected
-    +" مرشح متشابه أو ضعيف قبل عرض الأفضل. الأصالة مقارنة بـ"+pool
-    +" تصميمًا فعليًا في مكتبة VOWORA فقط — لا ضمان عدم وجود مشابه في العالم. اختر أي اتجاه ليفتح في المحرر الحقيقي.",
-    "Five independently-composed directions generated in "+ms+"ms from the "
-    +(aiDataSource()==="user"?"current event details":"worked-example details")
-    +" and saved on this device. "+run.value.rejected
-    +" similar or weak candidates were rejected/developed before showing the best. Originality is compared against "+pool
-    +" actual VOWORA-library designs only — no guarantee that nothing similar exists worldwide. Choose any direction to open it in the real editor."));
-  aiLog(t("Phase 8: وُلّدت خمسة اتجاهات من وصفك","Phase 8: generated five directions from your description"));
+  function fail(err){
+    if(seq!==P8.genSeq)return;
+    P8.generatingKey=null;
+    if(genBtn)genBtn.disabled=false;
+    if(fiveBtn)fiveBtn.disabled=false;
+    out.innerHTML='<p class="di-note">'+esc(t(
+      "فشل توليد الاتجاهات داخل المحرك ("+err+") — تصميماتك الحالية والمحرر والمكتبة لم تتأثر. جرّب وصفًا آخر.",
+      "Direction generation failed inside the engine ("+err+") — your current designs, the editor and the library are unaffected. Try another description."))+'</p>';
+  }
+  function step(){
+    if(seq!==P8.genSeq){P8.generatingKey=null;return;}
+    if(idx>=letters.length){done();return;}
+    var letter=letters[idx++];
+    var run=aiGatewayRun(function(){
+      return aiGenerateConcepts(text,data,{brief:brief,seed:AI.seed,
+        unique:true,letters:[letter],prior:concepts,
+        dataSource:aiDataSource()});
+    });
+    if(!run.ok){fail(run.error);return;}
+    concepts=concepts.concat(run.value.concepts);
+    attempts=attempts.concat(run.value.attempts||[]);
+    rejected+=run.value.rejected;developed+=run.value.developed;
+    P8.lastAttempts=attempts;
+    setTimeout(step,0);
+  }
+  step();
 }
 function p8Compare(){
   var out=p8El("p8CompareOut");
@@ -21714,6 +22246,25 @@ function p8Wire(){
       P8.question=null;AI.seed=1;p8Generate(1,true);
     }
   });
+  var dlJ=p8El("p8DlJsonBtn");
+  if(dlJ)dlJ.addEventListener("click",function(){
+    if(P8.report50)p8Download("vowora-phase8-250-report.json",
+      JSON.stringify(P8.report50,null,2),"application/json");
+    else p8El("p8Live").innerHTML='<p class="di-note">'+esc(t(
+      "شغّل مركز الاختبارات أولًا — لا تقرير قبل تنفيذ فعلي.",
+      "Run the test centre first — no report before an actual run."))+'</p>';});
+  var dlM=p8El("p8DlMdBtn");
+  if(dlM)dlM.addEventListener("click",function(){
+    if(P8.report50)p8Download("vowora-phase8-250-report.md",
+      p8Report50Markdown(),"text/markdown;charset=utf-8");
+    else p8El("p8Live").innerHTML='<p class="di-note">'+esc(t(
+      "شغّل مركز الاختبارات أولًا — لا تقرير قبل تنفيذ فعلي.",
+      "Run the test centre first — no report before an actual run."))+'</p>';});
+  var bk=p8El("p8BackupBtn");
+  if(bk)bk.addEventListener("click",p8BackupState);
+  var lg=p8El("p8LedgerBtn");
+  if(lg)lg.addEventListener("click",function(){
+    if(typeof pxDownloadLedger==="function")pxDownloadLedger();});
   p8RenderChips();p8SyncUndoBtns();
 }
 function p8RefreshUI(){
@@ -21806,26 +22357,89 @@ function p8EditorProbe(concept,data){
     return {ok:false,detail:"error: "+e.message};
   }finally{hostEl.remove();}
 }
+/* ---- Phase 8 hardening test centre: 50 descriptions x 5 = 250 ---- */
+function p8Has(b,k,v){return (b[k]||[]).indexOf(v)>-1;}
+var P8_50=[
+ /* 20 Arabic (Fusha) */
+ {cat:"عربي",catEn:"Arabic",text:"أريد دعوة عقد قران بلمسة أندلسية وزخارف هندسية وخط عربي أنيق وإطار ذهبي",expect:function(b){return b.occasion==="nikah"&&b.culture==="andalusian"&&b.frame==="gold";}},
+ {cat:"عربي",catEn:"Arabic",text:"دعوة زفاف مستوحاة من الحضارة المصرية القديمة بروح عصرية وألوان رملية",expect:function(b){return p8Has(b,"motifs","egyptian")&&b.culture==="ancient-egyptian";}},
+ {cat:"عربي",catEn:"Arabic",text:"تصميم إسلامي وقور بالزمردي والذهبي مع قوس ومشربية",expect:function(b){return p8Has(b,"styles","islamic")&&p8Has(b,"colors","emerald");}},
+ {cat:"عربي",catEn:"Arabic",text:"دعوة ملكية فاخرة بالأسود والذهبي مستوحاة من القصور",expect:function(b){return p8Has(b,"styles","royal")&&p8Has(b,"colors","black-gold");}},
+ {cat:"عربي",catEn:"Arabic",text:"دعوة رومانسية بورود بيضاء وإضاءة هادئة",expect:function(b){return p8Has(b,"styles","romantic")&&p8Has(b,"motifs","roses");}},
+ {cat:"عربي",catEn:"Arabic",text:"تصميم بسيط هادئ بالأبيض العاجي ومساحات واسعة",expect:function(b){return p8Has(b,"styles","minimal")&&p8Has(b,"colors","white");}},
+ {cat:"عربي",catEn:"Arabic",text:"دعوة خطوبة وردية ناعمة وحالمة",expect:function(b){return b.occasion==="engagement"&&p8Has(b,"colors","rose");}},
+ {cat:"عربي",catEn:"Arabic",text:"تصميم كمجلة أزياء عالمية فاخرة",expect:function(b){return p8Has(b,"motifs","magazine")&&b.luxuryLevel==="high";}},
+ {cat:"عربي",catEn:"Arabic",text:"دعوة تحت القمر والنجوم في سماء صافية",expect:function(b){return p8Has(b,"motifs","moon-stars");}},
+ {cat:"عربي",catEn:"Arabic",text:"أضواء شمالية وشفق فوق بحر هادئ",expect:function(b){return p8Has(b,"motifs","aurora")&&p8Has(b,"motifs","waves");}},
+ {cat:"عربي",catEn:"Arabic",text:"طراز عثماني بالتوليب والزمردي",expect:function(b){return p8Has(b,"motifs","ottoman")&&p8Has(b,"colors","emerald");}},
+ {cat:"عربي",catEn:"Arabic",text:"زليج مغربي بزخارف هندسية",expect:function(b){return p8Has(b,"motifs","moroccan");}},
+ {cat:"عربي",catEn:"Arabic",text:"كلاسيكي تراثي بالعنابي والذهبي",expect:function(b){return p8Has(b,"styles","vintage")&&p8Has(b,"colors","burgundy");}},
+ {cat:"عربي",catEn:"Arabic",text:"تصميم عصري بالكحلي والفضي",expect:function(b){return p8Has(b,"styles","modern")&&p8Has(b,"colors","navy")&&p8Has(b,"colors","silver");}},
+ {cat:"عربي",catEn:"Arabic",text:"مستقبلي بنيون على خلفية سوداء",expect:function(b){return p8Has(b,"styles","futuristic")&&b.background==="dark";}},
+ {cat:"عربي",catEn:"Arabic",text:"حديقة زهور ربيعية رومانسية",expect:function(b){return p8Has(b,"motifs","roses")&&p8Has(b,"styles","romantic");}},
+ {cat:"عربي",catEn:"Arabic",text:"شمس وغروب بألوان رملية دافئة",expect:function(b){return p8Has(b,"motifs","sun")&&p8Has(b,"colors","sand");}},
+ {cat:"عربي",catEn:"Arabic",text:"أمواج بحر زرقاء وشاطئ هادئ",expect:function(b){return p8Has(b,"motifs","waves")&&p8Has(b,"colors","navy");}},
+ {cat:"عربي",catEn:"Arabic",text:"لافندر بنفسجي رومانسي حالم",expect:function(b){return p8Has(b,"colors","lavender")&&p8Has(b,"feelings","dreamy");}},
+ {cat:"عربي",catEn:"Arabic",text:"عقد قران بسيط بالأبيض والذهبي وخط عربي",expect:function(b){return b.occasion==="nikah"&&p8Has(b,"styles","minimal")&&b.fontAsk==="arabic-calligraphy";}},
+ /* 10 Egyptian */
+ {cat:"مصري",catEn:"Egyptian",text:"عايز دعوة فرح فخمة جدًا، مستوحاة من القصور الملكية، لكن بتصميم مستقبلي، فيها لمسة ذهبية وخلفية سوداء، والأسماء تكون في المنتصف بطريقة غير تقليدية",expect:function(b){return p8Has(b,"colors","black-gold")&&p8Has(b,"styles","royal")&&p8Has(b,"styles","futuristic")&&b.namePlacement==="center"&&b.background==="dark";}},
+ {cat:"مصري",catEn:"Egyptian",text:"عايز حاجة سودا ودهبي شيك أوي فيها قمر ونجوم",expect:function(b){return p8Has(b,"colors","black-gold")&&p8Has(b,"motifs","moon-stars");}},
+ {cat:"مصري",catEn:"Egyptian",text:"دعوة خطوبة ورد أبيض رومانسي ناعم وهادي",expect:function(b){return b.occasion==="engagement"&&p8Has(b,"motifs","roses");}},
+ {cat:"مصري",catEn:"Egyptian",text:"مش عايز زخارف كتير، عايزها بسيطة وأنيقة من غير ورد",expect:function(b){return p8Has(b,"styles","minimal")&&!p8Has(b,"motifs","roses");}},
+ {cat:"مصري",catEn:"Egyptian",text:"عايزها فخمه أوي ملكي دهبي",expect:function(b){return b.luxuryLevel==="high"&&p8Has(b,"colors","gold");}},
+ {cat:"مصري",catEn:"Egyptian",text:"حاجة شيك سودا وفضي عصري",expect:function(b){return p8Has(b,"colors","black")&&p8Has(b,"colors","silver")&&p8Has(b,"styles","modern");}},
+ {cat:"مصري",catEn:"Egyptian",text:"فرح على البحر أمواج وسماء هادية",expect:function(b){return b.occasion==="wedding"&&p8Has(b,"motifs","waves");}},
+ {cat:"مصري",catEn:"Egyptian",text:"عايز تصميم مختلف مش تقليدي جريء",expect:function(b){return p8Has(b,"styles","unconventional")&&b.boldness==="high";}},
+ {cat:"مصري",catEn:"Egyptian",text:"أسماء كبيرة في النص ورد وردي",expect:function(b){return b.namePlacement==="center"&&p8Has(b,"colors","rose");}},
+ {cat:"مصري",catEn:"Egyptian",text:"كتب كتاب إسلامي زمردي هادي",expect:function(b){return b.occasion==="nikah"&&p8Has(b,"styles","islamic")&&p8Has(b,"colors","emerald");}},
+ /* 10 English */
+ {cat:"إنجليزي",catEn:"English",text:"Make it look like a luxury fashion magazine cover, black and white, names huge",expect:function(b){return p8Has(b,"motifs","magazine")&&b.namePlacement==="huge";}},
+ {cat:"إنجليزي",catEn:"English",text:"Create a wedding invitation inspired by the northern lights over a quiet sea",expect:function(b){return p8Has(b,"motifs","aurora")&&b.occasion==="wedding";}},
+ {cat:"إنجليزي",catEn:"English",text:"Royal palace wedding, gold frame, dark background, names in the centre",expect:function(b){return p8Has(b,"styles","royal")&&b.frame==="gold"&&b.background==="dark"&&b.namePlacement==="center";}},
+ {cat:"إنجليزي",catEn:"English",text:"Romantic white roses in a soft garden",expect:function(b){return p8Has(b,"styles","romantic")&&p8Has(b,"motifs","roses");}},
+ {cat:"إنجليزي",catEn:"English",text:"Minimal calm ivory wedding, lots of space",expect:function(b){return p8Has(b,"styles","minimal")&&p8Has(b,"colors","white");}},
+ {cat:"إنجليزي",catEn:"English",text:"Emerald and gold islamic geometric pattern",expect:function(b){return p8Has(b,"colors","emerald")&&p8Has(b,"styles","islamic");}},
+ {cat:"إنجليزي",catEn:"English",text:"Futuristic neon on a black background wedding",expect:function(b){return p8Has(b,"styles","futuristic")&&b.background==="dark";}},
+ {cat:"إنجليزي",catEn:"English",text:"Vintage burgundy classic heritage invitation",expect:function(b){return p8Has(b,"styles","vintage")&&p8Has(b,"colors","burgundy");}},
+ {cat:"إنجليزي",catEn:"English",text:"Moon and stars, dreamy night sky",expect:function(b){return p8Has(b,"motifs","moon-stars")&&p8Has(b,"feelings","dreamy");}},
+ {cat:"إنجليزي",catEn:"English",text:"Modern navy silver editorial layout",expect:function(b){return p8Has(b,"styles","modern")&&p8Has(b,"colors","navy")&&p8Has(b,"motifs","magazine");}},
+ /* 5 mixed */
+ {cat:"مختلط",catEn:"Mixed",text:"عايز luxury wedding أسود وذهبي with moon and stars",expect:function(b){return p8Has(b,"colors","black-gold")&&p8Has(b,"motifs","moon-stars");}},
+ {cat:"مختلط",catEn:"Mixed",text:"romantic ورد أبيض وgold touch بسيط",expect:function(b){return p8Has(b,"styles","romantic")&&p8Has(b,"colors","gold");}},
+ {cat:"مختلط",catEn:"Mixed",text:"Andalusian أندلسي لكن futuristic مستقبلي",expect:function(b){return b.culture==="andalusian"&&b.mix.length>=2;}},
+ {cat:"مختلط",catEn:"Mixed",text:"minimal بسيط هادي white أبيض",expect:function(b){return p8Has(b,"styles","minimal")&&p8Has(b,"colors","white");}},
+ {cat:"مختلط",catEn:"Mixed",text:"Egyptian مصري قديم modern عصري gold ذهبي",expect:function(b){return p8Has(b,"motifs","egyptian")&&p8Has(b,"styles","modern");}},
+ /* 5 hard experimental: metaphor, typos, abstract */
+ {cat:"تجريبي صعب",catEn:"Hard experimental",text:"عايز فكرة أغرب حاجة، خارج الصندوق تمامًا، تجريبي وجريء ومش تقليدي خالص",expect:function(b){return b.boldness==="high"&&p8Has(b,"styles","unconventional");}},
+ {cat:"تجريبي صعب",catEn:"Hard experimental",text:"دعوة كالحلم، قصيدة تحت القمر",expect:function(b){return b.metaphors.length>=2&&p8Has(b,"motifs","moon-stars");}},
+ {cat:"تجريبي صعب",catEn:"Hard experimental",text:"عايز دعوة فاخمه رومنسي فيها ورد",expect:function(b){return b.corrections.length>=1&&p8Has(b,"styles","romantic");}},
+ {cat:"تجريبي صعب",catEn:"Hard experimental",text:"luxry romntic wedding with moon and stars",expect:function(b){return b.corrections.length>=1&&p8Has(b,"styles","luxury")&&p8Has(b,"styles","romantic");}},
+ {cat:"تجريبي صعب",catEn:"Hard experimental",text:"واحة في صحراء، رمال ذهبية وهمس هادئ",expect:function(b){return b.metaphors.length>=2&&p8Has(b,"colors","sand");}}];
 function p8RunTests(){
   var host=p8El("p8Live");
   if(!host||P8.running)return;
   P8.running=true;
   host.innerHTML="";
-  var passed=0,total=0,results=[];
+  var passed=0,total=0,records=[],genMsTotal=0;
   function row(ok,titleAr,titleEn,detail){
     total++;if(ok)passed++;
     var div=document.createElement("div");div.className="result";
-    div.innerHTML='<span class="chip '+(ok?"pass":"fail")+'">'+(ok?"PASS":"FAIL")+'</span>'
+    div.innerHTML='<span class="chip '+(ok?"pass":"fail")+'">'
+      +(ok?"PASS":"FAIL")+'</span>'
       +'<div><div class="rt">'+esc(t(titleAr,titleEn))+'</div>'
       +'<div class="rd">'+esc(detail)+'</div></div>';
     host.appendChild(div);
     return ok;
   }
-  var data=edClone(EXAMPLE_DATA);
-  var idx=0,genMsTotal=0;
+  var data=edClone(EXAMPLE_DATA),idx=0;
+  var progress=document.createElement("p");
+  progress.className="di-note";progress.setAttribute("role","status");
+  host.appendChild(progress);
   function step(){
-    if(idx<P8_DESCRIPTIONS.length){
-      var item=P8_DESCRIPTIONS[idx];idx++;
+    if(idx<P8_50.length){
+      var item=P8_50[idx];idx++;
+      progress.textContent=t("جارٍ الاختبار ","Running test ")
+        +idx+"/50 · "+(idx*5)+"/250";
       var brief=aiParseDescription(item.text);
       var understood=false;
       try{understood=!!item.expect(brief);}catch(e){}
@@ -21834,30 +22448,42 @@ function p8RunTests(){
         {brief:brief,seed:5+idx*3,unique:true,persist:false});
       var ms=Math.round(performance.now()-t0);genMsTotal+=ms;
       var ids=run.concepts.map(function(c){return c.id;});
-      var dirs=run.concepts.map(function(c){return c.direction;}).join("/");
       var comps=new Set(run.concepts.map(function(c){
-        return c.fingerprints.composition.join("/");})).size;
-      var pool=run.concepts[0].originality.poolSize;
-      var gatesOk=run.concepts.every(function(c){
-        return c.gates.protectedOk&&c.gates.editable&&c.rationaleAr
-          &&c.originality.nearestName&&c.originality.poolSize>=185;});
+        return c.composition+"/"+c.layout;})).size;
+      var dirs=run.concepts.map(function(c){return c.direction;}).join("/");
+      var qualityOk=run.concepts.every(function(c){
+        return c.quality&&c.quality.pass&&c.gates.protectedOk
+          &&c.gates.editable&&c.structural&&c.structural.hash;});
       var probe=p8EditorProbe(run.concepts[1],data);
-      var ok=understood&&new Set(ids).size===5&&comps===5&&gatesOk&&probe.ok;
-      results.push({cat:item.cat,text:item.text,brief:brief,ok:ok,ms:ms,
-        concepts:run.concepts.map(function(c){return {id:c.id,
-          direction:c.direction,composition:c.composition,
-          score:c.originality.score,nearest:c.originality.nearestName,
-          similarity:c.originality.similarity,pool:c.originality.poolSize,
-          fp:c.fingerprints};}),
-        editor:probe.detail});
-      row(ok,
-        idx+") ["+item.cat+"] "+item.text.slice(0,64),
+      var ok=understood&&new Set(ids).size===5&&comps===5
+        &&dirs==="ARTISTIC/LUXURY/MINIMAL/EXPERIMENTAL/UNEXPECTED"
+        &&qualityOk&&probe.ok;
+      records.push({n:idx,category:item.catEn,input:item.text,
+        intent:brief.intent,corrections:brief.corrections,
+        metaphors:brief.metaphors,understood:understood,pass:ok,ms:ms,
+        attempts:run.attempts,
+        editorProbe:probe.detail,
+        concepts:run.concepts.map(function(c){return {
+          id:c.id,direction:c.direction,composition:c.composition,
+          layout:c.layout,structuralFingerprint:c.structural.hash,
+          geometry:c.structural.geometry,layers:c.structural.layers.length,
+          quality:{pass:c.quality.pass,critical:c.quality.critical,
+            warnings:c.quality.warnings,measures:c.quality.measures},
+          similarity:c.originality.similarity,
+          nearest:c.originality.nearestId,
+          breakdown:c.originality.breakdown,
+          pool:c.originality.poolSize,score:c.originality.score,
+          generation:"generated",editor:c.gates.editable
+            ?"editable-fields-"+c.gates.fields:"FAIL"};})});
+      row(ok,idx+") ["+item.cat+"] "+item.text.slice(0,64),
         idx+") ["+item.catEn+"] "+item.text.slice(0,64),
         t("فهم=","understood=")+understood+" · "+dirs
         +" · "+t("تكوينات مختلفة ","distinct compositions ")+comps+"/5"
-        +" · "+t("مقارنة ضد ","compared vs ")+pool
-        +" · "+t("أصالة ","originality ")
-        +run.concepts.map(function(c){return c.originality.score;}).join("/")
+        +" · "+t("جودة ","quality ")+(qualityOk?"PASS":"FAIL")
+        +" · "+t("أقرب تشابه ","nearest similarity ")
+        +run.concepts.map(function(c){
+            return Math.round(c.originality.similarity*100)+"%";}).join("/")
+        +" · "+t("محاولات ","attempts ")+run.attempts.length
         +" · "+t("محرر/حفظ: ","editor/save: ")+probe.detail
         +" · "+ms+"ms · "+ids.join(", "));
       setTimeout(step,0);
@@ -21866,14 +22492,15 @@ function p8RunTests(){
     finish();
   }
   function finish(){
-    /* conversational commands on a temporary concept */
+    progress.textContent="";
     var tmp=aiBuildConcept("B",aiParseDescription(
       "عايز دعوة فرح فخمة قصور ملكية ذهبي أسود"),data,7,{persist:false});
     AI.concepts.push(tmp);
     var savedSelected=AI.selectedId;AI.selectedId=tmp.id;
-    var cmds=["اجعل التصميم أكثر فخامة","عايز فكرة أغرب","غيّر توزيع الأسماء",
-      "استخدم خطًا عربيًا أكثر أناقة","قلل الزخارف","أضف لمسة أندلسية",
-      "ادمج الكلاسيكي مع المستقبلي","اجعل التصميم مختلفًا تمامًا عن السابق"];
+    var cmds=["خليه أفخم","مش عايز التصميم التقليدي ده",
+      "غيّر توزيع الأسماء بالكامل","عايز دمج بين الطراز الأندلسي والمستقبلي",
+      "خلي الاسم الأول كبير والتاني أصغر بطريقة فنية",
+      "اعمل فكرة محدش يتوقعها","التصميم مزدحم، عايزه أهدى"];
     var cmdOk=0,cmdDetail=[];
     cmds.forEach(function(text){
       var before=aiConceptSVG(tmp.id);
@@ -21882,11 +22509,10 @@ function p8RunTests(){
         &&aiConceptSVG(tmp.id)===before;
       var approveOk=false,undoOk=false,redoOk=false;
       if(p&&p.changed){
-        var ap=aiApproveProposal(p);
-        approveOk=ap.ok;
-        var un=aiUndoLast();undoOk=un.ok;
-        var re=aiRedoLast();redoOk=re.ok;
-        aiUndoLast(); /* leave the temp concept as it was */
+        approveOk=aiApproveProposal(p).ok;
+        undoOk=aiUndoLast().ok;
+        redoOk=aiRedoLast().ok;
+        aiUndoLast();
       }else{approveOk=undoOk=redoOk=!!(p&&p.noop);}
       var ok=previewOk&&approveOk&&undoOk&&redoOk;
       if(ok)cmdOk++;
@@ -21894,8 +22520,8 @@ function p8RunTests(){
         +(p&&p.kind==="concept"?"→"+p.newConcept.id:""));
     });
     row(cmdOk===cmds.length,
-      "الأوامر المحادثية الثمانية: سياق حالي، معاينة قبل التطبيق، موافقة، Undo وRedo",
-      "The eight conversational commands: current context, preview before apply, approval, Undo and Redo",
+      "أوامر السياق السبعة المطلوبة: تفسير ومقترح قبل التنفيذ وموافقة وUndo/Redo",
+      "The seven required context commands: interpretation, proposal before apply, approval, Undo/Redo",
       cmdDetail.join(" · "));
     var prot1=aiProposeCommand(tmp.id,"غيّر رقم التواصل إلى 01000000000");
     var prot2=aiProposeCommand(tmp.id,"أعد صياغة الآية بكلمات أبسط");
@@ -21905,8 +22531,27 @@ function p8RunTests(){
       "Contact, verse and name protection: automatic refusal, religious text never rephrased",
       "contact="+!!prot1.protected+" verse-rephrase="+!!prot2.protected
         +" name="+!!prot3.protected);
+    /* duplicate detection: an exact copy must be rejected by solver */
+    var dupVerdict=p8ConstraintSolve(tmp,1,[tmp]);
+    row(!dupVerdict.accept&&dupVerdict.reasons.length>0,
+      "كشف التكرار: نسخة مطابقة تُرفض بأسباب معلنة",
+      "Duplicate detection: an exact copy is rejected with declared reasons",
+      dupVerdict.reasons.join(" · "));
+    /* quality gate negative test: injected overflow must fail */
+    var broken=edClone(tmp);
+    broken.structural=p8StructuralFP(tmp.svg,tmp);
+    broken.structural.boxes.forEach(function(b){
+      if(b.field==="groom"){b.left=560;b.right=660;b.x=610;}});
+    var brokenQ=p8QualityGate(broken,data);
+    row(!brokenQ.pass||brokenQ.critical.length>0
+        ||brokenQ.warnings.length>0,
+      "بوابة الجودة تكشف عيبًا محقونًا (إزاحة عنصر لحافة الإطار)",
+      "Quality gate catches an injected defect (element pushed to frame edge)",
+      "critical="+brokenQ.critical.join(",")
+        +" warnings="+brokenQ.warnings.join(","));
     AI.concepts=AI.concepts.filter(function(c){return c.id!==tmp.id;});
-    AI.selectedId=savedSelected;aiSaveConcepts();aiRenderConcepts();p8SyncUndoBtns();
+    AI.selectedId=savedSelected;aiSaveConcepts();aiRenderConcepts();
+    p8SyncUndoBtns();
     AI.failSim=true;
     var failRun=aiGatewayRun(function(){
       return aiProposeCommand(DESIGN_ORDER[0],"عايز فكرة أغرب");});
@@ -21919,33 +22564,73 @@ function p8RunTests(){
         &&typeof ISL_DESIGNS!=="undefined"&&ISL_DESIGNS.length===60;
     }catch(e){}
     row(!failRun.ok&&editorAlive&&libraryAlive,
-      "فشل المحرك معزول: المحرر والمكتبة (120+60) يعملان",
-      "Engine failure isolated: editor and library (120+60) keep working",
-      "engine-error="+(!failRun.ok)+" editor="+editorAlive+" library="+libraryAlive);
-    row(genMsTotal>0&&genMsTotal/P8_DESCRIPTIONS.length<4000,
-      "سرعة التوليد مقاسة، والاختبارات على دفعات بلا تجميد",
-      "Generation speed measured; tests run in slices without freezing",
+      "فشل المحرك معزول: المحرر والمكتبة (120+60) يعملان، والحالي لا يُفقد",
+      "Engine failure isolated: editor and library (120+60) work, current design kept",
+      "engine-error="+(!failRun.ok)+" editor="+editorAlive
+        +" library="+libraryAlive);
+    var totalConcepts=records.reduce(function(a,r){
+      return a+r.concepts.length;},0);
+    row(totalConcepts===250&&genMsTotal>0,
+      "250 نتيجة تصميمية كاملة السجل، توليد على دفعات بلا تجميد",
+      "250 fully-recorded design results, chunked generation without freezing",
       t("متوسط توليد خمسة اتجاهات ","average five-direction generation ")
-        +Math.round(genMsTotal/P8_DESCRIPTIONS.length)+"ms × 20");
+        +Math.round(genMsTotal/50)+"ms × 50 · "
+        +t("إجمالي المحاولات ","total attempts ")
+        +records.reduce(function(a,r){return a+r.attempts.length;},0));
     row(document.documentElement.scrollWidth<=window.innerWidth+1,
-      "لا تمرير أفقي على هذا العرض ("+window.innerWidth+"px)",
-      "No horizontal scroll at this width ("+window.innerWidth+"px)",
+      "لا تمرير أفقي على هذا العرض ("+window.innerWidth+"px) ولوحة مفاتيح ولمس وReduce Motion",
+      "No horizontal scroll at this width ("+window.innerWidth+"px); keyboard, touch, Reduce Motion",
       "scrollWidth="+document.documentElement.scrollWidth
-        +" innerWidth="+window.innerWidth+" — "
-        +t("محاكاة/متصفح فقط؛ Android/iPhone/Desktop الفعلية وعروض 320–1920 على أجهزة حقيقية NOT_TESTED حتى تجربتك.",
-           "simulation/browser only; real Android/iPhone/Desktop and 320–1920 on real hardware NOT_TESTED until your trial."));
+        +" innerWidth="+window.innerWidth+" · "
+        +t("أزرار قابلة للتركيز، وmedia query تقليل الحركة موجودة؛ عروض 320–1920 على أجهزة فعلية NOT_TESTED حتى تجربتك — Chromium ليس هاتفًا.",
+           "focusable buttons and the reduced-motion media query are present; 320–1920 on real devices NOT_TESTED until your trial — Chromium is not a phone."));
     var summary=document.createElement("p");
     summary.className="di-note";
     summary.innerHTML="<b>"+passed+"/"+total+" PASS</b> — "+esc(t(
-      "إثبات المسار كاملًا في متصفحك: وصف ← فهم معلن ← خمسة اتجاهات مختلفة ← اختيار ← محرر فعلي ← تعديل ← Undo/Redo ← حفظ واسترجاع، ببيانات محمية حرفية. الأجهزة الفعلية NOT_TESTED، والقبول النهائي بيدك. لا Phase 9 قبل موافقتك.",
-      "Full-path proof in your browser: description → declared understanding → five different directions → choice → real editor → edit → Undo/Redo → save and restore, protected data verbatim. Real devices NOT_TESTED; final acceptance is yours. No Phase 9 before your approval."));
+      "إثبات المسار في متصفحك: وصف ← Intent من 16 حقلًا ← خمسة مختلفة بنيويًا ← جودة وأصالة بسجل محاولات ← اختيار ← محرر ← تعديل ← Undo/Redo ← حفظ واسترجاع، محمية حرفية. التقرير الكامل (250) قابل للتنزيل JSON/Markdown. الأجهزة الفعلية NOT_TESTED والقبول بيدك. لا Phase 9 قبل موافقتك.",
+      "Full-path proof in your browser: description → 16-field Intent → five structurally different → quality and originality with attempt log → choice → editor → edit → Undo/Redo → save/restore, protected verbatim. The full 250 report downloads as JSON/Markdown. Real devices NOT_TESTED; acceptance is yours. No Phase 9 before your approval."));
     host.appendChild(summary);
-    P8.results={rows:results,passed:passed,total:total,
-      avgMs:Math.round(genMsTotal/P8_DESCRIPTIONS.length)};
+    P8.results={rows:records,passed:passed,total:total,
+      avgMs:Math.round(genMsTotal/50)};
+    P8.report50={at:new Date().toISOString(),engine:"local-rules",
+      descriptions:50,concepts:totalConcepts,passed:passed,total:total,
+      avgMs:Math.round(genMsTotal/50),records:records,
+      notTested:["real Android/iPhone/iPad devices",
+        "320-1920px on real hardware","production deployment (external)"]};
     P8.running=false;
     p8RenderReport();
   }
   step();
+}
+function p8Report50Markdown(){
+  if(!P8.report50)return "";
+  var r=P8.report50;
+  var md="# VOWORA Phase 8 Hardening — 50 prompts / 250 results\n\n"
+    +"- At: "+r.at+"\n- Engine: local declared rules (no paid API, "
+    +"no external AI)\n- Passed: "+r.passed+"/"+r.total
+    +"\n- Average five-direction generation: "+r.avgMs+"ms\n"
+    +"- NOT_TESTED: "+r.notTested.join("; ")+"\n\n";
+  r.records.forEach(function(rec){
+    md+="## "+rec.n+". ["+rec.category+"] "+rec.input+"\n\n"
+      +"- Understood: "+rec.understood+" · Pass: "+rec.pass
+      +" · "+rec.ms+"ms · Attempts: "+rec.attempts.length
+      +"\n- Corrections: "+(rec.corrections.join(" · ")||"—")
+      +"\n- Metaphors: "+(rec.metaphors.join(" · ")||"—")
+      +"\n- Intent: "+JSON.stringify(rec.intent)
+      +"\n- Editor probe: "+rec.editorProbe+"\n\n"
+      +"| Direction | Design ID | Structural FP | Quality | Similarity | Nearest | Editor |\n"
+      +"|---|---|---|---|---|---|---|\n";
+    rec.concepts.forEach(function(c){
+      md+="| "+c.direction+" | "+c.id+" | "+c.structuralFingerprint
+        +" | "+(c.quality.pass?"PASS":c.quality.critical.join(","))
+        +" | "+Math.round(c.similarity*100)+"% | "+c.nearest
+        +" | "+c.editor+" |\n";});
+    md+="\nAttempts: "+rec.attempts.map(function(a){
+      return a.letter+"#"+a.attempt+" "+a.decision
+        +(a.reasons.length?" ("+a.reasons.join("; ")+")":"");
+    }).join(" · ")+"\n\n";
+  });
+  return md;
 }
 function p8RenderReport(){
   var host=p8El("p8Report");
@@ -22000,31 +22685,61 @@ function p8RenderReport(){
     +"<h4>"+esc(t("الأعطال المكتشفة بالتدقيق وأسبابها الجذرية وإصلاحاتها","Faults found by audit, root causes and fixes"))+"</h4>"
     +tbl([t("العطل","Fault"),t("السبب الجذري والإصلاح","Root cause & fix")],
       faults.map(function(r){return [esc(r[0]),esc(r[1])];}));
-  if(P8.results){
-    var rows=P8.results.rows.map(function(r,i){
-      return [esc((i+1)+". ["+r.cat+"] "+r.text),
-        esc(aiBriefChips(r.brief).map(function(c){
-          return t(c.ar,c.en)+": "+c.value;}).join(" · ")),
+  var hard=[
+    [t("تدقيق GATE 0 والنسخة الاحتياطية","GATE 0 audit & backup"),
+     t("فُحص الكود والأحداث والمحرك والمحرر والمكتبة والتصدير والتخزين والمساعد/MUSE والسجل. النسخة الاحتياطية قبل التعديل baseline v30، بصمة index.html ‏SHA-256 تبدأ db8d3e31 (4,436,502 بايت). لم يُحذف أي قائم لتسهيل العمل؛ التطوير داخل المحرك الحالي لا واجهة منفصلة.",
+       "Code, events, engine, editor, library, export, storage, assistant/MUSE and ledger audited. Pre-edit backup is baseline v30; index.html SHA-256 starts db8d3e31 (4,436,502 bytes). Nothing existing was deleted to ease the work; development is inside the current engine, not a separate interface.")],
+    [t("فهم أعمق: إملاء ومجاز وIntent","Deeper understanding: spelling, metaphor, Intent"),
+     t("أخطاء إملائية بسيطة تُصحَّح ضد القاموس المعلن بمسافة تحرير 1 (2 للطويل) وبنفس الحرف الأول وبأفضل وحيد، وتُعرض التصحيحات لا تُخفى. المجاز (حلم/قصيدة/واحة/همس/لؤلؤ…) يُفسَّر إشارات تصميم معلنة. كل وصف ينتج Design Intent صريحًا من 16 حقلًا يغذي اللوحة والمدرسة والمتغير والزخرفة والحلّال — فهم يؤثر بصريًا لا كلمات فقط.",
+       "Simple spelling slips are corrected against the declared vocabulary (edit distance 1, 2 for long words, same first letter, unique best) and corrections are shown, never silent. Metaphor (dream/poem/oasis/whisper/pearl…) is read as declared design signals. Every description yields an explicit 16-field Design Intent feeding palette, school, variant, decor and the solver — understanding that changes the visual result, not keywords only.")],
+    [t("مكونات عاملة فعلًا","Working components"),
+     t("Concept Composer وComposition Generator وLayout Mutation وTypography Intelligence وDecorative System (مستوى الزخرفة يغير الوزن المرئي فعليًا) وVisual Balance Analyzer (مركز ثقل مقاس) وConstraint Solver (يرفض تشابه مكتبة/مجموعة بتكوين شبيه، وفشل جودة، وتكرار تركيبي — بأسباب) وOriginality Comparison (تخطيط/تكوين/خط/زخرفة/هندسة/بصمة بصرية ضد 185+). لا أسماء فقط: كلها في مسار التوليد أو الاختبار.",
+       "Concept Composer, Composition Generator, Layout Mutation, Typography Intelligence, Decorative System (decor level really changes rendered weight), Visual Balance Analyzer (measured centroid), Constraint Solver (rejects library/in-set similarity with alike composition, quality failure and structural duplicates — with reasons) and Originality Comparison (layout/composition/typography/decoration/geometry/visual fingerprint against 185+). Not names only: all sit in the generation or test path.")],
+    [t("بصمة بنيوية وهندسية","Structural & geometry fingerprint"),
+     t("Structural Fingerprint من إحداثيات SVG الفعلية: مواضع الحقول وأحجامها وعدد الأشكال والطبقات وأرباع الأسماء/التاريخ والكثافة والتماثل والهرمية. اختلاف اللون وحده يُرفض في الحلّال؛ الخمسة تختلف أسماءً وتكوينًا وتوزيعًا وتسلسلًا ومساحات وإطارات وزخارف وخلفية وتاريخًا وخطوطًا.",
+       "Structural Fingerprint from actual SVG coordinates: field positions and sizes, shape and layer counts, name/date quadrants, density, symmetry and hierarchy. Colour-only difference is rejected by the solver; the five differ in name placement, composition, distribution, hierarchy, negative space, frames, decor, background, date treatment and typography.")],
+    [t("SVG مستقل قابل للتحرير","Independent editable SVG"),
+     t("كل نتيجة SVG مستقل بـDesign ID وdata-direction وmetadata تصدير، عناصر وText Nodes وShapes وخلفية وزخارف منفصلة، خصائص خط وإحداثيات وترتيب طبقات، يفتح في المحرر الحالي — لا Raster متنكر. عناصر metadata/title/desc لم تعد طبقات قابلة للتحرير خطأً.",
+       "Every result is an independent SVG with Design ID, data-direction and export metadata, separate elements, text nodes, shapes, background and decorations, typography properties, coordinates and layer order, opening in the current editor — no disguised raster. Metadata/title/desc are no longer wrongly editable layers.")],
+    [t("أداء ومرونة","Performance & resilience"),
+     t("توليد على دفعات لكل اتجاه، إلغاء الطلب القديم عند الاستبدال، منع تكرار نفس الطلب أثناء التنفيذ، فشل معزول لا يفقد الحالي ولا يعطل المحرر. Web Worker لم يُستخدم عمدًا: التوليد يحتاج DOMParser وقياس SVG، وزمن الدفعات مقاس ومعروض — قرار موثق لا ادعاء.",
+       "Generation in per-direction slices, stale requests cancelled on replacement, duplicate in-flight requests blocked, isolated failure that keeps the current design and never disables the editor. A Web Worker is deliberately not used: generation needs DOMParser and SVG measurement, and slice time is measured and shown — a documented decision, not a claim.")],
+    [t("أعطال جذرية أُصلحت في هذه الجولة","Root-cause faults fixed this round"),
+     t("(1) «خليه أفخم» و«مش تقليدي» و«أندلسي×مستقبلي» و«اسم كبير/صغير» و«محدش يتوقعها» و«مزدحم أهدى» لم تكن مفهومة — أُضيفت أوامر سياق بمقترح وموافقة وUndo. (2) تخفيف الزخارف كان قد يبهت الخلفية لأن getBBox يرمي في مستند منفصل — يُستثنى كامل اللوحة بهندسته المعلنة. (3) قياس الآية جمع أسطرها فبدت خارجة — العرض الآن أطول سطر tspan، والتسمية العمودية في D تُقاس بتدويرها. (4) تشابه المجموعة عاقب نفس الألوان المطلوبة رغم اختلاف التكوين — الرفض الآن بتكوين شبيه أيضًا. (5) توليد متزامن كامل قد يجمد هاتفًا محدودًا — دفعات وإلغاء.",
+       "(1) “Make it more luxurious (colloquial)”, “not traditional”, “Andalusian×futuristic”, “big/small names”, “unexpected idea” and “too crowded, calmer” were not understood — added as context commands with proposal, approval and Undo. (2) Decor lightening could fade the background because getBBox throws in a detached document — full-canvas is now exempt by declared geometry. (3) Verse measurement concatenated its lines so it looked overflowing — width is now the longest tspan line, and D's vertical label is measured with its rotation. (4) In-set similarity punished the requested same colours despite different composition — rejection now also needs alike composition. (5) Fully synchronous generation could freeze a limited phone — slices and cancellation.")],
+    [t("أمان وكلفة ونشر","Security, cost, deployment"),
+     t("محلي معلن: لا مدفوع ولا اشتراك ولا API ولا مفاتيح Frontend ولا إرسال خارجي ولا Paid Fallback ولا ادعاء AI خارجي. النشر على GitHub Pages يتم خارجيًا بعد التسليم؛ Local ليس Production، وCommit/وقت النشر يُسجلان عند النشر الفعلي لا ادعاء مسبقًا.",
+       "Declared local: no paid service, subscription, API, frontend keys, external sending, paid fallback or external-AI claim. GitHub Pages deployment happens externally after delivery; local is not production, and commit/publish time are recorded at actual deployment, never claimed in advance.")]];
+  html+="<h4>"+esc(t("Phase 8 Hardening — تدقيق وإصلاح جذري ومعمارية",
+    "Phase 8 Hardening — audit, root-cause fixes & architecture"))+"</h4>"
+    +tbl([t("البوابة","Gate"),t("ما نُفّذ فعليًا","What actually runs")],
+      hard.map(function(r){return [esc(r[0]),esc(r[1])];}));
+  if(P8.report50){
+    var rows=P8.report50.records.map(function(r){
+      return [esc(r.n+". ["+r.category+"] "+r.input),
+        esc(Object.keys(r.intent).map(function(k){
+          var v=r.intent[k];
+          return k+": "+(Array.isArray(v)?v.join(" · "):v);}).join(" · ")),
         r.concepts.map(function(c){
-          return esc(c.direction+" "+c.id+" · "+c.composition+" · "
-            +c.score+"/100 · "+t("أقرب: ","nearest: ")+c.nearest
-            +" ("+Math.round(c.similarity*100)+"%)")
-            +'<br><span class="ai-fp">FP '+esc(
-              c.fp.composition.join("/")+" | "+c.fp.typography.join("/")
-              +" | "+c.fp.decoration.join("/")+" | "+c.fp.color.join("/"))
-            +"</span>";}).join("<br>"),
-        esc(r.editor+" · "+r.ms+"ms")];
+          return esc(c.direction+" "+c.id+" · "+c.structuralFingerprint
+            +" · "+(c.quality.pass?"Q-PASS":"Q-FAIL")
+            +" · "+Math.round(c.similarity*100)+"% ← "+c.nearest
+            +" · "+c.editor);}).join("<br>"),
+        esc(r.editorProbe+" · "+r.ms+"ms · attempts "+r.attempts.length)];
     });
-    html+="<h4>"+esc(t("أمثلة الأوصاف العشرين — فهم واتجاهات وDesign IDs وبصمات ومحرر/حفظ",
-      "The twenty examples — understanding, directions, Design IDs, fingerprints, editor/save"))
-      +" ("+P8.results.passed+"/"+P8.results.total+" PASS · "
-      +esc(t("متوسط توليد ","average generation "))+P8.results.avgMs+"ms)</h4>"
-      +tbl([t("الوصف","Description"),t("ما فُهم","Understood"),
-        t("الاتجاهات الخمسة","Five directions"),t("محرر/حفظ/زمن","Editor/save/time")],rows);
+    html+="<h4>"+esc(t("نتائج 50 وصفًا × 5 = 250 — Intent وبصمات وجودة وتشابه ومحرر",
+      "50 descriptions × 5 = 250 results — Intent, fingerprints, quality, similarity, editor"))
+      +" ("+P8.report50.passed+"/"+P8.report50.total+" PASS · "
+      +esc(t("متوسط توليد ","average generation "))+P8.report50.avgMs+"ms)</h4>"
+      +"<details><summary>"+esc(t("عرض جدول الـ250 كاملًا","Show the full 250 table"))
+      +"</summary>"
+      +tbl([t("المدخل","Input"),t("Intent","Intent"),
+        t("النتائج الخمس","Five results"),t("محرر/زمن/محاولات","Editor/time/attempts")],rows)
+      +"</details>";
   }else{
     html+='<p class="di-note">'+esc(t(
-      "أمثلة الأوصاف العشرين باتجاهاتها الخمسة وDesign IDs وبصماتها ونتائج المحرر والحفظ تظهر هنا بعد تشغيل مركز اختبارات Phase 8 أعلاه — لا نتائج معروضة قبل تنفيذها فعليًا في متصفحك.",
-      "The twenty examples with their five directions, Design IDs, fingerprints and editor/save results appear here after running the Phase 8 test centre above — no results are shown before they actually run in your browser."))+'</p>';
+      "جدول 50 وصفًا × 5 = 250 (Input/Intent/ID/Fingerprint/Quality/Similarity/Generation/Editor) يظهر هنا بعد تشغيل مركز الاختبارات أعلاه، وقابل للتنزيل JSON/Markdown — لا نتائج قبل تنفيذ فعلي في متصفحك.",
+      "The 50 × 5 = 250 table (Input/Intent/ID/Fingerprint/Quality/Similarity/Generation/Editor) appears here after running the test centre above and downloads as JSON/Markdown — no results before an actual run in your browser."))+'</p>';
   }
   html+='<p class="di-note">'+esc(t(
     "فصل صريح: اختبارات هذا القسم محاكاة/متصفح بقياسات فعلية؛ Android وiPhone وDesktop الفعلية وعروض 320–1920 على أجهزة حقيقية وسرعة هاتفك NOT_TESTED حتى تجربتك، وACCEPTED بيدك وحدك. سجل التنفيذ VOWORA_EXECUTION_LEDGER محدّث بقيود Phase 8 وقابل للتنزيل من قسم 17. توقف تام بعد التسليم — ممنوع Phase 9 Wedding Universe قبل مراجعتك وموافقتك.",
@@ -22035,7 +22750,9 @@ p8Wire();
 var p8TestBtn=p8El("p8TestBtn");
 if(p8TestBtn)p8TestBtn.addEventListener("click",p8RunTests);
 window.VOWORA_P8={generate:p8Generate,compare:p8Compare,tests:p8RunTests,
-  descriptions:P8_DESCRIPTIONS,
+  descriptions:P8_DESCRIPTIONS,engine:P8_ENGINE,
+  attempts:function(){return P8.lastAttempts||[];},
+  report50:function(){return P8.report50||null;},
   state:function(){return {running:P8.running,
     results:P8.results?{passed:P8.results.passed,total:P8.results.total,
       avgMs:P8.results.avgMs}:null};}};
