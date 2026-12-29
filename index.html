@@ -1029,6 +1029,17 @@ body.muse-editor-open .muse-panel{
 .muse-msg ul{margin:4px 0;padding-inline-start:18px}
 .muse-msg .ai-ba{gap:8px;margin-top:8px}
 .muse-msg .btn{min-height:40px;padding:8px 14px;font-size:13px}
+.muse-concepts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.muse-concept{border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;
+  background:var(--surface);display:flex;flex-direction:column;min-width:0}
+.muse-concept .mc-stage svg{display:block;width:100%;height:auto}
+.muse-concept .mc-meta{padding:8px 10px 10px;font-size:12px;line-height:1.65;
+  display:flex;flex-direction:column;gap:3px;flex:1}
+.muse-concept .mc-id{font-family:ui-monospace,Menlo,monospace;font-size:11px;
+  direction:ltr;text-align:start;overflow-wrap:anywhere}
+.muse-concept .btn{margin-top:auto;min-height:40px;width:100%}
+@media(max-width:380px){.muse-concepts{grid-template-columns:1fr 1fr;gap:8px}
+  .muse-concept .mc-meta{padding:7px 8px 9px;font-size:11.5px}}
 .muse-suggest{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 10px;flex:none}
 .muse-actions{display:flex;gap:8px;padding:0 14px 10px;flex:none}
 .muse-actions .btn{flex:1;min-height:44px;padding:9px 10px;font-size:13.5px}
@@ -13422,7 +13433,8 @@ DI_BG["AI CONCEPT"]=IVORY;
 DI_FAMILY_SCHOOL["AI CONCEPT"]="luxury";
 var AI_CONCEPT_KEY="vowora.ai.concepts.v1";
 var AI={concepts:[],selectedId:null,proposal:null,undoStack:[],redoStack:[],log:[],
-  seed:1,lastBrief:null,lastDesc:"",mergePicks:{},failSim:false,
+  seed:1,genCount:0,historyHashes:{},historyIds:{},
+  lastBrief:null,lastDesc:"",mergePicks:{},failSim:false,
   appliedTokens:{},lastAnalysisId:null,lastCommandResults:{},question:null};
 var AI_LETTERS=[
   {key:"A",nameAr:"مفهوم A — فني",nameEn:"Concept A — Artistic",school:"editorial"},
@@ -13459,6 +13471,41 @@ function aiHash(str){
 function aiRand(seed){
   var x=Math.sin(seed*127.1+311.7)*43758.5453;
   return x-Math.floor(x);
+}
+/* FIX PHASE 8 root cause: every UI entry point used to reset the
+   deterministic seed to 1 (museGenerate, aiGenerateBtn, p8GenerateBtn
+   and the answer chips), so the same description rebuilt byte-identical
+   concepts with identical Design IDs on every press, and MUSE then
+   reported them as "no concepts generated" because the IDs already
+   existed. A user-initiated generation now always takes a fresh seed
+   (monotonic counter mixed with the clock, never reset), while direct
+   engine calls with an explicit seed stay deterministic for tests. */
+function aiNextSeed(){
+  AI.genCount=(AI.genCount||0)+1;
+  AI.seed=1000+AI.genCount*7919+(Date.now()%100000)*131+AI.genCount;
+  return AI.seed;
+}
+function aiRememberConcepts(concepts){
+  (concepts||[]).forEach(function(c){
+    if(c.structural&&c.structural.hash)AI.historyHashes[c.structural.hash]=1;
+    if(c.id)AI.historyIds[c.id]=1;
+  });
+  var keys=Object.keys(AI.historyHashes);
+  if(keys.length>400)keys.slice(0,keys.length-400).forEach(function(k){
+    delete AI.historyHashes[k];});
+}
+function aiAvoidHashes(){
+  var out={};
+  Object.keys(AI.historyHashes||{}).forEach(function(k){out[k]=1;});
+  AI.concepts.forEach(function(c){
+    if(c.structural&&c.structural.hash)out[c.structural.hash]=1;});
+  return out;
+}
+function aiAvoidIds(){
+  var out={};
+  Object.keys(AI.historyIds||{}).forEach(function(k){out[k]=1;});
+  AI.concepts.forEach(function(c){out[c.id]=1;});
+  return out;
 }
 function aiDataForDesign(designId){
   var c=aiConceptById(designId);
@@ -13616,7 +13663,13 @@ function aiParseDescription(text){
   var boldness=(styles.indexOf("unconventional")>-1
       ||/اغرب|أغرب|جريء|bold|weird|strange|خارج الصندوق/.test(norm))?"high"
     :(/هادي|هادئ|calm|quiet|بسيط/.test(norm)?"quiet":"balanced");
-  var namePlacement=/منتصف|في النص|وسط|center|centre|middle/.test(norm)?"center"
+  /* "الأسماء جزء من التصميم نفسه، مش مجرد كتابة في المنتصف" must NOT
+     be read as centred names: an explicit integration request, or a
+     negated centre, wins over the bare word منتصف/center. */
+  var namesIntegrated=/جزء من التصميم|مدمج|مندمج|داخل التصميم|في قلب التصميم|part of the design|integrated into|woven into/.test(norm)
+    ||/(^|[\s،,؛;.])(مش|مو|ليس|لا|not|never|no longer)\s[^،,؛;.]{0,28}(منتصف|في النص|وسط|center|centre|middle)/.test(norm);
+  var namePlacement=namesIntegrated?"integrated"
+    :/منتصف|في النص|وسط|center|centre|middle/.test(norm)?"center"
     :/فوق|اعلي|أعلى|top|above/.test(norm)?"top"
     :/تحت|اسفل|أسفل|bottom|below/.test(norm)?"bottom"
     :/جنب|جانب|side|offset/.test(norm)?"offset"
@@ -13672,7 +13725,8 @@ function aiParseDescription(text){
     frame:frameAsk,decorLevel:decorLevel,fontAsk:fontAsk,mix:mix,
     culture:culture,school:school,
     idea:motifs[0]||styles[0]||"celebration",signals:signals,vague:vague,
-    layout:styles.indexOf("unconventional")>-1?"unconventional"
+    layout:namePlacement==="integrated"?"names-integrated"
+      :styles.indexOf("unconventional")>-1?"unconventional"
       :namePlacement==="center"?"centered-names"
       :styles.indexOf("minimal")>-1?"negative-space"
       :styles.indexOf("royal")>-1?"ceremonial-centered":"balanced"};
@@ -13842,6 +13896,64 @@ function aiMotifSVG(motif,cx,cy,scale,pal,seed){
   return '<g data-ed-label="'+esc(t("عنصر الفكرة: ","Concept motif: ")+motif)+'">'+out+'</g>';
 }
 
+/* ---- Layout Mutation Engine (FIX PHASE 8) ----
+   Previously a concept's geometry depended only on variant=seed%3
+   (and direction E's variant changed nothing at all), so repeated
+   generation cycled three near-identical layouts. Each seed now
+   derives continuous composition parameters — band/field height,
+   motif position and scale, name size and vertical integration,
+   frame inset, split position, corner swap — plus a small palette
+   shade mutation guarded by contrast. Parameters are deterministic
+   per seed (tests stay reproducible) but effectively never repeat
+   across user presses because the seed itself is fresh each press.
+   Descriptors are coarse, truthful buckets of the actual geometry
+   and join the composition fingerprint. */
+function aiHexMix(a,b,t){
+  function ch(h,i){return parseInt(h.slice(i,i+2),16);}
+  function hx(v){return ("0"+Math.max(0,Math.min(255,Math.round(v))).toString(16)).slice(-2);}
+  return "#"+hx(ch(a,1)+(ch(b,1)-ch(a,1))*t)
+    +hx(ch(a,3)+(ch(b,3)-ch(a,3))*t)+hx(ch(a,5)+(ch(b,5)-ch(a,5))*t);
+}
+function aiMutationFor(letter,brief,seed){
+  function r(k){return aiRand(seed*31+letter.charCodeAt(0)*7+k*101);}
+  var integrated=brief.namePlacement==="integrated";
+  var m={
+    bandH:Math.round(205+r(1)*125),
+    fieldH:Math.round(355+r(2)*145),
+    motifX:Math.round(150+r(3)*300),
+    motifScale:Math.round((0.82+r(4)*0.55)*100)/100,
+    namesBase:Math.round(46+r(5)*16),
+    namesY:Math.round(140+r(6)*320),
+    inset:Math.round(16+r(7)*26),
+    medallionR:Math.round(68+r(8)*34),
+    splitPos:Math.round(300+r(9)*120),
+    circleR:Math.round(92+r(10)*52),
+    flip:r(11)>0.5,
+    shade:Math.round((r(12)-0.5)*36)/100,
+    integrated:integrated};
+  m.code="MUT-"+letter+"-"+aiHash(JSON.stringify(m)).slice(0,6).toUpperCase();
+  /* fine geometry buckets: two rounds with genuinely different
+     geometry must not fingerprint as near-identical, while the
+     same geometry buckets identically (repeat detection itself
+     uses the structural hash, not these tokens) */
+  m.tokens=[
+    "field-"+Math.round(m.bandH/25)*25,
+    "motifx-"+Math.round(m.motifX/60)*60,
+    "names-"+Math.round(m.namesBase/4)*4,
+    integrated?"names-integrated":"names-stacked",
+    m.flip?"mirrored":"standard-side"];
+  return m;
+}
+function aiPaletteMutate(pal,mut){
+  var p=edClone(pal);
+  if(mut.shade>0)p.soft=aiHexMix(p.soft,p.accent,mut.shade);
+  else if(mut.shade<0)p.soft=aiHexMix(p.soft,p.bg,-mut.shade);
+  p.bg=aiHexMix(p.bg,p.soft,Math.abs(mut.shade)*0.35);
+  if(contrastRatio(p.ink,p.bg)<4.5)p.bg=pal.bg;
+  p.name=pal.name+"·"+mut.code.toLowerCase();
+  return p;
+}
+
 /* ---- concept composition renderers (new layouts from scratch) ---- */
 function aiNameFonts(data,school){
   var a=analyzeNames(data.groom,data.bride);
@@ -13907,37 +14019,50 @@ function aiConceptLabel(letter,x,y,pal,anchor){
   return svgText("concept",x,y,"CONCEPT "+letter,{size:11,fill:pal.accent2,
     font:FONT_SANS,spacing:4,anchor:anchor});
 }
-function aiRenderA(brief,data,pal,seed,variant,s){
+function aiRenderA(brief,data,pal,seed,variant,s,mut){
+  mut=mut||aiMutationFor("A",brief,seed);
   var rtl=invPrimary(data)==="ar";
   var startX=rtl?536:64,startAnchor=rtl?"end":"start";
   var endX=rtl?64:536,endAnchor=rtl?"start":"end";
-  var motifX=[190,300,410][variant%3]; if(rtl)motifX=600-motifX;
+  var motifX=mut.motifX; if(rtl)motifX=600-motifX;
+  var bandH=mut.bandH;
   var out='<rect width="600" height="800" fill="'+pal.bg+'"/>';
-  out+='<rect x="0" y="0" width="600" height="'+Math.round(268*s)+'" fill="'+pal.soft+'"/>';
-  out+=aiMotifSVG(brief.motifs[0]||"rings",motifX,138*s,1.05*s,pal,seed);
+  out+='<rect x="0" y="0" width="600" height="'+Math.round(bandH*s)+'" fill="'+pal.soft+'"/>';
+  out+=aiMotifSVG(brief.motifs[0]||"rings",motifX,Math.round(bandH*0.52)*s,
+    mut.motifScale*s,pal,seed);
   out+=aiConceptLabel("A",endX,52,pal,endAnchor);
-  out+=aiEventTypeAt(data,startX,318*s,pal,s,startAnchor);
-  var names=aiNamesBlock(data,"editorial",startX,336*s,startAnchor,452,54,s,pal);
+  /* integrated: names straddle the band edge itself — part of the
+     artwork, not writing placed under it; event type moves into the
+     band's quiet corner so nothing collides. */
+  var namesY=mut.integrated?Math.max(120,bandH-64):bandH+68;
+  out+=aiEventTypeAt(data,startX,(mut.integrated?64:bandH+50)*s,pal,s,startAnchor);
+  var names=aiNamesBlock(data,"editorial",startX,namesY*s,startAnchor,452,
+    mut.namesBase,s,pal);
   out+=names.svg;
   var y=names.bottom+34*s;
   var vb=aiVerseAt(data,startX,y,pal,s,440,startAnchor);
   if(vb.svg){out+=vb.svg;y+=vb.height+30*s;}
-  var det=aiDetailsBlock(data,endX,y+16*s,endAnchor,pal,s,430);
+  var det=mut.flip
+    ?aiDetailsBlock(data,startX,y+16*s,startAnchor,pal,s,430)
+    :aiDetailsBlock(data,endX,y+16*s,endAnchor,pal,s,430);
   out+=det.svg;
   out+=aiBrandAt(startX,762,pal,startAnchor);
   return {svg:out,bottom:det.bottom+14,
-    composition:["asymmetric-art-band","centered-art-band","mirrored-art-band"][variant%3],
+    composition:(mut.integrated?"names-straddle-band-":"")
+      +["asymmetric-art-band","centered-art-band","mirrored-art-band"][variant%3],
     layout:"motif-band-names-offset",typography:"editorial-offset",
     decor:(brief.motifs[0]||"rings")+"-band",frame:"none-offset-band",
     background:pal.name,namePlacement:"offset-lower"};
 }
-function aiRenderB(brief,data,pal,seed,variant,s){
+function aiRenderB(brief,data,pal,seed,variant,s,mut){
+  mut=mut||aiMutationFor("B",brief,seed);
   var out='<rect width="600" height="800" fill="'+pal.bg+'"/>';
   var frameKind=["double-medallion","inner-arch","twin-columns"][variant%3];
   if(frameKind==="double-medallion"){
-    out+='<rect x="24" y="24" width="552" height="752" fill="none" stroke="'+pal.accent+'" stroke-width="1.6"/>';
-    out+='<rect x="36" y="36" width="528" height="728" fill="none" stroke="'+pal.accent+'" stroke-width="0.7" opacity="0.55"/>';
-    [[24,24],[576,24],[24,776],[576,776]].forEach(function(p){out+=diamond(p[0],p[1],11,pal.accent);});
+    var ins=mut.inset,ins2=ins+12;
+    out+='<rect x="'+ins+'" y="'+ins+'" width="'+(600-2*ins)+'" height="'+(800-2*ins)+'" fill="none" stroke="'+pal.accent+'" stroke-width="1.6"/>';
+    out+='<rect x="'+ins2+'" y="'+ins2+'" width="'+(600-2*ins2)+'" height="'+(800-2*ins2)+'" fill="none" stroke="'+pal.accent+'" stroke-width="0.7" opacity="0.55"/>';
+    [[ins,ins],[600-ins,ins],[ins,800-ins],[600-ins,800-ins]].forEach(function(p){out+=diamond(p[0],p[1],11,pal.accent);});
   }else if(frameKind==="inner-arch"){
     out+='<path d="M64 764 L64 250 A236 236 0 0 1 536 250 L536 764" fill="none" stroke="'+pal.accent+'" stroke-width="1.6"/>';
     out+='<path d="M80 764 L80 258 A220 220 0 0 1 520 258 L520 764" fill="none" stroke="'+pal.accent+'" stroke-width="0.7" opacity="0.55"/>';
@@ -13950,36 +14075,64 @@ function aiRenderB(brief,data,pal,seed,variant,s){
     out+='<line x1="52" y1="60" x2="548" y2="60" stroke="'+pal.accent+'" stroke-width="1"/>';
     out+='<line x1="52" y1="740" x2="548" y2="740" stroke="'+pal.accent+'" stroke-width="1"/>';
   }
-  out+='<circle cx="300" cy="'+Math.round(150*s)+'" r="'+Math.round(86*s)+'" fill="none" stroke="'+pal.accent+'" stroke-width="1" opacity="0.65"/>';
-  out+=aiMotifSVG(brief.motifs[0]||"rings",300,150*s,0.82*s,pal,seed);
+  var medR=mut.integrated?Math.max(mut.medallionR,96):mut.medallionR;
+  out+='<circle cx="300" cy="'+Math.round(150*s)+'" r="'+Math.round(medR*s)+'" fill="none" stroke="'+pal.accent+'" stroke-width="1" opacity="0.65"/>';
+  out+=aiMotifSVG(brief.motifs[0]||"rings",300,150*s,
+    Math.round(mut.motifScale*0.78*100)/100*s,pal,seed);
   out+=aiConceptLabel("B",300,64,pal,"middle");
-  out+=aiEventTypeAt(data,300,272*s,pal,s,"middle");
-  var y=292*s;
-  var vb=aiVerseAt(data,300,y+14*s,pal,s,440,"middle");
-  if(vb.svg){out+=vb.svg;y+=14*s+vb.height+24*s;}
-  var names=aiNamesBlock(data,"luxury",300,y,"middle",440,56,s,pal);
-  out+=names.svg;
-  y=names.bottom+36*s;
+  var y;
+  if(mut.integrated){
+    /* names woven into the medallion: groom inside the ring's lower
+       arc, bride crossing its edge; event type and verse follow. */
+    var inames=aiNamesBlock(data,"luxury",300,(150+medR-58)*s,"middle",440,
+      mut.namesBase,s,pal);
+    out+=inames.svg;
+    y=inames.bottom+34*s;
+    out+=aiEventTypeAt(data,300,y,pal,s,"middle");
+    y+=26*s;
+    var ivb=aiVerseAt(data,300,y+14*s,pal,s,440,"middle");
+    if(ivb.svg){out+=ivb.svg;y+=14*s+ivb.height+24*s;}
+  }else{
+    out+=aiEventTypeAt(data,300,272*s,pal,s,"middle");
+    y=292*s;
+    var vb=aiVerseAt(data,300,y+14*s,pal,s,440,"middle");
+    if(vb.svg){out+=vb.svg;y+=14*s+vb.height+24*s;}
+    var names=aiNamesBlock(data,"luxury",300,y,"middle",440,mut.namesBase,s,pal);
+    out+=names.svg;
+    y=names.bottom+36*s;
+  }
   out+=goldRule(300,y,240,pal.accent);
   var det=aiDetailsBlock(data,300,y+42*s,"middle",pal,s,430);
   out+=det.svg;
   out+=aiBrandAt(300,756,pal,"middle");
   return {svg:out,bottom:det.bottom+12,
-    composition:["ceremonial-medallion","ceremonial-arch","ceremonial-columns"][variant%3],
+    composition:(mut.integrated?"names-in-medallion-":"")
+      +["ceremonial-medallion","ceremonial-arch","ceremonial-columns"][variant%3],
     layout:"medallion-stack",typography:"luxury-serif",
     decor:(brief.motifs[0]||"rings")+"-medallion",frame:frameKind,
     background:pal.name,namePlacement:"center-stacked"};
 }
-function aiRenderC(brief,data,pal,seed,variant,s){
+function aiRenderC(brief,data,pal,seed,variant,s,mut){
+  mut=mut||aiMutationFor("C",brief,seed);
   var rtl=invPrimary(data)==="ar";
   var startX=rtl?520:80,startAnchor=rtl?"end":"start";
   var endX=rtl?80:520,endAnchor=rtl?"start":"end";
-  var namesY=[150,300,430][variant%3]*s;
+  var namesY=Math.max(120,Math.min(430,mut.namesY))*s;
   var out='<rect width="600" height="800" fill="'+pal.bg+'"/>';
-  out+=aiMotifSVG(brief.motifs[0]||"rings",rtl?110:490,110*s,0.5*s,pal,seed);
+  if(mut.integrated){
+    /* the motif sits behind/beside the names themselves, scaled up,
+       so the names read as part of the artwork in the quiet field */
+    out+=aiMotifSVG(brief.motifs[0]||"rings",rtl?150:450,namesY+58*s,
+      Math.round(mut.motifScale*0.9*100)/100*s,pal,seed);
+  }else{
+    out+=aiMotifSVG(brief.motifs[0]||"rings",
+      mut.flip?(rtl?490:110):(rtl?110:490),110*s,
+      Math.round(mut.motifScale*0.5*100)/100*s,pal,seed);
+  }
   out+=aiConceptLabel("C",startX,64,pal,startAnchor);
   out+=aiEventTypeAt(data,startX,namesY-26*s,pal,s,startAnchor);
-  var names=aiNamesBlock(data,"minimal",startX,namesY,startAnchor,420,42,s,pal,"600");
+  var names=aiNamesBlock(data,"minimal",startX,namesY,startAnchor,420,
+    Math.max(38,mut.namesBase-10),s,pal,"600");
   out+=names.svg;
   var y=Math.max(names.bottom+40*s,520*s);
   var vb=aiVerseAt(data,startX,y,pal,s,420,startAnchor);
@@ -13990,33 +14143,39 @@ function aiRenderC(brief,data,pal,seed,variant,s){
   out+=det.svg;
   out+=aiBrandAt(endX,756,pal,endAnchor);
   return {svg:out,bottom:det.bottom+12,
-    composition:["negative-space-top","negative-space-middle","negative-space-lower"][variant%3],
+    composition:(mut.integrated?"names-in-quiet-field-":"")
+      +["negative-space-top","negative-space-middle","negative-space-lower"][variant%3],
     layout:"quiet-start-aligned",typography:"minimal-sans",
     decor:(brief.motifs[0]||"rings")+"-single",frame:"none",
     background:pal.name,namePlacement:"start-quiet"};
 }
-function aiRenderD(brief,data,pal,seed,variant,s){
+function aiRenderD(brief,data,pal,seed,variant,s,mut){
+  mut=mut||aiMutationFor("D",brief,seed);
   var rtl=invPrimary(data)==="ar";
   var kind=["vertical-split","horizontal-band","diagonal-panel"][variant%3];
+  var sp=mut.splitPos;
   var out='<rect width="600" height="800" fill="'+pal.bg+'"/>';
   if(kind==="vertical-split"){
-    out+='<rect x="'+(rtl?252:0)+'" y="0" width="348" height="800" fill="'+pal.soft+'"/>';
-    out+='<rect x="'+(rtl?240:348)+'" y="0" width="12" height="800" fill="'+pal.accent+'"/>';
+    out+='<rect x="'+(rtl?600-sp:0)+'" y="0" width="'+sp+'" height="800" fill="'+pal.soft+'"/>';
+    out+='<rect x="'+(rtl?588-sp:sp)+'" y="0" width="12" height="800" fill="'+pal.accent+'"/>';
   }else if(kind==="horizontal-band"){
-    out+='<rect x="0" y="'+Math.round(300*s)+'" width="600" height="'+Math.round(210*s)+'" fill="'+pal.soft+'"/>';
-    out+='<rect x="0" y="'+Math.round(300*s)+'" width="600" height="8" fill="'+pal.accent+'"/>';
+    out+='<rect x="0" y="'+Math.round((sp-60)*s)+'" width="600" height="'+Math.round(210*s)+'" fill="'+pal.soft+'"/>';
+    out+='<rect x="0" y="'+Math.round((sp-60)*s)+'" width="600" height="8" fill="'+pal.accent+'"/>';
   }else{
-    out+='<polygon points="0,0 600,0 600,'+Math.round(330*s)+' 0,'+Math.round(520*s)+'" fill="'+pal.soft+'"/>';
-    out+='<line x1="0" y1="'+Math.round(520*s)+'" x2="600" y2="'+Math.round(330*s)+'" stroke="'+pal.accent+'" stroke-width="3"/>';
+    out+='<polygon points="0,0 600,0 600,'+Math.round((sp-40)*s)+' 0,'+Math.round((sp+150)*s)+'" fill="'+pal.soft+'"/>';
+    out+='<line x1="0" y1="'+Math.round((sp+150)*s)+'" x2="600" y2="'+Math.round((sp-40)*s)+'" stroke="'+pal.accent+'" stroke-width="3"/>';
   }
-  out+='<circle cx="'+(rtl?150:450)+'" cy="'+Math.round(180*s)+'" r="'+Math.round(118*s)+'" fill="none" stroke="'+pal.accent2+'" stroke-width="1.4" opacity="0.7"/>';
-  out+='<circle cx="'+(rtl?196:404)+'" cy="'+Math.round(180*s)+'" r="'+Math.round(88*s)+'" fill="none" stroke="'+pal.accent+'" stroke-width="1" opacity="0.6"/>';
-  out+=aiMotifSVG(brief.motifs[0]||"rings",rtl?172:428,180*s,0.78*s,pal,seed);
+  var circY=mut.integrated?300:180;
+  out+='<circle cx="'+(rtl?150:450)+'" cy="'+Math.round(circY*s)+'" r="'+Math.round(mut.circleR*s)+'" fill="none" stroke="'+pal.accent2+'" stroke-width="1.4" opacity="0.7"/>';
+  out+='<circle cx="'+(rtl?196:404)+'" cy="'+Math.round(circY*s)+'" r="'+Math.round(mut.circleR*0.75*s)+'" fill="none" stroke="'+pal.accent+'" stroke-width="1" opacity="0.6"/>';
+  out+=aiMotifSVG(brief.motifs[0]||"rings",rtl?172:428,circY*s,
+    Math.round(mut.motifScale*0.72*100)/100*s,pal,seed);
   out+=aiConceptLabel("D",rtl?536:64,56,pal,rtl?"end":"start");
   var labelX=rtl?566:34;
   out+='<g transform="rotate('+(rtl?90:-90)+' '+labelX+' 400)">'
     +aiEventTypeAt(data,labelX,400,pal,s,"middle")+'</g>';
-  var names=aiNamesBlock(data,"modern",300,330*s,"middle",470,54,s,pal,"700");
+  var names=aiNamesBlock(data,"modern",300,(mut.integrated?318:330)*s,"middle",470,
+    mut.integrated?mut.namesBase+6:mut.namesBase,s,pal,"700");
   out+=names.svg;
   var y=names.bottom+36*s;
   var vb=aiVerseAt(data,300,y,pal,s,440,"middle");
@@ -14025,28 +14184,37 @@ function aiRenderD(brief,data,pal,seed,variant,s){
   out+=det.svg;
   out+=aiBrandAt(300,762,pal,"middle");
   return {svg:out,bottom:det.bottom+12,
-    composition:kind,layout:"panel-boundary-names",typography:"modern-bold",
+    composition:(mut.integrated?"names-on-boundary-":"")+kind,
+    layout:"panel-boundary-names",typography:"modern-bold",
     decor:(brief.motifs[0]||"rings")+"-circles",frame:"panel-split",
     background:pal.name,namePlacement:"boundary-center"};
 }
-function aiRenderE(brief,data,pal,seed,variant,s){
+function aiRenderE(brief,data,pal,seed,variant,s,mut){
+  mut=mut||aiMutationFor("E",brief,seed);
+  var fieldH=mut.fieldH;
   var out='<rect width="600" height="800" fill="'+pal.bg+'"/>';
-  out+='<rect x="0" y="0" width="600" height="'+Math.round(430*s)+'" fill="'+pal.soft+'"/>';
-  out+=aiMotifSVG(brief.motifs[0]||"rings",300,215*s,1.55*s,pal,seed);
+  out+='<rect x="0" y="0" width="600" height="'+Math.round(fieldH*s)+'" fill="'+pal.soft+'"/>';
+  out+=aiMotifSVG(brief.motifs[0]||"rings",300,Math.round(fieldH/2)*s,
+    Math.round(mut.motifScale*1.45*100)/100*s,pal,seed);
   out+=aiConceptLabel("E",300,54,pal,"middle");
   out+=aiBrandAt(300,84,pal,"middle");
   var code=invPrimary(data);
-  out+=svgText("date",64,120*s,dateLine(data,code),
+  var dateX=mut.flip?536:64,timeX=mut.flip?64:536;
+  out+=svgText("date",dateX,120*s,dateLine(data,code),
     {size:fitSize(dateLine(data,code),210,17*s,11.5,code==="ar"?FONT_SERIF_AR:FONT_SERIF_EN),
-     fill:pal.ink,font:code==="ar"?FONT_SERIF_AR:FONT_SERIF_EN,weight:"700",anchor:"start"});
-  out+=svgText("time",536,120*s,timeLine(data,code),
-    {size:17*s,fill:pal.accent,font:FONT_SANS_AR,weight:"700",anchor:"end"});
-  out+=aiEventTypeAt(data,300,404*s,pal,s,"middle");
-  var y=428*s;
+     fill:pal.ink,font:code==="ar"?FONT_SERIF_AR:FONT_SERIF_EN,weight:"700",
+     anchor:mut.flip?"end":"start"});
+  out+=svgText("time",timeX,120*s,timeLine(data,code),
+    {size:17*s,fill:pal.accent,font:FONT_SANS_AR,weight:"700",
+     anchor:mut.flip?"start":"end"});
+  /* integrated: names straddle the field edge, half inside the
+     artwork; the event type moves up under the brand instead. */
+  out+=aiEventTypeAt(data,300,(mut.integrated?118:fieldH-26)*s,pal,s,"middle");
+  var y=(mut.integrated?Math.max(300,fieldH-72):fieldH-2)*s;
   var vb=aiVerseAt(data,300,y+16*s,pal,s,460,"middle");
   if(vb.svg){out+=vb.svg;y+=16*s+vb.height+18*s;}
   var names=aiNamesBlock(data,brief.school==="islamic"?"islamic":"romantic",
-    300,y,"middle",500,62,s,pal);
+    300,y,"middle",500,mut.namesBase+8,s,pal);
   out+=names.svg;
   y=names.bottom+34*s;
   var venue=textBlock("venue",300,y,data.venue,42,460,22*s,pal.ink,FONT_SERIF_AR,
@@ -14065,7 +14233,8 @@ function aiRenderE(brief,data,pal,seed,variant,s){
     y+=28*s;out+=locationLink(data,300,y,pal.accent,"middle");
   }
   return {svg:out,bottom:y+14,
-    composition:["motif-dominant-names-bottom","motif-dominant-alt","motif-dominant-wide"][variant%3],
+    composition:(mut.integrated?"names-straddle-field-":"")
+      +["motif-dominant-names-bottom","motif-dominant-alt","motif-dominant-wide"][variant%3],
     layout:"inverted-hierarchy",typography:"romantic-display",
     decor:(brief.motifs[0]||"rings")+"-dominant",frame:"none-field",
     background:pal.name,namePlacement:"bottom-huge"};
@@ -14126,8 +14295,12 @@ var AI_FRAME_TOKENS={"none-offset-band":"none","double-medallion":"double-line",
 var AI_HUE_TOKENS={"gold-amber":"gold","emerald-green":"emerald",teal:"teal",
   "blue-violet":"navy","rose-red":"rose",rose:"rose",yellow:"champagne",
   black:"black",white:"white",gray:"silver"};
-function aiFingerprints(meta,pal,school){
-  var comp=(AI_COMP_TOKENS[meta.composition]||[meta.composition,meta.layout]).slice();
+function aiFingerprints(meta,pal,school,extraTokens){
+  var baseComp=String(meta.composition||"")
+    .replace(/^names-(straddle-band|in-medallion|in-quiet-field|on-boundary|straddle-field)-/,"");
+  var comp=(AI_COMP_TOKENS[baseComp]||[baseComp,meta.layout]).slice();
+  (extraTokens||[]).forEach(function(tk){
+    if(comp.indexOf(tk)<0)comp.push(tk);});
   var motif=(meta.decor||"").replace(/-(band|medallion|single|circles|dominant)$/,"");
   return {
     composition:comp,
@@ -14144,7 +14317,7 @@ function aiLibDesignFP(d){
   return {composition:[d.layout,d.namePlace,d.hierarchy,d.neg],
     typography:[d.typo],decoration:[d.decor,d.frame],color:colors};
 }
-function aiLibraryFingerprints(excludeId){
+function aiLibraryFingerprints(excludeId,excludeBriefText){
   var lib=DESIGN_ORDER.map(function(id){
     var d=DESIGN_REGISTRY.get(id);
     return {id:id,name:d.family+" — "+t(d.nameAr,d.nameEn),fp:{
@@ -14160,7 +14333,15 @@ function aiLibraryFingerprints(excludeId){
     lib.push({id:d.id,name:t(d.nameAr,d.nameEn)+" ("+d.id+")",fp:aiLibDesignFP(d)});
   });
   AI.concepts.forEach(function(c){
-    if(c.id!==excludeId)lib.push({id:c.id,name:c.nameEn+" ("+c.id+")",fp:c.fingerprints});
+    /* Concepts from the SAME description are excluded from the
+       originality pool: pressing "new concepts" again must not make
+       each new set look unoriginal against the user's own previous
+       set. Non-repetition against those is guaranteed separately
+       by the anti-duplication registry (structural hashes + IDs),
+       and the score stays an honest library comparison. */
+    if(c.id!==excludeId
+       &&!(excludeBriefText&&c.brief&&c.brief.text===excludeBriefText))
+      lib.push({id:c.id,name:c.nameEn+" ("+c.id+")",fp:c.fingerprints});
   });
   return lib;
 }
@@ -14172,9 +14353,9 @@ function aiJaccard(a,b){
   Object.keys(setB).forEach(function(k){if(!setA[k])union++;});
   return union?inter/union:0;
 }
-function aiOriginality(fp,excludeId){
+function aiOriginality(fp,excludeId,excludeBriefText){
   var weights={composition:0.4,typography:0.2,decoration:0.2,color:0.2};
-  var pool=aiLibraryFingerprints(excludeId);
+  var pool=aiLibraryFingerprints(excludeId,excludeBriefText);
   var best={similarity:0,nearestId:null,nearestName:"—",breakdown:{},
     poolSize:pool.length};
   pool.forEach(function(item){
@@ -14218,6 +14399,10 @@ function aiRationale(letter,brief,built){
     M:{ar:"دمج مقصود: لوحة وخط فكرة مع تكوين فكرة أخرى، ببصمة جديدة مستقلة.",
        en:"Deliberate merge: one idea's palette and font with another's composition, under a new independent fingerprint."}};
   var r=byLetter[letter]||byLetter.A;
+  if(/^names-/.test(built.composition)){
+    r={ar:"الأسماء مدمجة في التكوين نفسه كما طلبت — تعبر حدّ العمل الفني/داخله لا كتابة متمركزة تحته. "+r.ar,
+       en:"The names are integrated into the composition itself as requested — crossing/inside the artwork's edge, not centred writing beneath it. "+r.en};
+  }
   return {ar:r.ar,en:r.en,elements:[
     built.composition,built.layout,built.typography,built.decor,built.frame,
     built.background]};
@@ -14228,14 +14413,15 @@ function aiBuildConcept(letter,brief,data,seed,opts){
     ||{key:letter,nameAr:"مفهوم "+letter,nameEn:"Concept "+letter,school:brief.school};
   var school=opts.school||meta.school;
   if(brief.school==="islamic"&&letter!=="C")school="islamic";
-  var pal=opts.palette||aiPaletteFor(letter,brief);
+  var mut=aiMutationFor(letter,brief,seed);
+  var pal=opts.palette||aiPaletteMutate(aiPaletteFor(letter,brief),mut);
   var bias=(brief.namePlacement==="center"?1:0)
     +(brief.frame==="gold"?2:0)+(brief.boldness==="high"?1:0);
   var variant=(((seed+bias)%3)+3)%3;
   var renderer=AI_RENDERERS[letter]||aiRenderA;
   var s=1,built=null;
   for(var i=0;i<14;i++){
-    built=renderer(brief,data,pal,seed*17+letter.charCodeAt(0),variant,s);
+    built=renderer(brief,data,pal,seed*17+letter.charCodeAt(0),variant,s,mut);
     if(built.bottom<=756||s<=0.52)break;
     s=Math.max(0.52,Math.round((s-0.04)*1000)/1000);
   }
@@ -14257,7 +14443,7 @@ function aiBuildConcept(letter,brief,data,seed,opts){
      rendered decoration weight (background and text fields exempt). */
   if(typeof p8ApplyDecorLevel==="function")
     svg=p8ApplyDecorLevel(svg,brief.decorLevel);
-  var fp=aiFingerprints(built,pal,school);
+  var fp=aiFingerprints(built,pal,school,mut.tokens);
   var rationale=aiRationale(letter,brief,built);
   var concept={id:id,letter:letter,direction:direction,
     rationaleAr:rationale.ar,rationaleEn:rationale.en,
@@ -14268,6 +14454,7 @@ function aiBuildConcept(letter,brief,data,seed,opts){
     background:built.background,frame:built.frame,
     signature:built.composition+"/"+built.decor,palette:pal,
     motif:brief.motifs[0]||"rings",brief:edClone(brief),seed:seed,variant:variant,
+    mutation:mut.code,mutationTokens:mut.tokens,
     svg:svg,originalSvg:svg,data:edClone(data),dataSource:opts.dataSource||aiDataSource(),
     fingerprints:fp,createdAt:new Date().toISOString(),persist:opts.persist!==false};
   DI_BG["AI CONCEPT"]=pal.bg;DI_FAMILY_SCHOOL["AI CONCEPT"]=school;
@@ -14279,7 +14466,7 @@ function aiBuildConcept(letter,brief,data,seed,opts){
     editable:doc.querySelectorAll("[data-field]").length>=6
       &&doc.querySelector("svg").children.length>=8,
     fields:doc.querySelectorAll("[data-field]").length};
-  concept.originality=aiOriginality(fp,id);
+  concept.originality=aiOriginality(fp,id,brief.text);
   concept.intent=brief.intent||null;
   concept.corrections=brief.corrections||[];
   concept.metaphors=brief.metaphors||[];
@@ -14298,15 +14485,17 @@ function aiGenerateConcepts(descText,data,opts){
   var concepts=[],rejected=0,developed=0,attempts=[];
   var letters=opts.letters?AI_LETTERS.filter(function(l){
     return opts.letters.indexOf(l.key)>-1;}):AI_LETTERS;
+  var avoidHashes=opts.avoidHashes||{},avoidIds=opts.avoidIds||{};
   letters.forEach(function(l,li){
-    var best=null;
+    var best=null,bestFresh=null;
     var letterOpts=opts;
     if(brief.mix&&brief.mix.length>=2&&!opts.school){
       letterOpts=edClone(opts);
       letterOpts.school=brief.mix[li%brief.mix.length];
     }
-    for(var attempt=0;attempt<(unique?6:1);attempt++){
-      var c=aiBuildConcept(l.key,brief,data,seed+attempt*7,letterOpts);
+    for(var attempt=0;attempt<(unique?8:1);attempt++){
+      var c=aiBuildConcept(l.key,brief,data,
+        seed+attempt*101+attempt*attempt*13,letterOpts);
       /* compare also against concepts already chosen in this set */
       var sims=concepts.concat(opts.prior||[]).map(function(other){
         var w={composition:0.4,typography:0.2,decoration:0.2,color:0.2},sim=0;
@@ -14315,11 +14504,25 @@ function aiGenerateConcepts(descText,data,opts){
       });
       var setSim=sims.length?Math.max.apply(null,sims):0;
       c.setSimilarity=Math.round(setSim*100)/100;
+      /* anti-duplication across presses: a candidate whose structural
+         fingerprint or Design ID was already shown to the user (this
+         session's history or the current set) is regenerated with a
+         jumped seed, never re-presented as "new". */
+      var repeat=(c.structural&&avoidHashes[c.structural.hash])
+        ||avoidIds[c.id]
+        ||concepts.concat(opts.prior||[]).some(function(o){
+            return o.id===c.id||(o.structural&&c.structural
+              &&o.structural.hash===c.structural.hash);});
       if(!best||c.originality.score>best.originality.score)best=c;
+      if(!repeat&&(!bestFresh
+          ||c.originality.score>bestFresh.originality.score))bestFresh=c;
       var verdict=(typeof p8ConstraintSolve==="function")
         ?p8ConstraintSolve(c,setSim,concepts.concat(opts.prior||[]))
         :{accept:c.originality.similarity<=0.68&&setSim<=0.68
             &&c.gates.critical===0,reasons:[]};
+      if(repeat){verdict={accept:false,
+        reasons:verdict.reasons.concat(["repeat-of-previous-generation "
+          +(c.structural?c.structural.hash:c.id)])};}
       attempts.push({letter:l.key,attempt:attempt+1,id:c.id,
         similarity:c.originality.similarity,setSimilarity:c.setSimilarity,
         nearest:c.originality.nearestId,
@@ -14327,11 +14530,11 @@ function aiGenerateConcepts(descText,data,opts){
         decision:verdict.accept?"accept":"regenerate",
         reasons:verdict.reasons});
       if(!unique)break;
-      if(verdict.accept)break;
+      if(verdict.accept){bestFresh=c;break;}
       rejected++;
       if(c.originality.score<55)developed++;
     }
-    concepts.push(best);
+    concepts.push(bestFresh||best);
   });
   return {brief:brief,concepts:concepts,rejected:rejected,developed:developed,
     seed:seed,attempts:attempts};
@@ -14401,6 +14604,8 @@ function aiConceptCardHTML(c){
     +(g.protectedOk?"✓ ":"✗ ")+esc(t("بيانات محمية حرفية","protected data verbatim"))
     +' · '+(g.critical===0?"✓ ":"✗ ")+esc(t("لا قصّ حرج","no critical clipping"))
     +' · '+(g.editable?"✓ ":"✗ ")+esc(t("قابل للتحرير ("+g.fields+" حقلًا)","editable ("+g.fields+" fields)"))
+    +(c.mutation?'<br>Mutation: '+esc(c.mutation)
+      +' · '+esc((c.mutationTokens||[]).join(" / ")):"")
     +(c.structural?'<br>Structural FP: '+esc(c.structural.hash)
       +' · '+esc(t("هندسة ","geometry "))+esc(c.structural.geometry.join(" / "))
       +' · '+esc(t("طبقات ","layers "))+c.structural.layers.length:"")
@@ -14983,7 +15188,7 @@ function aiBriefForContext(ctx){
 function aiConceptProposal(ctx,patch,letter,seedJump,nameAr,nameEn,impactAr,impactEn){
   var brief=aiBriefForContext(ctx);
   Object.keys(patch||{}).forEach(function(k){brief[k]=patch[k];});
-  var seed=(ctx.concept?ctx.concept.seed:1)+seedJump+(AI.seed+=17);
+  var seed=aiNextSeed()+seedJump;
   var concept=aiBuildConcept(letter,brief,ctx.data,seed,
     {kind:"conversational",nameAr:nameAr,nameEn:nameEn,
      dataSource:ctx.concept?ctx.concept.dataSource:aiDataSource()});
@@ -15166,6 +15371,7 @@ function aiGenerateFromUI(forceSeed,answered){
   AI.seed=forceSeed||AI.seed;
   var run=aiGatewayRun(function(){
     return aiGenerateConcepts(text,data,{brief:brief,seed:AI.seed,unique:unique,
+      avoidHashes:aiAvoidHashes(),avoidIds:aiAvoidIds(),
       dataSource:aiDataSource()});
   });
   if(!run.ok){
@@ -15176,8 +15382,10 @@ function aiGenerateFromUI(forceSeed,answered){
   }
   var result=run.value;
   AI.lastBrief=brief;AI.lastDesc=text;
+  aiRememberConcepts(result.concepts);
+  var p8d=document.getElementById("p8Desc");if(p8d)p8d.value=text;
   aiAddConcepts(result.concepts,true);
-  var extra=t("وُلّدت خمسة مفاهيم مختلفة التكوين من بيانات "
+  var extra=t("جولة توليد #"+AI.genCount+" ببذرة جديدة — خمسة مفاهيم مختلفة التكوين من بيانات "
     +(aiDataSource()==="user"?"المناسبة الحالية":"المثال التجريبي")
     +"، وحُفظت على هذا الجهاز. UNIQUE CONCEPT MODE: "
     +(unique?("رُفض/طُوِّر "+result.rejected+" مرشح متشابه أو ضعيف قبل عرض الأفضل.")
@@ -15333,10 +15541,11 @@ function aiWireUI(){
     }
   });
   var gen=document.getElementById("aiGenerateBtn");
-  if(gen)gen.addEventListener("click",function(){AI.seed=1;aiGenerateFromUI(1);});
+  if(gen)gen.addEventListener("click",function(){
+    aiGenerateFromUI(aiNextSeed());});
   var five=document.getElementById("aiFiveNewBtn");
   if(five)five.addEventListener("click",function(){
-    AI.seed+=11;
+    aiNextSeed();
     if(!AI.lastDesc){
       var descEl=document.getElementById("aiDesc");
       if(descEl&&!descEl.value)descEl.value="ملكي أسود وذهبي";
@@ -15358,7 +15567,7 @@ function aiWireUI(){
     var brief=edClone(a.brief);
     brief.motifs=[a.motif,b.motif].filter(function(m,i,arr){return arr.indexOf(m)===i;});
     brief.text=a.brief.text+" + "+b.brief.text;
-    var merged=aiBuildConcept(b.letter,brief,a.data,(AI.seed+=13),
+    var merged=aiBuildConcept(b.letter,brief,a.data,aiNextSeed(),
       {kind:"merged",palette:a.palette,school:a.school,dataSource:a.dataSource,
        nameAr:"مفهوم مدمج — "+a.letter+" × "+b.letter,
        nameEn:"Merged concept — "+a.letter+" × "+b.letter});
@@ -15387,7 +15596,7 @@ function aiWireUI(){
       var desc2=document.getElementById("aiDesc");
       if(desc2)desc2.value=(AI.question&&AI.question.text?AI.question.text+" — ":"")
         +chip.dataset.aiAnswer;
-      AI.question=null;AI.seed=1;aiGenerateFromUI(1,true);
+      AI.question=null;aiGenerateFromUI(aiNextSeed(),true);
     }else if(chip.dataset.aiAct){
       var c=aiConceptById(chip.dataset.id);
       if(!c)return;
@@ -15396,7 +15605,7 @@ function aiWireUI(){
         document.getElementById("aiDesignSel").value=c.id;
         aiLog(t("اختير المفهوم للمساعد: ","Selected concept for the assistant: ")+c.id);
       }else if(chip.dataset.aiAct==="develop"){
-        var dev=aiBuildConcept(c.letter,c.brief,c.data,c.seed+29,
+        var dev=aiBuildConcept(c.letter,c.brief,c.data,aiNextSeed(),
           {kind:"developed",dataSource:c.dataSource,
            nameAr:c.nameAr+" — تطوير",nameEn:c.nameEn+" — developed"});
         aiAddConcepts([dev],false);
@@ -17604,8 +17813,7 @@ function museGenerate(text,answered){
   var before={};
   AI.concepts.forEach(function(c){before[c.id]=true;});
   setTimeout(function(){
-    AI.seed=1;
-    aiGenerateFromUI(1,answered);
+    aiGenerateFromUI(aiNextSeed(),answered);
     if(AI.question){
       museSetState("thinking");
       museSay("<b>"+esc(t(
@@ -17626,16 +17834,31 @@ function museGenerate(text,answered){
         "Sorry, no concepts were generated this time — details are in the assistant section, and the editor is unaffected. Try another description.")));
       return;
     }
-    museSay("<b>"+esc(t("ولّدت "+fresh.length+" مفاهيم أصلية مختلفة التكوين من وصفك:",
-        "I generated "+fresh.length+" original, differently-composed concepts from your description:"))
-      +"</b><ul>"+fresh.map(function(c){
-        return "<li><span class=\"ltr\">"+esc(c.id)+"</span> — "
-          +esc(t(c.nameAr,c.nameEn))+" · "+esc(t("أصالة ","originality "))
-          +c.originality.score+"/100</li>";}).join("")+"</ul>"
-      +esc(t("الأصالة مقارنة بمكتبة VOWORA فقط، وكل مفهوم قابل للتحرير في المحرر وبياناتكم المحمية حرفية كما هي.",
-        "Originality is compared against the VOWORA library only; every concept is editable in the editor and your protected data is verbatim."))
-      +(ED.open?"":'<div class="ai-actions"><button class="btn btn-solid" type="button" data-muse-goto="aiConcepts">'
-        +esc(t("عرض المفاهيم الخمسة","View the five concepts"))+"</button></div>"));
+    /* Real previews inside the MUSE window itself (FIX PHASE 8):
+       the user sees five different designs, not a repeated list of
+       words, and can open any of them in the editor from here. */
+    museSay("<b>"+esc(t("جولة #"+AI.genCount+" — ولّدت "+fresh.length
+        +" مفاهيم جديدة مختلفة التكوين من وصفك:",
+        "Round #"+AI.genCount+" — I generated "+fresh.length
+        +" new, differently-composed concepts from your description:"))
+      +"</b>"
+      +'<div class="muse-concepts">'+fresh.map(function(c){
+        return '<div class="muse-concept"><div class="mc-stage">'
+          +aiConceptSVG(c.id)+'</div><div class="mc-meta">'
+          +"<b>"+esc(t(c.nameAr,c.nameEn))+"</b>"
+          +'<span class="mc-id">'+esc(c.id)+"</span>"
+          +"<span>"+esc(c.composition)+" · "
+          +esc(t("أصالة ","originality "))+c.originality.score+"/100</span>"
+          +'<button class="btn btn-solid" type="button" data-muse-edit="'
+          +esc(c.id)+'">'+esc(t("افتح في المحرر","Open in editor"))
+          +"</button></div></div>";}).join("")+"</div>"
+      +esc(t("الأصالة مقارنة بمكتبة VOWORA فقط، وكل مفهوم قابل للتحرير في المحرر وبياناتكم المحمية حرفية كما هي. اضغط «إنشاء مفاهيم جديدة» مرة أخرى لمجموعة مختلفة تمامًا من نفس الوصف.",
+        "Originality is compared against the VOWORA library only; every concept is editable in the editor and your protected data is verbatim. Press “Create new concepts” again for a completely different set from the same description."))
+      +'<div class="ai-actions"><button class="btn btn-outline" type="button" data-muse-again="1">'
+      +esc(t("مجموعة أخرى بنفس الوصف","Another set, same description"))+"</button>"
+      +(ED.open?"":'<button class="btn btn-solid" type="button" data-muse-goto="aiConcepts">'
+        +esc(t("عرض المفاهيم الخمسة","View the five concepts"))+"</button>")
+      +"</div>");
     museSetState("success",3600);
     museSuggest();
   },MUSE.motionOff?0:420);
@@ -17753,6 +17976,47 @@ function museRunTests(){
       &&ids.filter(function(v,i){return ids.indexOf(v)===i;}).length===5,
     "وصف حر يولّد خمسة مفاهيم فريدة",
     "Free description generates five unique concepts",ids.join(" · "));
+  var reveal="عايز دعوة زفاف سودا وذهبي مستوحاة من القمر والنجوم، بتكوين فني غير تقليدي، والأسماء تكون جزء من التصميم نفسه، مش مجرد كتابة في المنتصف";
+  var rb=aiParseDescription(reveal);
+  var palace=aiParseDescription("عايز دعوة فرح فخمة جدًا، مستوحاة من القصور الملكية، لكن بتصميم مستقبلي، فيها لمسة ذهبية وخلفية سوداء، والأسماء تكون في المنتصف بطريقة غير تقليدية");
+  row(palace.namePlacement==="center",
+    "«الأسماء في المنتصف» بلا نفي تبقى متمركزة (لا إيجابية كاذبة من «لا» داخل الأسماء)",
+    "Unnegated “names in the centre” stays centred (no false positive from لا inside الأسماء)",
+    "placement="+palace.namePlacement);
+  row(rb.colors.indexOf("black-gold")>-1
+      &&rb.motifs.indexOf("moon-stars")>-1
+      &&rb.styles.indexOf("unconventional")>-1
+      &&rb.namePlacement==="integrated",
+    "الوصف الكاشف يُفهم: أسود/ذهبي + قمر/نجوم + غير تقليدي + أسماء مدمجة لا متمركزة",
+    "Revealing description understood: black/gold + moon/stars + unconventional + integrated (not centred) names",
+    "colors="+rb.colors.join("/")+" motifs="+rb.motifs.join("/")
+    +" placement="+rb.namePlacement);
+  var rounds=[],seenIds={},seenHash={},dup=0;
+  for(var ri=0;ri<3;ri++){
+    var rr=aiGenerateConcepts(reveal,aiCurrentData(),
+      {brief:rb,seed:aiNextSeed(),unique:true,persist:false,
+       avoidHashes:aiAvoidHashes(),avoidIds:aiAvoidIds()});
+    aiRememberConcepts(rr.concepts);
+    rounds.push(rr.concepts);
+    rr.concepts.forEach(function(c){
+      if(seenIds[c.id])dup++;seenIds[c.id]=1;
+      var h=c.structural?c.structural.hash:c.id;
+      if(seenHash[h])dup++;seenHash[h]=1;});
+  }
+  row(rounds.every(function(cs){return cs.length===5;})&&dup===0,
+    "ثلاث ضغطات بنفس الوصف: 15 مفهومًا بلا أي ID أو بصمة مكررة",
+    "Three presses, same description: 15 concepts, zero repeated IDs or fingerprints",
+    rounds.map(function(cs){return cs.map(function(c){
+      return c.id;}).join(" ");}).join(" | "));
+  row(rounds[0].every(function(c){
+      return c.gates.protectedOk&&c.gates.editable
+        &&c.quality&&c.quality.pass;})
+      &&rounds[0].map(function(c){return c.composition;})
+        .filter(function(v,i,a){return a.indexOf(v)===i;}).length===5,
+    "خمسة الوصف الكاشف: تكوينات مختلفة، بيانات محمية حرفية، قابلة للتحرير، بوابة جودة ناجحة",
+    "Revealing five: distinct compositions, protected data verbatim, editable, quality gate passed",
+    rounds[0].map(function(c){return c.letter+":"+c.composition
+      +" "+(c.mutation||"");}).join(" · "));
   row(!!museEl("editorOverlay")&&typeof ED==="object"&&!!sound
       &&document.querySelectorAll("audio").length===1,
     "المحرر والصوت سليمان دون تعطيل",
@@ -17794,13 +18058,30 @@ function museSetMotion(off){
   museEl("museCreateBtn").addEventListener("click",function(){
     var inp=museEl("museInput");
     var text=inp.value.trim();
-    if(text){inp.value="";museUserSay(text);museGenerate(text,false);}
-    else{
-      museSetState("listening",2600);
-      museSay(esc(t("اكتب وصف الدعوة التي تتخيلها في الحقل بالأسفل — بكلماتك البسيطة، عربي أو إنجليزي — ثم اضغط إرسال أو «إنشاء مفاهيم جديدة»، وسأولّد خمسة مفاهيم مختلفة التكوين.",
-        "Write the invitation you imagine in the field below — in your own simple words, Arabic or English — then press send or “Create new concepts”, and I'll generate five differently-composed concepts.")));
-      inp.focus();
+    if(text){
+      /* keep the description in the field: pressing again must
+         generate a NEW set from it, not repeat instructions */
+      museUserSay(text);museGenerate(text,false);
+      return;
     }
+    /* FIX PHASE 8: an empty field after a previous generation used
+       to repeat the same instruction text forever. Reuse the actual
+       last description (MUSE / section 14 / section 20) and generate
+       a genuinely new set from it. */
+    var last=(AI.lastDesc||"").trim()
+      ||((museEl("aiDesc")||{}).value||"").trim()
+      ||((museEl("p8Desc")||{}).value||"").trim();
+    if(last){
+      inp.value=last;
+      museSay(esc(t("أولّد مجموعة جديدة مختلفة تمامًا من وصفك الأخير: «"+last+"»",
+        "Generating a completely new set from your last description: “"+last+"”")));
+      museGenerate(last,true);
+      return;
+    }
+    museSetState("listening",2600);
+    museSay(esc(t("اكتب وصف الدعوة التي تتخيلها في الحقل بالأسفل — بكلماتك البسيطة، عربي أو إنجليزي — ثم اضغط إرسال أو «إنشاء مفاهيم جديدة»، وسأولّد خمسة مفاهيم مختلفة التكوين. وكل ضغطة بعدها تولّد مجموعة جديدة مختلفة من نفس الوصف.",
+      "Write the invitation you imagine in the field below — in your own simple words, Arabic or English — then press send or “Create new concepts”, and I'll generate five differently-composed concepts. Every further press generates a new, different set from the same description.")));
+    inp.focus();
   });
   museEl("museForm").addEventListener("submit",function(e){
     e.preventDefault();
@@ -17819,8 +18100,17 @@ function museSetMotion(off){
   });
   panel.addEventListener("click",function(e){
     var chip=e.target.closest?e.target.closest(
-      "[data-muse-send],[data-muse-answer],[data-muse-goto],[data-ai-cmd]"):null;
+      "[data-muse-send],[data-muse-answer],[data-muse-goto],[data-muse-edit],[data-muse-again],[data-ai-cmd]"):null;
     if(!chip)return;
+    if(chip.dataset.museEdit){
+      var concept=aiConceptById(chip.dataset.museEdit);
+      if(concept){museClose();aiOpenConceptEditor(concept);}
+      return;
+    }
+    if(chip.dataset.museAgain){
+      if(AI.lastDesc)museGenerate(AI.lastDesc,true);
+      return;
+    }
     if(chip.dataset.museSend){
       var v=chip.dataset.museSend;
       if(v==="__analyze")museAnalyze();
@@ -19235,6 +19525,9 @@ var VOWORA_EXECUTION_LEDGER=[
   {at:"2026-12-29",kind:"STOP",ar:"بعد تسليم Phase 8 AI Creative World: توقف تام لمراجعة أحمد وموافقته. ممنوع بدء Phase 9 Wedding Universe قبل مراجعته وموافقته الصريحة.",en:"After delivering Phase 8 AI Creative World: full stop for Ahmed's review and approval. Phase 9 Wedding Universe must not start before his review and explicit approval."},
   {at:"2026-12-29",kind:"PHASE 8 HARDENING — AUDIT & BACKUP",ar:"مراجعة هندسية عميقة بأمر أحمد (ULTIMATE ENGINEERING & PRODUCTION HARDENING): فُحص الكود والأحداث والمحرك والمحرر والمكتبة والتصدير والتخزين والمساعد/MUSE والسجل، بلا حذف قائم. النسخة الاحتياطية baseline v30 وبصمة index.html قبل التعديل SHA-256 تبدأ db8d3e31 (4,436,502 بايت). أسباب جذرية وُجدت: لا تسامح إملائي ولا مجاز، Intent ضمني لا 16 حقلًا، بصمات رمزية بلا هندسة إحداثيات، لا سجل محاولات، أوامر سياق مطلوبة غير مفهومة (أفخم/مش تقليدي/أندلسي×مستقبلي/اسم كبير-صغير/لا تُتوقع/مزدحم أهدى)، توليد متزامن بلا إلغاء، metadata طبقة محرر خطأً، تخفيف زخارف قد يبهت الخلفية (getBBox منفصل)، واختبارات 20 لا 50×5.",en:"Deep engineering review at Ahmed's order (ULTIMATE ENGINEERING & PRODUCTION HARDENING): code, events, engine, editor, library, export, storage, assistant/MUSE and ledger audited, nothing existing deleted. Backup baseline v30; index.html SHA-256 before the edit starts db8d3e31 (4,436,502 bytes). Root causes found: no spelling tolerance or metaphor, implicit Intent not 16 fields, token fingerprints without coordinate geometry, no attempt log, required context commands not understood (colloquial more-luxurious/not-traditional/Andalusian×futuristic/big-small names/unexpected/too-crowded-calmer), synchronous generation without cancellation, metadata wrongly an editor layer, decor lightening able to fade the background (detached getBBox), and 20 tests not 50×5."},
   {at:"2026-12-29",kind:"PHASE 8 HARDENING — IMPLEMENTED",ar:"تطوير المحرك الحالي لا واجهة منفصلة: تصحيح إملائي معلن ومجاز مفسر وDesign Intent من 16 حقلًا يؤثر بصريًا؛ مكونات عاملة (Concept Composer/Composition Generator/Layout Mutation/Typography Intelligence/Decorative System/Visual Balance Analyzer/Constraint Solver/Originality Comparison)؛ Structural Fingerprint من إحداثيات SVG وطبقات وmetadata تصدير وDesign ID؛ Quality Gate مقاسة (Overflow/Collision/Margins/Readability/Contrast/Alignment/Balance/RTL-LTR/Font/Integrity) والتصدير يحذر قبل النهائي؛ أوامر السياق السبعة بمقترح وموافقة وUndo؛ توليد دفعات قابل إلغاء ومنع تكرار وفشل معزول؛ حماية محمية/آيات حرفية. محلي معلن: لا مدفوع/API/مفاتيح/إرسال خارجي/ادعاء AI خارجي. Web Worker غير مستخدم عمدًا (DOMParser/قياس SVG) وموثق.",en:"Evolving the current engine, not a separate interface: declared spelling correction, interpreted metaphor and a 16-field Design Intent that changes the visual result; working components (Concept Composer/Composition Generator/Layout Mutation/Typography Intelligence/Decorative System/Visual Balance Analyzer/Constraint Solver/Originality Comparison); Structural Fingerprint from SVG coordinates, layers, export metadata and Design ID; measured Quality Gate (Overflow/Collision/Margins/Readability/Contrast/Alignment/Balance/RTL-LTR/Font/Integrity) with export warning before final; the seven context commands with proposal, approval and Undo; chunked cancellable generation, duplicate blocking, isolated failure; protected data and verses verbatim. Declared local: no paid/API/keys/external sending/external-AI claim. Web Worker deliberately unused (DOMParser/SVG measurement), documented."},
+  {at:"2026-12-30",kind:"FIX PHASE 8 — ROOT CAUSE",ar:"أحمد اختبر على Android: زر «إنشاء مفاهيم جديدة» يكرر نفس الكلام بلا مفاهيم جديدة. السبب الجذري بالأدلة من الكود: (1) كل مداخل التوليد في الواجهة كانت تُصفّر البذرة الحتمية إلى 1 في كل ضغطة (museGenerate وaiGenerateBtn وp8GenerateBtn ورقائق الإجابة)، والمحرك حتمي (aiRand جيبي، variant=seed%3، وDesign ID بصمة تشمل البذرة) فأُعيد بناء مفاهيم مطابقة بايتًا وID في كل مرة، ثم اعتبرتها MUSE «لم تُولَّد» لأن الـIDs موجودة أصلًا فكررت رسالة الخطأ. (2) زر MUSE كان يُفرغ حقل الوصف بعد أول توليد، فالضغطة التالية بحقل فارغ تكرر نص الإرشاد نفسه ولا تستخدم الوصف الأخير. (3) فضاء التباين variant ثلاث قيم فقط لكل اتجاه، واتجاه E لا يغيّر هندسته أصلًا، فحتى «خمسة جديدة» تدور ثلاث نسخ. (4) الوصف الكاشف «الأسماء جزء من التصميم، مش مجرد كتابة في المنتصف» كان يُقرأ namePlacement=center عكس قصد المستخدم. (5) نتائج MUSE كانت قائمة نصية فقط والمفاهيم خلف النافذة في قسم آخر. لا عطل handler ولا Promise: الحدث يصل والمحرك يعمل، لكن ببذرة ثابتة ومدخل فارغ.",en:"Ahmed tested on Android: the “Create new concepts” button repeated the same words with no new concepts. Root cause, evidenced in code: (1) every UI generation entry point reset the deterministic seed to 1 on each press (museGenerate, aiGenerateBtn, p8GenerateBtn, answer chips), and the engine is deterministic (sine aiRand, variant=seed%3, Design ID hash includes the seed), so byte-identical concepts with identical IDs were rebuilt every time; MUSE then reported them as “not generated” because the IDs already existed, repeating the error text. (2) The MUSE button cleared the description field after the first generation, so the next press with an empty field repeated the same instruction text and never reused the last description. (3) The variant space was only 3 values per direction and direction E changed no geometry at all, so even “five new” cycled three copies. (4) The revealing description “names part of the design, not just writing in the centre” was parsed as namePlacement=center, the opposite of the user's intent. (5) MUSE results were a text list only, with the concepts behind the panel in another section. No handler or Promise fault: the event arrived and the engine ran, but on a fixed seed and an empty input."},
+  {at:"2026-12-30",kind:"FIX PHASE 8 — IMPLEMENTED",ar:"إصلاح جذري دون استبدال المحرك ودون حذف قائم: aiNextSeed بذرة جديدة لكل ضغطة مستخدم (عداد متصاعد × زمن، لا تُصفَّر أبدًا) في MUSE وقسمي 14 و20 والرقائق والتطوير والدمج والأوامر المحادثية، مع بقاء الاستدعاء المباشر ببذرة صريحة حتميًا للاختبارات؛ سجل منع تكرار (بصمات بنيوية + IDs لكل ما عُرض في الجلسة) يرفض المرشح المكرر ويعيد توليده بقفزة بذرة ويسجل السبب في سجل المحاولات؛ Layout Mutation Engine حقيقي: معاملات هندسية مستمرة لكل بذرة (ارتفاع شريط/حقل، موضع وحجم الفكرة، حجم الأسماء وموضعها، إدخال الإطار، موضع التقسيم، نصف قطر الميدالية، قلب الجوانب) + طفرة درجة لون محروسة بالتباين، بوصفات بصمة صادقة وكود Mutation على كل بطاقة؛ فهم «الأسماء جزء من التصميم/مش في المنتصف» = integrated وتُنفَّذ بصريًا (أسماء تعبر حد الشريط/الحقل، داخل قوس الميدالية، بجانب الفكرة في الفراغ، على حد التقسيم)؛ زر MUSE يحتفظ بالوصف ويعيد استخدام آخر وصف عند فراغ الحقل بدل تكرار الإرشاد؛ معاينات المفاهيم الخمسة الحقيقية داخل نافذة MUSE نفسها مع فتح المحرر وزر مجموعة أخرى، فلا تتداخل النتائج خلف النافذة على الهاتف. محلي بقواعد معلنة، لا نموذج خارجي ولا مدفوع ولا مفاتيح، والبيانات المحمية والآيات حرفية ببواباتها.",en:"Root fix without replacing the engine or deleting anything: aiNextSeed gives every user press a fresh seed (monotonic counter mixed with the clock, never reset) across MUSE, sections 14 and 20, chips, develop, merge and conversational commands, while direct calls with an explicit seed stay deterministic for tests; an anti-duplication registry (structural fingerprints + IDs of everything shown this session) rejects a repeated candidate, regenerates it with a seed jump and records the reason in the attempt log; a real Layout Mutation Engine derives continuous geometry per seed (band/field height, motif position and scale, name size and placement, frame inset, split position, medallion radius, side mirroring) plus a contrast-guarded palette shade mutation, with truthful fingerprint descriptors and a Mutation code on every card; “names part of the design / not in the centre” parses as integrated and renders that way (names straddling the band/field edge, inside the medallion arc, beside the motif in the quiet field, on the split boundary); the MUSE button keeps the description and reuses the last one when the field is empty instead of repeating instructions; the five real concept previews render inside the MUSE window itself with open-in-editor and another-set actions, so results never hide behind the panel on a phone. Local declared rules, no external model, nothing paid, no keys, protected data and verses verbatim behind their gates."},
+  {at:"2026-12-30",kind:"FIX PHASE 8 — TESTED / NOT_TESTED",ar:"مركز اختبارات MUSE أضيف إليه: فهم الوصف الكاشف حرفيًا، ثلاث ضغطات بنفس الوصف = 15 مفهومًا بلا ID أو بصمة مكررة، وخمسة الوصف الكاشف بتكوينات مختلفة وبيانات محمية وقابلية تحرير وبوابة جودة. التحقق الفعلي من الزر (ضغطات متكررة، معاينات، فتح محرر) يتم في متصفح البناء بمحاكاة هاتف، ويُفصل عن الجهاز الفعلي: Android Chrome الفعلي بيد أحمد NOT_TESTED حتى يجرب النسخة المنشورة، ولا اعتماد نهائي قبل أدلته وموافقته. لا Phase 9.",en:"The MUSE test centre gained: verbatim understanding of the revealing description, three presses with the same description = 15 concepts with no repeated ID or fingerprint, and the revealing five with distinct compositions, protected data, editability and a passed quality gate. Actual button verification (repeated presses, previews, opening the editor) runs in the build browser with phone simulation, kept separate from a real device: real Android Chrome is Ahmed's to test, NOT_TESTED until he tries the published build, and no final acceptance before his evidence and approval. No Phase 9."},
   {at:"2026-12-29",kind:"PHASE 8 HARDENING — TESTED / NOT_TESTED",ar:"مركز اختبارات قسم 20: 50 وصفًا (20 عربي، 10 مصري، 10 إنجليزي، 5 مختلط، 5 تجريبي صعب) × 5 = 250 نتيجة بسجل Input/Intent/ID/Fingerprint/Quality/Similarity/Generation/Editor ومحاولات، قابل تنزيل JSON/Markdown، مع أوامر سياق وحماية وتكرار وجودة سلبية وفشل وUndo/Redo/Save-Reload ومحرر لكل وصف. PASS/FAIL كما يظهر بعد تشغيل فعلي في متصفحك؛ لا نجاح غير مشغل. NOT_TESTED: أجهزة Android/iPhone/iPad فعلية، عروض 320–1920 على عتاد حقيقي (Chromium ليس هاتفًا)، والنشر على GitHub Pages يتم خارجيًا بعد التسليم فلا Commit/وقت نشر مدعى مسبقًا؛ Local ليس Production. توقف تام — لا Phase 9 دون موافقة صريحة.",en:"Section 20 test centre: 50 descriptions (20 Arabic, 10 Egyptian, 10 English, 5 mixed, 5 hard experimental) × 5 = 250 results recorded with Input/Intent/ID/Fingerprint/Quality/Similarity/Generation/Editor and attempts, downloadable JSON/Markdown, plus context commands, protection, duplicate, negative quality, failure, Undo/Redo/Save-Reload and an editor probe per description. PASS/FAIL as shown after an actual run in your browser; no unrun success. NOT_TESTED: real Android/iPhone/iPad devices, 320–1920 widths on real hardware (Chromium is not a phone), and GitHub Pages deployment happens externally after delivery so no commit/publish time is claimed in advance; local is not production. Full stop — no Phase 9 without explicit approval."},
 ];
 function pxRenderLedger(){
@@ -22043,6 +22336,7 @@ function p8Generate(forceSeed,answered){
     if(fiveBtn)fiveBtn.disabled=false;
     var ms=Math.round(performance.now()-t0);
     AI.lastBrief=brief;AI.lastDesc=text;
+    aiRememberConcepts(concepts);
     var desc14=p8El("aiDesc");if(desc14)desc14.value=text;
     aiAddConcepts(concepts,true);
     var pool=concepts[0].originality.poolSize;
@@ -22079,6 +22373,7 @@ function p8Generate(forceSeed,answered){
     var run=aiGatewayRun(function(){
       return aiGenerateConcepts(text,data,{brief:brief,seed:AI.seed,
         unique:true,letters:[letter],prior:concepts,
+        avoidHashes:aiAvoidHashes(),avoidIds:aiAvoidIds(),
         dataSource:aiDataSource()});
     });
     if(!run.ok){fail(run.error);return;}
@@ -22200,10 +22495,10 @@ function p8RenderChips(){
 }
 function p8Wire(){
   var gen=p8El("p8GenerateBtn");
-  if(gen)gen.addEventListener("click",function(){AI.seed=1;p8Generate(1);});
+  if(gen)gen.addEventListener("click",function(){p8Generate(aiNextSeed());});
   var five=p8El("p8FiveNewBtn");
   if(five)five.addEventListener("click",function(){
-    AI.seed+=11;
+    aiNextSeed();
     var d=p8El("p8Desc");
     if(d&&!d.value)d.value="ملكي أسود وذهبي";
     p8Generate(AI.seed);
@@ -22243,7 +22538,7 @@ function p8Wire(){
       var d2=p8El("p8Desc");
       if(d2)d2.value=(P8.question&&P8.question.text?P8.question.text+" — ":"")
         +chip.dataset.p8Answer;
-      P8.question=null;AI.seed=1;p8Generate(1,true);
+      P8.question=null;p8Generate(aiNextSeed(),true);
     }
   });
   var dlJ=p8El("p8DlJsonBtn");
