@@ -1593,6 +1593,33 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
 .muse-hint[hidden]{display:none}
 @media(max-width:430px){.muse-hint{right:88px;font-size:12.5px;padding:7px 12px}}
 
+/* ---------- Phase 7: Islamic Collection ---------- */
+.isl-schools{display:grid;gap:22px;margin:0 0 30px}
+@media(min-width:700px){.isl-schools{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.isl-schools{grid-template-columns:1fr 1fr 1fr}}
+.isl-school-stage{position:relative;aspect-ratio:3/4;background:var(--surface-2);overflow:hidden;cursor:pointer}
+.isl-school-stage svg{width:100%;height:100%;display:block}
+.isl-silent{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1px solid var(--line);
+  border-radius:16px;padding:16px 18px;margin:0 0 26px;background:var(--surface)}
+.isl-silent p{margin:0;flex:1 1 240px;min-width:0;color:var(--muted);font-size:14.5px;line-height:1.8}
+.isl-silent .isl-silent-state{font-weight:700;color:var(--page-text)}
+.isl-verse-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.isl-verse-actions .btn{min-height:42px;padding:8px 16px;font-size:13.5px}
+.isl-assist-grid{display:grid;gap:14px;margin:14px 0}
+@media(min-width:780px){.isl-assist-grid{grid-template-columns:1fr 1fr 1fr}}
+.isl-assist-grid label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;min-width:0}
+.isl-assist-grid select{min-height:48px;border:1px solid var(--line);border-radius:12px;
+  padding:8px 12px;font:inherit;background:var(--surface);color:var(--page-text);min-width:0}
+.isl-assist-out{margin-top:14px}
+.isl-assist-out ul{margin:8px 0;padding-inline-start:20px;line-height:1.9;color:var(--muted)}
+.isl-assist-out h4{margin:16px 0 4px;font-size:15.5px}
+.isl-fonts{display:grid;gap:12px;margin:12px 0}
+@media(min-width:780px){.isl-fonts{grid-template-columns:1fr 1fr}}
+.isl-font-card{border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px;min-width:0}
+.isl-font-card .sample{font-size:26px;line-height:1.9;margin:0 0 6px;overflow-wrap:anywhere}
+.isl-font-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.8}
+.isl-occ-tags{display:flex;flex-wrap:wrap;gap:6px}
+.isl-occ-tags span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12px;color:var(--muted)}
 /* redesign fixes: scroll cue pinned left, brand mark on phones, no hint collision */
 .hero>.hero-scroll{position:absolute;left:26px;right:auto;inset-inline-start:auto;bottom:110px}
 @media(max-width:560px){.topbar .mini-mark{display:block}.muse-hint{display:none}}
@@ -1626,6 +1653,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
     <a href="#designs" data-ar="تصميماتي الخمسة" data-en="My five designs">تصميماتي الخمسة</a>
     <a href="#library" data-ar="مكتبة التصميمات" data-en="Design library">مكتبة التصميمات</a>
     <a href="#worlds" data-ar="عوالم التصميم — Phase 6" data-en="Design Worlds — Phase 6">عوالم التصميم — Phase 6</a>
+    <a href="#islamic" data-ar="المجموعة الإسلامية — Phase 7" data-en="Islamic Collection — Phase 7">المجموعة الإسلامية — Phase 7</a>
     <a href="#editor" data-ar="المحرر الاحترافي" data-en="Professional editor">المحرر الاحترافي</a>
     <a href="#export" data-ar="المعاينة والتصدير" data-en="Preview &amp; export">المعاينة والتصدير</a>
     <a href="#logo" data-ar="الشعار" data-en="Logo">الشعار</a>
@@ -2266,6 +2294,8 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
               <option value="engagement" data-ar="خطوبة" data-en="Engagement">خطوبة</option>
               <option value="nikah" data-ar="عقد قران" data-en="Nikah">عقد قران</option>
               <option value="katbkitab" data-ar="كتب كتاب" data-en="Katb Kitab">كتب كتاب</option>
+              <option value="family" data-ar="دعوة عائلية إسلامية" data-en="Islamic family gathering">دعوة عائلية إسلامية</option>
+              <option value="religious" data-ar="مناسبة دينية" data-en="Religious occasion">مناسبة دينية</option>
             </select>
             <p class="field-error" id="err-type" hidden></p>
           </div>
@@ -2678,6 +2708,8 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
             <option value="engagement" data-ar="خطوبة" data-en="Engagement">خطوبة</option>
             <option value="nikah" data-ar="عقد قران" data-en="Nikah">عقد قران</option>
             <option value="katbkitab" data-ar="كتب كتاب" data-en="Katb Kitab">كتب كتاب</option>
+            <option value="family" data-ar="دعوة عائلية إسلامية" data-en="Islamic family gathering">دعوة عائلية إسلامية</option>
+            <option value="religious" data-ar="مناسبة دينية" data-en="Religious occasion">مناسبة دينية</option>
           </select>
           <div id="diLabResult" aria-live="polite"></div>
         </div>
@@ -2803,7 +2835,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
       <span class="en-name ltr">Phase 04 · Library + Music + Muse</span>
     </div>
     <hr class="hairline">
-    <p class="sec-lede reveal" data-ar="دفعتان حقيقيتان: 120 تصميمًا على 15 مدرسة فنية (60 + 60)، كل تصميم بتكوين وبصمة ومعاينة حقيقية وقابل للتحرير مستقلًا في المحرر الحالي، ومعها الخمسة الأصلية يصبح المعروض 125 تصميمًا. الرقم المعروض هو الموجود فعلًا والمتحقق منه؛ المكتبة تنمو على دفعات نحو 2000+ ولا يُدّعى وجودها قبل إنتاجها والتحقق منها." data-en="Two real batches: 120 designs across 15 art schools (60 + 60), each with its own composition, fingerprint and real preview, independently editable in the current editor; with the original five the displayed total is 125. The number shown is what actually exists and is verified; the library grows in batches toward 2000+, never claimed before it is produced and verified.">دفعتان حقيقيتان: 120 تصميمًا على 15 مدرسة فنية (60 + 60)، كل تصميم بتكوين وبصمة ومعاينة حقيقية وقابل للتحرير مستقلًا في المحرر الحالي، ومعها الخمسة الأصلية يصبح المعروض 125 تصميمًا. الرقم المعروض هو الموجود فعلًا والمتحقق منه؛ المكتبة تنمو على دفعات نحو 2000+ ولا يُدّعى وجودها قبل إنتاجها والتحقق منها.</p>
+    <p class="sec-lede reveal" data-ar="دفعتان حقيقيتان: 120 تصميمًا على 15 مدرسة فنية (60 + 60)، كل تصميم بتكوين وبصمة ومعاينة حقيقية وقابل للتحرير مستقلًا في المحرر الحالي، ومع المجموعة الإسلامية 60 (قسم 19) والخمسة الأصلية يصبح المعروض 185 تصميمًا. الرقم المعروض هو الموجود فعلًا والمتحقق منه؛ المكتبة تنمو على دفعات نحو 2000+ ولا يُدّعى وجودها قبل إنتاجها والتحقق منها." data-en="Two real batches: 120 designs across 15 art schools (60 + 60), each with its own composition, fingerprint and real preview, independently editable in the current editor; with the 60-design Islamic collection (section 19) and the original five the displayed total is 185. The number shown is what actually exists and is verified; the library grows in batches toward 2000+, never claimed before it is produced and verified.">دفعتان حقيقيتان: 120 تصميمًا على 15 مدرسة فنية (60 + 60)، كل تصميم بتكوين وبصمة ومعاينة حقيقية وقابل للتحرير مستقلًا في المحرر الحالي، ومعها الخمسة الأصلية يصبح المعروض 125 تصميمًا. الرقم المعروض هو الموجود فعلًا والمتحقق منه؛ المكتبة تنمو على دفعات نحو 2000+ ولا يُدّعى وجودها قبل إنتاجها والتحقق منها.</p>
 
     <div class="lib-controls reveal">
       <input class="lib-search" id="libSearch" type="search" dir="auto" autocomplete="off"
@@ -2956,8 +2988,8 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
 
     <article class="card report-card reveal">
       <h3 data-ar="المعاينة الاحترافية — Professional Preview" data-en="Professional Preview">المعاينة الاحترافية — Professional Preview</h3>
-      <p class="sub" data-ar="اختر أي تصميم: الخمسة الأصلية، أو من مكتبة الـ120، أو مفاهيم المساعد — بما فيها المعدّلة والمحفوظة في المحرر. الحجم الحقيقي يعني 600×800 بكسل CSS (نحو 15.9×21.2 سم على الشاشة)، واسحب داخل المسرح للتحريك عند التكبير."
-         data-en="Pick any design: the original five, one of the 120 library designs, or assistant concepts — including edited and saved ones. Real size means 600×800 CSS pixels (about 15.9×21.2 cm on screen); drag inside the stage to pan while zoomed.">اختر أي تصميم: الخمسة الأصلية، أو من مكتبة الـ120، أو مفاهيم المساعد — بما فيها المعدّلة والمحفوظة في المحرر.</p>
+      <p class="sub" data-ar="اختر أي تصميم: الخمسة الأصلية، أو من مكتبة الـ120، أو المجموعة الإسلامية الـ60، أو مفاهيم المساعد — بما فيها المعدّلة والمحفوظة في المحرر. الحجم الحقيقي يعني 600×800 بكسل CSS (نحو 15.9×21.2 سم على الشاشة)، واسحب داخل المسرح للتحريك عند التكبير."
+         data-en="Pick any design: the original five, one of the 120 library designs, one of the 60 Islamic designs, or assistant concepts — including edited and saved ones. Real size means 600×800 CSS pixels (about 15.9×21.2 cm on screen); drag inside the stage to pan while zoomed.">اختر أي تصميم: الخمسة الأصلية، أو من مكتبة الـ120، أو مفاهيم المساعد — بما فيها المعدّلة والمحفوظة في المحرر.</p>
       <div class="px-controls">
         <div class="px-field">
           <label for="pxDesignSel" data-ar="التصميم" data-en="Design">التصميم</label>
@@ -3035,8 +3067,8 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
       <span class="en-name ltr">Phase 06 · Design Worlds</span>
     </div>
     <hr class="hairline">
-    <p class="sec-lede reveal" data-ar="خمسة عشر عالمًا فنيًا مستقلًا، لكل عالم هويته وألوانه وخطوطه وزخارفه وفلسفته وتكويناته. التصميمات الـ120 الحالية في المكتبة موزّعة على العوالم توزيعًا صادقًا حسب مدرستها وطابعها وزخارفها وألوانها، والعدد المعروض على كل عالم هو الموجود فعلًا الآن. الهدف النهائي المعتمد 1,500 تصميم لكل عالم (22,500 إجمالًا) يُبنى على دفعات جودة وفحص تشابه، ولا يُعلن اكتماله قبل إنتاجه وفحصه. أي تصميم تختاره يفتح في المحرر الحقيقي بعناصر قابلة للتحرير، لا صورة مسطحة."
-       data-en="Fifteen independent art worlds, each with its own identity, palette, typography, decoration, philosophy and compositions. The library's current 120 designs are distributed across the worlds honestly by school, mood, decoration and colour, and the count on each world is what actually exists now. The approved final goal of 1,500 designs per world (22,500 in total) is built in quality batches with similarity checks, never announced complete before it is produced and verified. Any design you pick opens in the real editor with editable elements, never a flat image.">خمسة عشر عالمًا فنيًا مستقلًا، لكل عالم هويته وألوانه وخطوطه وزخارفه وفلسفته وتكويناته. التصميمات الـ120 الحالية في المكتبة موزّعة على العوالم توزيعًا صادقًا حسب مدرستها وطابعها وزخارفها وألوانها، والعدد المعروض على كل عالم هو الموجود فعلًا الآن. الهدف النهائي المعتمد 1,500 تصميم لكل عالم (22,500 إجمالًا) يُبنى على دفعات جودة وفحص تشابه، ولا يُعلن اكتماله قبل إنتاجه وفحصه. أي تصميم تختاره يفتح في المحرر الحقيقي بعناصر قابلة للتحرير، لا صورة مسطحة.</p>
+    <p class="sec-lede reveal" data-ar="خمسة عشر عالمًا فنيًا مستقلًا، لكل عالم هويته وألوانه وخطوطه وزخارفه وفلسفته وتكويناته. التصميمات الـ120 الحالية في المكتبة موزّعة على العوالم توزيعًا صادقًا حسب مدرستها وطابعها وزخارفها وألوانها، والعدد المعروض على كل عالم هو الموجود فعلًا الآن؛ والمجموعة الإسلامية (60، قسم 19) مجموعة مستقلة بمدارسها الخمس عشرة لا تُحسب داخل هذه العوالم. الهدف النهائي المعتمد 1,500 تصميم لكل عالم (22,500 إجمالًا) يُبنى على دفعات جودة وفحص تشابه، ولا يُعلن اكتماله قبل إنتاجه وفحصه. أي تصميم تختاره يفتح في المحرر الحقيقي بعناصر قابلة للتحرير، لا صورة مسطحة."
+       data-en="Fifteen independent art worlds, each with its own identity, palette, typography, decoration, philosophy and compositions. The library's current 120 designs are distributed across the worlds honestly by school, mood, decoration and colour, and the count on each world is what actually exists now; the Islamic collection (60, section 19) is an independent collection with its own fifteen schools, not counted inside these worlds. The approved final goal of 1,500 designs per world (22,500 in total) is built in quality batches with similarity checks, never announced complete before it is produced and verified. Any design you pick opens in the real editor with editable elements, never a flat image.">خمسة عشر عالمًا فنيًا مستقلًا، لكل عالم هويته وألوانه وخطوطه وزخارفه وفلسفته وتكويناته. التصميمات الـ120 الحالية في المكتبة موزّعة على العوالم توزيعًا صادقًا حسب مدرستها وطابعها وزخارفها وألوانها، والعدد المعروض على كل عالم هو الموجود فعلًا الآن. الهدف النهائي المعتمد 1,500 تصميم لكل عالم (22,500 إجمالًا) يُبنى على دفعات جودة وفحص تشابه، ولا يُعلن اكتماله قبل إنتاجه وفحصه. أي تصميم تختاره يفتح في المحرر الحقيقي بعناصر قابلة للتحرير، لا صورة مسطحة.</p>
 
     <div class="dw-taste reveal" role="group" aria-label="Taste direction">
       <button class="btn btn-outline" type="button" data-dw-taste="luxury" data-ar="أميل إلى الفخامة — اقترح عوالم" data-en="I lean luxurious — suggest worlds">أميل إلى الفخامة — اقترح عوالم</button>
@@ -3090,7 +3122,110 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
       <div id="dwTestLive" aria-live="polite"></div>
     </article>
   </section>
+
+  <!-- 19 PHASE 7: ISLAMIC COLLECTION -->
+  <section id="islamic">
+    <div class="sec-head reveal">
+      <span class="sec-num ltr">19</span>
+      <h2 data-ar="المرحلة السابعة — المجموعة الإسلامية" data-en="Phase 7 — Islamic Collection">المرحلة السابعة — المجموعة الإسلامية</h2>
+      <span class="en-name ltr">Phase 07 · Islamic Collection — Faith, Elegance &amp; Timeless Beauty</span>
+    </div>
+    <hr class="hairline">
+    <p class="sec-lede reveal" data-ar="مجموعة إسلامية احترافية لعقد القران وكتب الكتاب والزواج والخطوبة والدعوات العائلية الإسلامية والمناسبات الدينية: 60 تصميمًا حقيقيًا جديدًا على 15 مدرسة إسلامية (4 لكل مدرسة)، لكل مدرسة تكوينها وزخارفها وإطاراتها وخطوطها المستقلة — لا مجرد ألوان. كل تصميم بمعرّف Design ID وبصمة ومعاينة حقيقية ببياناتك، ويفتح في المحرر الحالي بعناصر قابلة للتحرير، وينضم إلى الإجمالي الصادق: 120 مكتبة + 60 إسلامية + 5 أصلية = 185. الآيات من السجل الموثق الحالي فقط (مشروع تنزيل Tanzil) حرفيًا بتشكيلها وسورتها ورقمها ونطاقها، تُختار ولا تُكتب ولا تُعاد صياغتها، والوضع الإسلامي صامت من البداية: لا موسيقى تلقائية ولا مؤثرات مفاجئة."
+       data-en="A professional Islamic collection for nikah, katb kitab, wedding, engagement, Islamic family gatherings and religious occasions: 60 real new designs across 15 Islamic schools (4 per school), each school with its own compositions, decorations, frames and typography — never colours alone. Every design carries a Design ID, a fingerprint and a real preview with your details, opens in the current editor with editable elements, and joins the honest total: 120 library + 60 Islamic + 5 originals = 185. Verses come only from the existing verified registry (the Tanzil project), verbatim with diacritics, surah, number and scope — chosen, never typed or paraphrased — and Islamic mode starts silent: no automatic music, no surprise effects.">مجموعة إسلامية احترافية لعقد القران وكتب الكتاب والزواج والخطوبة والدعوات العائلية الإسلامية والمناسبات الدينية: 60 تصميمًا حقيقيًا جديدًا على 15 مدرسة إسلامية (4 لكل مدرسة)، لكل مدرسة تكوينها وزخارفها وإطاراتها وخطوطها المستقلة — لا مجرد ألوان. كل تصميم بمعرّف Design ID وبصمة ومعاينة حقيقية ببياناتك، ويفتح في المحرر الحالي بعناصر قابلة للتحرير، وينضم إلى الإجمالي الصادق: 120 مكتبة + 60 إسلامية + 5 أصلية = 185. الآيات من السجل الموثق الحالي فقط (مشروع تنزيل Tanzil) حرفيًا بتشكيلها وسورتها ورقمها ونطاقها، تُختار ولا تُكتب ولا تُعاد صياغتها، والوضع الإسلامي صامت من البداية: لا موسيقى تلقائية ولا مؤثرات مفاجئة.</p>
+
+    <div class="isl-silent reveal" role="group" aria-label="Islamic silent protection">
+      <p><span class="isl-silent-state" id="islSilentState"></span><br>
+      <span data-ar="حماية المجموعة: فتح أي تصميم إسلامي أو جعله تصميمك يفعّل الصمت الإسلامي فورًا ويوقف الموسيقى، ولا تعود إلا باختيار واضح منك خارج هذا الوضع. الآيات لا تُستخدم زخرفة مشوّهة ولا خلفية صعبة القراءة، ولا نص ديني مولّد دون توثيق."
+            data-en="Collection protection: opening any Islamic design or making it yours switches Islamic silence on at once and stops the music, which returns only by your clear choice outside this mode. Verses are never distorted ornament or a hard-to-read background, and no religious text is generated without verification.">حماية المجموعة: فتح أي تصميم إسلامي أو جعله تصميمك يفعّل الصمت الإسلامي فورًا ويوقف الموسيقى، ولا تعود إلا باختيار واضح منك خارج هذا الوضع. الآيات لا تُستخدم زخرفة مشوّهة ولا خلفية صعبة القراءة، ولا نص ديني مولّد دون توثيق.</span></p>
+      <button class="sound-btn islamic-toggle" id="islSilentBtn" type="button" aria-pressed="false"></button>
+    </div>
+
+    <h3 class="reveal" data-ar="المدارس الإسلامية الخمس عشرة" data-en="The fifteen Islamic schools">المدارس الإسلامية الخمس عشرة</h3>
+    <p class="sub reveal" data-ar="بطاقة لكل مدرسة بمعاينة حقيقية من تصميماتها وعددها الفعلي وفلسفتها ولوحتها. اضغط «استكشف المدرسة» لتصفية المعرض عليها."
+       data-en="A card for every school with a real preview from its own designs, its actual count, philosophy and palette. Tap “Explore the school” to filter the gallery to it.">بطاقة لكل مدرسة بمعاينة حقيقية من تصميماتها وعددها الفعلي وفلسفتها ولوحتها. اضغط «استكشف المدرسة» لتصفية المعرض عليها.</p>
+    <div class="isl-schools" id="islSchools" aria-live="polite"></div>
+
+    <h3 class="reveal" data-ar="معرض المجموعة الإسلامية" data-en="Islamic collection gallery">معرض المجموعة الإسلامية</h3>
+    <div class="lib-controls reveal">
+      <input class="lib-search" id="islSearch" type="search" dir="auto" autocomplete="off"
+        aria-label="Search the Islamic collection">
+      <div class="lib-filters">
+        <label><span data-ar="نوع المناسبة" data-en="Occasion type">نوع المناسبة</span><select id="islOccasion"></select></label>
+        <label><span data-ar="المدرسة الإسلامية" data-en="Islamic school">المدرسة الإسلامية</span><select id="islSchool"></select></label>
+        <label><span data-ar="الطابع" data-en="Mood">الطابع</span><select id="islMood"></select></label>
+        <label><span data-ar="اللون" data-en="Colour">اللون</span><select id="islColor"></select></label>
+        <label><span data-ar="الترتيب" data-en="Sort">الترتيب</span><select id="islSort"></select></label>
+        <label class="lib-fav-filter"><input type="checkbox" id="islFavOnly">
+          <span data-ar="المفضلة فقط" data-en="Favorites only">المفضلة فقط</span>
+          <span id="islFavCount">(0)</span></label>
+      </div>
+    </div>
+    <p class="lib-count" id="islCount" aria-live="polite"></p>
+    <div class="lib-grid" id="islGrid" aria-live="polite"></div>
+    <div class="lib-more">
+      <button class="btn btn-outline" type="button" id="islMoreBtn" hidden></button>
+    </div>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="الآيات الموثقة — اختيار بمعاينة قبل الإضافة" data-en="Verified verses — preview before adding">الآيات الموثقة — اختيار بمعاينة قبل الإضافة</h3>
+      <p class="sub" data-ar="نفس سجل Phase 2 والدفعة الأولى دون أي تغيير: 16 نصًا من مشروع تنزيل (Tanzil)، الرسم الإملائي المشكّل عن مصحف المدينة برواية حفص، مجمّدة في الكود. ابحث وصنّف، عاين النص كاملًا بسورته ورقمه ونطاقه (آية كاملة أو جزء منها) ومصدره، ثم أضفه إلى بيانات مناسبتك بضغطة واحدة — لا تعديل تلقائي ولا إعادة صياغة من المساعد أو المحرك، وما لم يُتحقق منه لا يُعرض موثقًا."
+         data-en="The same Phase 2 / Batch 1 registry, unchanged: 16 texts from the Tanzil project, Imlaaei script with full diacritics from the Medina Mushaf (Hafs), frozen in code. Search and filter, preview the full text with its surah, number, scope (complete ayah or part of it) and source, then add it to your occasion details in one tap — no automatic editing, no paraphrase by assistant or engine, and nothing unverified is shown as verified.">نفس سجل Phase 2 والدفعة الأولى دون أي تغيير: 16 نصًا من مشروع تنزيل (Tanzil)، الرسم الإملائي المشكّل عن مصحف المدينة برواية حفص، مجمّدة في الكود. ابحث وصنّف، عاين النص كاملًا بسورته ورقمه ونطاقه (آية كاملة أو جزء منها) ومصدره، ثم أضفه إلى بيانات مناسبتك بضغطة واحدة — لا تعديل تلقائي ولا إعادة صياغة من المساعد أو المحرك، وما لم يُتحقق منه لا يُعرض موثقًا.</p>
+      <div class="verse-filters">
+        <input type="search" id="islVerseSearch" dir="auto" aria-label="Search verified verses"
+               data-ar-ph="ابحث باسم السورة أو رقمها أو 30:21…" data-en-ph="Search by surah name, number or 30:21…" placeholder="ابحث باسم السورة أو رقمها أو 30:21…">
+        <select id="islVerseCat" aria-label="Verse category"></select>
+      </div>
+      <p class="verse-count" id="islVerseCount" aria-live="polite"></p>
+      <div id="islVerseList"></div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="الخطوط العربية في المجموعة" data-en="Arabic typography in the collection">الخطوط العربية في المجموعة</h3>
+      <p class="sub" data-ar="خطوط عربية محمّلة أصلًا في الصفحة، لكل منها بديل متصل الحروف عند غياب الأساسي، فلا تتفكك الحروف ولا يختفي التشكيل ولا تُقص أطرافه. الأسماء الطويلة تُقاس وتُصغّر ضمن حدود مقروءة أو تُقسّم بتوازن بمحرك Smart Typography، وRTL محفوظ في المعاينة والتحرير والتصدير."
+         data-en="Arabic faces the page already loads, each with a connected-letter fallback if the primary fails, so letters never disconnect, diacritics never vanish and letter edges are never clipped. Long names are measured and fitted within readable limits or split in balance by the Smart Typography engine, and RTL is preserved in preview, editing and export.">خطوط عربية محمّلة أصلًا في الصفحة، لكل منها بديل متصل الحروف عند غياب الأساسي، فلا تتفكك الحروف ولا يختفي التشكيل ولا تُقص أطرافه. الأسماء الطويلة تُقاس وتُصغّر ضمن حدود مقروءة أو تُقسّم بتوازن بمحرك Smart Typography، وRTL محفوظ في المعاينة والتحرير والتصدير.</p>
+      <div class="isl-fonts" id="islFonts"></div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="المساعد الإسلامي الذكي" data-en="Smart Islamic Assistant">المساعد الإسلامي الذكي</h3>
+      <p class="sub" data-ar="مساعد محلي برمجي داخل متصفحك — لا مزود خارجي ولا بيانات تغادر جهازك. يقترح المدرسة والتصميمات المناسبة لمناسبتك وطابعك مع سبب كل اقتراح، ويحلّل تصميمًا إسلاميًا محددًا ببياناته الفعلية: توزيع الأسماء، الخطوط والزخارف، وضوح الآية وحرفيتها، القص والتداخل المقاس، ومراجعة قبل التصدير. لا يغيّر أي نص ديني أو بيانات محمية تلقائيًا أبدًا؛ التنفيذ بيدك في المحرر أو بمعاينة وموافقة."
+         data-en="A local programmatic assistant in your browser — no external provider, no data leaves your device. It suggests schools and designs for your occasion and mood with a reason for each, and analyses a specific Islamic design from its actual data: name distribution, fonts and decorations, verse clarity and verbatim integrity, measured clipping and overlap, and a pre-export review. It never changes any religious text or protected data automatically; execution is yours, in the editor or by preview and approval.">مساعد محلي برمجي داخل متصفحك — لا مزود خارجي ولا بيانات تغادر جهازك. يقترح المدرسة والتصميمات المناسبة لمناسبتك وطابعك مع سبب كل اقتراح، ويحلّل تصميمًا إسلاميًا محددًا ببياناته الفعلية: توزيع الأسماء، الخطوط والزخارف، وضوح الآية وحرفيتها، القص والتداخل المقاس، ومراجعة قبل التصدير. لا يغيّر أي نص ديني أو بيانات محمية تلقائيًا أبدًا؛ التنفيذ بيدك في المحرر أو بمعاينة وموافقة.</p>
+      <div class="isl-assist-grid">
+        <label><span data-ar="مناسبتك" data-en="Your occasion">مناسبتك</span><select id="islAssistOcc"></select></label>
+        <label><span data-ar="الطابع الذي تميل إليه" data-en="The mood you lean to">الطابع الذي تميل إليه</span><select id="islAssistMood"></select></label>
+        <label><span data-ar="تصميم لتحليله" data-en="A design to analyse">تصميم لتحليله</span><select id="islAssistDesign"></select></label>
+      </div>
+      <div class="test-actions">
+        <button class="btn btn-solid" type="button" id="islSuggestBtn" data-ar="اقترح أسلوبًا إسلاميًا مناسبًا" data-en="Suggest a fitting Islamic style">اقترح أسلوبًا إسلاميًا مناسبًا</button>
+        <button class="btn btn-outline" type="button" id="islAnalyzeBtn" data-ar="حلّل هذا التصميم وضوحًا وتداخلًا" data-en="Analyse this design: clarity &amp; overlap">حلّل هذا التصميم وضوحًا وتداخلًا</button>
+      </div>
+      <div class="isl-assist-out" id="islAssistOut" aria-live="polite"></div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="تقرير المرحلة السابعة — المدارس والتصميمات والمصادر" data-en="Phase 7 report — schools, designs and sources">تقرير المرحلة السابعة — المدارس والتصميمات والمصادر</h3>
+      <p class="sub" data-ar="العدد الفعلي، أعلى تشابه مقاس ضد المكتبة كلها، مصادر النصوص الدينية، الحماية الصامتة، والأداء والتحميل التدريجي."
+         data-en="The actual count, the highest measured similarity against the whole library, religious-text sources, silent protection, performance and progressive loading.">العدد الفعلي، أعلى تشابه مقاس ضد المكتبة كلها، مصادر النصوص الدينية، الحماية الصامتة، والأداء والتحميل التدريجي.</p>
+      <div id="islReport"></div>
+      <details class="lib-details">
+        <summary data-ar="قائمة التصميمات الإسلامية الـ60 — Design IDs والبصمات والمدارس" data-en="The 60 Islamic designs — Design IDs, fingerprints and schools">قائمة التصميمات الإسلامية الـ60 — Design IDs والبصمات والمدارس</summary>
+        <ol class="lib-list" id="islDesignList"></ol>
+      </details>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="اختبارات المرحلة السابعة على جهازك الآن" data-en="Phase 7 tests — on your device now">اختبارات المرحلة السابعة على جهازك الآن</h3>
+      <p class="sub" data-ar="الزر يفحص فعليًا في متصفحك: فرادة الـ60 وبصماتها ومدارسها الخمس عشرة، دقة الآيات وسورتها ورقمها ومصدرها وتجميدها، البحث والتصنيفات، حرفية الآية والأسماء الطويلة والتشكيل وRTL داخل المعاينات، فتح تصميم من كل مدرسة في المحرر واستقلاله وحفظه واسترجاعه، المفضلة، تنزيل SVG وPNG بفحص البايتات، الصمت الإسلامي عند فتح تصميم إسلامي، مساعد الاقتراح والتحليل دون لمس المحمية، وعدم التجاوز الأفقي. فصل واضح بين اختبار المتصفح والجهاز الفعلي."
+         data-en="The button really checks in your browser: uniqueness of the 60, their fingerprints and fifteen schools, verse accuracy with surah, number, source and freezing, search and categories, verse verbatim integrity, long names, diacritics and RTL inside previews, opening one design from every school in the editor with independence, save and restore, favorites, SVG and PNG download with byte checks, Islamic silence when opening an Islamic design, assistant suggestion and analysis without touching protected data, and no horizontal overflow. Browser tests and real-device tests are kept clearly separate.">الزر يفحص فعليًا في متصفحك: فرادة الـ60 وبصماتها ومدارسها الخمس عشرة، دقة الآيات وسورتها ورقمها ومصدرها وتجميدها، البحث والتصنيفات، حرفية الآية والأسماء الطويلة والتشكيل وRTL داخل المعاينات، فتح تصميم من كل مدرسة في المحرر واستقلاله وحفظه واسترجاعه، المفضلة، تنزيل SVG وPNG بفحص البايتات، الصمت الإسلامي عند فتح تصميم إسلامي، مساعد الاقتراح والتحليل دون لمس المحمية، وعدم التجاوز الأفقي. فصل واضح بين اختبار المتصفح والجهاز الفعلي.</p>
+      <div class="test-actions">
+        <button class="btn btn-solid" type="button" id="islTestBtn" data-ar="تشغيل اختبارات المرحلة السابعة" data-en="Run the Phase 7 tests">تشغيل اختبارات المرحلة السابعة</button>
+      </div>
+      <div id="islTestLive" aria-live="polite"></div>
+    </article>
+  </section>
 </main>
+
 
 
 <div class="lib-preview-overlay" id="libPreviewOverlay" hidden role="dialog" aria-modal="true" aria-label="Design preview">
@@ -3112,7 +3247,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
 <div class="dev-record">
   <details>
     <summary data-ar="سجل تطوير داخلي — مراحل المشروع" data-en="Internal development record — project phases">سجل تطوير داخلي — مراحل المشروع</summary>
-    <p class="ltr">Phase 01 · Brand — Phase 02 · Event Data — Phase 03 · Smart Auto Design — Phase 04 · Editor — Batch 01 · Welcome Audio + Verses — Batch 02 · Typography Intelligence — Batch 03 · AI Assistant + Original Design Engine — Phase 04 · Global Design Library + Intelligent Music + Official VOWORA MUSE — Phase 05 · Professional Preview &amp; Export — Phase 06 · Design Worlds</p>
+    <p class="ltr">Phase 01 · Brand — Phase 02 · Event Data — Phase 03 · Smart Auto Design — Phase 04 · Editor — Batch 01 · Welcome Audio + Verses — Batch 02 · Typography Intelligence — Batch 03 · AI Assistant + Original Design Engine — Phase 04 · Global Design Library + Intelligent Music + Official VOWORA MUSE — Phase 05 · Professional Preview &amp; Export — Phase 06 · Design Worlds — Phase 07 · Islamic Collection</p>
   </details>
 </div>
 
@@ -3956,12 +4091,12 @@ function validateRequired(v,min,ar,en){
 }
 /* The only approved event types. Anything else — empty, misspelled,
    differently cased, or injected — is rejected, never accepted. */
-var EVENT_TYPES=Object.freeze(["wedding","engagement","nikah","katbkitab"]);
+var EVENT_TYPES=Object.freeze(["wedding","engagement","nikah","katbkitab","family","religious"]);
 function validateTypeValue(v){
   if(!v)return t("اختر نوع المناسبة.","Choose the event type.");
   if(EVENT_TYPES.indexOf(v)===-1)
-    return t("نوع مناسبة غير معتمد — اختر من القائمة: زفاف، خطوبة، عقد قران، كتب كتاب.",
-             "Unapproved event type — choose from the list: wedding, engagement, nikah, katbkitab.");
+    return t("نوع مناسبة غير معتمد — اختر من القائمة: زفاف، خطوبة، عقد قران، كتب كتاب، دعوة عائلية إسلامية، مناسبة دينية.",
+             "Unapproved event type — choose from the list: wedding, engagement, nikah, katbkitab, family, religious.");
   return "";
 }
 /* Strict calendar check: the day, month and year must form a date
@@ -4106,7 +4241,8 @@ function restoreEvent(){
   }
 }
 var TYPE_LABELS={wedding:["زفاف","Wedding"],engagement:["خطوبة","Engagement"],
-  nikah:["عقد قران","Nikah"],katbkitab:["كتب كتاب","Katb Kitab"]};
+  nikah:["عقد قران","Nikah"],katbkitab:["كتب كتاب","Katb Kitab"],
+  family:["دعوة عائلية إسلامية","Islamic Family Gathering"],religious:["مناسبة دينية","Religious Occasion"]};
 var LANG_LABELS={ar:["العربية","Arabic"],en:["الإنجليزية","English"],"ar-en":["العربية + English","Arabic + English"]};
 function formatDateDisplay(v){
   var p=parseDateStrict(v);
@@ -4382,15 +4518,15 @@ function runEventSelfTests(){
     +" · rejected: 2027-02-31, 2023-02-29, 1900-02-29, 2027-04-31, month 13/00, day 00/32"
     +(dateFails.length?" · FAILED: "+dateFails.map(function(c){return c[0];}).join(", "):""));
   var typeCases=[
-    ["wedding",true],["engagement",true],["nikah",true],["katbkitab",true],
+    ["wedding",true],["engagement",true],["nikah",true],["katbkitab",true],["family",true],["religious",true],
     ["",false],["party",false],["Wedding",false],["WEDDING",false],
     [" wedding",false],["katb-kitab",false],["زفاف",false]
   ];
   var typeFails=typeCases.filter(function(c){return (validateTypeValue(c[0])==="")!==c[1];});
   row(typeFails.length===0,
-    "نوع المناسبة: القيم المعتمدة الأربع فقط، وكل ما عداها مرفوض",
-    "Event type: only the four approved values, everything else rejected",
-    "approved: wedding / engagement / nikah / katbkitab · "+typeCases.length+" cases · "
+    "نوع المناسبة: القيم المعتمدة الست فقط (أُضيفت العائلية الإسلامية والدينية في Phase 7)، وكل ما عداها مرفوض",
+    "Event type: only the six approved values (Islamic family and religious added in Phase 7), everything else rejected",
+    "approved: wedding / engagement / nikah / katbkitab / family / religious · "+typeCases.length+" cases · "
     +(typeCases.length-typeFails.length)+" correct"
     +(typeFails.length?" · FAILED: "+typeFails.map(function(c){return c[0];}).join(", "):""));
   var storageOk=false,storageDetail="";
@@ -4460,8 +4596,8 @@ var PHASE2_REPORT=[
    "نُفّذت في متصفح فعلي على مقاس هاتف (390px) أثناء البناء: أُدخل اسم عريس مختلط «أحمد Ahmed» واسم عروسة مختلط «ليلى Layla»، نوع المناسبة عقد قران (nikah)، التاريخ 2027-06-14، الوقت 19:30، القاعة «قاعة اللؤلؤة Pearl Hall»، العنوان «شارع الجمهورية، القاهرة»، رابط موقع، رسالة إضافية، واختيرت آية الروم 21. حُفظت البيانات تلقائيًا، ثم أُعيد تحميل الصفحة فعليًا، فاستُعيد كل حقل حرفيًا كما أُدخل — الأسماء والقاعة والعنوان والرسالة بنصها، والتاريخ والوقت بقيمتيهما الخام 2027-06-14 و19:30، والآية مختارة كما هي — واكتمل 8 من 8 حقول مطلوبة، وضغط زر الإنشاء أظهر تأكيد الجاهزية بالأسماء نفسها دون أي تغيير.",
    "Run in a real browser at phone size (390px) during the build: mixed groom name “أحمد Ahmed”, mixed bride name “ليلى Layla”, event type nikah, date 2027-06-14, time 19:30, venue “قاعة اللؤلؤة Pearl Hall”, address “شارع الجمهورية، القاهرة”, a location link, a message, and the Ar-Rum 21 verse selected. The details autosaved, the page was actually reloaded, and every field came back literally as entered — names, venue, address and message verbatim, date and time at their raw values 2027-06-14 and 19:30, the verse still selected — 8 of 8 required fields complete, and the create button confirmed readiness with the same names, unchanged."],
   ["PASS","رفض البيانات غير الصحيحة: تاريخ مستحيل ونوع غير معتمد واسم بأرقام","Rejecting invalid data: impossible date, unapproved type, name with digits",
-   "التاريخ: محاولة إدخال 2027-02-31 في حقل التاريخ رفضها المتصفح نفسه كقيمة مشوّهة، فبقي الحقل فارغًا ومنع الإرسال برسالة خطأ — لم يُطبَّع التاريخ إلى مارس ولم يُستبدل. وفوق ذلك يفحص المدقّق الصارم في الكود اليوم والشهر والسنة فعليًا (بقاعدة السنوات الكبيسة) فيرفض 2027-02-31 و2023-02-29 و1900-02-29 و2027-04-31 والشهر 13 و00 واليوم 00 و32، ويقبل 2024-02-29 و2000-02-29: 15 حالة من 15 صحيحة في الفحص الذاتي. نوع المناسبة: لا تُقبل إلا wedding وengagement وnikah وkatbkitab، ورُفضت party وWedding وWEDDING وkatb-kitab والفراغ وغيرها: 11 حالة من 11 صحيحة. الاسم: «Ahmed123» رُفض برسالة «الحروف والمسافات فقط» ومُنع الإرسال حتى صُحّح. وأي قيمة محفوظة غير صالحة عند الاسترجاع تُرفض وتُعلن بقيمتها الأصلية، لا تُغيَّر في صمت.",
-   "Date: trying to enter 2027-02-31 in the date field was refused by the browser itself as a malformed value; the field stayed empty and submission was blocked with an error — the date was never normalised into March or replaced. On top of that, the strict validator in code checks the actual day, month and year (Gregorian leap rule), rejecting 2027-02-31, 2023-02-29, 1900-02-29, 2027-04-31, months 13 and 00, days 00 and 32, and accepting 2024-02-29 and 2000-02-29: 15 of 15 cases correct in the self-check. Event type: only wedding, engagement, nikah and katbkitab are accepted; party, Wedding, WEDDING, katb-kitab, empty and others were rejected: 11 of 11 cases correct. Name: “Ahmed123” was rejected with “Letters and spaces only” and submission blocked until corrected. Any invalid saved value found on restore is rejected and reported with its original value, never silently changed."],
+   "التاريخ: محاولة إدخال 2027-02-31 في حقل التاريخ رفضها المتصفح نفسه كقيمة مشوّهة، فبقي الحقل فارغًا ومنع الإرسال برسالة خطأ — لم يُطبَّع التاريخ إلى مارس ولم يُستبدل. وفوق ذلك يفحص المدقّق الصارم في الكود اليوم والشهر والسنة فعليًا (بقاعدة السنوات الكبيسة) فيرفض 2027-02-31 و2023-02-29 و1900-02-29 و2027-04-31 والشهر 13 و00 واليوم 00 و32، ويقبل 2024-02-29 و2000-02-29: 15 حالة من 15 صحيحة في الفحص الذاتي. نوع المناسبة (سجل Phase 2 التاريخي، توسّع في Phase 7 إلى ستة أنواع بإضافة family وreligious): وقتها لم تُقبل إلا wedding وengagement وnikah وkatbkitab، ورُفضت party وWedding وWEDDING وkatb-kitab والفراغ وغيرها: 11 حالة من 11 صحيحة. الاسم: «Ahmed123» رُفض برسالة «الحروف والمسافات فقط» ومُنع الإرسال حتى صُحّح. وأي قيمة محفوظة غير صالحة عند الاسترجاع تُرفض وتُعلن بقيمتها الأصلية، لا تُغيَّر في صمت.",
+   "Date: trying to enter 2027-02-31 in the date field was refused by the browser itself as a malformed value; the field stayed empty and submission was blocked with an error — the date was never normalised into March or replaced. On top of that, the strict validator in code checks the actual day, month and year (Gregorian leap rule), rejecting 2027-02-31, 2023-02-29, 1900-02-29, 2027-04-31, months 13 and 00, days 00 and 32, and accepting 2024-02-29 and 2000-02-29: 15 of 15 cases correct in the self-check. Event type (historical Phase 2 record, expanded in Phase 7 to six types adding family and religious): at the time only wedding, engagement, nikah and katbkitab were accepted; party, Wedding, WEDDING, katb-kitab, empty and others were rejected: 11 of 11 cases correct. Name: “Ahmed123” was rejected with “Letters and spaces only” and submission blocked until corrected. Any invalid saved value found on restore is rejected and reported with its original value, never silently changed."],
   ["PASS","تبديل اللغة عربي ⇄ إنجليزي وبقاء البيانات حرفيًا","Language switch Arabic ⇄ English with data intact",
    "بعد الدورة الكاملة وإعادة التحميل، بُدّلت لغة الواجهة فعليًا من العربية إلى الإنجليزية ثم عودة إلى العربية بالزر نفسه. في الإنجليزية ظهر الملخص بالأسماء المختلطة نفسها «أحمد Ahmed» و«ليلى Layla»، والنوع Nikah، والتاريخ Monday, 14 June 2027 مع قيمته الخام 2027-06-14، والقاعة والعنوان والرسالة بنصها العربي كما كُتبت، والآية Ar-Rum (30) · Ayah 21 · part of the ayah. وبعد العودة للعربية بقي كل حقل كما هو واكتمل 8 من 8. تبديل اللغة يغيّر نصوص الواجهة فقط، ولا يعيد كتابة أي بيان محمي.",
    "After the full cycle and reload, the interface language was actually switched from Arabic to English and back with the same button. In English the summary showed the same mixed names “أحمد Ahmed” and “ليلى Layla”, type Nikah, date Monday, 14 June 2027 with its raw value 2027-06-14, venue, address and message in their original Arabic exactly as written, and the verse as Ar-Rum (30) · Ayah 21 · part of the ayah. Back in Arabic every field was as before, 8 of 8 complete. Switching language changes interface text only; it never rewrites locked data."],
@@ -4469,8 +4605,8 @@ var PHASE2_REPORT=[
    "رُوجعت النصوص الثلاثة في 28 ديسمبر 2026 مقابل مصدرها: مشروع تنزيل (Tanzil)، نص القرآن بالرسم الإملائي المشكّل المنقول عن مصحف المدينة برواية حفص عن عاصم، كما يوثّقه المشروع نفسه. الروم (30) الآية 21: المقطع المعروض هو الجزء الأول من الآية وموسوم «جزء من الآية». الفرقان (25) الآية 74: المقطع من وسط الآية وموسوم «جزء من الآية». النبأ (78) الآية 8: الآية كاملة وموسومة كذلك. المصدر والنطاق يظهران مع كل نص في معاينة الاختيار وفي بطاقة السجل أعلاه. لم يُغيَّر أي نص أو تشكيل في هذه الجولة؛ التعديل توثيق فقط.",
    "The three texts were re-checked on 28 December 2026 against their source: the Tanzil project, Quran text in Imlaaei (simple) script with full diacritics, derived from the Medina Mushaf in the Hafs narration, as the project itself documents. Ar-Rum (30) ayah 21: the passage shown is the first part of the ayah, marked “part of the ayah”. Al-Furqan (25) ayah 74: the passage is from the middle of the ayah, marked “part of the ayah”. An-Naba (78) ayah 8: the complete ayah, marked as such. Source and scope appear with every text in the selection preview and in the registry card above. No text or diacritic was changed in this round; the change is documentation only."],
   ["PASS","الفحص الذاتي داخل الصفحة على مقاس الهاتف","In-page self-check at phone size",
-   "بطاقة «فحص ذاتي» نُفّذت في متصفح البناء على مقاس 390px وأعطت 7 نتائج PASS من 7: الأسماء (12 حالة)، التاريخ الصارم (15 حالة)، نوع المناسبة (11 حالة)، دورة حفظ واسترجاع كاملة من 11 حقلًا تُقرأ حرفيًا، تبديل اللغة وبقاء البيانات، سجل الآيات بمصادره، وحماية البيانات من إعادة الكتابة. وهي تعمل كذلك على جهازك أنت عند كل فتح للصفحة، بنتائج محسوبة لحظتها.",
-   "The self-check card ran in the build browser at 390px and returned 7 PASS of 7: names (12 cases), strict date (15 cases), event type (11 cases), a full 11-field save-and-restore cycle read back literally, language switching with data intact, the verse registry with sources, and locked-data protection. It also runs on your own device at every page open, with results computed on the spot."],
+   "بطاقة «فحص ذاتي» نُفّذت في متصفح البناء على مقاس 390px وأعطت 7 نتائج PASS من 7: الأسماء (12 حالة)، التاريخ الصارم (15 حالة)، نوع المناسبة (11 حالة وقتها؛ 13 حالة الآن بعد نوعي Phase 7)، دورة حفظ واسترجاع كاملة من 11 حقلًا تُقرأ حرفيًا، تبديل اللغة وبقاء البيانات، سجل الآيات بمصادره، وحماية البيانات من إعادة الكتابة. وهي تعمل كذلك على جهازك أنت عند كل فتح للصفحة، بنتائج محسوبة لحظتها.",
+   "The self-check card ran in the build browser at 390px and returned 7 PASS of 7: names (12 cases), strict date (15 cases), event type (11 cases then; 13 now after the two Phase 7 types), a full 11-field save-and-restore cycle read back literally, language switching with data intact, the verse registry with sources, and locked-data protection. It also runs on your own device at every page open, with results computed on the spot."],
   ["INFO","حدّ بيئة البناء: خطوط Google محجوبة أثناء التدقيق الآلي","Build-environment limit: Google Fonts blocked during automated audit",
    "لوحة اختبارات Phase 1 أظهرت FAIL واحدًا في بيئة التدقيق الآلي: تحميل الخطوط الخمسة، لأن بيئة التدقيق تحجب الطلبات الخارجية. هذا حدّ بيئة لا عطل صفحة؛ على جهاز متصل تُحمَّل الخطوط من Google Fonts كالمعتاد، ونتيجة جهازك في اللوحة الحية هي الحكم. بقية اختبارات اللوحة 9 من 10 ناجحة في الجولة نفسها.",
    "The Phase 1 test panel showed one FAIL in the automated audit environment: loading the five fonts, because that environment blocks external requests. That is an environment limit, not a page defect; on a connected device the fonts load from Google Fonts as usual, and your device’s live-panel result is the verdict. The panel’s other tests passed 9 of 10 in the same run."],
@@ -5221,11 +5357,12 @@ function renderRegistryInfo(){
     "Registry live: "+DESIGN_ORDER.length+" designs registered across "+Object.keys(families).length+" families",
     "registerDesign(descriptor) · Map by id · family index · schema: "+DESIGN_REQUIRED.join(", "));
   var libN=(typeof LIB_DESIGNS!=="undefined"&&LIB_DESIGNS)?LIB_DESIGNS.length:0;
+  var islN=(typeof ISL_DESIGNS!=="undefined"&&ISL_DESIGNS)?ISL_DESIGNS.length:0;
   if(libN)addResult(host,"INFO",
-    "المكتبة العالمية: "+libN+" تصميمًا في قسم 15 + هذه الخمسة الأصلية",
-    "The global library: "+libN+" designs in section 15 + these original five",
-    t("الموجود المتحقق الآن "+(libN+DESIGN_ORDER.length)+" تصميمًا ("+libN+" مكتبة على 15 مدرسة + 5 أصلية). هدف 2000+ يُبنى على دفعات باعتمادك، ولا يُعرض الرقم قبل وجوده فعليًا.",
-      "What verifiably exists now is "+(libN+DESIGN_ORDER.length)+" designs ("+libN+" library across 15 schools + 5 originals). The 2000+ goal is built in batches with your approval; the number is never shown before it exists."));
+    "المكتبة العالمية: "+libN+" تصميمًا في قسم 15 + المجموعة الإسلامية "+islN+" في قسم 19 + هذه الخمسة الأصلية",
+    "The global library: "+libN+" designs in section 15 + the Islamic collection "+islN+" in section 19 + these original five",
+    t("الموجود المتحقق الآن "+(libN+islN+DESIGN_ORDER.length)+" تصميمًا ("+libN+" مكتبة على 15 مدرسة + "+islN+" إسلامية على 15 مدرسة + 5 أصلية). هدف 2000+ يُبنى على دفعات باعتمادك، ولا يُعرض الرقم قبل وجوده فعليًا.",
+      "What verifiably exists now is "+(libN+islN+DESIGN_ORDER.length)+" designs ("+libN+" library across 15 schools + "+islN+" Islamic across 15 schools + 5 originals). The 2000+ goal is built in batches with your approval; the number is never shown before it exists."));
   DESIGN_ORDER.forEach(function(id){
     var d=DESIGN_REGISTRY.get(id);
     addResult(host,"INFO",d.family+" · "+t(d.nameAr,d.nameEn),d.family+" · "+d.nameEn,
@@ -15021,6 +15158,8 @@ var LIB_SCHOOLS=[
  {key:"SB",ar:"زهر الساكورا",en:"Sakura Blossom",culture:"japanese-inspired"}];
 function libSchool(key){
   for(var i=0;i<LIB_SCHOOLS.length;i++)if(LIB_SCHOOLS[i].key===key)return LIB_SCHOOLS[i];
+  if(typeof ISL_SCHOOLS!=="undefined")
+    for(var j=0;j<ISL_SCHOOLS.length;j++)if(ISL_SCHOOLS[j].key===key)return ISL_SCHOOLS[j];
   return LIB_SCHOOLS[0];
 }
 /* Palettes per school: four tonal variants each. A palette alone is
@@ -15166,7 +15305,15 @@ var LIB_FONTS={
  "script-romance":{ar:"'Amiri',serif",en:"'Great Vibes','Cormorant Garamond',cursive",body:"'Cormorant Garamond','Amiri',serif",label:"'Manrope','IBM Plex Sans Arabic',sans-serif"},
  "modern-grotesk":{ar:"'Almarai','IBM Plex Sans Arabic',sans-serif",en:"'Manrope','IBM Plex Sans Arabic',sans-serif",body:"'Almarai','IBM Plex Sans Arabic',sans-serif",label:"'Manrope','IBM Plex Sans Arabic',sans-serif"},
  "classic-book":{ar:"'Scheherazade New','Amiri',serif",en:"'Playfair Display','Cormorant Garamond',serif",body:"'Amiri',serif",label:"'IBM Plex Sans Arabic','Manrope',sans-serif"},
- "wordmark":{ar:"'Amiri',serif",en:"'Marcellus','Amiri',serif",body:"'Cormorant Garamond','Amiri',serif",label:"'Manrope','IBM Plex Sans Arabic',sans-serif"}};
+ "wordmark":{ar:"'Amiri',serif",en:"'Marcellus','Amiri',serif",body:"'Cormorant Garamond','Amiri',serif",label:"'Manrope','IBM Plex Sans Arabic',sans-serif"},
+ /* Phase 7 Islamic pairings: only families the page already loads,
+    each with a connected-letter fallback so Arabic never breaks and
+    diacritics survive if the primary face fails to load. */
+ "quranic-naskh":{ar:"'Scheherazade New','Amiri',serif",en:"'Cormorant Garamond','Amiri',serif",body:"'Amiri',serif",label:"'IBM Plex Sans Arabic','Manrope',sans-serif"},
+ "ruqaa-display":{ar:"'Aref Ruqaa','Amiri',serif",en:"'Great Vibes','Cormorant Garamond',cursive",body:"'Amiri',serif",label:"'IBM Plex Sans Arabic','Manrope',sans-serif"},
+ "amiri-royal":{ar:"'Amiri','Scheherazade New',serif",en:"'Cinzel','Marcellus',serif",body:"'Cormorant Garamond','Amiri',serif",label:"'Manrope','IBM Plex Sans Arabic',sans-serif"},
+ "plex-minimal":{ar:"'IBM Plex Sans Arabic','Almarai',sans-serif",en:"'Manrope','IBM Plex Sans Arabic',sans-serif",body:"'IBM Plex Sans Arabic','Almarai',sans-serif",label:"'IBM Plex Sans Arabic','Manrope',sans-serif"},
+ "almarai-modern":{ar:"'Almarai','IBM Plex Sans Arabic',sans-serif",en:"'Manrope','Almarai',sans-serif",body:"'Almarai','IBM Plex Sans Arabic',sans-serif",label:"'Manrope','IBM Plex Sans Arabic',sans-serif"}};
 
 /* The 60 batch-1 designs. Row: school, nameAr, nameEn, layout,
    frame, decor, typography, background, hierarchy, namePlacement,
@@ -15306,7 +15453,7 @@ function libFingerprint(d){
     typography:d.typo,decor:d.decor,frame:d.frame,background:d.bg,
     school:d.school};
 }
-var LIB_OCC={w:"wedding",e:"engagement",n:"nikah",k:"katbkitab"};
+var LIB_OCC={w:"wedding",e:"engagement",n:"nikah",k:"katbkitab",f:"family",r:"religious"};
 var LIB_SIM_THRESHOLD=0.62;
 var LIB_DESIGNS=[],LIB_REJECTED=[];
 (function libRegister(){
@@ -15370,6 +15517,8 @@ function libOriginalityCheck(candidate,pool){
 }
 function libById(id){
   for(var i=0;i<LIB_DESIGNS.length;i++)if(LIB_DESIGNS[i].id===id)return LIB_DESIGNS[i];
+  if(typeof ISL_DESIGNS!=="undefined")
+    for(var j=0;j<ISL_DESIGNS.length;j++)if(ISL_DESIGNS[j].id===id)return ISL_DESIGNS[j];
   return null;
 }
 function libDataFor(){
@@ -15423,6 +15572,16 @@ function libBg(d,uid){
     if(d.bg==="pattern-diamond"){
       for(var y=44;y<800;y+=56)for(var x=44;x<600;x+=56)
         out+=libStar8(x,y,13,p.accent,0.14);
+    }else if(d.bg==="pattern-star"){
+      for(var y2=52;y2<800;y2+=84)for(var x2=52;x2<600;x2+=84)
+        out+=libStar8(x2,y2,19,p.accent,0.10)+diamond(x2+42,y2+42,7,p.accent2);
+    }else if(d.bg==="pattern-lattice"){
+      for(var y3=40;y3<800;y3+=46)for(var x3=40;x3<600;x3+=46)
+        out+='<rect x="'+(x3-9)+'" y="'+(y3-9)+'" width="18" height="18" fill="none" stroke="'
+          +p.accent+'" stroke-width="0.8" opacity="0.13" transform="rotate(45 '+x3+" "+y3+')"/>';
+    }else if(d.bg==="pattern-zellige"){
+      for(var y4=46;y4<800;y4+=72)for(var x4=46;x4<600;x4+=72)
+        out+=libStar8(x4,y4,15,p.accent2,0.13)+libStar8(x4+36,y4+36,10,p.accent,0.11);
     }
   }
   return out;
@@ -15468,6 +15627,37 @@ function libFrame(d){
     case "oval":
       out='<ellipse cx="300" cy="400" rx="262" ry="362" fill="none" stroke="'+a+'" stroke-width="1.1"/>'
         +'<ellipse cx="300" cy="400" rx="248" ry="348" fill="none" stroke="'+a+'" stroke-width="0.6" opacity="0.5"/>';
+      break;
+    case "horseshoe-arch":
+      out='<path d="M92 770 L92 330 A208 208 0 1 1 508 330 L508 770" fill="none" stroke="'+a+'" stroke-width="1.5"/>'
+        +'<path d="M108 770 L108 336 A192 192 0 1 1 492 336 L492 770" fill="none" stroke="'+a+'" stroke-width="0.7" opacity="0.55"/>'
+        +diamond(300,96,10,a);
+      break;
+    case "mihrab-frame":
+      out='<path d="M84 770 L84 360 Q84 170 300 64 Q516 170 516 360 L516 770" fill="none" stroke="'+a+'" stroke-width="1.6"/>'
+        +'<path d="M102 770 L102 366 Q102 190 300 88 Q498 190 498 366 L498 770" fill="none" stroke="'+a+'" stroke-width="0.7" opacity="0.55"/>'
+        +'<path d="M120 770 L120 372 Q120 212 300 112 Q480 212 480 372 L480 770" fill="none" stroke="'+a+'" stroke-width="0.5" opacity="0.35"/>'
+        +libStar8(300,64,13,a,0.95);
+      break;
+    case "lattice-border":
+      out='<rect x="24" y="24" width="552" height="752" fill="none" stroke="'+a+'" stroke-width="1.1"/>'
+        +'<rect x="44" y="44" width="512" height="712" fill="none" stroke="'+a+'" stroke-width="0.6" opacity="0.5"/>';
+      for(var lx=62;lx<560;lx+=38){out+=diamond(lx,34,8,a)+diamond(lx,766,8,a);}
+      for(var ly=62;ly<760;ly+=38){out+=diamond(34,ly,8,a)+diamond(566,ly,8,a);}
+      break;
+    case "star-border":
+      out='<rect x="26" y="26" width="548" height="748" fill="none" stroke="'+a+'" stroke-width="1.1"/>';
+      for(var sx2=64;sx2<560;sx2+=62){out+=libStar8(sx2,26,10,a,0.9)+libStar8(sx2,774,10,a,0.9);}
+      for(var sy2=88;sy2<740;sy2+=62){out+=libStar8(26,sy2,10,a,0.9)+libStar8(574,sy2,10,a,0.9);}
+      break;
+    case "scallop-arch":
+      out='<path d="M76 770 L76 320" fill="none" stroke="'+a+'" stroke-width="1.3"/>'
+        +'<path d="M524 770 L524 320" fill="none" stroke="'+a+'" stroke-width="1.3"/>';
+      for(var sc=0;sc<7;sc++){
+        var scx=108+sc*64,scy=320-Math.round(150*Math.sin(Math.PI*(sc+0.5)/7));
+        out+='<path d="M'+(scx-32)+" "+(scy+26)+" A34 34 0 0 1 "+(scx+32)+" "+(scy+26)
+          +'" fill="none" stroke="'+a+'" stroke-width="1.3"/>';}
+      out+=diamond(300,140,9,a);
       break;
     default:out="";
   }
@@ -15590,6 +15780,107 @@ function libDecor(d,zone){
     case "rings":
       out+=ringsAt(300,64,0.5,a,b,p.ink);
       break;
+    /* ---- Phase 7 Islamic decor (geometric/floral/architectural only;
+       never verse text as ornament, never figures) ---- */
+    case "ottoman-tulip":
+      [[84,96],[516,96],[84,704],[516,704]].forEach(function(q){
+        out+='<path d="M'+q[0]+" "+q[1]+" q-14-26-4-44 q6 10 10 4 q4-12 8 0 q4 6 10-4 q10 18-4 44 Z"
+          +'" fill="'+b+'" opacity="0.85"/>'
+          +'<path d="M'+q[0]+" "+q[1]+" q-2 26-14 40 M"+q[0]+" "+q[1]+" q2 26 14 40"
+          +'" fill="none" stroke="'+a+'" stroke-width="2.4"/>';});
+      out+=libStar8(300,78,13,a,0.85);
+      break;
+    case "arabesque-vine":
+      corners.forEach(function(q,i){
+        var vx=i%2?-1:1,vy=i<2?1:-1;
+        out+='<path d="M'+q[0]+" "+q[1]+" q"+(46*vx)+" "+(2*vy)+" "+(58*vx)+" "+(34*vy)
+          +" q"+(6*vx)+" "+(24*vy)+" "+(-16*vx)+" "+(26*vy)
+          +'" fill="none" stroke="'+a+'" stroke-width="2"/>'
+          +libLeaf(q[0]+58*vx,q[1]+34*vy,30,vx>0?30:150,b)
+          +'<circle cx="'+(q[0]+44*vx)+'" cy="'+(q[1]+58*vy)+'" r="4" fill="'+b+'"/>';});
+      break;
+    case "zellige-star":
+      for(var zx=58;zx<560;zx+=56){
+        out+=libStar8(zx,58,15,a,0.9)+libStar8(zx,742,15,b,0.9)
+          +diamond(zx+28,58,7,b)+diamond(zx+28,742,7,a);}
+      break;
+    case "mashrabiya-lattice":
+      [0,560].forEach(function(px2){
+        out+='<rect x="'+px2+'" y="0" width="40" height="800" fill="'+p.soft+'" opacity="0.55"/>';
+        for(var my=34;my<800;my+=52)
+          out+=diamond(px2+20,my,13,a)+'<circle cx="'+(px2+20)+'" cy="'+my+'" r="3" fill="'+b+'"/>';});
+      break;
+    case "dome-skyline":
+      out+='<path d="M196 150 L196 128 Q196 76 300 52 Q404 76 404 128 L404 150 Z" fill="'+a+'" opacity="0.9"/>'
+        +'<line x1="300" y1="52" x2="300" y2="30" stroke="'+a+'" stroke-width="3"/>'
+        +libStar8(300,24,8,b,0.95)
+        +'<rect x="150" y="96" width="13" height="54" fill="'+a+'" opacity="0.85"/>'
+        +'<rect x="437" y="96" width="13" height="54" fill="'+a+'" opacity="0.85"/>'
+        +'<path d="M143 96 Q156 70 170 96 Z" fill="'+b+'"/>'
+        +'<path d="M430 96 Q443 70 457 96 Z" fill="'+b+'"/>'
+        +'<line x1="120" y1="150" x2="480" y2="150" stroke="'+a+'" stroke-width="1.6"/>';
+      break;
+    case "minaret-pair":
+      [46,554].forEach(function(mx){
+        out+='<rect x="'+(mx-8)+'" y="190" width="16" height="300" fill="'+a+'" opacity="0.8"/>'
+          +'<rect x="'+(mx-14)+'" y="252" width="28" height="9" fill="'+b+'"/>'
+          +'<path d="M'+(mx-13)+" 190 Q"+mx+" 138 "+(mx+13)+' 190 Z" fill="'+b+'"/>'
+          +'<line x1="'+mx+'" y1="150" x2="'+mx+'" y2="128" stroke="'+a+'" stroke-width="2.4"/>'
+          +libStar8(mx,120,7,a,0.9);});
+      break;
+    case "arcade-row":
+      for(var ax=0;ax<5;ax++){
+        var acx=108+ax*96;
+        out+='<path d="M'+(acx-34)+" 132 L"+(acx-34)+" 104 Q"+(acx-34)+" 62 "+acx+" 48 Q"
+          +(acx+34)+" 62 "+(acx+34)+" 104 L"+(acx+34)+' 132" fill="none" stroke="'+a+'" stroke-width="1.8"/>'
+          +diamond(acx,96,6,b);}
+      out+='<line x1="64" y1="132" x2="536" y2="132" stroke="'+a+'" stroke-width="1.4"/>';
+      break;
+    case "calligraphy-medallion":
+      out+='<circle cx="300" cy="92" r="44" fill="none" stroke="'+a+'" stroke-width="1.8"/>'
+        +'<circle cx="300" cy="92" r="34" fill="none" stroke="'+b+'" stroke-width="1"/>'
+        +libStar8(300,92,24,a,0.92)+libStar8(300,92,10,p.bg,1)
+        +'<line x1="206" y1="92" x2="248" y2="92" stroke="'+a+'" stroke-width="1.4"/>'
+        +'<line x1="352" y1="92" x2="394" y2="92" stroke="'+a+'" stroke-width="1.4"/>'
+        +diamond(196,92,6,b)+diamond(404,92,6,b);
+      break;
+    case "emerald-facet":
+      [[300,84,30],[84,716,18],[516,716,18]].forEach(function(q){
+        out+='<polygon points="'+q[0]+","+(q[1]-q[2])+" "+(q[0]+q[2]*0.8)+","+q[1]+" "
+          +q[0]+","+(q[1]+q[2])+" "+(q[0]-q[2]*0.8)+","+q[1]
+          +'" fill="'+b+'" opacity="0.85"/>'
+          +'<polygon points="'+q[0]+","+(q[1]-q[2])+" "+(q[0]+q[2]*0.4)+","+q[1]+" "
+          +q[0]+","+(q[1]+q[2])+" "+(q[0]-q[2]*0.4)+","+q[1]
+          +'" fill="'+a+'" opacity="0.55"/>';});
+      break;
+    case "pearl-arch":
+      for(var pa=0;pa<=16;pa++){
+        var pang=Math.PI*pa/16;
+        out+='<circle cx="'+(300+218*Math.cos(pang)).toFixed(0)+'" cy="'
+          +(330-238*Math.sin(pang)).toFixed(0)+'" r="4.6" fill="'+a+'" opacity="0.85"/>';}
+      out+=diamond(300,84,8,b);
+      break;
+    case "floral-arabesque":
+      corners.forEach(function(q,i){
+        var fx=i%2?-1:1,fy=i<2?1:-1;
+        out+='<path d="M'+q[0]+" "+q[1]+" q"+(52*fx)+" "+(6*fy)+" "+(66*fx)+" "+(40*fy)
+          +'" fill="none" stroke="'+a+'" stroke-width="2"/>'
+          +libFlower(q[0],q[1],24,b,a)
+          +libFlower(q[0]+66*fx,q[1]+40*fy,14,a,b)
+          +libLeaf(q[0]+34*fx,q[1]+26*fy,30,fx>0?36:144,b);});
+      break;
+    case "geometric-interlace":
+      if(zone==="field"){
+        for(var gy=110;gy<740;gy+=104)for(var gx=92;gx<540;gx+=104)
+          out+='<rect x="'+(gx-26)+'" y="'+(gy-26)+'" width="52" height="52" fill="none" stroke="'
+            +a+'" stroke-width="1.2" opacity="0.20"/>'
+            +'<rect x="'+(gx-26)+'" y="'+(gy-26)+'" width="52" height="52" fill="none" stroke="'
+            +b+'" stroke-width="1.2" opacity="0.20" transform="rotate(45 '+gx+" "+gy+')"/>'
+            +libStar8(gx,gy,11,a,0.22);
+      }else{
+        out+=libStar8(300,82,20,a,0.92)+libStar8(88,714,14,b,0.8)+libStar8(512,714,14,b,0.8);
+      }
+      break;
     default:out="";
   }
   return out;
@@ -15693,6 +15984,10 @@ function libTopReserve(d){
   if(d.decor==="deco-fan")return 174;
   if(d.decor==="moon-stars")return 166;
   if(d.decor==="rings")return 142;
+  if(d.decor==="dome-skyline")return 172;
+  if(d.decor==="calligraphy-medallion")return 158;
+  if(d.decor==="arcade-row")return 152;
+  if(d.decor==="emerald-facet")return 132;
   return 0;
 }
 /* ---- 18 composition layouts ---- */
@@ -15998,14 +16293,22 @@ function libRenderGrid(){
     return t("دفعة "+b+": "+batchCounts[b],"batch "+b+": "+batchCounts[b]);}).join(" · ");
   if(count)count.innerHTML=t(
     "<b>"+list.length+"</b> تصميمًا مطابقًا من <b>"+LIB_DESIGNS.length
-      +"</b> في المكتبة (15 مدرسة؛ "+batchTxt+") + الخمسة الأصلية في القسم 09 = <b>"
-      +(LIB_DESIGNS.length+DESIGN_ORDER.length)+"</b> تصميمًا موجودًا ومتحققًا الآن. "
+      +" في المكتبة (15 مدرسة؛ "+batchTxt+") + المجموعة الإسلامية "
+      +(typeof ISL_DESIGNS!=="undefined"?ISL_DESIGNS.length:0)
+      +" في القسم 19 + الخمسة الأصلية في القسم 09 = <b>"
+      +(LIB_DESIGNS.length+DESIGN_ORDER.length
+        +(typeof ISL_DESIGNS!=="undefined"?ISL_DESIGNS.length:0))
+      +"</b> تصميمًا موجودًا ومتحققًا الآن. "
       +"مفضّلاتك على هذا الجهاز: <b>"+LIB_FAVS.length+"</b>. "
       +"الهدف 2000+ يُبنى على دفعات، ولا يُعرض الرقم قبل وجوده. المعاينة "
       +(ctx.source==="user"?"ببياناتك الحالية.":"ببيانات المثال المعلنة — أنشئ تصميماتك من القسم 08 فتظهر بياناتك هنا."),
     "<b>"+list.length+"</b> matching of <b>"+LIB_DESIGNS.length
-      +"</b> in the library (15 schools; "+batchTxt+") + the original five in section 09 = <b>"
-      +(LIB_DESIGNS.length+DESIGN_ORDER.length)+"</b> designs existing and verified now. "
+      +" in the library (15 schools; "+batchTxt+") + the Islamic collection "
+      +(typeof ISL_DESIGNS!=="undefined"?ISL_DESIGNS.length:0)
+      +" in section 19 + the original five in section 09 = <b>"
+      +(LIB_DESIGNS.length+DESIGN_ORDER.length
+        +(typeof ISL_DESIGNS!=="undefined"?ISL_DESIGNS.length:0))
+      +"</b> designs existing and verified now. "
       +"Your favorites on this device: <b>"+LIB_FAVS.length+"</b>. "
       +"The 2000+ goal is built in batches; the number is never shown before it exists. Previews use "
       +(ctx.source==="user"?"your current details.":"the declared example details — generate yours in section 08 and they appear here."));
@@ -16173,12 +16476,18 @@ function libRenderReport(){
     esc(LIB_SCHOOLS.map(function(s){
       return s.en+" "+(schools[s.key]||0);}).join(" · "))
     +esc(t(" — كل تصميم بمعاينة حقيقية ببياناتك، قابل للتخصيص والتحرير مستقلًا في المحرر الحالي، وبصمة تركيبية وبصرية. الرقم المعروض هو الموجود المتحقق فقط: "
-      +LIB_DESIGNS.length+" + الخمسة الأصلية = "
-      +(LIB_DESIGNS.length+DESIGN_ORDER.length)
+      +LIB_DESIGNS.length+" مكتبة + "
+      +(typeof ISL_DESIGNS!=="undefined"?ISL_DESIGNS.length:0)
+      +" إسلامية (قسم 19) + الخمسة الأصلية = "
+      +(LIB_DESIGNS.length+DESIGN_ORDER.length
+        +(typeof ISL_DESIGNS!=="undefined"?ISL_DESIGNS.length:0))
       +"؛ هدف 2000+ يُبنى على دفعات لاحقة باعتمادك، ولا يُدّعى قبل وجوده.",
       " — every design has a real preview with your details, is independently customisable and editable in the current editor, and carries a composition and visual fingerprint. The number shown is only what verifiably exists: "
-      +LIB_DESIGNS.length+" + the original five = "
-      +(LIB_DESIGNS.length+DESIGN_ORDER.length)
+      +LIB_DESIGNS.length+" library + "
+      +(typeof ISL_DESIGNS!=="undefined"?ISL_DESIGNS.length:0)
+      +" Islamic (section 19) + the original five = "
+      +(LIB_DESIGNS.length+DESIGN_ORDER.length
+        +(typeof ISL_DESIGNS!=="undefined"?ISL_DESIGNS.length:0))
       +"; the 2000+ goal is built in later batches with your approval and is never claimed before it exists.")));
   libReportRow(host,LIB_REJECTED.length?"INFO":"PASS",
     "Originality Engine: أعلى تشابه مقاس "+maxSim+" من حد الرفض "+LIB_SIM_THRESHOLD,
@@ -16389,7 +16698,8 @@ function libRunTests(){
 function libUpdateCounts(){
   var el=document.getElementById("featDesignCount");
   if(el){
-    var total=LIB_DESIGNS.length+DESIGN_ORDER.length;
+    var total=LIB_DESIGNS.length+DESIGN_ORDER.length
+      +(typeof ISL_DESIGNS!=="undefined"?ISL_DESIGNS.length:0);
     el.dataset.ar=total+" تصميمًا حقيقيًا";
     el.dataset.en=total+" real designs";
     el.textContent=t(el.dataset.ar,el.dataset.en);
@@ -17097,6 +17407,14 @@ function pxDesignOptions(){
         +(editorDocs[d.id]?t(" · معدّل ومحفوظ"," · edited & saved"):"")});
     });
     groups.push(lib);
+  }
+  if(typeof ISL_DESIGNS!=="undefined"&&ISL_DESIGNS.length){
+    var isl={label:t("المجموعة الإسلامية","Islamic collection")+" ("+ISL_DESIGNS.length+")",items:[]};
+    ISL_DESIGNS.forEach(function(d){
+      isl.items.push({id:d.id,label:t(d.nameAr,d.nameEn)+" · "+d.id
+        +(editorDocs[d.id]?t(" · معدّل ومحفوظ"," · edited & saved"):"")});
+    });
+    groups.push(isl);
   }
   if(typeof AI!=="undefined"&&AI.concepts.length){
     var cc={label:t("مفاهيم المساعد","Assistant concepts"),items:[]};
@@ -18338,6 +18656,10 @@ var VOWORA_EXECUTION_LEDGER=[
   {at:"2026-12-29",kind:"PHASE 6 — IMPLEMENTED",ar:"عوالم التصميم الخمسة عشر كما سمّاها أحمد: ROYAL LUXURY ‏4، MODERN MINIMAL ‏7، ROMANTIC & FLORAL ‏12، ARABIC HERITAGE ‏13، ISLAMIC ELEGANCE ‏8، VINTAGE ROMANCE ‏8، CONTEMPORARY LUXURY ‏8، EMERALD ELEGANCE ‏8، CHAMPAGNE WEDDING ‏8، ARTISTIC EXPERIMENTAL ‏11، GARDEN WEDDING ‏9، BLACK & GOLD ‏6، MODERN EDITORIAL ‏6، ROYAL CLASSIC ‏4، FUTURISTIC WEDDING ‏8 — المجموع 120، كل تصميم في عالم واحد بقاعدة معلنة (المدرسة ثم الزخرفة والطابع والألوان)، والعدد المعروض محسوب فعليًا لا مكتوب. لم يُضف تصميم ولم يُلوَّن مكرر لملء عالم؛ كل عالم بهوية وألوان وخطوط وزخارف وفلسفة وتكوينات ومعاينة حقيقية من تصميماته. داخل كل عالم: معرض كبير وبحث وفلاتر طابع/لون/مفضلة وترتيب مميز/أحدث/اسم وتكبير وتفاصيل وDesign ID ومفضلة وتنزيل معاينة PNG/SVG وMAKE THIS DESIGN YOURS يفتح المحرر الحالي. Design Intelligence بعشرة أبعاد ومتشابه/مختلف داخل مكتبة VOWORA فقط بلا ادعاء عالمية. توصيات قريبة ومختلفة بسبب معلن للفاخر والبسيط وآخر عالم مُزار، بلا فرض. تحميل تدريجي: المعاينات عند الاقتراب والمعرض 8 ثم المزيد. الهدف 1,500/عالم = 22,500 هدف دفعات جودة وفحص تشابه، لا ادعاء وجود.",en:"The fifteen Design Worlds as Ahmed named them: ROYAL LUXURY 4, MODERN MINIMAL 7, ROMANTIC & FLORAL 12, ARABIC HERITAGE 13, ISLAMIC ELEGANCE 8, VINTAGE ROMANCE 8, CONTEMPORARY LUXURY 8, EMERALD ELEGANCE 8, CHAMPAGNE WEDDING 8, ARTISTIC EXPERIMENTAL 11, GARDEN WEDDING 9, BLACK & GOLD 6, MODERN EDITORIAL 6, ROYAL CLASSIC 4, FUTURISTIC WEDDING 8 — total 120, each design in exactly one world by a declared rule (school, then decoration, mood and colours), and every displayed count computed, never typed. No design was added and none recoloured to fill a world; each world has its own identity, palette, typography, decoration, philosophy, compositions and a real preview from its own designs. Inside each world: a large gallery, search, mood/colour/favorites filters, featured/newest/name sorting, enlarge, details, Design ID, favorites, PNG/SVG preview download, and MAKE THIS DESIGN YOURS opening the current editor. Ten-dimension Design Intelligence with similar/different inside the VOWORA library only, no worldwide claim. Near and different recommendations with stated reasons for luxurious, minimal and last-visited taste, never forced. Progressive loading: previews on approach, gallery 8 then more. The 1,500-per-world = 22,500 goal is a batch quality/similarity goal, never claimed as existing."},
   {at:"2026-12-29",kind:"PHASE 6 — TESTED / NOT_TESTED",ar:"مركز اختبارات Phase 6 داخل القسم 18 يفحص فعليًا في متصفحك: فتح العوالم الخمسة عشر ومعارضها، مطابقة الأعداد المعروضة، معاينات مميزة بالأسماء حرفيًا، بحث/تصفية/ترتيب، تفاصيل وDesign Intelligence، مفضلة واسترجاع واستعادة، تنزيل SVG/PNG بفحص بايتات PNG، فتح تصميم من كل عالم في المحرر بـDesign ID واستقلال المستندات المحفوظة، توصيات وأسباب، عربي/إنجليزي وعدم تجاوز أفقي. فصل صريح: Automated/Browser داخل المركز ومتصفح البناء؛ Actual Device (iPhone/iPad/Android فعليون، لمس، تنزيل ملفات على الجهاز) NOT_TESTED حتى تجربة أحمد، والقبول ACCEPTED قراره وحده. قيود Phase 6 NOT STARTED السابقة سجل تاريخي لزمنها؛ الحالة الحاكمة الآن هذه القيود وقسم 18.",en:"The Phase 6 test centre in section 18 really checks in your browser: opening all fifteen worlds and galleries, displayed-count matching, featured previews with verbatim names, search/filter/sort, details and Design Intelligence, favorites with retrieval and restore, SVG/PNG download with PNG byte verification, opening one design from every world in the editor with Design ID and saved-document independence, recommendations with reasons, Arabic/English and no horizontal overflow. Explicit separation: Automated/Browser in the centre and build browser; Actual Device (real iPhone/iPad/Android, touch, on-device file downloads) NOT_TESTED until Ahmed's trial, and ACCEPTED is his decision alone. Earlier Phase 6 NOT STARTED entries are historical records of their time; the governing status is now these entries and section 18."},
   {at:"2026-12-29",kind:"STOP",ar:"بعد تسليم Phase 6 Design Worlds: توقف تام لمراجعة أحمد وموافقته. لا Phase 7 Islamic Collection ولا دفعة مكتبة جديدة ولا وظائف إضافية من تلقاء النفس.",en:"After delivering Phase 6 Design Worlds: full stop for Ahmed's review and approval. No Phase 7 Islamic Collection, no new library batch and no added functions unasked."},
+  {at:"2026-12-29",kind:"PHASE 7 — AUDIT & BACKUP",ar:"تدقيق ما قبل Phase 7 بأمر أحمد الصريح: المكتبة 120 على 15 مدرسة + الخمسة الأصلية = 125، عوالم Phase 6 موزعة عليها، المحرر وDesign IDs والمفضلة والتصدير والمساعد وMUSE والصوت عاملة، وسجل الآيات 16 نصًا موثقًا من مشروع تنزيل (Tanzil) مجمّدًا بسوره وأرقامه ونطاقه — رُوجعت مصادره ولم يُغيَّر حرف. نسخة ما قبل التعديل baseline v27 القابلة للاسترجاع، وبصمة index.html قبل التعديل SHA-256 تبدأ cba96e7d وتنتهي bf80bb (4,181,455 بايت). إضافة لا إعادة بناء، ولا حذف أو استبدال.",en:"Pre-Phase 7 audit on Ahmed's explicit order: library 120 across 15 schools + the original five = 125, Phase 6 worlds distributed over them, editor, Design IDs, favorites, export, assistant, MUSE and audio working, and the verse registry 16 verified frozen texts from the Tanzil project with surahs, numbers and scope — sources reviewed, no letter changed. Pre-edit version is the restorable baseline v27; index.html SHA-256 before the edit starts cba96e7d and ends bf80bb (4,181,455 bytes). An addition, not a rebuild; nothing deleted or replaced."},
+  {at:"2026-12-29",kind:"PHASE 7 — IMPLEMENTED",ar:"المجموعة الإسلامية (قسم 19): 60 تصميمًا حقيقيًا جديدًا على 15 مدرسة إسلامية كما سمّاها أحمد (4 لكل مدرسة: Ottoman Elegance، Andalusian Heritage، Islamic Geometric Art، Arabic Calligraphy، Royal Islamic Luxury، Minimal Islamic، Emerald & Gold، Pearl & Ivory، Traditional Nikah، Contemporary Islamic، Floral Islamic، Architectural Islamic، Moroccan Zellige، Mashrabiya Art، Timeless Quranic Elegance)، لكل مدرسة تكوينات وزخارف (توليب عثماني، أرابيسك، زليج، مشربية، قباب ومنارات، أروقة، ميدالية هندسية، زمرد مصقول، قوس لؤلؤي، تشابك هندسي) وإطارات (محراب، حدوة حصان، شبكي، نجمي، مموّج) وخطوط عربية ببدائل متصلة الحروف ولوحات مستقلة — لا ألوان فقط. Design IDs ‏VOW-ISL-XX-01..04 وبصمات فريدة، وأصالة مقاسة ضد الخمسة والمكتبة الـ120 والمجموعة نفسها بحد رفض 0.62 وصفر مرفوض، والإجمالي الصادق 120 + 60 + 5 = 185 معروض في الواجهة والمكتبة والعوالم والتصدير. أنواع المناسبات صارت ستة بإضافة دعوة عائلية إسلامية ومناسبة دينية إلى النموذج والتحقق والفلاتر. الآيات من السجل الموثق الحالي فقط ببحث وتصنيفات ومعاينة كاملة قبل الإضافة، بلا آية جديدة وبلا إعادة صياغة. حماية: فتح تصميم إسلامي أو MAKE THIS DESIGN YOURS يفعّل الصمت الإسلامي ويوقف الموسيقى، ولا تعود إلا باختيار واضح خارج الوضع. معرض تفاعلي بمعاينة كبيرة واسم ومدرسة وDesign ID ومفضلة وتنزيل PNG/SVG ومحرر حقيقي وتصدير كامل، ومساعد إسلامي محلي يقترح ويحلّل دون لمس نص ديني أو محمية. تحميل تدريجي (8 ثم المزيد، معاينات عند الاقتراب) بلا مدفوع ولا إرسال خارجي.",en:"Islamic Collection (section 19): 60 real new designs across the 15 Islamic schools as Ahmed named them (4 per school: Ottoman Elegance, Andalusian Heritage, Islamic Geometric Art, Arabic Calligraphy, Royal Islamic Luxury, Minimal Islamic, Emerald & Gold, Pearl & Ivory, Traditional Nikah, Contemporary Islamic, Floral Islamic, Architectural Islamic, Moroccan Zellige, Mashrabiya Art, Timeless Quranic Elegance), each school with its own compositions, decorations (Ottoman tulip, arabesque, zellige, mashrabiya, domes and minarets, arcades, geometric medallion, emerald facet, pearl arch, geometric interlace), frames (mihrab, horseshoe, lattice, star, scallop), Arabic typography with connected-letter fallbacks and independent palettes — never colours alone. Design IDs VOW-ISL-XX-01..04 with unique fingerprints, originality measured against the five, the 120-design library and the collection itself at the 0.62 rejection threshold with zero rejected, and the honest total 120 + 60 + 5 = 185 shown in the hero feature, library, worlds and export. Occasion types became six, adding Islamic family gathering and religious occasion to the form, validation and filters. Verses only from the existing verified registry, with search, categories and a full preview before adding; no new verse, no paraphrase. Protection: opening an Islamic design or MAKE THIS DESIGN YOURS switches Islamic silence on and stops the music; it returns only by a clear choice outside the mode. Interactive gallery with large preview, name, school, Design ID, favorites, PNG/SVG download, the real editor and full export, plus a local Islamic assistant that suggests and analyses without touching religious or protected data. Progressive loading (8 then more, previews on approach), nothing paid, nothing sent externally."},
+  {at:"2026-12-29",kind:"PHASE 7 — TESTED / NOT_TESTED",ar:"مركز اختبارات Phase 7 داخل القسم 19 يفحص فعليًا في متصفحك: فرادة الـ60 وبصماتها ومدارسها، الأصالة ورفض النسخة المكررة، دقة الآيات ومصدرها وتجميدها، البحث والتصنيفات والإضافة بعد المعاينة مع الاستعادة، حرفية الأسماء الطويلة المشكّلة والآية وRTL في الـ60 كلها بلا قص، أنواع المناسبات الستة والفلاتر، المعاينة الكبيرة والصمت، المفضلة واسترجاعها، تنزيل SVG/PNG بفحص البايتات، فتح تصميم من كل مدرسة في المحرر باستقلال المستندات، المساعد دون لمس المحمية، شمول التصدير وعدم التجاوز الأفقي. فصل صريح: Automated/Browser داخل المركز ومتصفح البناء؛ Actual Device (iPhone/iPad/Android فعليون، لمس، تنزيل وطباعة على الجهاز) NOT_TESTED حتى تجربة أحمد، والقبول ACCEPTED قراره وحده.",en:"The Phase 7 test centre in section 19 really checks in your browser: uniqueness of the 60, fingerprints and schools, originality and duplicate rejection, verse accuracy, source and freezing, search, categories and adding after preview with restore, verbatim long diacritic names, verse and RTL across all 60 with no clipping, the six occasion types and filters, large preview and silence, favorites with retrieval, SVG/PNG download with byte checks, opening one design from every school in the editor with document independence, the assistant without touching protected data, export inclusion and no horizontal overflow. Explicit separation: Automated/Browser in the centre and build browser; Actual Device (real iPhone/iPad/Android, touch, on-device download and printing) NOT_TESTED until Ahmed's trial, and ACCEPTED is his decision alone."},
+  {at:"2026-12-29",kind:"STOP",ar:"بعد تسليم Phase 7 Islamic Collection: توقف تام لمراجعة أحمد وموافقته. لا Phase 8 AI Creative World ولا دفعة مكتبة جديدة ولا وظائف إضافية من تلقاء النفس.",en:"After delivering Phase 7 Islamic Collection: full stop for Ahmed's review and approval. No Phase 8 AI Creative World, no new library batch and no extra functions on our own."},
 ];
 function pxRenderLedger(){
   var host=pxEl("pxLedgerTable");if(!host)return;
@@ -19172,8 +19494,8 @@ function dwRenderReport(){
       total+" designs across 15 worlds, each design in exactly one world by a declared rule: school first, then decoration, mood and colours where a school spans two worlds. No design was added and none recoloured to fill a world.")));
   libReportRow(host,"INFO","الهدف النهائي 22,500 — هدف لا ادعاء",
     "The 22,500 final goal — a goal, not a claim",
-    esc(t("المعتمد: 1,500 لكل عالم × 15 = 22,500. الموجود والمتحقق الآن "+total+" في العوالم + الخمسة الأصلية = "+(total+DESIGN_ORDER.length)+". الإنتاج على دفعات مع Originality Engine وحد رفض تشابه "+LIB_SIM_THRESHOLD+"، وكل تصميم جديد بـDesign ID مستقل ومعاينة فعلية وقابل للفتح في المحرر.",
-      "Approved: 1,500 per world × 15 = 22,500. Existing and verified now: "+total+" in the worlds + the original five = "+(total+DESIGN_ORDER.length)+". Production proceeds in batches under the Originality Engine at similarity threshold "+LIB_SIM_THRESHOLD+"; every new design gets an independent Design ID, a real preview, and opens in the editor.")));
+    esc(t("المعتمد: 1,500 لكل عالم × 15 = 22,500. الموجود والمتحقق الآن "+total+" في العوالم + المجموعة الإسلامية "+(typeof ISL_DESIGNS!=="undefined"?ISL_DESIGNS.length:0)+" (قسم 19، مستقلة) + الخمسة الأصلية = "+(total+DESIGN_ORDER.length+(typeof ISL_DESIGNS!=="undefined"?ISL_DESIGNS.length:0))+". الإنتاج على دفعات مع Originality Engine وحد رفض تشابه "+LIB_SIM_THRESHOLD+"، وكل تصميم جديد بـDesign ID مستقل ومعاينة فعلية وقابل للفتح في المحرر.",
+      "Approved: 1,500 per world × 15 = 22,500. Existing and verified now: "+total+" in the worlds + the Islamic collection "+(typeof ISL_DESIGNS!=="undefined"?ISL_DESIGNS.length:0)+" (section 19, independent) + the original five = "+(total+DESIGN_ORDER.length+(typeof ISL_DESIGNS!=="undefined"?ISL_DESIGNS.length:0))+". Production proceeds in batches under the Originality Engine at similarity threshold "+LIB_SIM_THRESHOLD+"; every new design gets an independent Design ID, a real preview, and opens in the editor.")));
   libReportRow(host,"PASS","Design Intelligence والتوصيات",
     "Design Intelligence and recommendations",
     esc(t("كل تصميم مصنّف بعشرة أبعاد (أسلوب، تكوين، خطوط، ألوان، زخرفة، إطار، هرمية، مساحة سلبية، هوية ثقافية، بصمة أصالة) من سماته المسجلة فعليًا، مع أقرب ثلاثة وأبعد ثلاثة داخل مكتبة VOWORA فقط. التوصيات عوالم قريبة ومختلفة بسبب معلن، بلا فرض تغيير.",
@@ -19500,6 +19822,1154 @@ async function dwRunTests(){
     openDetail:dwOpenDetail,tests:dwRunTests};
 })();
 
+
+/* ---------- Phase 7: ISLAMIC COLLECTION ---------- */
+/* Sixty real new Islamic invitation compositions across fifteen
+   Islamic schools (4 per school), added to — never replacing — the
+   Phase 4 library (120), Phase 6 worlds and the original five:
+   honest total 120 + 60 + 5 = 185. Each school has its own
+   compositions, decorations, frames, typography and palettes;
+   originality is measured with the same weighted engine against
+   the original five, the whole library and earlier Islamic rows,
+   threshold LIB_SIM_THRESHOLD, with no worldwide claim. Verses
+   come only from the frozen Tanzil registry (VERSE_REGISTRY),
+   verbatim; this phase adds no verse and edits none. Opening an
+   Islamic design switches Islamic silence on; music returns only
+   by the visitor's clear choice outside that mode. */
+var ISL_SCHOOLS=[
+ {key:"OT",ar:"الأناقة العثمانية",en:"Ottoman Elegance",culture:"islamic",
+  philAr:"قباب ومحاريب وتوليب عثماني وخط رقعة بوقار الديوان.",philEn:"Domes, mihrabs, Ottoman tulips and ruqaa script with diwan poise.",
+  pal:["#3A1420","#C6A15B","#F7F0E4","#7A2E3F"]},
+ {key:"AN",ar:"التراث الأندلسي",en:"Andalusian Heritage",culture:"islamic",
+  philAr:"أقواس حدوة حصان وبلاط زليج وأروقة قرطبة وغرناطة.",philEn:"Horseshoe arches, zellige tile and the arcades of Cordoba and Granada.",
+  pal:["#0E3A3A","#C6A15B","#F4EFE3","#2E7D74"]},
+ {key:"IG",ar:"الفن الهندسي الإسلامي",en:"Islamic Geometric Art",culture:"islamic",
+  philAr:"تشابك نجمي وثماني صارم بلا صور، هندسة تحمل التكوين كله.",philEn:"Strict star and eightfold interlace with no figures; geometry carries the whole composition.",
+  pal:["#101E33","#C6A15B","#F2EDE3","#31517A"]},
+ {key:"AC",ar:"الخط العربي",en:"Arabic Calligraphy",culture:"islamic",
+  philAr:"الحرف العربي بطل التكوين: رقعة ونسخي مشكّل مقروء بلا تفكيك.",philEn:"The Arabic letter as hero: ruqaa and readable diacritic naskh, never disconnected.",
+  pal:["#F7F0E4","#96754A","#2B2118","#C6A15B"]},
+ {key:"RI",ar:"الفخامة الإسلامية الملكية",en:"Royal Islamic Luxury",culture:"islamic",
+  philAr:"ليل ملكي وذهب وقباب ومحاريب بفخامة عقد رسمي.",philEn:"Royal night, gold, domes and mihrabs with formal contract grandeur.",
+  pal:["#101318","#C6A15B","#F7F0E4","#0F3D33"]},
+ {key:"MI",ar:"البساطة الإسلامية",en:"Minimal Islamic",culture:"islamic",
+  philAr:"فراغ أبيض وخط واحد ونقطة زمردية؛ السكينة هي الزخرفة.",philEn:"White space, one line and an emerald point; serenity is the decoration.",
+  pal:["#FCFBF7","#0F3D33","#33302B","#C6A15B"]},
+ {key:"EG",ar:"الزمرد والذهب",en:"Emerald & Gold",culture:"islamic",
+  philAr:"زمرد عميق وذهب مصقول ونجوم هندسية بوقار إسلامي.",philEn:"Deep emerald, polished gold and geometric stars in Islamic poise.",
+  pal:["#0F3D33","#C6A15B","#F7F0E4","#1B5A4A"]},
+ {key:"PI",ar:"اللؤلؤ والعاج",en:"Pearl & Ivory",culture:"islamic",
+  philAr:"عاج هادئ وأقواس لؤلؤية وزخرفة نباتية رقيقة.",philEn:"Calm ivory, pearl arches and delicate floral arabesque.",
+  pal:["#F7F0E4","#B76E79","#43322E","#E9DFC8"]},
+ {key:"TN",ar:"عقد النكاح التقليدي",en:"Traditional Nikah",culture:"islamic",
+  philAr:"مجلس عقد تقليدي وأروقة ومحاريب وخط كتابي كلاسيكي.",philEn:"A traditional contract council with arcades, mihrabs and classic book script.",
+  pal:["#F4EFE3","#0F3D33","#2B2118","#96754A"]},
+ {key:"CI",ar:"الإسلامي المعاصر",en:"Contemporary Islamic",culture:"islamic",
+  philAr:"هندسة إسلامية بروح معاصرة وخطوط حديثة مقروءة ومساحات محسوبة.",philEn:"Islamic geometry in a contemporary spirit, modern readable type, measured space.",
+  pal:["#1C2321","#2E7D64","#F2EDE3","#C6A15B"]},
+ {key:"FI",ar:"الزخرفة النباتية الإسلامية",en:"Floral Islamic",culture:"islamic",
+  philAr:"أرابيسك نباتي وياسمين وورد بلا صور، حديقة هندسية الروح.",philEn:"Floral arabesque, jasmine and roses with no figures; a garden of geometric spirit.",
+  pal:["#F4EFE3","#7A9B76","#33302B","#C99A9C"]},
+ {key:"AR",ar:"العمارة الإسلامية",en:"Architectural Islamic",culture:"islamic",
+  philAr:"قباب ومنارات وأروقة وبوابات مدينة ترسم أفق الدعوة.",philEn:"Domes, minarets, arcades and city gates drawing the invitation's skyline.",
+  pal:["#E9DFC8","#96754A","#2B2118","#0F3D33"]},
+ {key:"MZ",ar:"الزليج المغربي",en:"Moroccan Zellige",culture:"islamic",
+  philAr:"بلاط زليج فاس ومراكش بنجوم ملوّنة وإطارات فسيفسائية.",philEn:"Fez and Marrakech zellige tile with coloured stars and mosaic borders.",
+  pal:["#0E4A4A","#C96F4A","#F4EFE3","#C6A15B"]},
+ {key:"MS",ar:"فن المشربية",en:"Mashrabiya Art",culture:"islamic",
+  philAr:"ألواح مشربية وظلال هندسية تنقّي الضوء حول النص.",philEn:"Mashrabiya panels and geometric shadows filtering light around the text.",
+  pal:["#2B2118","#C6A15B","#F7F0E4","#6B4A2E"]},
+ {key:"TQ",ar:"أناقة قرآنية خالدة",en:"Timeless Quranic Elegance",culture:"islamic",
+  philAr:"الآية الموثقة في الصدر بخط نسخي مشكّل وإطار محراب خالد.",philEn:"The verified verse leading in diacritic naskh within a timeless mihrab frame.",
+  pal:["#0B2E28","#C6A15B","#F7F0E4","#E9DFC8"]}];
+function islSchool(key){
+  for(var i=0;i<ISL_SCHOOLS.length;i++)if(ISL_SCHOOLS[i].key===key)return ISL_SCHOOLS[i];
+  return ISL_SCHOOLS[0];
+}
+var ISL_PALETTES={
+ OT:[libPal("#3A1420","#4E1E2C","#F7F0E4","#D9C4C9","#C6A15B","#B76E79","#5C2838",1),
+     libPal("#F7F0E4","#EFE3D2","#3A1420","#7A5560","#96754A","#7A2E3F","#E7D8C4",0),
+     libPal("#241428","#38203E","#F7F0E4","#D9C4DC","#D9B36C","#B76E79","#472A52",1),
+     libPal("#171C2B","#232A3F","#F2EDE3","#B9C4CE","#C6A15B","#8E3B4F","#2B344C",1)],
+ AN:[libPal("#0E3A3A","#155050","#F4EFE3","#BFD4C8","#C6A15B","#2E7D74","#1B5F5A",1),
+     libPal("#F4EFE3","#E9DFC8","#0E3A3A","#4A6B5E","#96754A","#2E7D74","#DCE8DC",0),
+     libPal("#123F35","#1B5A4A","#F7F0E4","#C9DCD2","#E3C98F","#C96F4A","#236857",1),
+     libPal("#F7F0E4","#EFE3D2","#173F35","#5E7268","#96754A","#155050","#E2D8C2",0)],
+ IG:[libPal("#101E33","#1B2F4D","#F2EDE3","#B9C4CE","#C6A15B","#31517A","#243A5C",1),
+     libPal("#F4EFE3","#E9DFC8","#101E33","#4A5A6B","#96754A","#31517A","#DCE4EC",0),
+     libPal("#0F3D33","#155144","#F7F0E4","#C9DCD2","#C6A15B","#7FB69E","#1B5A4A",1),
+     libPal("#1A1A22","#26262F","#F2EDE3","#B9B4A8","#D9B36C","#5E7A9B","#32323E",1)],
+ AC:[libPal("#F7F0E4","#EFE3D2","#2B2118","#7A6A58","#96754A","#0F3D33","#E7D8C4",0),
+     libPal("#17130E","#241C12","#F7F0E4","#CFC0A8","#C6A15B","#7FB69E","#332818",1),
+     libPal("#FCFBF7","#F7F0E4","#33302B","#8A7B74","#96754A","#B76E79","#F1E8DA",0),
+     libPal("#0B2E28","#114036","#F2EDE3","#BFD4C8","#D9B36C","#C99A9C","#174F42",1)],
+ RI:[libPal("#101318","#1B2029","#F7F0E4","#CFC8B8","#C6A15B","#0F3D33","#262C38",1),
+     libPal("#0F3D33","#155144","#F7F0E4","#C9DCD2","#D9B36C","#B76E79","#1B5A4A",1),
+     libPal("#241428","#38203E","#F7F0E4","#D9C4DC","#C6A15B","#7FB69E","#472A52",1),
+     libPal("#F7F0E4","#EFE3D2","#171C2B","#6B6250","#96754A","#0F3D33","#E7D8C4",0)],
+ MI:[libPal("#FCFBF7","#F7F0E4","#33302B","#8A7B74","#0F3D33","#C6A15B","#EFF3EC",0),
+     libPal("#F9F7F2","#EFE9DC","#33302B","#7A7264","#96754A","#2E7D64","#EDE6D6",0),
+     libPal("#F4EFE3","#E9DFC8","#0F3D33","#4A6B5E","#96754A","#7FB69E","#DCE8DC",0),
+     libPal("#FDF8F5","#F6E9E4","#43322E","#93776C","#2E7D64","#C6A15B","#F1E2DA",0)],
+ EG:[libPal("#0F3D33","#155144","#F7F0E4","#C9DCD2","#C6A15B","#2E7D64","#1B5A4A",1),
+     libPal("#0B2E28","#114036","#F2EDE3","#BFD4C8","#D9B36C","#5E9683","#174F42",1),
+     libPal("#F4EFE3","#E9DFC8","#0F3D33","#4A6B5E","#96754A","#2E7D64","#DCE8DC",0),
+     libPal("#123F35","#1B5A4A","#F7F0E4","#C9DCD2","#E3C98F","#B76E79","#236857",1)],
+ PI:[libPal("#F7F0E4","#EFE3D2","#43322E","#93776C","#B76E79","#C6A15B","#F1E2DA",0),
+     libPal("#FCFBF7","#F7F0E4","#3A3230","#8A7B74","#96754A","#C99A9C","#F3E7E4",0),
+     libPal("#F4EFE3","#E9DFC8","#43322E","#7A6A58","#B76E79","#7A9B76","#E7D8C4",0),
+     libPal("#FDF8F5","#F6E9E4","#43322E","#93776C","#96754A","#2E7D64","#F1E2DA",0)],
+ TN:[libPal("#F4EFE3","#E9DFC8","#2B2118","#6B6250","#0F3D33","#96754A","#E2D8C2",0),
+     libPal("#0F3D33","#155144","#F7F0E4","#C9DCD2","#C6A15B","#7FB69E","#1B5A4A",1),
+     libPal("#F7F0E4","#EFE3D2","#173F35","#5E7268","#96754A","#0F3D33","#E7D8C4",0),
+     libPal("#E9DFC8","#DCC9A4","#2B2118","#6B5A44","#7A2E3F","#0F3D33","#D8C49C",0)],
+ CI:[libPal("#1C2321","#27302C","#F2EDE3","#B9C4BC","#2E7D64","#C6A15B","#323E38",1),
+     libPal("#FCFBF7","#F1EFE8","#1C2321","#6B7268","#0F3D33","#96754A","#E8ECE6",0),
+     libPal("#0E3A3A","#155050","#F4EFE3","#BFD4C8","#C6A15B","#2E7D74","#1B5F5A",1),
+     libPal("#F4EFE3","#E9DFC8","#1C2321","#5E7268","#2E7D64","#96754A","#DCE8DC",0)],
+ FI:[libPal("#F4EFE3","#E9DFC8","#33302B","#6B7268","#7A9B76","#C99A9C","#E4EBDC",0),
+     libPal("#FCFBF7","#F7F0E4","#3A3230","#8A7B74","#B76E79","#7A9B76","#F3E7E4",0),
+     libPal("#123F35","#1B5A4A","#F7F0E4","#C9DCD2","#E3C98F","#C99A9C","#236857",1),
+     libPal("#F7F0E4","#EFE3D2","#43322E","#93776C","#7A9B76","#96754A","#E7D8C4",0)],
+ AR:[libPal("#E9DFC8","#DCC9A4","#2B2118","#6B5A44","#96754A","#0F3D33","#D8C49C",0),
+     libPal("#171C2B","#232A3F","#F2EDE3","#B9C4CE","#C6A15B","#7FB69E","#2B344C",1),
+     libPal("#F4EFE3","#E9DFC8","#173F35","#5E7268","#96754A","#155050","#E2D8C2",0),
+     libPal("#0E3A3A","#155050","#F4EFE3","#BFD4C8","#C6A15B","#C96F4A","#1B5F5A",1)],
+ MZ:[libPal("#0E4A4A","#146060","#F4EFE3","#BFD4C8","#C96F4A","#C6A15B","#1B6B6B",1),
+     libPal("#F4EFE3","#E9DFC8","#0E4A4A","#4A6B5E","#C96F4A","#146060","#E2D8C2",0),
+     libPal("#123F35","#1B5A4A","#F7F0E4","#C9DCD2","#E3C98F","#C96F4A","#236857",1),
+     libPal("#F7F0E4","#EFE3D2","#173F35","#5E7268","#96754A","#0E4A4A","#E7D8C4",0)],
+ MS:[libPal("#2B2118","#3A2C1E","#F7F0E4","#CFC0A8","#C6A15B","#6B4A2E","#453522",1),
+     libPal("#F4EFE3","#E9DFC8","#2B2118","#6B6250","#96754A","#6B4A2E","#E2D8C2",0),
+     libPal("#17130E","#241C12","#F7F0E4","#CFC0A8","#D9B36C","#7FB69E","#332818",1),
+     libPal("#F7F0E4","#EFE3D2","#3A2C1E","#7A6A58","#96754A","#0F3D33","#E7D8C4",0)],
+ TQ:[libPal("#0B2E28","#114036","#F7F0E4","#BFD4C8","#C6A15B","#7FB69E","#174F42",1),
+     libPal("#F7F0E4","#EFE3D2","#0B2E28","#4A6B5E","#96754A","#0F3D33","#E7D8C4",0),
+     libPal("#0F3D33","#155144","#F7F0E4","#C9DCD2","#D9B36C","#C99A9C","#1B5A4A",1),
+     libPal("#101318","#1B2029","#F7F0E4","#CFC8B8","#C6A15B","#7FB69E","#262C38",1)]};
+/* Row: school, nameAr, nameEn, layout, frame, decor, typography,
+   background, hierarchy, namePlacement, negativeSpace, occasions
+   (n/k/w/e/f/r), languages, culture, colour tags, mood tags,
+   descriptionAr, descriptionEn — same shape as the library rows. */
+var ISL_ROWS=[
+["OT","قبة إسطنبول","Istanbul Dome","stack","mihrab-frame","ottoman-tulip","ruqaa-display","pattern-star","names-first","center","dense","n,k,w","ar,ar-en","islamic","burgundy,gold","ceremonial,heritage","قبة عثمانية وتوليب ذهبي فوق تكوين مكدّس وقور والآية في الصدر.","An Ottoman dome and gold tulips over a dignified stack, the verse leading."],
+["OT","توليب الباب العالي","Sublime Porte Tulip","arch","double-line","arabesque-vine","amiri-royal","gradient","verse-first","arch-center","balanced","n,k","ar,ar-en","islamic","burgundy,gold","ceremonial,heritage","أزهار توليب عثمانية في الزوايا وإطار محراب يحتضن الاسمين.","Ottoman tulips in the corners and a mihrab frame holding both names."],
+["OT","ديوان السلطان","Sultan's Diwan","inset","scallop-arch","geometric-star","calligraphy","radial","verse-first","inset-center","airy","k,w,e","ar,ar-en","islamic","burgundy,gold","ceremonial,heritage","لوحة ديوان ملكية بزخرفة نباتية متعرشة وخط رقعة بارز.","A royal diwan panel with climbing arabesque and prominent ruqaa script."],
+["OT","رواق البوسفور","Bosphorus Arcade","horizon","pointed-arch","ottoman-tulip","quranic-naskh","solid","verse-first","above-horizon","dense","n,w,f","ar,ar-en","islamic","burgundy,gold","ceremonial,heritage","رواق مقوّس على أفق هادئ وتفاصيل العقد تحت خط الأفق.","An arched arcade on a calm horizon, contract details below the line."],
+["AN","قوس قرطبة","Cordoba Arch","arch","horseshoe-arch","zellige-star","calligraphy","pattern-zellige","verse-first","arch-center","airy","n,k","ar,ar-en","islamic","teal,ivory","heritage,serene","قوس حدوة حصان أندلسي وبلاط زليج يفتح على الاسمين.","An Andalusian horseshoe arch and zellige tile opening onto the names."],
+["AN","فناء غرناطة","Granada Courtyard","inset","tile-border","tiles","classic-book","solid","names-first","inset-center","airy","k,w,e","ar,ar-en","islamic","teal,ivory","heritage,serene","فناء داخلي مزاح ببلاطات ملوّنة وخط عربي انسيابي.","An offset inner courtyard with coloured tiles and flowing Arabic script."],
+["AN","حدائق الأندلس","Andalusian Gardens","bands","arch-frame","arabesque-vine","ruqaa-display","gradient","verse-first","band-center","dense","n,w,f","ar,ar-en","islamic","teal,ivory","heritage,serene","أشرطة حدائق أندلسية بزخرفة نباتية وتفاصيل موزعة على الأشرطة.","Andalusian garden bands with arabesque, details spread across the bands."],
+["AN","باب إشبيلية","Seville Gate","stack","scallop-arch","arcade-row","amiri-royal","pattern-diamond","type-first","center","dense","n,k,w","ar,ar-en","islamic","teal,ivory","heritage,serene","بوابة إشبيلية المقوّسة بصف أروقة وآية تتصدر التكوين.","Seville's arched gate with an arcade row and the verse leading."],
+["IG","نجمة الأندلس الهندسية","Geometric Star","medallion","star-border","geometric-interlace","quranic-naskh","pattern-star","verse-first","medallion","dense","k,w,e","ar,ar-en","islamic","navy,gold","serene,classic","تشابك هندسي نجمي يملأ الحقل بخفة والاسمان في قلب ميدالية.","A star interlace lightly filling the field, names inside a medallion."],
+["IG","شبكة الثمانية","Eightfold Lattice","stack","double-line","geometric-star","plex-minimal","pattern-lattice","names-first","center","airy","n,w,f","ar,ar-en","islamic","navy,gold","serene,classic","شبكة ثمانية منتظمة وإطار نجمي ومساحة محسوبة حول النص.","An ordered eightfold lattice, star border and measured space around the text."],
+["IG","معيّنات النور","Diamonds of Light","twin","lattice-border","zellige-star","amiri-royal","solid","verse-first","twin-columns","airy","n,k,w","ar,ar-en","islamic","navy,gold","serene,classic","معيّنات هندسية متداخلة في عمودين متقابلين للعروسين.","Interlocking geometric diamonds in two facing columns for the couple."],
+["IG","محراب الهندسة","Geometry Mihrab","arch","tile-border","geometric-interlace","classic-book","radial","type-first","arch-center","dense","n,k","ar,ar-en","islamic","navy,gold","serene,classic","محراب هندسي صارم بخط نسخي قرآني وآية في الصدر.","A strict geometric mihrab in Quranic naskh with the verse leading."],
+["AC","ميدالية الخط","Calligraphy Medallion","stack","thin-inset","calligraphy-medallion","ruqaa-display","solid","type-first","center","dense","n,w,f","ar,ar-en","islamic","ivory,gold","serene,ceremonial","ميدالية هندسية تعلو تكوينًا خطيًا والاسمان بخط الرقعة.","A geometric medallion above a calligraphic composition, names in ruqaa."],
+["AC","حرف النور","Letter of Light","gallery","mihrab-frame","arabesque-vine","quranic-naskh","radial","names-first","center","dense","n,k,w","ar,ar-en","islamic","ivory,gold","serene,ceremonial","حرفية عربية واسعة الفراغ وخط نسخي مشكّل مقروء.","Spacious Arabic lettering in readable diacritic naskh."],
+["AC","ديوانية العقد","Nikah Diwani","staircase","single-line","minimal-dot","calligraphy","gradient","verse-first","staircase","dense","n,k","ar,ar-en","islamic","ivory,gold","serene,ceremonial","روح الديواني في توزيع درجّي هادئ دون تشويه الحروف.","A diwani spirit in a calm staircase flow, letters never distorted."],
+["AC","سطر البسملة الفني","Artistic Line","bands","double-line","calligraphy-medallion","amiri-royal","pattern-star","names-first","band-center","balanced","k,w,e","ar,ar-en","islamic","ivory,gold","serene,ceremonial","سطر فني واحد ومساحات بيضاء تحفظ وقار النص والآية.","One artistic line and white space preserving the text's dignity."],
+["RI","عرش القبة","Throne of the Dome","stack","double-line","dome-skyline","amiri-royal","vignette","verse-first","center","airy","n,k,w","ar,ar-en","islamic","black,gold","luxurious,ceremonial","قبة ملكية على ليل داكن وذهب، والآية والاسمان بوقار ملكي.","A royal dome over dark night and gold, verse and names in royal poise."],
+["RI","تاج المحراب","Mihrab Crown","arch","mihrab-frame","geometric-star","royal-serif","gradient","verse-first","arch-center","airy","n,k","ar,ar-en","islamic","black,gold","luxurious,ceremonial","محراب ملكي مزدوج الإطار ونجوم هندسية في الزوايا.","A royal mihrab with double frame and geometric stars in the corners."],
+["RI","جوهرة العقد","Jewel of the Contract","medallion","star-border","emerald-facet","ruqaa-display","pattern-star","names-first","medallion","balanced","k,w,e","ar,ar-en","islamic","black,gold","luxurious,ceremonial","وجه زمردي مصقول كجوهرة عقد في ميدالية ليلية.","A polished emerald facet like a contract jewel in a night medallion."],
+["RI","قصر السلام","Palace of Peace","twin","pointed-arch","arabesque-vine","wordmark","radial","type-first","twin-columns","balanced","n,w,f","ar,ar-en","islamic","black,gold","luxurious,ceremonial","رواق قصر بعمودين وزخرفة نباتية ذهبية على الجانبين.","A palace arcade of two columns with gold arabesque on both sides."],
+["MI","سكينة بيضاء","White Serenity","gallery","thin-inset","arabesque-vine","plex-minimal","solid","verse-first","center","dense","n,k","ar,ar-en","islamic","white,emerald","minimal,calm","فراغ أبيض واسع ونقطة زمردية واحدة والاسمان وحدهما في المشهد.","Vast white calm, a single emerald point, the names alone in the scene."],
+["MI","خط السكينة","Line of Calm","stack","single-line","geometric-star","almarai-modern","solid","names-first","center","balanced","k,w,e","ar,ar-en","islamic","white,emerald","minimal,calm","خط رفيع واحد وخط عربي بسيط مقروء بلا زخرفة زائدة.","One fine line and simple readable Arabic with no excess decor."],
+["MI","قوس خفيف","Light Arch","arch","none","pearl-arch","editorial-sans","gradient","verse-first","arch-center","dense","n,w,f","ar,ar-en","islamic","white,emerald","minimal,calm","قوس لؤلؤي خفيف يرسم حدود الدعوة دون أن يزاحم النص.","A light pearl arch tracing the invitation without crowding the text."],
+["MI","هامش هادئ","Quiet Margin","corner","corner-marks","minimal-dot","quranic-naskh","split-tone","verse-first","corner-cluster","balanced","n,k,w","ar,ar-en","islamic","white,emerald","minimal,calm","الاسمان في ركن هادئ وزخرفة نباتية صغيرة تقابلهما.","Names in a quiet corner, a small arabesque answering them."],
+["EG","زمردة العقد","Emerald of the Contract","stack","star-border","emerald-facet","amiri-royal","pattern-star","verse-first","center","balanced","k,w,e","ar,ar-en","islamic","emerald,gold","luxurious,serene","زمردة مصقولة تعلو تكوينًا زمرديًا ذهبيًا والآية في الصدر.","A polished emerald above an emerald-and-gold composition, verse leading."],
+["EG","بوابة الزمرد الذهبية","Golden Emerald Gate","arch","double-line","geometric-interlace","quranic-naskh","gradient","names-first","arch-center","dense","n,w,f","ar,ar-en","islamic","emerald,gold","luxurious,serene","بوابة مدبّبة بنقشة نجوم وإطار نجمي ذهبي.","A pointed gate with star pattern and a gold star border."],
+["EG","نهر الزمرد","Emerald River","bands","mihrab-frame","arabesque-vine","calligraphy","radial","type-first","band-center","balanced","n,k,w","ar,ar-en","islamic","emerald,gold","luxurious,serene","أشرطة زمردية متدفقة بزخرفة نباتية وتفاصيل على الأشرطة.","Flowing emerald bands with arabesque, details across the bands."],
+["EG","قبة الزمرد","Emerald Dome","medallion","lattice-border","emerald-facet","ruqaa-display","pattern-lattice","verse-first","medallion","airy","n,k","ar,ar-en","islamic","emerald,gold","luxurious,serene","قبة زمردية في ميدالية وخط رقعة يحتضن الاسمين.","An emerald dome in a medallion, ruqaa script holding the names."],
+["PI","عقد اللؤلؤ","Pearl Necklace","arch","oval","pearl-arch","script-romance","solid","type-first","arch-center","airy","n,w,f","ar,ar-en","islamic","ivory,pearl","romantic,calm","قوس لؤلؤي يحيط بالاسمين على عاج هادئ وخط انسيابي.","A pearl arch around the names on calm ivory in flowing script."],
+["PI","صدفة العاج","Ivory Shell","medallion","scallop-arch","pearl-dots","amiri-royal","gradient","names-first","medallion","dense","n,k,w","ar,ar-en","islamic","ivory,pearl","romantic,calm","ميدالية عاجية بنقاط لؤلؤية والآية فوق الاسمين.","An ivory medallion with pearl dots, the verse above the names."],
+["PI","وردة اللؤلؤ","Pearl Rose","corner","thin-inset","floral-arabesque","fashion-serif","radial","verse-first","corner-cluster","dense","n,k","ar,ar-en","islamic","ivory,pearl","romantic,calm","زخرفة نباتية لؤلؤية في الزوايا وإطار مقوّس مموّج.","Pearl arabesque in the corners and a scalloped arch frame."],
+["PI","بحر العاج","Ivory Sea","horizon","arch-frame","pearl-arch","quranic-naskh","solid","names-first","above-horizon","balanced","k,w,e","ar,ar-en","islamic","ivory,pearl","romantic,calm","أفق عاجي هادئ وقوس لؤلؤي والاسمان فوق خط الأفق.","A calm ivory horizon and pearl arch, names above the horizon line."],
+["TN","محراب كتب الكتاب","Katb Kitab Mihrab","arch","mihrab-frame","arcade-row","quranic-naskh","pattern-diamond","type-first","arch-center","balanced","n,k","ar,ar-en","islamic","ivory,emerald","ceremonial,classic","صف أروقة تقليدي ومحراب عقد والآية الموثقة في الصدر.","A traditional arcade row and contract mihrab, the verified verse leading."],
+["TN","مجلس العقد","Contract Council","twin","pointed-arch","geometric-star","classic-book","solid","type-first","twin-columns","airy","n,k","ar,ar-en","islamic","ivory,emerald","ceremonial,classic","مجلس عقد بعمودين متقابلين وخط كتابي كلاسيكي.","A contract council of two facing columns in classic book script."],
+["TN","باب الدار الكبير","Great House Door","gallery","double-line","arabesque-vine","amiri-royal","pattern-star","type-first","center","balanced","k,w,e","ar,ar-en","islamic","ivory,emerald","ceremonial,classic","باب دار مقوّس يفتح على الاسمين كضيفين عزيزين.","An arched house door opening onto the names like honoured guests."],
+["TN","سجادة العقد","Contract Carpet","bands","tile-border","tiles","calligraphy","gradient","verse-first","band-center","balanced","n,w,f","ar,ar-en","islamic","ivory,emerald","ceremonial,classic","أشرطة سجادة تقليدية بإطار بلاط وتفاصيل موزعة بوقار.","Traditional carpet bands with a tile border, details in dignified order."],
+["CI","شبكة معاصرة","Contemporary Grid","editorial-left","corner-marks","geometric-interlace","almarai-modern","split-tone","verse-first","left-aligned","dense","n,k","ar,ar-en","islamic","charcoal,emerald","modern,minimal","تشابك هندسي معاصر ومحاذاة جانبية صارمة وخط حديث مقروء.","Contemporary geometric interlace, strict side alignment, modern readable type."],
+["CI","مشربية حديثة","Modern Mashrabiya","split","single-line","minimal-dot","plex-minimal","solid","verse-first","split-panel","airy","k,w,e","ar,ar-en","islamic","charcoal,emerald","modern,minimal","لوح مشربية جانبي داكن والمحتوى في كتلة فاتحة متقابلة.","A dark mashrabiya side panel facing a light content block."],
+["CI","رواق اليوم","Today's Arcade","stack","lattice-border","mashrabiya-lattice","modern-grotesk","gradient","verse-first","center","airy","n,w,f","ar,ar-en","islamic","charcoal,emerald","modern,minimal","صف أروقة مبسّط ومساحات بيضاء وخط عربي معاصر.","A simplified arcade row, white space and contemporary Arabic type."],
+["CI","قطر السكينة","Diagonal of Calm","diagonal","none","arcade-row","editorial-sans","pattern-lattice","verse-first","diagonal","balanced","n,k,w","ar,ar-en","islamic","charcoal,emerald","modern,minimal","قطر هادئ يقسم التكوين والاسمان على طرفيه بتوازن.","A calm diagonal splitting the composition, names balanced at its ends."],
+["FI","حديقة الأرابيسك","Arabesque Garden","wreath","scallop-arch","floral-arabesque","calligraphy","gradient","type-first","wreath-center","airy","k,w,e","ar,ar-en","islamic","sage,rose","romantic,serene","إكليل أرابيسك نباتي يحتضن الاسمين والتفاصيل أسفله.","A floral arabesque wreath embracing the names, details beneath."],
+["FI","زوايا مزهرة إسلامية","Islamic Blooming Corners","stack","arch-frame","arabesque-vine","script-romance","solid","verse-first","center","balanced","n,w,f","ar,ar-en","islamic","sage,rose","romantic,serene","أربع زوايا مزهرة بزخرفة نباتية وآية تتصدر قبل الاسمين.","Four blooming arabesque corners, the verse leading before the names."],
+["FI","ممر الورد","Rose Path","staircase","thin-inset","florals","amiri-royal","radial","verse-first","staircase","airy","n,k,w","ar,ar-en","islamic","sage,rose","romantic,serene","بتلات تنحدر كدرج والعناصر تنتقل بهدوء عبر التكوين.","Petals descending like steps, elements moving calmly through the layout."],
+["FI","قوس الياسمين","Jasmine Arch","arch","oval","floral-arabesque","quranic-naskh","pattern-star","verse-first","arch-center","balanced","n,k","ar,ar-en","islamic","sage,rose","romantic,serene","قوس ياسمين مفتوح والاسمان بخط عربي انسيابي.","An open jasmine arch, names in flowing Arabic script."],
+["AR","قبة ومنارتان","Dome and Two Minarets","stack","horseshoe-arch","dome-skyline","amiri-royal","gradient","names-first","center","balanced","n,w,f","ar,ar-en","islamic","sand,gold","heritage,ceremonial","أفق قبة ومنارتين يعلو الدعوة والآية تحت الأفق المعماري.","A dome-and-minarets skyline above the invitation, verse beneath it."],
+["AR","منارتا السلام","Minarets of Peace","twin","mihrab-frame","minaret-pair","classic-book","solid","verse-first","twin-columns","balanced","n,k,w","ar,ar-en","islamic","sand,gold","heritage,ceremonial","منارتان تحرسان جانبي التكوين والاسمان في المنتصف.","Two minarets guarding the sides, the names at the centre."],
+["AR","رواق الأعمدة","Column Arcade","bands","arch-frame","arcade-row","quranic-naskh","vignette","names-first","band-center","balanced","n,k","ar,ar-en","islamic","sand,gold","heritage,ceremonial","صف أروقة معماري وأعمدة للعروسين وآية تعلو التكوين.","An architectural arcade row, columns for the couple, verse above all."],
+["AR","بوابة المدينة","City Gate","arch","pointed-arch","dome-skyline","wordmark","pattern-star","verse-first","arch-center","airy","k,w,e","ar,ar-en","islamic","sand,gold","heritage,ceremonial","بوابة مدينة مقوّسة مدبّبة تفتح على مجلس العقد.","A pointed city gate opening onto the contract council."],
+["MZ","زليج فاس","Fez Zellige","stack","tile-border","zellige-star","ruqaa-display","pattern-zellige","verse-first","center","airy","n,k,w","ar,ar-en","islamic","teal,terracotta","heritage,bold","بلاط زليج مغربي بإطار كامل ونجوم ملوّنة على الحواف.","Moroccan zellige tile with a full border and coloured stars on the edges."],
+["MZ","نجمة مراكش","Marrakech Star","medallion","star-border","tiles","calligraphy","solid","names-first","medallion","dense","n,k","ar,ar-en","islamic","teal,terracotta","heritage,bold","نجمة زليج في ميدالية دافئة وخط رقعة مغربي الروح.","A zellige star in a warm medallion, ruqaa with a Moroccan spirit."],
+["MZ","فسيفساء الأطلس","Atlas Mosaic","bands","lattice-border","geometric-interlace","amiri-royal","pattern-star","verse-first","band-center","airy","k,w,e","ar,ar-en","islamic","teal,terracotta","heritage,bold","فسيفساء هندسية في أشرطة وتفاصيل موزعة على الأشرطة.","Geometric mosaic in bands, details spread across them."],
+["MZ","باب الزليج","Zellige Door","arch","horseshoe-arch","arabesque-vine","classic-book","pattern-zellige","names-first","arch-center","dense","n,w,f","ar,ar-en","islamic","teal,terracotta","heritage,bold","باب زليج مقوّس يفتح على الاسمين والآية معهما.","An arched zellige door opening onto the names with the verse."],
+["MS","مشربية النور","Mashrabiya of Light","stack","lattice-border","mashrabiya-lattice","quranic-naskh","pattern-lattice","names-first","center","balanced","n,k","ar,ar-en","islamic","brown,gold","heritage,calm","ألواح مشربية جانبية تنقّي الضوء حول تكوين مكدّس هادئ.","Side mashrabiya panels filtering light around a calm stack."],
+["MS","ظل المشربية","Mashrabiya Shadow","gallery","thin-inset","geometric-interlace","plex-minimal","pattern-star","type-first","center","balanced","k,w,e","ar,ar-en","islamic","brown,gold","heritage,calm","ظلال مشربية هندسية في لوحة معرض واسعة الفراغ.","Geometric mashrabiya shadows in a spacious gallery panel."],
+["MS","نافذة الدار","House Window","inset","double-line","arabesque-vine","classic-book","gradient","verse-first","inset-center","airy","n,w,f","ar,ar-en","islamic","brown,gold","heritage,calm","نافذة مشربية داخلية مزاحة تحمل الآية والاسمين.","An offset inner mashrabiya window holding verse and names."],
+["MS","رواق الظل","Shadow Arcade","twin","corner-marks","mashrabiya-lattice","amiri-royal","solid","names-first","twin-columns","dense","n,k,w","ar,ar-en","islamic","brown,gold","heritage,calm","رواق ظلال مشربية بعمودين وخط نسخي مقروء.","A mashrabiya shadow arcade of two columns in readable naskh."],
+["TQ","ميدالية الآية","Verse Medallion","stack","mihrab-frame","calligraphy-medallion","quranic-naskh","radial","verse-first","center","airy","n,k","ar,ar-en","islamic","emerald,ivory","serene,ceremonial","ميدالية هندسية تعلو الآية الموثقة والاسمين بخط نسخي مشكّل.","A geometric medallion above the verified verse and names in diacritic naskh."],
+["TQ","نور السكن","Light of Tranquility","medallion","thin-inset","arabesque-vine","amiri-royal","pattern-star","verse-first","medallion","airy","n,w,f","ar,ar-en","islamic","emerald,ivory","serene,ceremonial","نجوم هندسية هادئة وإطار مزدوج وآية السكن في الصدر.","Calm geometric stars, a double frame and the tranquility verse leading."],
+["TQ","قوس الرحمة","Arch of Mercy","arch","star-border","pearl-arch","classic-book","solid","verse-first","arch-center","balanced","n,k,w","ar,ar-en","islamic","emerald,ivory","serene,ceremonial","قوس لؤلؤي رحيم يحتضن الاسمين والتفاصيل أسفله بهدوء.","A merciful pearl arch embracing the names, details calmly beneath."],
+["TQ","خاتمة النور","Seal of Light","inset","double-line","geometric-star","ruqaa-display","gradient","type-first","inset-center","balanced","n,k","ar,ar-en","islamic","emerald,ivory","serene,ceremonial","زخرفة نباتية خفيفة وختم هندسي يختم تكوينًا خالدًا.","Light arabesque and a geometric seal closing a timeless composition."],
+];
+var ISL_DESIGNS=[],ISL_REJECTED=[];
+(function islRegister(){
+  var perSchool={};
+  var pool=DESIGN_ORDER.map(function(id){
+    var o=DESIGN_REGISTRY.get(id);
+    return {id:id,layout:o.composition,hierarchy:o.layout,namePlace:o.layout,
+      neg:"balanced",typo:o.typography,decor:o.decor,frame:o.frame,bg:o.background};
+  }).concat(LIB_DESIGNS);
+  ISL_ROWS.forEach(function(r){
+    var school=islSchool(r[0]);
+    perSchool[r[0]]=(perSchool[r[0]]||0)+1;
+    var n=perSchool[r[0]];
+    var d={id:"VOW-ISL-"+r[0]+"-"+(n<10?"0":"")+n,school:r[0],
+      nameAr:r[1],nameEn:r[2],layout:r[3],frame:r[4],decor:r[5],typo:r[6],
+      bg:r[7],hierarchy:r[8],namePlace:r[9],neg:r[10],
+      occasions:r[11].split(",").map(function(c){return LIB_OCC[c];}),
+      languages:r[12].split(","),culture:r[13]||school.culture,
+      colors:r[14].split(","),mood:r[15].split(","),
+      descAr:r[16],descEn:r[17],
+      pal:ISL_PALETTES[r[0]][(n-1)%ISL_PALETTES[r[0]].length],
+      added:"2026-12-29",batch:7,isNew:true,islamic:true,
+      family:"ISLAMIC · "+school.en};
+    d.fingerprint=libFingerprint(d);
+    d.fpHash=libHash(d.id+"|"+d.fingerprint.composition+"|"+d.typo+"|"
+      +d.decor+"|"+d.frame+"|"+d.bg);
+    var check=libOriginalityCheck(d,pool);
+    d.originality={maxSimilarity:check.max,nearest:check.nearest,
+      threshold:LIB_SIM_THRESHOLD,accepted:check.accepted};
+    if(check.accepted){ISL_DESIGNS.push(d);pool.push(d);}
+    else ISL_REJECTED.push(d);
+  });
+})();
+function islById(id){
+  for(var i=0;i<ISL_DESIGNS.length;i++)if(ISL_DESIGNS[i].id===id)return ISL_DESIGNS[i];
+  return null;
+}
+function islDesignsOf(key){
+  return ISL_DESIGNS.filter(function(d){return d.school===key;});
+}
+/* Silent protection: entering an Islamic design turns Islamic
+   silence on and stops any music; it never turns it off by itself. */
+function islEnsureSilent(){
+  if(!soundPrefs.islamic){
+    soundPrefs.islamic=true;
+    if(typeof stopSound==="function")stopSound();
+    if(typeof soundEl!=="undefined"&&soundEl)soundEl.muted=true;
+    if(typeof saveSoundPrefs==="function")saveSoundPrefs();
+    if(typeof updateSoundUI==="function")updateSoundUI();
+  }
+  islSyncSilentUI();
+}
+function islSyncSilentUI(){
+  var btn=document.getElementById("islSilentBtn");
+  var state=document.getElementById("islSilentState");
+  if(btn){
+    btn.textContent=soundPrefs.islamic
+      ?t("الوضع الإسلامي الصامت: مفعّل","Islamic silent mode: on")
+      :t("تفعيل الوضع الإسلامي الصامت","Turn on Islamic silent mode");
+    btn.setAttribute("aria-pressed",soundPrefs.islamic?"true":"false");
+    btn.classList.toggle("is-islamic",!!soundPrefs.islamic);
+  }
+  if(state)state.textContent=soundPrefs.islamic
+    ?t("الموقع صامت الآن بالوضع الإسلامي — لا موسيقى تلقائية ولا صوت بأي لمسة.",
+       "The site is silent now in Islamic mode — no automatic music and no sound on any tap.")
+    :t("الوضع الإسلامي الصامت غير مفعّل حاليًا — فتح أي تصميم إسلامي سيفعّله فورًا.",
+       "Islamic silent mode is currently off — opening any Islamic design will switch it on at once.");
+}
+
+var ISL_UI={q:"",occasion:"",school:"",mood:"",color:"",sort:"featured",
+  shown:8,favOnly:false};
+var islPreviewObserver=null;
+function islLazyPreviews(scope){
+  var stages=scope.querySelectorAll("[data-isl-preview]");
+  function render(stage){
+    if(stage.dataset.islDone)return;
+    stage.dataset.islDone="1";
+    var d=islById(stage.getAttribute("data-isl-preview"));
+    if(!d)return;
+    try{stage.innerHTML=dwStageSVG(d);}
+    catch(e){
+      stage.innerHTML='<div class="dw-wait" style="position:static;color:var(--muted)">'
+        +esc(t("تعذّرت المعاينة — اضغط لإعادة المحاولة",
+               "Preview failed — tap to retry"))+"</div>";
+      delete stage.dataset.islDone;
+    }
+  }
+  if("IntersectionObserver" in window){
+    if(islPreviewObserver)islPreviewObserver.disconnect();
+    islPreviewObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){render(e.target);islPreviewObserver.unobserve(e.target);}
+      });
+    },{rootMargin:"240px"});
+    stages.forEach(function(s){islPreviewObserver.observe(s);});
+  }else stages.forEach(render);
+}
+function islPaletteHTML(school){
+  return '<div class="dw-palette" aria-hidden="true">'
+    +school.pal.map(function(c){return '<i style="background:'+esc(c)+'"></i>';}).join("")
+    +"<span>"+esc(t("لوحة المدرسة","School palette"))+"</span></div>";
+}
+function islRenderSchools(){
+  var grid=document.getElementById("islSchools");if(!grid)return;
+  grid.innerHTML=ISL_SCHOOLS.map(function(school){
+    var list=islDesignsOf(school.key),feat=list[0];
+    return '<article class="card dw-card">'
+      +'<div class="isl-school-stage" data-isl-explore="'+esc(school.key)
+      +'" role="button" tabindex="0" aria-label="'
+      +esc(t("استكشف مدرسة ","Explore the ")+t(school.ar,school.en))+'">'
+      +'<span class="dw-count-badge">'+list.length+" "
+      +esc(t("تصميمًا فعليًا","real designs"))+"</span>"
+      +(feat?'<div data-isl-preview="'+esc(feat.id)
+        +'" style="position:absolute;inset:0;background:linear-gradient(160deg,'
+        +esc(school.pal[0])+","+esc(school.pal[3])+')">'
+        +'<div class="dw-wait">'+esc(t(school.ar,school.en))+"<br>"
+        +esc(t("معاينة حقيقية تُحمَّل عند الاقتراب",
+               "A real preview loads as you approach"))
+        +"</div></div>":"")
+      +"</div>"
+      +'<div class="dw-meta"><p class="world-en ltr" style="text-align:start">'
+      +esc(school.en.toUpperCase())+"</p><h3>"+esc(t(school.ar,school.en))+"</h3>"
+      +'<p class="desc">'+esc(t(school.philAr,school.philEn))+"</p>"
+      +islPaletteHTML(school)
+      +'<button class="btn btn-solid dw-explore" type="button" data-isl-explore="'
+      +esc(school.key)+'">'+esc(t("استكشف المدرسة","Explore the school"))
+      +" · "+list.length+"</button></div></article>";
+  }).join("");
+  islLazyPreviews(grid);
+}
+function islFiltered(){
+  var q=aiNorm(ISL_UI.q);
+  var list=ISL_DESIGNS.filter(function(d){
+    if(ISL_UI.occasion&&d.occasions.indexOf(ISL_UI.occasion)<0)return false;
+    if(ISL_UI.school&&d.school!==ISL_UI.school)return false;
+    if(ISL_UI.mood&&d.mood.indexOf(ISL_UI.mood)<0)return false;
+    if(ISL_UI.color&&d.colors.indexOf(ISL_UI.color)<0)return false;
+    if(ISL_UI.favOnly&&!libIsFav(d.id))return false;
+    if(q){
+      var school=islSchool(d.school);
+      var hay=aiNorm(d.id+" "+d.nameAr+" "+d.nameEn+" "+d.descAr+" "+d.descEn
+        +" "+school.en+" "+school.ar+" "+d.layout+" "+d.decor+" "+d.frame
+        +" "+d.colors.join(" ")+" "+d.mood.join(" ")
+        +" "+d.occasions.join(" "));
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+  if(ISL_UI.sort==="name")list.sort(function(a,b){
+    return t(a.nameAr,a.nameEn).localeCompare(t(b.nameAr,b.nameEn));});
+  else if(ISL_UI.sort==="used")list.sort(function(a,b){
+    return libUsageCount(b.id)-libUsageCount(a.id)||a.id.localeCompare(b.id);});
+  else if(ISL_UI.sort==="original")list.sort(function(a,b){
+    return a.originality.maxSimilarity-b.originality.maxSimilarity
+      ||a.id.localeCompare(b.id);});
+  return list;
+}
+function islOccTags(d){
+  return '<div class="isl-occ-tags">'+d.occasions.map(function(o){
+    return "<span>"+esc(libOccLabel(o))+"</span>";}).join("")+"</div>";
+}
+function islCardHTML(d){
+  var school=islSchool(d.school);
+  var edited=!!editorDocs[d.id];
+  var tags=[d.layout,d.frame,d.decor,d.typo].map(function(x){
+    return "<span>"+esc(x)+"</span>";}).join("");
+  return '<article class="card lib-card" data-isl-card="'+esc(d.id)+'">'
+    +'<div class="lib-stage" data-isl-act="preview" data-id="'+esc(d.id)
+    +'" role="button" tabindex="0" aria-label="'
+    +esc(t("معاينة كبيرة: ","Large preview: ")+t(d.nameAr,d.nameEn))
+    +'"><div data-isl-preview="'+esc(d.id)+'">'
+    +'<div class="dw-wait" style="position:static;color:var(--muted)">'
+    +esc(t("معاينة تُحمَّل عند الاقتراب…","Preview loads as you approach…"))
+    +"</div></div></div>"
+    +'<div class="lib-meta"><p class="school ltr" style="text-align:start">'
+    +esc(school.en.toUpperCase())+"</p>"
+    +"<h3>"+esc(t(d.nameAr,d.nameEn))+"</h3>"
+    +'<p class="desc">'+esc(t(d.descAr,d.descEn))+"</p>"
+    +islOccTags(d)
+    +'<div class="lib-id ltr" style="text-align:start">'+esc(d.id)
+    +" · FP "+esc(d.fpHash)
+    +(edited?" · "+esc(t("معدّل ومحفوظ","edited & saved")):"")
+    +(libUsageCount(d.id)?" · "+esc(t("فُتح ","opened "))+libUsageCount(d.id)
+      +esc(t(" مرة هذه الجلسة","× this session")):"")
+    +"</div>"
+    +'<div class="lib-tags ltr" style="justify-content:flex-start">'+tags+"</div>"
+    +'<div class="lib-actions">'
+    +'<button class="btn btn-solid dw-make" type="button" data-isl-act="make" data-id="'
+    +esc(d.id)+'">MAKE THIS DESIGN YOURS</button>'
+    +'<button class="btn btn-outline" type="button" data-isl-act="preview" data-id="'
+    +esc(d.id)+'">'+esc(t("معاينة كبيرة","Large preview"))+"</button>"
+    +libFavBtnHTML(d)
+    +'<button class="btn btn-outline" type="button" data-isl-act="assistant" data-id="'
+    +esc(d.id)+'">'+esc(t("للمساعد الإسلامي","Islamic assistant"))+"</button>"
+    +"</div></div></article>";
+}
+function islRenderGrid(){
+  var grid=document.getElementById("islGrid");if(!grid)return;
+  var list=islFiltered();
+  var shown=list.slice(0,ISL_UI.shown);
+  grid.innerHTML=shown.length
+    ?shown.map(islCardHTML).join("")
+    :'<div class="card lib-empty">'+esc(t(
+      "لا تصميم إسلامي يطابق هذه الفلاتر — جرّب تخفيف شرط أو مسح البحث.",
+      "No Islamic design matches these filters — loosen a condition or clear the search."))+"</div>";
+  islLazyPreviews(grid);
+  var ctx=libDataFor();
+  var count=document.getElementById("islCount");
+  if(count)count.innerHTML=t(
+    "<b>"+list.length+"</b> تصميمًا إسلاميًا مطابقًا من <b>"+ISL_DESIGNS.length
+      +"</b> (15 مدرسة × 4)؛ الإجمالي الصادق للموقع: 120 مكتبة + "
+      +ISL_DESIGNS.length+" إسلامية + 5 أصلية = <b>"
+      +(LIB_DESIGNS.length+ISL_DESIGNS.length+DESIGN_ORDER.length)
+      +"</b>. مفضّلاتك على هذا الجهاز: <b>"+LIB_FAVS.length+"</b>. المعاينة "
+      +(ctx.source==="user"?"ببياناتك الحالية.":"ببيانات المثال المعلنة — أنشئ بياناتك من القسم 08 فتظهر هنا."),
+    "<b>"+list.length+"</b> matching Islamic designs of <b>"+ISL_DESIGNS.length
+      +"</b> (15 schools × 4); the site's honest total: 120 library + "
+      +ISL_DESIGNS.length+" Islamic + 5 originals = <b>"
+      +(LIB_DESIGNS.length+ISL_DESIGNS.length+DESIGN_ORDER.length)
+      +"</b>. Your favorites on this device: <b>"+LIB_FAVS.length+"</b>. Previews use "
+      +(ctx.source==="user"?"your current details.":"the declared example details — enter yours in section 08 and they appear here."));
+  var favCount=document.getElementById("islFavCount");
+  if(favCount)favCount.textContent="("+LIB_FAVS.length+")";
+  var more=document.getElementById("islMoreBtn");
+  if(more){
+    more.hidden=list.length<=ISL_UI.shown;
+    more.textContent=t("عرض المزيد ("+Math.min(ISL_UI.shown,list.length)
+      +" من "+list.length+")",
+      "Show more ("+Math.min(ISL_UI.shown,list.length)+" of "+list.length+")");
+  }
+}
+function islRenderControls(){
+  libFillSelect("islOccasion",[["",t("كل أنواع المناسبات","All occasion types")]]
+    .concat(["nikah","katbkitab","wedding","engagement","family","religious"]
+      .map(function(k){return [k,libOccLabel(k)];})),ISL_UI.occasion);
+  libFillSelect("islSchool",[["",t("كل المدارس الإسلامية (15)","All Islamic schools (15)")]]
+    .concat(ISL_SCHOOLS.map(function(s){return [s.key,t(s.ar,s.en)];})),ISL_UI.school);
+  libFillSelect("islMood",[["",t("كل الطوابع","All moods")]]
+    .concat(LIB_MOODS.map(function(m){return [m[0],t(m[1],m[2])];})),ISL_UI.mood);
+  var colors={};
+  ISL_DESIGNS.forEach(function(d){d.colors.forEach(function(c){colors[c]=true;});});
+  libFillSelect("islColor",[["",t("كل الألوان","All colours")]]
+    .concat(Object.keys(colors).sort().map(function(c){return [c,c];})),ISL_UI.color);
+  libFillSelect("islSort",[["featured",t("الترتيب: المدارس","Sort: by school")],
+    ["original",t("الأكثر اختلافًا عن المكتبة (مقاس)","Most different from the library (measured)")],
+    ["used",t("الأكثر فتحًا هذه الجلسة (بيانات حقيقية)","Most opened this session (real data)")],
+    ["name",t("الاسم","Name")]],ISL_UI.sort);
+  var search=document.getElementById("islSearch");
+  if(search)search.placeholder=t("ابحث بالاسم أو Design ID أو المدرسة أو الوصف…",
+    "Search by name, Design ID, school or description…");
+  libFillSelect("islAssistOcc",["nikah","katbkitab","wedding","engagement","family","religious"]
+    .map(function(k){return [k,libOccLabel(k)];}),
+    (document.getElementById("islAssistOcc")||{}).value||"nikah");
+  libFillSelect("islAssistMood",[["",t("أي طابع","Any mood")]]
+    .concat(LIB_MOODS.map(function(m){return [m[0],t(m[1],m[2])];})),
+    (document.getElementById("islAssistMood")||{}).value||"");
+  libFillSelect("islAssistDesign",ISL_DESIGNS.map(function(d){
+    return [d.id,t(d.nameAr,d.nameEn)+" · "+d.id];}),
+    (document.getElementById("islAssistDesign")||{}).value
+      ||(ISL_DESIGNS[0]&&ISL_DESIGNS[0].id)||"");
+}
+function islPreview(d){
+  libNoteUsage(d.id);
+  islEnsureSilent();
+  var ov=document.getElementById("libPreviewOverlay");
+  var sheet=document.getElementById("libPreviewSheet");
+  if(!ov||!sheet)return;
+  var school=islSchool(d.school);
+  var ctx=libDataFor();
+  var verse=verseById(ctx.data.verseId);
+  sheet.innerHTML=dwStageSVG(d)
+    +'<div class="lib-meta"><p class="school ltr" style="text-align:start">'
+    +esc(school.en.toUpperCase())+" · "+esc(d.id)+"</p>"
+    +"<h3>"+esc(t(d.nameAr,d.nameEn))+"</h3>"
+    +'<p class="desc">'+esc(t(d.descAr,d.descEn))+" "
+    +esc(t(school.philAr,school.philEn))+"</p>"
+    +islOccTags(d)
+    +'<div class="lib-id ltr" style="text-align:start">FP '+esc(d.fpHash)
+    +" · "+esc(d.fingerprint.composition)+" · "+esc(d.typo)+" · "+esc(d.decor)
+    +" · "+esc(d.frame)+" · "+esc(d.bg)
+    +" · "+esc(t("أعلى تشابه مقاس ","highest measured similarity "))
+    +d.originality.maxSimilarity+" ↔ "+esc(d.originality.nearest||"—")+"</div>"
+    +(verse?'<p class="desc">'+esc(t(
+      "الآية الظاهرة من السجل الموثق: "+verse.surahAr+" · الآية "+verse.ayah
+        +(verse.excerpt?" · جزء من الآية":" · الآية كاملة")
+        +" — حرفيًا بتشكيلها، لا تُحرَّر ولا تُعاد صياغتها.",
+      "The verse shown is from the verified registry: "+verse.surahEn
+        +" · Ayah "+verse.ayah+(verse.excerpt?" · part of the ayah":" · complete ayah")
+        +" — verbatim with diacritics, never edited or paraphrased."))+"</p>":"")
+    +'<div class="lib-actions">'
+    +'<button class="btn btn-solid dw-make" type="button" data-isl-act="make" data-id="'
+    +esc(d.id)+'">MAKE THIS DESIGN YOURS</button>'
+    +'<button class="btn btn-outline" type="button" data-px-export="'
+    +esc(d.id)+'">'+esc(t("معاينة وتصدير","Preview & export"))+"</button>"
+    +'<button class="btn btn-outline" type="button" data-isl-act="download" data-id="'
+    +esc(d.id)+'">'+esc(t("تنزيل المعاينة PNG","Download preview PNG"))+"</button>"
+    +'<button class="btn btn-outline" type="button" data-isl-act="download-svg" data-id="'
+    +esc(d.id)+'">'+esc(t("تنزيل المعاينة SVG","Download preview SVG"))+"</button>"
+    +libFavBtnHTML(d)
+    +'<button class="btn btn-outline" type="button" data-isl-act="assistant" data-id="'
+    +esc(d.id)+'">'+esc(t("للمساعد الإسلامي","Islamic assistant"))+"</button>"
+    +'<button class="btn btn-outline" type="button" data-isl-act="close-preview">'
+    +esc(t("إغلاق","Close"))+"</button></div>"
+    +'<p class="desc">'+esc(t(
+      "تنزيل المعاينة سريع من رسم البطاقة الحالي؛ للتصدير الكامل بالخطوط المضمّنة والجودة العالية استخدم المعاينة والتصدير في القسم 17. الوضع الإسلامي الصامت مفعّل الآن.",
+      "Preview download is a quick render of the current card; for full export with embedded fonts and high quality use Preview & Export in section 17. Islamic silent mode is on now."))+"</p></div>";
+  ov.hidden=false;
+  sheet.scrollTop=0;
+}
+function islMakeYours(d){
+  islEnsureSilent();
+  document.getElementById("libPreviewOverlay").hidden=true;
+  libOpenEditor(d);
+  showToast(t("الوضع الإسلامي الصامت مفعّل — صمّم بهدوء، وبياناتك وآيتك محمية حرفيًا",
+              "Islamic silent mode is on — design in calm; your data and verse stay verbatim"));
+}
+
+function islRenderVerses(){
+  renderVerseCatOptions("islVerseCat");
+  var host=document.getElementById("islVerseList");if(!host)return;
+  var f=verseFilterState("islVerseSearch","islVerseCat");
+  var current=eventEls&&eventEls.verse?eventEls.verse.value:"";
+  host.innerHTML="";
+  var shown=0;
+  VERSE_REGISTRY.forEach(function(verse){
+    if(!verseMatches(verse,f.query,f.cat))return;
+    shown++;
+    var div=document.createElement("div");div.className="verse-entry";
+    var txt=document.createElement("p");txt.className="ve-text";
+    txt.setAttribute("dir","rtl");txt.setAttribute("lang","ar");
+    txt.textContent=verse.text;
+    var meta=document.createElement("p");meta.className="ve-meta";
+    meta.textContent=lang==="ar"
+      ?verse.surahAr+" ("+verse.surahNumber+") · الآية "+verse.ayah
+        +(verse.excerpt?" · جزء من الآية":" · الآية كاملة")
+      :verse.surahEn+" ("+verse.surahNumber+") · Ayah "+verse.ayah
+        +(verse.excerpt?" · part of the ayah":" · complete ayah");
+    var chip=document.createElement("span");chip.className="ve-cat";
+    chip.textContent=verseCatLabel(verse.cat);
+    var src=document.createElement("p");src.className="ve-source";
+    src.textContent=t(verse.scopeAr,verse.scopeEn)+" · "
+      +t(verse.sourceAr,verse.sourceEn);
+    var actions=document.createElement("div");actions.className="isl-verse-actions";
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="btn "+(current===verse.id?"btn-solid":"btn-outline");
+    btn.setAttribute("data-isl-verse",verse.id);
+    btn.disabled=current===verse.id;
+    btn.textContent=current===verse.id
+      ?t("هذه آيتك المختارة حاليًا","Your currently chosen verse")
+      :t("أضف هذه الآية إلى بيانات مناسبتك","Add this verse to your occasion details");
+    actions.appendChild(btn);
+    div.appendChild(txt);div.appendChild(meta);div.appendChild(chip);
+    div.appendChild(src);div.appendChild(actions);
+    host.appendChild(div);
+  });
+  if(!shown){
+    var empty=document.createElement("p");empty.className="verse-count";
+    empty.textContent=t("لا نتائج مطابقة — جرّب اسم سورة أو رقمًا آخر، أو أعد التصنيف إلى «كل التصنيفات».",
+      "No matches — try another surah name or number, or reset the category to “All categories”.");
+    host.appendChild(empty);
+  }
+  var count=document.getElementById("islVerseCount");
+  if(count)count.textContent=t(
+    "يظهر "+shown+" من "+VERSE_REGISTRY.length+" نصًا موثقًا — المعاينة الكاملة أعلاه قبل أي إضافة، ولا تعديل تلقائي أبدًا",
+    "Showing "+shown+" of "+VERSE_REGISTRY.length+" verified texts — full preview above before any adding, never an automatic edit");
+}
+function islUseVerse(id){
+  var verse=verseById(id);
+  if(!verse||!eventEls||!eventEls.verse)return false;
+  /* Clear the form's own verse filters first so the chosen verse is
+     listed, then set the select itself: the registry text is never
+     typed, copied into an editable field or altered. */
+  var search=document.getElementById("verseSearch");
+  var cat=document.getElementById("verseCat");
+  if(search)search.value="";
+  if(cat)cat.value="";
+  renderVerseOptions();
+  eventEls.verse.value=id;
+  eventEls.verse.dispatchEvent(new Event("change",{bubbles:true}));
+  eventEls.verse.dispatchEvent(new Event("input",{bubbles:true}));
+  islRenderVerses();
+  showToast(t("أُضيفت الآية الموثقة إلى بيانات مناسبتك حرفيًا: "
+                +verse.surahAr+" · الآية "+verse.ayah,
+              "Verified verse added verbatim to your occasion details: "
+                +verse.surahEn+" · Ayah "+verse.ayah));
+  return eventEls.verse.value===id;
+}
+function islRenderFonts(){
+  var host=document.getElementById("islFonts");if(!host)return;
+  var samples=[
+    ["quranic-naskh","النسخي القرآني — Scheherazade New",
+     "Quranic naskh — Scheherazade New",
+     "لآيات والأسماء بتشكيل كامل؛ البديل Amiri متصل الحروف عند غيابه.",
+     "For verses and names with full diacritics; Amiri is the connected-letter fallback."],
+    ["ruqaa-display","الرقعة المزخرفة — Aref Ruqaa",
+     "Decorative ruqaa — Aref Ruqaa",
+     "زخرفة مقروءة لأسماء العروسين؛ البديل Amiri، ولا يُستخدم للآيات الطويلة.",
+     "Readable ornament for couple names; Amiri fallback, never for long verses."],
+    ["amiri-royal","الأميري الملكي — Amiri",
+     "Royal Amiri — Amiri",
+     "خط مخطوطات كلاسيكي للعناوين والأسماء والآيات، يدعم التشكيل كاملًا.",
+     "A classical manuscript face for headlines, names and verses, full diacritic support."],
+    ["plex-minimal","البسيط المعاصر — IBM Plex Sans Arabic",
+     "Contemporary minimal — IBM Plex Sans Arabic",
+     "وضوح حديث للمدارس البسيطة والمعاصرة؛ البديل Almarai.",
+     "Modern clarity for minimal and contemporary schools; Almarai fallback."]];
+  host.innerHTML=samples.map(function(smp){
+    var f=LIB_FONTS[smp[0]];
+    return '<div class="isl-font-card"><p class="sample" dir="rtl" lang="ar" style="font-family:'
+      +esc(f.ar)+'">أَحْمَد وَلَيْلَىٰ — مَوَدَّةً وَرَحْمَةً</p>'
+      +"<p><b>"+esc(t(smp[1],smp[2]))+"</b> · "+esc(t(smp[3],smp[4]))
+      +'<br><span class="ltr">'+esc(smp[0])+" · "+esc(f.ar)+"</span></p></div>";
+  }).join("");
+}
+/* ---- Smart Islamic Assistant (local, rules-based, declared) ---- */
+function islSuggest(occasion,mood){
+  var scored=ISL_DESIGNS.map(function(d){
+    var score=0,reasons=[];
+    if(d.occasions.indexOf(occasion)>-1){score+=3;
+      reasons.push(t("مصمم لمناسبتك: "+libOccLabel(occasion),
+                     "designed for your occasion: "+libOccLabel(occasion)));}
+    if(mood&&d.mood.indexOf(mood)>-1){score+=2;
+      reasons.push(t("يطابق الطابع الذي اخترته","matches the mood you chose"));}
+    if(d.hierarchy==="verse-first"){score+=1;
+      reasons.push(t("الآية الموثقة في صدر التكوين","the verified verse leads the composition"));}
+    score+=(0.62-d.originality.maxSimilarity);
+    return {d:d,score:Math.round(score*100)/100,reasons:reasons};
+  }).sort(function(a,b){return b.score-a.score||a.d.id.localeCompare(b.d.id);});
+  var schools={};
+  scored.forEach(function(it){
+    if(!schools[it.d.school])schools[it.d.school]={school:islSchool(it.d.school),best:it};
+  });
+  return {designs:scored.slice(0,5),
+    schools:Object.keys(schools).map(function(k){return schools[k];})
+      .sort(function(a,b){return b.best.score-a.best.score;}).slice(0,3)};
+}
+function islSuggestHTML(){
+  var occ=(document.getElementById("islAssistOcc")||{}).value||"nikah";
+  var mood=(document.getElementById("islAssistMood")||{}).value||"";
+  var sug=islSuggest(occ,mood);
+  return "<h4>"+esc(t("مدارس مقترحة لمناسبتك","Schools suggested for your occasion"))+"</h4><ul>"
+    +sug.schools.map(function(it){
+      return "<li><b>"+esc(t(it.school.ar,it.school.en))+"</b> — "
+        +esc(t(it.school.philAr,it.school.philEn))+" "
+        +esc(t("أقوى تصميماتها لطلبك: ","Its strongest design for your request: "))
+        +esc(t(it.best.d.nameAr,it.best.d.nameEn))
+        +' <span class="ltr">'+esc(it.best.d.id)+"</span></li>";}).join("")
+    +"</ul><h4>"+esc(t("تصميمات مقترحة مع سبب كل اقتراح",
+                        "Suggested designs, with a reason for each"))+"</h4><ul>"
+    +sug.designs.map(function(it){
+      return "<li><b>"+esc(t(it.d.nameAr,it.d.nameEn))+"</b> · "
+        +esc(t(islSchool(it.d.school).ar,islSchool(it.d.school).en))
+        +' <span class="ltr">'+esc(it.d.id)+"</span> — "
+        +esc(it.reasons.join(t("؛ ","; "))||t("تكوين مختلف مقاس عن المكتبة",
+                                              "a measured-different composition"))
+        +' <button class="btn btn-outline" type="button" data-isl-act="preview" data-id="'
+        +esc(it.d.id)+'">'+esc(t("معاينة","Preview"))+"</button></li>";}).join("")
+    +"</ul><p>"+esc(t(
+      "اقتراح فقط: لا يتغير تصميمك ولا بياناتك ولا آيتك إلا باختيارك وموافقتك.",
+      "A suggestion only: your design, data and verse change only by your choice and approval."))+"</p>";
+}
+function islVerseIntegrity(d,data){
+  var verse=verseById(data.verseId);
+  if(!verse)return {ok:true,verse:null,
+    detail:t("لا آية مختارة حاليًا — أضف واحدة من السجل الموثق أعلاه إن رغبت.",
+             "No verse is currently chosen — add one from the verified registry above if you wish.")};
+  var svg=libBuildSVG(d,data).svg;
+  function norm(x){return String(x).replace(/<[^>]+>/g,"")
+    .replace(/[\u064B-\u0652\u0670\u0640\s﴿﴾]/g,"");}
+  var ok=norm(svg).indexOf(norm(verse.text))>-1
+    &&svg.indexOf(verse.surahAr)>-1;
+  return {ok:ok,verse:verse,
+    detail:t(verse.surahAr+" · الآية "+verse.ayah
+        +(verse.excerpt?" · جزء من الآية":" · الآية كاملة")
+        +" · المصدر: مشروع تنزيل (Tanzil) · الحرفية داخل معاينة هذا التصميم: "
+        +(ok?"مطابقة بعد إزالة التشكيل والمسافات للمقارنة فقط":"غير مؤكدة — راجع المعاينة"),
+      verse.surahEn+" · Ayah "+verse.ayah
+        +(verse.excerpt?" · part of the ayah":" · complete ayah")
+        +" · source: Tanzil project · verbatim inside this design's preview: "
+        +(ok?"matching (diacritics/spaces stripped for comparison only)":"unconfirmed — check the preview"))};
+}
+function islAnalyzeHTML(d){
+  var ctx=libDataFor();
+  var an=(typeof aiAnalyze==="function")?aiAnalyze(d.id):null;
+  var vi=islVerseIntegrity(d,ctx.data);
+  var school=islSchool(d.school);
+  var nameNote={
+    "twin-columns":t("الاسمان في عمودين متقابلين؛ الأسماء الطويلة تُقاس داخل 238 وحدة وتُصغّر بتوازن.",
+      "Names sit in two facing columns; long names are measured inside 238 units and fitted in balance."),
+    "arch-center":t("الاسمان في قلب القوس؛ اترك هامش القوس حرًا من الزخرفة الثقيلة.",
+      "Names sit at the arch's heart; keep the arch margin free of heavy decor."),
+    "medallion":t("الاسمان داخل ميدالية؛ الأسماء الطويلة جدًا تناسبها المدارس المكدّسة أكثر.",
+      "Names sit inside a medallion; very long names suit stacked schools better.")}[d.namePlace]
+    ||t("الاسمان في محور التكوين؛ محرك الخطوط يوازن طوليهما ويمنع القص والتداخل.",
+        "Names sit on the composition axis; the typography engine balances their lengths and prevents clipping and overlap.");
+  var html="<h4>"+esc(t("تحليل إسلامي: ","Islamic analysis: ")
+      +t(d.nameAr,d.nameEn))+' <span class="ltr">'+esc(d.id)+"</span></h4><ul>"
+    +"<li><b>"+esc(t("المدرسة والأسلوب","School & style"))+"</b> — "
+    +esc(t(school.ar,school.en))+" · "+esc(t(school.philAr,school.philEn))+"</li>"
+    +"<li><b>"+esc(t("توزيع الأسماء","Name distribution"))+"</b> — "+esc(nameNote)+"</li>"
+    +"<li><b>"+esc(t("الخطوط والزخارف","Fonts & decorations"))+"</b> — "
+    +esc(t("خط الأسماء ","Name type "))+esc(d.typo)
+    +esc(t(" ببديل متصل الحروف؛ الزخرفة "," with a connected-letter fallback; decor "))
+    +esc(d.decor)+esc(t(" والإطار "," and frame "))+esc(d.frame)
+    +esc(t(" — هندسة ونبات وعمارة فقط، بلا نص ديني كزخرفة.",
+            " — geometry, floral and architecture only, no religious text as ornament."))+"</li>"
+    +"<li><b>"+esc(t("وضوح الآية وحرفيتها","Verse clarity & verbatim integrity"))
+    +"</b> — "+esc(vi.detail)+"</li>"
+    +"<li><b>"+esc(t("الصمت الإسلامي","Islamic silence"))+"</b> — "
+    +esc(soundPrefs.islamic
+      ?t("مفعّل الآن؛ لا موسيقى مع هذا التصميم.","on now; no music with this design.")
+      :t("غير مفعّل؛ فتح التصميم أو جعله تصميمك سيفعّله فورًا.",
+         "off; opening the design or making it yours switches it on at once."))+"</li></ul>";
+  if(an){
+    html+="<h4>"+esc(t("نقاط القوة المقاسة","Measured strengths"))+"</h4><ul>"
+      +an.strengths.map(function(i){
+        return "<li><b>"+esc(t(i.ar,i.en))+"</b> — "+esc(t(i.reasonAr,i.reasonEn))+"</li>";}).join("")
+      +"</ul><h4>"+esc(t("المشكلات وفرص التحسين","Problems & improvement opportunities"))+"</h4><ul>"
+      +an.problems.concat(an.opportunities).map(function(i){
+        return "<li><b>"+esc(t(i.ar,i.en))+"</b> — "+esc(t(i.reasonAr,i.reasonEn))+"</li>";}).join("")
+      +"</ul>";
+  }
+  html+='<div class="lib-actions">'
+    +'<button class="btn btn-solid dw-make" type="button" data-isl-act="make" data-id="'
+    +esc(d.id)+'">MAKE THIS DESIGN YOURS</button>'
+    +'<button class="btn btn-outline" type="button" data-isl-review="'+esc(d.id)+'">'
+    +esc(t("مراجعة قبل التصدير (DESIGN INTELLIGENCE)",
+            "Pre-export review (DESIGN INTELLIGENCE)"))+"</button>"
+    +'<button class="btn btn-outline" type="button" data-px-export="'+esc(d.id)+'">'
+    +esc(t("معاينة وتصدير","Preview & export"))+"</button></div>"
+    +"<p>"+esc(t(
+      "لا يغيّر المساعد أي نص ديني أو أسماء أو تاريخ أو قاعة تلقائيًا؛ أي إصلاح بمعاينة وموافقتك، أو بيدك في المحرر.",
+      "The assistant never changes religious text, names, date or venue automatically; any fix is by preview and your approval, or by your hand in the editor."))+"</p>";
+  return html;
+}
+function islRenderReport(){
+  var host=document.getElementById("islReport");if(!host)return;
+  host.innerHTML="";
+  var schools={};
+  ISL_DESIGNS.forEach(function(d){schools[d.school]=(schools[d.school]||0)+1;});
+  var maxSim=0,maxPair="";
+  ISL_DESIGNS.forEach(function(d){
+    if(d.originality.maxSimilarity>maxSim){
+      maxSim=d.originality.maxSimilarity;
+      maxPair=d.id+" ↔ "+d.originality.nearest;}});
+  libReportRow(host,"PASS",
+    "المجموعة الإسلامية: "+ISL_DESIGNS.length+" تصميمًا حقيقيًا على "
+      +Object.keys(schools).length+" مدرسة (4 لكل مدرسة)",
+    "Islamic collection: "+ISL_DESIGNS.length+" real designs across "
+      +Object.keys(schools).length+" schools (4 per school)",
+    esc(ISL_SCHOOLS.map(function(s){
+      return s.en+" "+(schools[s.key]||0);}).join(" · "))
+    +esc(t(" — كل تصميم بتكوين مستقل ومعاينة حقيقية وبصمة وقابل للتحرير في المحرر الحالي. الإجمالي الصادق الآن: 120 مكتبة + "
+      +ISL_DESIGNS.length+" إسلامية + 5 أصلية = "
+      +(LIB_DESIGNS.length+ISL_DESIGNS.length+DESIGN_ORDER.length)
+      +"؛ لا رقم أكبر يُدّعى قبل إنتاجه والتحقق منه.",
+      " — every design has an independent composition, a real preview and a fingerprint, editable in the current editor. The honest total now: 120 library + "
+      +ISL_DESIGNS.length+" Islamic + 5 originals = "
+      +(LIB_DESIGNS.length+ISL_DESIGNS.length+DESIGN_ORDER.length)
+      +"; no larger number is claimed before it is produced and verified.")));
+  libReportRow(host,ISL_REJECTED.length?"INFO":"PASS",
+    "الأصالة والتشابه: أعلى تشابه مقاس "+maxSim+" من حد الرفض "+LIB_SIM_THRESHOLD,
+    "Originality & similarity: highest measured "+maxSim+" of the "
+      +LIB_SIM_THRESHOLD+" rejection threshold",
+    esc(t("قيس كل تصميم إسلامي ضد الخمسة الأصلية ومكتبة الـ120 وما سبقه من المجموعة بالمحرك الموزون نفسه (تكوين/زخرفة/إطار/خطوط/هرمية/خلفية/مساحة/موضع أسماء)؛ أقرب زوج: "
+      +maxPair+". المرفوض كمتشابه عند التسجيل: "+ISL_REJECTED.length
+      +". اختلاف اللون وحده لا يُحسب تصميمًا جديدًا، ولا ادعاء أصالة عالمية — المقارنة بمكتبة VOWORA فقط.",
+      "Every Islamic design was measured against the original five, the 120-design library and earlier Islamic rows with the same weighted engine (composition/decor/frame/typography/hierarchy/background/space/name placement); closest pair: "
+      +maxPair+". Rejected as near-duplicates at registration: "+ISL_REJECTED.length
+      +". A colour change alone never counts as a new design, and there is no worldwide-originality claim — comparison is against the VOWORA library only.")));
+  libReportRow(host,"PASS",
+    "مصادر النصوص الدينية: سجل تنزيل الموثق الحالي دون تغيير",
+    "Religious-text sources: the existing verified Tanzil registry, unchanged",
+    esc(t(VERSE_REGISTRY.length+" نصًا مجمّدًا من مشروع تنزيل (Tanzil) — الرسم الإملائي المشكّل عن مصحف المدينة برواية حفص — بسورها وأرقامها ونطاقها (كاملة/جزء) وتصنيفاتها. لم تُضف آية في Phase 7 ولم يُعدّل حرف؛ الآيات تُختار بمعاينة قبل الإضافة ولا تُكتب ولا تُعاد صياغتها من مساعد أو محرك، وما لم يُتحقق منه لا يُعرض موثقًا.",
+      VERSE_REGISTRY.length+" frozen texts from the Tanzil project — Imlaaei script with full diacritics from the Medina Mushaf (Hafs) — with surahs, numbers, scope (complete/part) and categories. Phase 7 added no verse and changed no letter; verses are chosen with a preview before adding, never typed or paraphrased by assistant or engine, and nothing unverified is shown as verified.")));
+  libReportRow(host,"PASS",
+    "الحماية: صامت من البداية وآيات محترمة في المعاينة والتصدير",
+    "Protection: silent from the start, verses respected in preview and export",
+    esc(t("فتح أي تصميم إسلامي أو MAKE THIS DESIGN YOURS يفعّل الوضع الإسلامي الصامت ويوقف الموسيقى فورًا، ولا تعود إلا باختيار واضح خارج الوضع؛ لا مؤثرات مفاجئة. الزخارف هندسة ونبات وعمارة فقط — الآيات ليست زخرفة مشوّهة ولا خلفية، وتظهر بخط نسخي مقروء مع مصدرها في المعاينة والمحرر والتصدير.",
+      "Opening any Islamic design or MAKE THIS DESIGN YOURS switches Islamic silence on and stops the music at once; it returns only by a clear choice outside the mode, with no surprise effects. Decorations are geometry, floral and architecture only — verses are never distorted ornament or background, and appear in readable naskh with their source in preview, editor and export.")));
+  libReportRow(host,"PASS",
+    "الأداء: تحميل تدريجي بلا تحميل المجموعة كلها مرة واحدة",
+    "Performance: progressive loading, never the whole collection at once",
+    esc(t("معاينات المدارس والمعرض تُرسم عند الاقتراب منها فقط (IntersectionObserver)، والمعرض يعرض 8 ثم المزيد، فلا تُرسم الـ60 كلها مرة واحدة ولا يتجمد الهاتف. المعاينات رسم SVG محلي بلا صور شبكية، فلا أخطاء تحميل صور ولا اعتماد على اتصال ضعيف، ولا خدمات مدفوعة ولا إرسال بيانات خارجيًا.",
+      "School and gallery previews draw only as they approach the viewport (IntersectionObserver) and the gallery shows 8 then more, so the 60 are never all drawn at once and the phone never freezes. Previews are local SVG drawing with no network images, so no image-load errors and no weak-connection dependency, with no paid services and no data sent externally.")));
+  libReportRow(host,"NOT_TESTED",
+    "الجهاز الفعلي: فتح وتحرير وتنزيل على iPhone/iPad/Android حقيقيين",
+    "Real device: opening, editing and downloading on real iPhone/iPad/Android",
+    esc(t("اختبارات المتصفح هنا تقيس الكود والسلوك في هذا المتصفح، ولا تثبت تجربة هاتف فعلي أو طباعة حقيقية. يبقى NOT_TESTED حتى تجربتك وموافقتك، ولا Phase 8 تلقائيًا.",
+      "Browser tests here measure code and behaviour in this browser; they do not prove a real-phone experience or real printing. This stays NOT_TESTED until your trial and approval, with no Phase 8 automatically.")));
+  var listHost=document.getElementById("islDesignList");
+  if(listHost){
+    listHost.innerHTML=ISL_DESIGNS.map(function(d){
+      return "<li><span class=\"ltr\">"+esc(d.id)+"</span> — "
+        +esc(t(d.nameAr,d.nameEn))+" · "+esc(islSchool(d.school).en)
+        +" · "+esc(d.layout)+"/"+esc(d.frame)+"/"+esc(d.decor)+"/"+esc(d.typo)
+        +" · "+esc(d.occasions.join(","))
+        +" · FP "+esc(d.fpHash)+"</li>";}).join("");
+  }
+}
+function islRenderAll(){
+  islSyncSilentUI();
+  islRenderSchools();
+  islRenderControls();
+  islRenderGrid();
+  islRenderVerses();
+  islRenderFonts();
+  islRenderReport();
+}
+
+async function islRunTests(){
+  var host=document.getElementById("islTestLive");if(!host)return;
+  host.innerHTML="";
+  var passed=0,total=0;
+  function row(ok,titleAr,titleEn,detail){
+    total++;if(ok)passed++;
+    var div=document.createElement("div");div.className="result";
+    div.innerHTML='<span class="chip '+(ok?"pass":"fail")+'">'+(ok?"PASS":"FAIL")
+      +'</span><div><div class="rt">'+esc(t(titleAr,titleEn))+'</div>'
+      +'<div class="rd">'+esc(detail)+"</div></div>";
+    host.appendChild(div);return ok;
+  }
+  /* 1: sixty unique designs, fifteen schools x4, honest total */
+  var ids={},fps={},schools={};
+  ISL_DESIGNS.forEach(function(d){
+    ids[d.id]=true;fps[d.fpHash]=true;
+    schools[d.school]=(schools[d.school]||0)+1;});
+  row(ISL_DESIGNS.length===60&&Object.keys(ids).length===60
+      &&Object.keys(fps).length===60&&ISL_SCHOOLS.length===15
+      &&ISL_SCHOOLS.every(function(s){return schools[s.key]===4;})
+      &&ISL_REJECTED.length===0,
+    "60 تصميمًا إسلاميًا فريدًا: Design IDs وبصمات لا تتكرر، 15 مدرسة × 4",
+    "60 unique Islamic designs: no repeated Design IDs or fingerprints, 15 schools × 4",
+    ISL_DESIGNS.length+" designs · "+Object.keys(ids).length+" IDs · "
+      +Object.keys(fps).length+" fingerprints · total "
+      +(LIB_DESIGNS.length+ISL_DESIGNS.length+DESIGN_ORDER.length)
+      +" = 120 + 60 + 5");
+  /* 2: originality vs whole library, duplicate probe rejected */
+  var maxSim=0;
+  ISL_DESIGNS.forEach(function(d){
+    maxSim=Math.max(maxSim,d.originality.maxSimilarity);});
+  var dup=JSON.parse(JSON.stringify(ISL_DESIGNS[0]));
+  dup.id="VOW-ISL-XX-99";
+  var dupCheck=libOriginalityCheck(dup,LIB_DESIGNS.concat(ISL_DESIGNS));
+  row(maxSim<=LIB_SIM_THRESHOLD&&!dupCheck.accepted,
+    "الأصالة: أعلى تشابه ضد المكتبة كلها تحت حد الرفض، والنسخة المكررة مرفوضة",
+    "Originality: highest similarity against the whole library under the threshold, duplicate rejected",
+    "max "+maxSim+" / "+LIB_SIM_THRESHOLD+" · duplicate probe similarity "
+      +dupCheck.max+" accepted="+dupCheck.accepted);
+  /* 3: verse registry integrity (source, surah, scope, frozen) */
+  var verseOk=VERSE_REGISTRY.length===16&&Object.isFrozen(VERSE_REGISTRY)
+    &&VERSE_REGISTRY.every(function(v){
+      return Object.isFrozen(v)&&v.surahNumber>0&&v.ayah>0&&v.surahAr&&v.surahEn
+        &&typeof v.excerpt==="boolean"&&v.text.length>5
+        &&v.sourceAr.indexOf("تنزيل")>-1&&v.sourceEn.indexOf("Tanzil")>-1
+        &&VERSE_CATS[v.cat];});
+  row(verseOk,"دقة الآيات: 16 نصًا مجمّدًا بسورها وأرقامها ونطاقها ومصدر تنزيل",
+    "Verse accuracy: 16 frozen texts with surahs, numbers, scope and Tanzil source",
+    VERSE_REGISTRY.map(function(v){
+      return v.surahNumber+":"+v.ayah+(v.excerpt?"(part)":"(full)");}).join(" · "));
+  /* 4: verse search/categories + preview-before-add integrity */
+  var searchOk=VERSE_REGISTRY.filter(function(v){
+        return verseMatches(v,"الروم","");}).length>=1
+    &&VERSE_REGISTRY.filter(function(v){
+        return verseMatches(v,"30:21","");}).length===1
+    &&VERSE_REGISTRY.filter(function(v){
+        return verseMatches(v,"","nikah");}).length===2;
+  var prevVerse=eventEls.verse.value;
+  var addOk=islUseVerse("rum-21")&&eventEls.verse.value==="rum-21";
+  if(prevVerse&&prevVerse!=="rum-21")islUseVerse(prevVerse);
+  else if(!prevVerse){
+    eventEls.verse.value="";
+    eventEls.verse.dispatchEvent(new Event("change",{bubbles:true}));
+    islRenderVerses();
+  }
+  row(searchOk&&addOk,
+    "بحث الآيات وتصنيفاتها والإضافة بعد المعاينة دون تعديل النص",
+    "Verse search, categories and adding after preview without editing the text",
+    "search الروم / 30:21 / nikah category · added rum-21 then restored: "
+      +(eventEls.verse.value||"(none)"));
+  /* 5: all 60 previews verbatim with long diacritic names + verse, no clip */
+  var longData=edClone(EXAMPLE_DATA);
+  longData.groom="عَبْدُ الرَّحْمَٰنِ بْنُ مُحَمَّدٍ الْأَنْصَارِيّ";
+  longData.bride="نُورُ الْهُدَىٰ بِنْتُ أَحْمَدَ الشَّرِيف";
+  longData.type="nikah";longData.verseId="rum-21";
+  longData.venue="قاعة اللؤلؤة الكبرى للمناسبات الإسلامية";
+  longData.address="شارع الجمهورية، وسط البلد، القاهرة الكبرى";
+  function norm(x){return String(x).replace(/<[^>]+>/g,"")
+    .replace(/[\u064B-\u0652\u0670\u0640\s﴿﴾]/g,"");}
+  var worst=0,verbatimOk=true,clipOk=true;
+  ISL_DESIGNS.forEach(function(d){
+    var built=libBuildSVG(d,longData);
+    worst=Math.max(worst,built.bottom);
+    if(built.bottom>760)clipOk=false;
+    var text=norm(built.svg);
+    if(text.indexOf(norm(longData.groom))<0
+       ||text.indexOf(norm(longData.bride))<0
+       ||text.indexOf(norm(verseById("rum-21").text))<0
+       ||built.svg.indexOf("سورة الروم")<0)verbatimOk=false;
+  });
+  row(verbatimOk&&clipOk,
+    "الـ60 كلها: أسماء طويلة مشكّلة وآية حرفية وRTL بلا قص",
+    "All 60: long diacritic names, verbatim verse and RTL with no clipping",
+    "groom/bride/venue/verse checked in 60/60 SVGs · worst bottom "
+      +Math.round(worst)+"/800");
+  /* 6: occasion types incl. new family/religious, filters and search */
+  var typeOk=["nikah","katbkitab","wedding","engagement","family","religious"]
+      .every(function(k){return validateTypeValue(k)==="";})
+    &&validateTypeValue("party")!=="";
+  var keepUI=JSON.parse(JSON.stringify(ISL_UI));
+  ISL_UI.occasion="family";ISL_UI.school="";ISL_UI.q="";ISL_UI.favOnly=false;
+  var famN=islFiltered().length;
+  ISL_UI.occasion="";ISL_UI.school="MZ";
+  var mzN=islFiltered().length;
+  ISL_UI.school="";ISL_UI.q=ISL_DESIGNS[0].id;
+  var searchN=islFiltered().length;
+  ISL_UI=keepUI;islRenderControls();islRenderGrid();
+  row(typeOk&&famN>0&&mzN===4&&searchN===1,
+    "أنواع المناسبات الستة والفلاتر والبحث بـDesign ID",
+    "Six occasion types, filters and Design ID search",
+    "family designs "+famN+" · Moroccan Zellige "+mzN
+      +" · search "+ISL_DESIGNS[0].id+" → "+searchN);
+  /* 7: preview sheet large with name, school, ID, make, favorite */
+  var probe=ISL_DESIGNS[0];
+  islPreview(probe);
+  var sheet=document.getElementById("libPreviewSheet");
+  var previewOk=!document.getElementById("libPreviewOverlay").hidden
+    &&sheet.textContent.indexOf(probe.id)>-1
+    &&sheet.textContent.indexOf("MAKE THIS DESIGN YOURS")>-1
+    &&sheet.querySelector("svg")!==null
+    &&soundPrefs.islamic===true;
+  document.getElementById("libPreviewOverlay").hidden=true;
+  row(previewOk,"معاينة كبيرة بالاسم والمدرسة وDesign ID وMAKE THIS DESIGN YOURS وصمت مفعّل",
+    "Large preview with name, school, Design ID, MAKE THIS DESIGN YOURS and silence on",
+    probe.id+" · islamic silent="+soundPrefs.islamic);
+  /* 8: favorite save/retrieve/restore */
+  var favProbe=ISL_DESIGNS.filter(function(d){return !libIsFav(d.id);})[0];
+  var favOk=false;
+  if(favProbe){
+    libToggleFav(favProbe.id);
+    var stored=[];
+    try{stored=JSON.parse(localStorage.getItem(LIB_FAV_KEY)||"[]");}catch(e){}
+    favOk=libIsFav(favProbe.id)&&stored.indexOf(favProbe.id)>-1;
+    libToggleFav(favProbe.id);
+    favOk=favOk&&!libIsFav(favProbe.id);
+    islRenderGrid();
+  }
+  row(favOk,"المفضلة: حفظ واسترجاع من التخزين المحلي ثم استعادة",
+    "Favorites: saved and retrieved from local storage, then restored",
+    favProbe?favProbe.id:"no unfavorited Islamic design available");
+  /* 9: download blobs real SVG/PNG */
+  var dlOk=false,dlDetail="";
+  try{
+    var svgBlob=await dwPreviewBlob(probe,"svg");
+    var pngBlob=await dwPreviewBlob(probe,"png");
+    var head=new Uint8Array(await pngBlob.slice(0,4).arrayBuffer());
+    dlOk=svgBlob.size>500&&svgBlob.type.indexOf("svg")>-1
+      &&pngBlob.size>1000&&head[0]===0x89&&head[1]===0x50;
+    dlDetail="SVG "+svgBlob.size+"B · PNG "+pngBlob.size
+      +"B · PNG signature "+head[0].toString(16)+head[1].toString(16);
+  }catch(e){dlDetail=String(e&&e.message||e);}
+  row(dlOk,"تنزيل المعاينة ينتج ملفي SVG وPNG حقيقيين بالجودة المتاحة",
+    "Preview download produces real SVG and PNG files at the available quality",dlDetail);
+  /* 10: editor from every school, independence, silent on open */
+  var docsBefore=JSON.stringify(editorDocs);
+  var editorOk=true,editorDetail=[];
+  ISL_SCHOOLS.forEach(function(school){
+    var d=islDesignsOf(school.key)[0];
+    try{
+      islMakeYours(d);
+      var ok=ED.open&&ED.doc&&ED.doc.designId===d.id
+        &&document.getElementById("edFam").textContent.indexOf(d.id)>-1
+        &&soundPrefs.islamic===true;
+      if(!ok)editorOk=false;
+      editorDetail.push(school.en+"→"+d.id+(ok?"":" FAIL"));
+      closeEditor();
+    }catch(e){editorOk=false;editorDetail.push(school.en+" ERROR "+e.message);}
+  });
+  var independent=JSON.stringify(editorDocs)===docsBefore;
+  row(editorOk&&independent,
+    "MAKE THIS DESIGN YOURS يفتح المحرر الحقيقي من كل مدرسة بصمت إسلامي واستقلال تام",
+    "MAKE THIS DESIGN YOURS opens the real editor from every school, Islamic silence on, fully independent",
+    editorDetail.join(" · ")+" · saved docs unchanged: "+independent);
+  /* 11: assistant suggestion + analysis, protected data untouched */
+  var dataBefore=JSON.stringify(collectEvent());
+  var sug=islSuggest("nikah","serene");
+  var analysis=islAnalyzeHTML(probe);
+  var assistOk=sug.designs.length===5&&sug.schools.length===3
+    &&sug.designs.every(function(it){return it.reasons.length>0;})
+    &&analysis.indexOf(probe.id)>-1
+    &&JSON.stringify(collectEvent())===dataBefore;
+  row(assistOk,"المساعد الإسلامي: اقتراح بأسباب وتحليل فعلي دون لمس البيانات المحمية",
+    "Islamic assistant: reasoned suggestions and real analysis without touching protected data",
+    "top: "+sug.designs.map(function(it){return it.d.id;}).join(", ")
+      +" · protected data unchanged");
+  /* 12: export integration + Arabic/English + no overflow */
+  var groups=(typeof pxDesignOptions==="function")?pxDesignOptions():[];
+  var islGroup=groups.filter(function(g){
+    return g.items.length===60&&g.items[0].id.indexOf("VOW-ISL-")===0;})[0];
+  var langOk=ISL_SCHOOLS.every(function(s){
+    return s.ar&&s.en&&s.philAr&&s.philEn;})
+    &&ISL_DESIGNS.every(function(d){return d.nameAr&&d.nameEn&&d.descAr&&d.descEn;});
+  var de=document.documentElement;
+  var overflowOk=de.scrollWidth<=de.clientWidth+1;
+  row(!!islGroup&&langOk&&overflowOk,
+    "التصدير يشمل المجموعة الإسلامية، وعربي/إنجليزي مكتمل، وبلا تجاوز أفقي",
+    "Export includes the Islamic collection, complete Arabic/English, no horizontal overflow",
+    "export group "+(islGroup?islGroup.items.length:0)
+      +" · scrollWidth "+de.scrollWidth+" · clientWidth "+de.clientWidth
+      +" · dir "+de.dir);
+  var summary=document.createElement("div");summary.className="result";
+  summary.innerHTML='<span class="chip '+(passed===total?"pass":"fail")+'">'
+    +(passed===total?"PASS":"FAIL")+'</span><div><div class="rt">'
+    +esc(t("خلاصة اختبارات المرحلة السابعة","Phase 7 test summary"))
+    +'</div><div class="rd">'+esc(passed+"/"+total+" · "+t(
+      "اختبارات متصفح على هذا الجهاز الآن؛ الفتح والتحرير والتنزيل والطباعة على iPhone/iPad/Android فعليين NOT_TESTED حتى تجربتك. لا Phase 8 AI Creative World تلقائيًا — توقف لمراجعتك وموافقتك.",
+      "Browser tests on this device now; opening, editing, downloading and printing on real iPhone/iPad/Android is NOT_TESTED until your trial. No Phase 8 AI Creative World automatically — full stop for your review and approval."))+"</div></div>";
+  host.appendChild(summary);
+  if(typeof museSetState==="function")
+    museSetState(passed===total?"success":"problem",3200);
+}
+(function islInit(){
+  var grid=document.getElementById("islGrid");if(!grid)return;
+  islRenderAll();
+  libUpdateCounts();
+  var silentBtn=document.getElementById("islSilentBtn");
+  if(silentBtn)silentBtn.addEventListener("click",function(){
+    var main=document.getElementById("islamicBtn");
+    if(main)main.click();
+    islSyncSilentUI();
+  });
+  var search=document.getElementById("islSearch");
+  if(search)search.addEventListener("input",function(){
+    ISL_UI.q=search.value;ISL_UI.shown=8;islRenderGrid();});
+  [["islOccasion","occasion"],["islSchool","school"],
+   ["islMood","mood"],["islColor","color"],["islSort","sort"]]
+    .forEach(function(pair){
+      var sel=document.getElementById(pair[0]);if(!sel)return;
+      sel.addEventListener("change",function(){
+        ISL_UI[pair[1]]=sel.value;ISL_UI.shown=8;islRenderGrid();});
+    });
+  var favOnly=document.getElementById("islFavOnly");
+  if(favOnly)favOnly.addEventListener("change",function(){
+    ISL_UI.favOnly=favOnly.checked;ISL_UI.shown=8;islRenderGrid();});
+  var more=document.getElementById("islMoreBtn");
+  if(more)more.addEventListener("click",function(){
+    ISL_UI.shown+=8;islRenderGrid();});
+  var verseSearch=document.getElementById("islVerseSearch");
+  if(verseSearch)verseSearch.addEventListener("input",islRenderVerses);
+  var verseCat=document.getElementById("islVerseCat");
+  if(verseCat)verseCat.addEventListener("change",islRenderVerses);
+  var suggestBtn=document.getElementById("islSuggestBtn");
+  if(suggestBtn)suggestBtn.addEventListener("click",function(){
+    document.getElementById("islAssistOut").innerHTML=islSuggestHTML();
+    if(typeof museSetState==="function")museSetState("idea",2200);
+  });
+  var analyzeBtn=document.getElementById("islAnalyzeBtn");
+  if(analyzeBtn)analyzeBtn.addEventListener("click",function(){
+    var id=(document.getElementById("islAssistDesign")||{}).value;
+    var d=islById(id)||ISL_DESIGNS[0];
+    document.getElementById("islAssistOut").innerHTML=islAnalyzeHTML(d);
+    if(typeof museSetState==="function")museSetState("focus",2200);
+  });
+  document.addEventListener("click",function(e){
+    var verseBtn=e.target.closest?e.target.closest("[data-isl-verse]"):null;
+    if(verseBtn){islUseVerse(verseBtn.getAttribute("data-isl-verse"));return;}
+    var reviewBtn=e.target.closest?e.target.closest("[data-isl-review]"):null;
+    if(reviewBtn){
+      islEnsureSilent();
+      if(typeof diOpenReview==="function")
+        diOpenReview(reviewBtn.getAttribute("data-isl-review"));
+      return;
+    }
+    var explore=e.target.closest?e.target.closest("[data-isl-explore]"):null;
+    if(explore){
+      ISL_UI.school=explore.getAttribute("data-isl-explore");
+      ISL_UI.shown=8;islRenderControls();islRenderGrid();
+      var g=document.getElementById("islGrid");
+      if(g)g.scrollIntoView({behavior:"smooth",block:"start"});
+      return;
+    }
+    var favBtn=e.target.closest?e.target.closest("[data-lib-fav]"):null;
+    if(favBtn&&islById(favBtn.getAttribute("data-lib-fav"))){
+      /* the library handler toggles + toasts; refresh Islamic views */
+      setTimeout(function(){
+        islRenderGrid();
+        var ov=document.getElementById("libPreviewOverlay");
+        if(ov&&!ov.hidden){
+          var d=islById(favBtn.getAttribute("data-lib-fav"));
+          if(d)islPreview(d);
+        }
+      },0);
+      return;
+    }
+    var btn=e.target.closest?e.target.closest("[data-isl-act]"):null;
+    if(!btn)return;
+    var act=btn.getAttribute("data-isl-act");
+    if(act==="close-preview"){
+      document.getElementById("libPreviewOverlay").hidden=true;return;}
+    var d=islById(btn.getAttribute("data-id"));if(!d)return;
+    if(act==="preview")islPreview(d);
+    else if(act==="make")islMakeYours(d);
+    else if(act==="download")dwDownloadPreview(d,"png");
+    else if(act==="download-svg")dwDownloadPreview(d,"svg");
+    else if(act==="assistant"){
+      libNoteUsage(d.id);
+      AI.selectedId=d.id;
+      var sel=document.getElementById("islAssistDesign");
+      if(sel)sel.value=d.id;
+      document.getElementById("libPreviewOverlay").hidden=true;
+      document.getElementById("islAssistOut").innerHTML=islAnalyzeHTML(d);
+      var out=document.getElementById("islAssistOut");
+      if(out)out.scrollIntoView({behavior:"smooth",block:"start"});
+      if(typeof museOpen==="function"){
+        museOpen(false);
+        if(typeof museSay==="function")museSay(esc(t(
+          "اخترت «"+d.nameAr+"» ("+d.id+") من مدرسة "+islSchool(d.school).ar
+            +". حلّلته لك في المساعد الإسلامي بقسم 19 دون لمس بياناتك أو آيتك، ويمكنك طلب تعديل بمعاينة قبل التنفيذ.",
+          "You picked “"+d.nameEn+"” ("+d.id+") from the "+islSchool(d.school).en
+            +" school. I analysed it in the Islamic assistant in section 19 without touching your data or verse; you can ask for a previewed edit.")));
+        if(typeof museSetState==="function")museSetState("welcome",2400);
+      }
+    }
+  });
+  document.addEventListener("keydown",function(e){
+    if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute){
+      var exploreKey=e.target.getAttribute("data-isl-explore");
+      if(exploreKey&&e.target.getAttribute("role")==="button"){
+        e.preventDefault();
+        ISL_UI.school=exploreKey;ISL_UI.shown=8;
+        islRenderControls();islRenderGrid();return;
+      }
+      var act=e.target.getAttribute("data-isl-act");
+      if(act==="preview"&&e.target.getAttribute("role")==="button"){
+        e.preventDefault();
+        var d=islById(e.target.getAttribute("data-id"));
+        if(d)islPreview(d);
+      }
+    }
+  });
+  var testBtn=document.getElementById("islTestBtn");
+  if(testBtn)testBtn.addEventListener("click",islRunTests);
+  var overlay=document.getElementById("editorOverlay");
+  if(overlay&&window.MutationObserver){
+    var wasOpen=false;
+    new MutationObserver(function(){
+      var open=!overlay.hidden;
+      if(wasOpen&&!open){islRenderGrid();islRenderSchools();}
+      wasOpen=open;
+    }).observe(overlay,{attributes:true,attributeFilter:["hidden"]});
+  }
+  window.VOWORA_ISLAMIC={designs:ISL_DESIGNS,rejected:ISL_REJECTED,
+    schools:ISL_SCHOOLS,byId:islById,designsOf:islDesignsOf,
+    suggest:islSuggest,analyze:islAnalyzeHTML,preview:islPreview,
+    makeYours:islMakeYours,useVerse:islUseVerse,tests:islRunTests,
+    ensureSilent:islEnsureSilent};
+})();
+
 function applyLang(){
   document.documentElement.lang=lang;
   document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
@@ -19518,6 +20988,7 @@ function applyLang(){
   if(typeof libRenderAll==="function")libRenderAll();
   if(typeof pxRefreshUI==="function")pxRefreshUI();
   if(typeof dwRenderAll==="function")dwRenderAll();
+  if(typeof islRenderAll==="function")islRenderAll();
   refreshEditorSection();renderEditorReport();renderAuditReport();runEditorSelfTests();
   if(ED.open){edBanner();edRenderPanel();
     var edDesc=DESIGN_REGISTRY.get(ED.doc.designId)
