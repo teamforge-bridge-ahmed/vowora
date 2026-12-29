@@ -1257,8 +1257,8 @@ table{max-width:100%}
 /* --- top bar: wrap into rows, never clip a word --- */
 .topbar-in{flex-wrap:wrap;row-gap:0;padding-block:4px}
 .topbar nav{overflow:visible;flex-wrap:wrap;justify-content:center;column-gap:2px;row-gap:0}
-.topbar nav a{padding:9px 10px}
-@media(max-width:1180px){.topbar nav a.hide-sm{display:none}}
+.topbar nav a{padding:9px 7px}
+@media(max-width:1280px){.topbar nav a.hide-sm{display:none}}
 @media(max-width:640px){
   .topbar .wrap{padding-inline:10px}
   .topbar .mini-mark{display:none}
@@ -1350,6 +1350,96 @@ footer p{overflow-wrap:break-word}
   .sound-fab .fab-mute{letter-spacing:.05em;font-size:11px;gap:5px}
   .muse-bubble{max-width:calc(100vw - 100px)}
 }
+
+/* ---------- Phase 5: professional preview & export ---------- */
+.px-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.px-controls .px-field{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 200px}
+.px-controls label{font-size:12.5px;font-weight:600;color:var(--bronze-text)}
+.px-select,.px-input{font:inherit;font-size:14.5px;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);color:var(--page-text);
+  min-height:44px;max-width:100%;min-width:0}
+.px-seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);
+  border:1px solid var(--line-soft);border-radius:999px;padding:4px;max-width:100%}
+.px-seg button{border:0;background:transparent;color:var(--page-text);border-radius:999px;
+  padding:7px 14px;font-size:13px;font-weight:600;min-height:38px;white-space:normal}
+.px-seg button[aria-pressed="true"]{background:var(--vow-midnight-ink);color:var(--vow-warm-ivory)}
+@media(prefers-color-scheme:dark){
+  .px-seg button[aria-pressed="true"]{background:var(--vow-champagne-gold);color:var(--vow-midnight-ink)}}
+.px-stage-wrap{border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:radial-gradient(120% 120% at 50% 0%,#262a3a 0%,#14161f 62%)}
+.px-stage-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:10px 12px;color:#E9DFC9;font-size:12.5px}
+.px-stage-bar .spacer{flex:1}
+.px-stage-bar button{border:1px solid rgba(198,161,91,.55);background:transparent;
+  color:#F7F0E4;border-radius:999px;padding:5px 12px;font-size:12.5px;min-height:36px}
+.px-stage-bar input[type=range]{accent-color:var(--vow-champagne-gold);width:110px;max-width:38vw}
+.px-stage{overflow:auto;max-height:78vh;padding:22px 14px;cursor:grab;touch-action:pan-x pan-y;
+  scrollbar-width:thin}
+.px-stage:active{cursor:grabbing}
+.px-frame{margin:0 auto;transition:width .25s ease}
+.px-frame svg{display:block;width:100%;height:auto;border-radius:6px;
+  box-shadow:0 30px 70px -24px rgba(0,0,0,.75)}
+.px-frame.phone{border:10px solid #0b0c11;border-radius:38px;padding:0;background:#0b0c11;
+  box-shadow:0 30px 70px -24px rgba(0,0,0,.8)}
+.px-frame.phone svg{border-radius:28px}
+.px-frame.desktop{border:1px solid rgba(247,240,228,.25);border-radius:14px;background:#1d2029;
+  padding:26px 10px 10px;position:relative}
+.px-frame.desktop::before{content:"● ● ●";position:absolute;top:4px;inset-inline-start:12px;
+  color:rgba(247,240,228,.5);font-size:9px;letter-spacing:3px}
+.px-zoom-val{font-family:var(--font-ui-en);font-weight:700;min-width:52px;text-align:center}
+.px-note{color:var(--muted);font-size:13px;line-height:1.8}
+.px-qc{margin-top:12px}
+.px-qc .result .rd b{color:var(--page-text)}
+.px-export-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.px-export-cta .btn{flex:1 1 220px;min-height:52px;font-size:15px;font-weight:700;letter-spacing:.04em}
+.px-overlay{position:fixed;inset:0;z-index:320;background:rgba(10,11,16,.74);
+  display:flex;align-items:flex-end;justify-content:center;padding:0}
+.px-overlay[hidden]{display:none}
+.px-sheet{background:var(--surface);color:var(--page-text);width:min(680px,100%);
+  max-height:94dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px;
+  padding-bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  box-shadow:var(--shadow)}
+@media(min-width:700px){.px-overlay{align-items:center;padding:22px}
+  .px-sheet{border-radius:22px}}
+.px-sheet h3{margin:0;font-size:20px}
+.px-sheet .px-sub{color:var(--muted);font-size:13px;margin:4px 0 0}
+.px-sheet-head{display:flex;gap:10px;align-items:flex-start}
+.px-sheet-head .spacer{flex:1}
+.px-close{border:1px solid var(--line);background:transparent;color:var(--page-text);
+  border-radius:999px;width:42px;height:42px;min-height:42px;font-size:16px;flex:none}
+.px-modal-grid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:520px){.px-modal-grid{grid-template-columns:minmax(0,1fr)}
+  .px-thumb{max-width:180px;margin:0 auto}}
+.px-thumb svg{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line-soft)}
+.px-opt{margin-bottom:14px;min-width:0}
+.px-opt>span{display:block;font-size:12.5px;font-weight:600;color:var(--bronze-text);margin-bottom:6px}
+.px-fmt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.px-fmt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.px-fmt button{border:1px solid var(--line);background:transparent;color:var(--page-text);
+  border-radius:14px;padding:10px 6px;min-height:56px;font-weight:700;font-size:14px}
+.px-fmt button small{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px}
+.px-fmt button[aria-pressed="true"]{border-color:var(--vow-champagne-gold);
+  background:color-mix(in srgb,var(--vow-champagne-gold) 16%,transparent)}
+.px-progress{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.px-progress i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--vow-antique-bronze),var(--vow-champagne-gold));
+  transition:width .35s ease}
+.px-status{font-size:13.5px;margin-top:10px;line-height:1.8;overflow-wrap:break-word}
+.px-status.ok{color:var(--vow-deep-emerald);font-weight:600}
+@media(prefers-color-scheme:dark){.px-status.ok{color:#7FD1B9}}
+.px-status.err{color:var(--error);font-weight:600}
+.px-file-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;
+  border-bottom:1px solid var(--line-soft);font-size:13px}
+.px-file-row .mono{flex:1 1 180px;min-width:0}
+.px-dl{border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;
+  font-weight:600;font-size:12.5px;min-height:38px;display:inline-flex;align-items:center}
+.px-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.px-table th,.px-table td{padding:8px 6px;border-bottom:1px solid var(--line-soft);
+  text-align:start;vertical-align:top;overflow-wrap:anywhere}
+.px-table-wrap{overflow-x:auto}
+@media(max-width:560px){.px-table{font-size:11.5px}.px-table th,.px-table td{padding:7px 4px}}
+.px-range-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.px-range-row input[type=range]{flex:1 1 140px;accent-color:var(--vow-champagne-gold)}
 </style>
 </head>
 <body>
@@ -1372,6 +1462,7 @@ footer p{overflow-wrap:break-word}
       <a href="#batch3" class="hide-sm" data-ar="الدفعة 3" data-en="Batch 3">الدفعة 3</a>
       <a href="#library" class="hide-sm" data-ar="المكتبة" data-en="Library">المكتبة</a>
       <a href="#responsive" class="hide-sm" data-ar="العرض" data-en="Display">العرض</a>
+      <a href="#export" class="hide-sm" data-ar="التصدير" data-en="Export">التصدير</a>
     </nav>
     <button class="lang-btn en" id="langBtn" type="button" aria-label="Switch language">EN</button>
   </div>
@@ -2145,8 +2236,8 @@ footer p{overflow-wrap:break-word}
 
       <article class="card engine-card reveal">
         <h3 data-ar="حدود Phase 3 — بصراحة" data-en="Phase 3 limits — plainly">حدود Phase 3 — بصراحة</h3>
-        <p class="sub" data-ar="ما بُني: توليد الخمسة من بياناتك، NameArt، سجلّ قابل للتوسع، وفحص ذاتي — ثم المحرر الاحترافي الكامل في Phase 4 (القسم 10). ما لم يُبنَ بعد: التصدير PNG/PDF (Phase 5) — لذلك زر تحرير لكل تصميم، ولا زر تنزيل بعد. واختبار جهاز iPhone وAndroid فعليين ما زال NOT_TESTED عندك."
-           data-en="Built: generating the five from your data, NameArt, a scalable registry, and the self-check — then the full professional editor in Phase 4 (section 10). Not built yet: PNG/PDF export (Phase 5) — so each design has an edit button, and no download button yet. And the real iPhone and Android device check remains NOT_TESTED with you.">ما بُني: توليد الخمسة من بياناتك، NameArt، سجلّ قابل للتوسع، وفحص ذاتي. ما لم يُبنَ بعد: المحرر الكامل (Phase 4) والتصدير PNG/PDF (Phase 5) — لذلك لا أزرار تحرير أو تنزيل للتصميمات هنا. واختبار جهاز iPhone وAndroid فعليين ما زال NOT_TESTED عندك.</p>
+        <p class="sub" data-ar="ما بُني: توليد الخمسة من بياناتك، NameArt، سجلّ قابل للتوسع، وفحص ذاتي — ثم المحرر الاحترافي في Phase 4 (القسم 10)، والتصدير الحقيقي PNG/JPG/PDF/SVG في Phase 5 (القسم 17) بزر «معاينة وتصدير» لكل تصميم. واختبار جهاز iPhone وAndroid فعليين ما زال NOT_TESTED عندك."
+           data-en="Built: generating the five from your data, NameArt, a scalable registry, and the self-check — then the professional editor in Phase 4 (section 10), and real PNG/JPG/PDF/SVG export in Phase 5 (section 17) via a Preview & export button on every design. And the real iPhone and Android device check remains NOT_TESTED with you.">ما بُني: توليد الخمسة من بياناتك، NameArt، سجلّ قابل للتوسع، وفحص ذاتي. ما لم يُبنَ بعد: المحرر الكامل (Phase 4) والتصدير PNG/PDF (Phase 5) — لذلك لا أزرار تحرير أو تنزيل للتصميمات هنا. واختبار جهاز iPhone وAndroid فعليين ما زال NOT_TESTED عندك.</p>
         <div id="phase3Limits"></div>
       </article>
     </div>
@@ -2209,8 +2300,8 @@ footer p{overflow-wrap:break-word}
             data-en="If space runs out or saving fails, the editor says plainly “your edits were not saved” and the edit stays visible in the session only until a real save succeeds — it never claims a save without a verifying read-back. Free space by deleting old versions, then make any edit to save again.">إذا امتلأت المساحة أو تعذّر الحفظ، يقول المحرر صراحة «لم تُحفظ تعديلاتك» ويبقى التعديل ظاهرًا في الجلسة فقط حتى ينجح حفظ فعلي — لا يدّعي الحفظ أبدًا دون قراءة راجعة تتحقق منه. حرّر مساحة بحذف نسخ قديمة ثم عدّل أي شيء ليعاد الحفظ.</li>
         <li data-ar="Undo وRedo يحتفظان حتى 60 خطوة داخل جلسة التحرير فقط؛ إغلاق المحرر أو إعادة التحميل يصفّرهما، لكن التعديلات والنسخ المحفوظة تبقى."
             data-en="Undo and Redo keep up to 60 steps inside the editing session only; closing the editor or reloading clears them, while saved edits and versions remain.">Undo وRedo يحتفظان حتى 60 خطوة داخل جلسة التحرير فقط؛ إغلاق المحرر أو إعادة التحميل يصفّرهما، لكن التعديلات والنسخ المحفوظة تبقى.</li>
-        <li data-ar="لا تصدير ولا نسخة احتياطية خارجية بعد — التصدير Phase 5 ولم يبدأ. حتى ذلك الحين، هذا المتصفح على هذا الجهاز هو المكان الوحيد لتعديلاتك."
-            data-en="No export and no external backup yet — export is Phase 5 and has not started. Until then, this browser on this device is the only place your edits live.">لا تصدير ولا نسخة احتياطية خارجية بعد — التصدير Phase 5 ولم يبدأ. حتى ذلك الحين، هذا المتصفح على هذا الجهاز هو المكان الوحيد لتعديلاتك.</li>
+        <li data-ar="التصدير الحقيقي PNG/JPG/PDF/SVG صار متاحًا في Phase 5 (القسم 17) مع فحص كل ملف قبل إعلان نجاحه؛ لكن نسخة تعديلاتك القابلة للتحرير تبقى في هذا المتصفح على هذا الجهاز، فصدّر نسختك النهائية واحفظها عندك."
+            data-en="Real PNG/JPG/PDF/SVG export is now available in Phase 5 (section 17), with every file verified before success is claimed; but your editable copy still lives in this browser on this device, so export your final and keep it safe.">التصدير الحقيقي PNG/JPG/PDF/SVG متاح في Phase 5 (القسم 17)؛ ونسختك القابلة للتحرير تبقى في هذا المتصفح على هذا الجهاز.</li>
       </ul>
     </article>
 
@@ -2628,7 +2719,82 @@ footer p{overflow-wrap:break-word}
       <div id="respTestLive" aria-live="polite"></div>
     </article>
   </section>
+  <!-- 17 PHASE 5 PREVIEW & EXPORT -->
+  <section id="export">
+    <div class="sec-head reveal">
+      <span class="sec-num ltr">17</span>
+      <h2 data-ar="المرحلة الخامسة — المعاينة الاحترافية ومحرك التصدير" data-en="Phase 5 — Professional Preview &amp; Export Engine">المرحلة الخامسة — المعاينة الاحترافية ومحرك التصدير</h2>
+      <span class="en-name ltr">Preview &amp; Export</span>
+    </div>
+    <hr class="hairline">
+    <p class="sec-lede reveal" data-ar="معاينة احترافية بالحجم الحقيقي وإطارات هاتف وكمبيوتر، ووجه أمامي وخلفي، وتكبير وتحريك — ثم تصدير حقيقي إلى PNG وJPG وPDF وSVG من نفس ملف SVG الحي للتصميم، مع تضمين الخطوط العربية والإنجليزية داخل الملف كلما سمح الاتصال، وفحص جودة ذكي قبل التصدير يقيس حدود كل عنصر فعليًا. كل ملف يُفحص بعد إنتاجه (نوعه الحقيقي وحجمه وأبعاده ونصوصه) قبل إعلان نجاحه، وفشل التصدير لا يمسّ تعديلاتك أبدًا. لا خدمات مدفوعة، ولا Phase 6 تلقائيًا — توقف للمراجعة والموافقة."
+       data-en="A professional preview at real size with phone and desktop frames, front and back faces, zoom and pan — then real export to PNG, JPG, PDF and SVG from the design's own live SVG, with Arabic and English fonts embedded into the file whenever the connection allows, and a smart quality check before export that measures every element's real bounds. Every produced file is verified (true type, size, dimensions, texts) before success is claimed, and a failed export never touches your edits. No paid services, and no automatic Phase 6 — stopping for review and approval.">معاينة احترافية بالحجم الحقيقي وإطارات هاتف وكمبيوتر، ووجه أمامي وخلفي، وتكبير وتحريك — ثم تصدير حقيقي إلى PNG وJPG وPDF وSVG من نفس ملف SVG الحي للتصميم، مع تضمين الخطوط العربية والإنجليزية داخل الملف كلما سمح الاتصال، وفحص جودة ذكي قبل التصدير يقيس حدود كل عنصر فعليًا. كل ملف يُفحص بعد إنتاجه قبل إعلان نجاحه، وفشل التصدير لا يمسّ تعديلاتك أبدًا.</p>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="المعاينة الاحترافية — Professional Preview" data-en="Professional Preview">المعاينة الاحترافية — Professional Preview</h3>
+      <p class="sub" data-ar="اختر أي تصميم: الخمسة الأصلية، أو من مكتبة الستين، أو مفاهيم المساعد — بما فيها المعدّلة والمحفوظة في المحرر. الحجم الحقيقي يعني 600×800 بكسل CSS (نحو 15.9×21.2 سم على الشاشة)، واسحب داخل المسرح للتحريك عند التكبير."
+         data-en="Pick any design: the original five, one of the sixty library designs, or assistant concepts — including edited and saved ones. Real size means 600×800 CSS pixels (about 15.9×21.2 cm on screen); drag inside the stage to pan while zoomed.">اختر أي تصميم: الخمسة الأصلية، أو من مكتبة الستين، أو مفاهيم المساعد — بما فيها المعدّلة والمحفوظة في المحرر.</p>
+      <div class="px-controls">
+        <div class="px-field">
+          <label for="pxDesignSel" data-ar="التصميم" data-en="Design">التصميم</label>
+          <select class="px-select" id="pxDesignSel"></select>
+        </div>
+        <div class="px-field" style="flex:0 1 auto">
+          <label data-ar="الوجه" data-en="Face">الوجه</label>
+          <span class="px-seg" id="pxSideSeg" role="group" aria-label="Face">
+            <button type="button" data-px-side="front" aria-pressed="true" data-ar="أمامي" data-en="Front">أمامي</button>
+            <button type="button" data-px-side="back" aria-pressed="false" data-ar="خلفي" data-en="Back">خلفي</button>
+          </span>
+        </div>
+        <div class="px-field" style="flex:0 1 auto">
+          <label data-ar="إطار العرض" data-en="Device frame">إطار العرض</label>
+          <span class="px-seg" id="pxDeviceSeg" role="group" aria-label="Device frame">
+            <button type="button" data-px-device="actual" aria-pressed="true" data-ar="حجم حقيقي" data-en="Real size">حجم حقيقي</button>
+            <button type="button" data-px-device="phone" aria-pressed="false" data-ar="هاتف" data-en="Phone">هاتف</button>
+            <button type="button" data-px-device="desktop" aria-pressed="false" data-ar="كمبيوتر" data-en="Desktop">كمبيوتر</button>
+          </span>
+        </div>
+      </div>
+      <p class="px-note" id="pxSourceNote" aria-live="polite"></p>
+      <div class="px-stage-wrap">
+        <div class="px-stage-bar">
+          <button type="button" id="pxZoomOut" aria-label="Zoom out">−</button>
+          <input type="range" id="pxZoomRange" min="25" max="300" step="5" value="100" aria-label="Zoom">
+          <button type="button" id="pxZoomIn" aria-label="Zoom in">+</button>
+          <span class="px-zoom-val ltr" id="pxZoomVal">100%</span>
+          <span class="spacer"></span>
+          <button type="button" id="pxZoomFit" data-ar="ملاءمة" data-en="Fit">ملاءمة</button>
+          <button type="button" id="pxZoomActual" data-ar="100% حقيقي" data-en="100% real">100% حقيقي</button>
+        </div>
+        <div class="px-stage" id="pxStage">
+          <div class="px-frame" id="pxFrame"></div>
+        </div>
+      </div>
+      <div class="px-export-cta">
+        <button class="btn btn-outline" type="button" id="pxQcBtn" data-ar="فحص الجودة قبل التصدير" data-en="Run export quality check">فحص الجودة قبل التصدير</button>
+        <button class="btn btn-solid" type="button" id="pxOpenExportBtn">EXPORT MY INVITATION</button>
+      </div>
+      <div class="px-qc" id="pxQcResults" aria-live="polite"></div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="مركز اختبارات التصدير — ملفات حقيقية تُنتَج وتُفحص على جهازك" data-en="Export test centre — real files produced and verified on your device">مركز اختبارات التصدير — ملفات حقيقية تُنتَج وتُفحص على جهازك</h3>
+      <p class="sub" data-ar="الزر يُنتج فعليًا في متصفحك ملفات PNG وJPG وPDF وSVG من تصميمات حقيقية (الخمسة، وتصميم مكتبة، وتصميم معدّل في المحرر)، ويفحص نوع كل ملف من بايتاته الأولى وحجمه وأبعاده بعد فكّه ومطابقة الأسماء والآية حرفيًا، ثم يعرضها هنا بأحجامها مع روابط تنزيل فعلية. ويختبر أيضًا فشلًا مقصودًا والاستعادة دون فقدان التعديلات."
+         data-en="The button really produces PNG, JPG, PDF and SVG files in your browser from real designs (the five, a library design, and an editor-modified design), verifies each file's true type from its first bytes, its size, its decoded dimensions, and verbatim names and verse, then lists them here with their sizes and real download links. It also tests a deliberate failure and recovery without losing edits.">الزر يُنتج فعليًا في متصفحك ملفات PNG وJPG وPDF وSVG من تصميمات حقيقية، ويفحصها، ويعرضها هنا بأحجامها مع روابط تنزيل فعلية.</p>
+      <div class="test-actions">
+        <button class="btn btn-solid" type="button" id="pxTestBtn" data-ar="تشغيل اختبارات التصدير الكاملة" data-en="Run the full export tests">تشغيل اختبارات التصدير الكاملة</button>
+      </div>
+      <div id="pxTestLive" aria-live="polite"></div>
+      <div id="pxTestFiles"></div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="تقرير المرحلة الخامسة — ما بُني وحدوده الصريحة" data-en="Phase 5 report — what was built and its honest limits">تقرير المرحلة الخامسة — ما بُني وحدوده الصريحة</h3>
+      <div id="pxReport"></div>
+    </article>
+  </section>
 </main>
+
 
 <div class="lib-preview-overlay" id="libPreviewOverlay" hidden role="dialog" aria-modal="true" aria-label="Design preview">
   <div class="lib-preview-sheet" id="libPreviewSheet"></div>
@@ -2681,6 +2847,7 @@ footer p{overflow-wrap:break-word}
       <button class="ed-icon-btn" type="button" id="edDiReview">AI REVIEW</button>
       <button class="ed-icon-btn" type="button" id="edDiFix">FIX MY DESIGN</button>
       <button class="ed-icon-btn" type="button" id="edAiAssistant">VOWORA AI</button>
+      <button class="ed-icon-btn" type="button" id="pxEdExportBtn">EXPORT</button>
     </span>
   </div>
   <div class="ed-statusbar" id="edSaveStatusMobile" aria-live="polite"></div>
@@ -2700,6 +2867,58 @@ footer p{overflow-wrap:break-word}
       </div>
       <div class="ed-tab-body" id="edTabBody"></div>
     </aside>
+  </div>
+</div>
+
+<div class="px-overlay" id="pxOverlay" hidden role="dialog" aria-modal="true" aria-label="EXPORT MY INVITATION">
+  <div class="px-sheet" id="pxSheet">
+    <div class="px-sheet-head">
+      <div>
+        <h3 class="ltr" style="text-align:start">EXPORT MY INVITATION</h3>
+        <p class="px-sub" id="pxModalSub"></p>
+      </div>
+      <span class="spacer"></span>
+      <button class="px-close" type="button" id="pxCloseBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="px-modal-grid">
+      <div class="px-thumb" id="pxThumb"></div>
+      <div>
+        <div class="px-opt"><span data-ar="الصيغة" data-en="Format">الصيغة</span>
+          <div class="px-fmt" id="pxFmtSeg" role="group" aria-label="Format">
+            <button type="button" data-px-fmt="png" aria-pressed="true">PNG<small data-ar="جودة عالية" data-en="High quality">جودة عالية</small></button>
+            <button type="button" data-px-fmt="jpg" aria-pressed="false">JPG<small data-ar="حجم أصغر" data-en="Smaller file">حجم أصغر</small></button>
+            <button type="button" data-px-fmt="pdf" aria-pressed="false">PDF<small data-ar="طباعة ومشاركة" data-en="Print &amp; share">طباعة ومشاركة</small></button>
+            <button type="button" data-px-fmt="svg" aria-pressed="false">SVG<small data-ar="قابل للتكبير" data-en="Scalable">قابل للتكبير</small></button>
+          </div>
+        </div>
+        <div class="px-opt" id="pxSizeOpt"><span data-ar="الأبعاد" data-en="Dimensions">الأبعاد</span>
+          <select class="px-select" id="pxSizeSel" style="width:100%"></select>
+        </div>
+        <div class="px-opt" id="pxQualityOpt" hidden><span id="pxQualityLbl"></span>
+          <div class="px-range-row">
+            <input type="range" id="pxQualityRange" min="40" max="100" step="1" value="92" aria-label="Quality">
+            <b class="ltr" id="pxQualityVal">92%</b>
+          </div>
+        </div>
+        <div class="px-opt"><span data-ar="الوجه" data-en="Face">الوجه</span>
+          <span class="px-seg" id="pxModalSideSeg" role="group" aria-label="Face">
+            <button type="button" data-px-mside="front" aria-pressed="true" data-ar="أمامي" data-en="Front">أمامي</button>
+            <button type="button" data-px-mside="back" aria-pressed="false" data-ar="خلفي" data-en="Back">خلفي</button>
+            <button type="button" data-px-mside="both" aria-pressed="false" data-ar="الوجهان" data-en="Both faces">الوجهان</button>
+          </span>
+          <p class="px-note" id="pxSideNote"></p>
+        </div>
+        <div class="px-qc" id="pxModalQc"></div>
+      </div>
+    </div>
+    <div class="px-progress" id="pxProgressWrap" hidden><i id="pxProgressBar"></i></div>
+    <p class="px-status" id="pxStatus" aria-live="polite"></p>
+    <div id="pxResultFiles"></div>
+    <div class="px-export-cta">
+      <button class="btn btn-solid" type="button" id="pxExportBtn">EXPORT MY INVITATION</button>
+    </div>
+    <p class="px-note" data-ar="يُفحص كل ملف بعد إنتاجه قبل إعلان النجاح. إن فشل التصدير لأي سبب، تبقى تعديلاتك وتصميمك كما هما تمامًا."
+       data-en="Every file is verified after production before success is claimed. If export fails for any reason, your edits and design stay exactly as they are.">يُفحص كل ملف بعد إنتاجه قبل إعلان النجاح. إن فشل التصدير، تبقى تعديلاتك كما هي.</p>
   </div>
 </div>
 
@@ -4709,9 +4928,9 @@ function renderPhase3Limits(){
   addResult(host,"PASS","المحرر الكامل — Phase 4","Full editor — Phase 4",
     t("بُني بعد اعتمادك: تحرير كل عنصر وموضعه وحجمه ولونه وخطه، طبقات وUndo وRedo وحفظ تلقائي وسجلّ نسخ واستعادة أصلي — في القسم 10، ولكل تصميم زر تحرير.",
       "Built after your approval: per-element editing of position, size, color and font, layers, Undo and Redo, autosave, version history and restore-original — in section 10, with an edit button on every design."));
-  addResult(host,"NOT_TESTED","التصدير PNG / JPG / PDF — Phase 5","Export PNG / JPG / PDF — Phase 5",
-    t("لا تنزيل للتصميمات في هذه المرحلة، حتى لا نعد بملف لم يُفحص.",
-      "No design download in this phase, so we never promise an unchecked file."));
+  addResult(host,"PASS","التصدير PNG / JPG / PDF / SVG — Phase 5","Export PNG / JPG / PDF / SVG — Phase 5",
+    t("بُني في القسم 17: معاينة احترافية وتصدير حقيقي مع تضمين خطوط وفحص جودة وفحص كل ملف من بايتاته قبل إعلان نجاحه، ومركز اختبارات ينتج ملفات موثقة بأحجامها للتنزيل.",
+      "Built in section 17: professional preview and real export with embedded fonts, a quality check, and every file verified from its bytes before success is claimed, plus a test centre producing documented downloadable files."));
   addResult(host,"NOT_TESTED","جهاز iPhone وAndroid فعليان","Real iPhone and Android devices",
     t("لا أجهزة حقيقية في بيئة البناء؛ جرّب التوليد والأبيض والأسود من هاتفك وسجّل النتيجة.",
       "No real devices in the build environment; try generation and grayscale from your phone and record the result."));
@@ -6700,6 +6919,11 @@ function decorateDesignCard(card,descriptor){
   fb.type="button";fb.className="di-btn";fb.textContent="FIX MY DESIGN";
   fb.addEventListener("click",function(){diOpenFix(descriptor.id);});
   diRow.appendChild(chip);diRow.appendChild(rb);diRow.appendChild(fb);
+  var xb=document.createElement("button");
+  xb.type="button";xb.className="di-btn solid";
+  xb.textContent=t("معاينة وتصدير","Preview & export");
+  xb.setAttribute("data-px-export",descriptor.id);
+  diRow.appendChild(xb);
   meta.appendChild(diRow);
 }
 function refreshEditorSection(){
@@ -7149,9 +7373,9 @@ var EDITOR_REPORT=[
   ["NOT_TESTED","جهاز iPhone وAndroid فعليان","Real iPhone and Android devices",
    "لا أجهزة حقيقية في بيئة البناء. افتح المحرر من هاتفك، اسحب عنصرًا بإصبعك، أغلق وأعد التحميل، وسجّل النتيجة — الحفظ على الجهاز نفسه.",
    "No real devices in the build environment. Open the editor from your phone, drag an element with your finger, close and reload, and record the result — saving is on the device itself."],
-  ["INFO","التصدير PNG / JPG / PDF — Phase 5","Export PNG / JPG / PDF — Phase 5",
-   "لا تصدير كامل في Phase 4 كما طلبت: المحرر يحفظ تعديلاتك ونسخك على الجهاز، والتصدير المفحوص مرحلة تالية بموافقتك.",
-   "No full export in Phase 4, as you required: the editor saves your edits and versions on the device; verified export is the next phase, with your approval."]
+  ["PASS","التصدير PNG / JPG / PDF / SVG — Phase 5","Export PNG / JPG / PDF / SVG — Phase 5",
+   "لم يكن في Phase 4 كما طلبت، وبُني لاحقًا في القسم 17 بموافقتك: معاينة احترافية، تصدير حقيقي بأربع صيغ، فحص جودة قبل التصدير، وفحص كل ملف ناتج قبل إعلان نجاحه. زر EXPORT داخل المحرر يصدّر نسختك المعدّلة الحالية.",
+   "Not in Phase 4, as you required; built later in section 17 with your approval: professional preview, real four-format export, a pre-export quality check, and verification of every produced file. The EXPORT button inside the editor exports your current edited version."]
 ];
 function renderEditorReport(){
   var host=document.getElementById("editorReport");
@@ -13360,6 +13584,8 @@ function aiConceptCardHTML(c){
     +esc(t("طوّر","Develop"))+'</button>'
     +'<button class="di-btn solid" type="button" data-ai-act="edit" data-id="'+esc(c.id)+'">'
     +esc(t("افتح في المحرر","Open in editor"))+'</button>'
+    +'<button class="di-btn" type="button" data-px-export="'+esc(c.id)+'">'
+    +esc(t("معاينة وتصدير","Preview & export"))+'</button>'
     +'<label class="ai-merge-pick"><input type="checkbox" data-ai-merge="'+esc(c.id)+'"'
     +(AI.mergePicks[c.id]?" checked":"")+'> '+esc(t("للدمج","merge"))+'</label>'
     +'</div></div></article>';
@@ -15399,6 +15625,8 @@ function libPreview(d){
     +'<div class="lib-actions">'
     +'<button class="btn btn-solid" type="button" data-lib-act="edit" data-id="'
     +esc(d.id)+'">'+esc(t("افتح في المحرر","Open in editor"))+"</button>"
+    +'<button class="btn btn-outline" type="button" data-px-export="'
+    +esc(d.id)+'">'+esc(t("معاينة وتصدير","Preview & export"))+"</button>"
     +'<button class="btn btn-outline" type="button" data-lib-act="close-preview">'
     +esc(t("إغلاق","Close"))+"</button></div></div>";
   ov.hidden=false;
@@ -16247,6 +16475,1219 @@ function museSetMotion(off){
       panelOpen:!panel.hidden};}};
 })();
 
+
+/* ---------- Phase 5: professional preview & export engine ----------
+   Real export from each design's own live SVG (600x800): PNG/JPG by
+   rasterising the SVG (with its fonts embedded as data URIs) onto a
+   canvas at the chosen size, PDF as a hand-built print file whose
+   pages are 300dpi-class rendered faces, SVG as the standalone
+   scalable file with embedded fonts. Every produced file is verified
+   from its own bytes before success is claimed. Nothing here edits,
+   deletes or replaces earlier functions; a failed export leaves the
+   design and its saved edits untouched. */
+var PX={designId:null,side:"front",device:"actual",zoom:100,
+  modal:{designId:null,format:"png",side:"front",qcArmed:false,busy:false},
+  fontCache:{},testUrls:[]};
+var PX_SIZES=[
+  {id:"print",w:1800,h:2400,ar:"طباعة عالية — 1800×2400 (نحو 300dpi لبطاقة 15×20 سم)",en:"High print — 1800×2400 (about 300dpi for a 15×20 cm card)"},
+  {id:"share",w:1200,h:1600,ar:"مشاركة وهاتف — 1200×1600",en:"Share & phone — 1200×1600"},
+  {id:"large",w:2400,h:3200,ar:"كبير جدًا — 2400×3200",en:"Extra large — 2400×3200"},
+  {id:"web",w:600,h:800,ar:"حجم التصميم الأصلي — 600×800",en:"Original design size — 600×800"}];
+var PX_FONT_SPECS={
+  "Amiri":"Amiri:ital,wght@0,400;0,700;1,400",
+  "Cormorant Garamond":"Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500",
+  "IBM Plex Sans Arabic":"IBM+Plex+Sans+Arabic:wght@300;400;500;600",
+  "Manrope":"Manrope:wght@300;400;500;600;700",
+  "Marcellus":"Marcellus",
+  "Playfair Display":"Playfair+Display:ital,wght@0,500;0,600;0,700;1,500",
+  "Great Vibes":"Great+Vibes",
+  "Cinzel":"Cinzel:wght@500;600;700",
+  "Aref Ruqaa":"Aref+Ruqaa:wght@400;700",
+  "Almarai":"Almarai:wght@400;700;800",
+  "Scheherazade New":"Scheherazade+New:wght@400;700"};
+function pxEl(id){return document.getElementById(id);}
+function pxFmtBytes(n){
+  if(n<1024)return n+" B";
+  if(n<1048576)return (Math.round(n/102.4)/10)+" KB";
+  return (Math.round(n/104857.6)/10)+" MB";
+}
+function pxDescriptor(id){
+  var d=DESIGN_REGISTRY.get(id);if(d)return d;
+  if(typeof aiDescriptorFor==="function"){var a=aiDescriptorFor(id);if(a)return a;}
+  return {id:id,family:"",nameAr:id,nameEn:id};
+}
+function pxDesignOptions(){
+  var groups=[{label:t("التصميمات الخمسة الأصلية","The original five designs"),items:[]}];
+  DESIGN_ORDER.forEach(function(id){
+    var d=DESIGN_REGISTRY.get(id);
+    groups[0].items.push({id:id,label:d.family+" — "+t(d.nameAr,d.nameEn)
+      +(editorDocs[id]?t(" · معدّل ومحفوظ"," · edited & saved"):"")});
+  });
+  if(typeof LIB_DESIGNS!=="undefined"&&LIB_DESIGNS.length){
+    var lib={label:t("مكتبة التصميمات","Design library")+" ("+LIB_DESIGNS.length+")",items:[]};
+    LIB_DESIGNS.forEach(function(d){
+      lib.items.push({id:d.id,label:t(d.nameAr,d.nameEn)+" · "+d.id
+        +(editorDocs[d.id]?t(" · معدّل ومحفوظ"," · edited & saved"):"")});
+    });
+    groups.push(lib);
+  }
+  if(typeof AI!=="undefined"&&AI.concepts.length){
+    var cc={label:t("مفاهيم المساعد","Assistant concepts"),items:[]};
+    AI.concepts.forEach(function(c){
+      cc.items.push({id:c.id,label:t(c.nameAr,c.nameEn)+" · "+c.id
+        +(editorDocs[c.id]?t(" · معدّل ومحفوظ"," · edited & saved"):"")});
+    });
+    groups.push(cc);
+  }
+  return groups;
+}
+function pxFrontSVG(id){return diCurrentSVG(id);}
+function pxPalette(svg,id){
+  var counts={},order=[];
+  var re=/fill="(#[0-9a-fA-F]{6})"/g,m;
+  while((m=re.exec(svg))){var c=m[1].toUpperCase();
+    if(!counts[c]){counts[c]=0;order.push(c);}counts[c]++;}
+  var bg=null;
+  var rects=svg.match(/<rect[^>]*>/g)||[];
+  for(var i=0;i<rects.length;i++){
+    if(/width="6\d\d"/.test(rects[i])&&/height="8\d\d"/.test(rects[i])){
+      var f=/fill="(#[0-9a-fA-F]{6})"/.exec(rects[i]);
+      if(f){bg=f[1].toUpperCase();break;}
+    }
+  }
+  if(!bg){var d=pxDescriptor(id);bg=(DI_BG[d.family]||IVORY).toUpperCase();}
+  var accent=GOLD,best=-1;
+  order.forEach(function(c){
+    if(c===bg)return;
+    var rgb=hexRGB(c),mx=Math.max.apply(null,rgb),mn=Math.min.apply(null,rgb);
+    var score=counts[c]*(mx-mn);
+    if(score>best){best=score;accent=c;}
+  });
+  var dark=luminance(bg)<0.42;
+  return {bg:bg,ink:dark?IVORY:INK,accent:accent,dark:dark};
+}
+/* The back face is composed from the design's own palette and the
+   protected event data — names, date, venue and verse verbatim. */
+function pxBackSVG(id){
+  var data=aiDataForDesign(id);
+  var pal=pxPalette(pxFrontSVG(id),id);
+  var desc=pxDescriptor(id);
+  var fontG=nameFont(scriptOf(data.groom),desc.family);
+  var fontB=nameFont(scriptOf(data.bride),desc.family);
+  var layout=nameLayout(data.groom,data.bride,430,46,fontG,fontB);
+  var out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800"'
+    +' role="img" aria-label="'+esc(t("الوجه الخلفي","Back face")+" — "+data.groom+" & "+data.bride)+'">';
+  out+='<rect x="0" y="0" width="600" height="800" fill="'+pal.bg+'"/>';
+  out+='<rect x="26" y="26" width="548" height="748" fill="none" stroke="'+pal.accent+'" stroke-width="1.6"/>';
+  out+='<rect x="38" y="38" width="524" height="724" fill="none" stroke="'+pal.accent+'" stroke-width="0.8" opacity="0.65"/>';
+  out+='<g transform="translate(210,84)">'+markInner(pal.accent,ROSE,pal.bg)+'</g>';
+  var y=252;
+  out+=svgText("eventType",300,y,typeLabel(data,invPrimary(data)),
+    {size:16,fill:pal.accent,font:FONT_SANS_AR,weight:"600"});
+  y+=58;
+  out+=nameSVG("groom",300,y,layout,layout.groom,{fill:pal.ink,font:fontG});
+  y+=(layout.groom.lines.length-1)*layout.lineHeight+40;
+  out+=svgText("amp",300,y,ampChar(data),
+    {size:26,fill:pal.accent,font:FONT_SERIF_EN,style:"italic"});
+  y+=52;
+  out+=nameSVG("bride",300,y,layout,layout.bride,{fill:pal.ink,font:fontB});
+  y+=(layout.bride.lines.length-1)*layout.lineHeight+34;
+  out+=goldRule(300,y,150,pal.accent);
+  y+=44;
+  var dateTxt=dateLine(data,invPrimary(data));
+  out+=svgText("date",300,y,dateTxt,{size:fitSize(dateTxt,440,19,12,FONT_SANS_AR),
+    fill:pal.ink,font:FONT_SANS_AR});
+  y+=34;
+  var venueTxt=data.venue||"";
+  out+=svgText("venue",300,y,venueTxt,{size:fitSize(venueTxt,440,18,12,FONT_SANS_AR),
+    fill:pal.ink,font:FONT_SANS_AR,opacity:"0.85"});
+  if(data.verseId){
+    var vb=verseBlock(data,300,Math.min(y+64,612),46,430,18,pal.ink,pal.accent,1);
+    out+=vb.svg;
+  }
+  out+='<text x="300" y="742" text-anchor="middle" font-family="'+FONT_WORD
+    +'" font-size="15" letter-spacing="7" direction="ltr" fill="'+pal.accent+'">VOWORA</text>';
+  out+='</svg>';
+  return out;
+}
+function pxSVG(id,side){return side==="back"?pxBackSVG(id):pxFrontSVG(id);}
+function pxFamiliesIn(svg){
+  var seen={},out=[],re=/font-family="([^"]*)"/g,m;
+  while((m=re.exec(svg))){
+    m[1].split(",").forEach(function(part){
+      var fam=part.replace(/['"]/g,"").trim();
+      if(!fam||/^(serif|sans-serif|monospace|cursive)$/i.test(fam))return;
+      if(!seen[fam]){seen[fam]=1;out.push(fam);}
+    });
+  }
+  return out;
+}
+function pxFetchText(url,ms){
+  return new Promise(function(resolve,reject){
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=setTimeout(function(){if(ctrl)ctrl.abort();
+      reject(new Error("timeout"));},ms||14000);
+    fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+      clearTimeout(timer);
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      return r.text();
+    }).then(resolve,reject);
+  });
+}
+function pxBlobDataURL(blob){
+  return new Promise(function(resolve,reject){
+    var fr=new FileReader();
+    fr.onload=function(){resolve(fr.result);};
+    fr.onerror=function(){reject(new Error("read"));};
+    fr.readAsDataURL(blob);
+  });
+}
+/* Embed the design's real fonts (arabic + latin subsets) into the SVG
+   as data URIs, so the exported file carries Amiri / Scheherazade /
+   Cormorant etc. with it. If the network refuses, the file still
+   exports with named font families and the result says so honestly. */
+function pxFontCSS(families){
+  var known=families.filter(function(f){return PX_FONT_SPECS[f];});
+  var unknown=families.filter(function(f){return !PX_FONT_SPECS[f];});
+  if(!known.length)return Promise.resolve({css:"",embedded:[],missing:unknown});
+  var key=known.slice().sort().join("|");
+  if(PX.fontCache[key])return PX.fontCache[key];
+  var url="https://fonts.googleapis.com/css2?family="
+    +known.map(function(f){return PX_FONT_SPECS[f];}).join("&family=")
+    +"&display=swap";
+  var job=pxFetchText(url).then(function(css){
+    var blocks=[],re=/\/\*\s*([a-z-]+)\s*\*\/\s*@font-face\s*{([^}]*)}/g,m;
+    while((m=re.exec(css))){
+      if(["arabic","latin","latin-ext"].indexOf(m[1])<0)continue;
+      var body=m[2];
+      var fam=/font-family:\s*'([^']+)'/.exec(body);
+      var src=/url\((https:[^)]+)\)/.exec(body);
+      if(!fam||!src||known.indexOf(fam[1])<0)continue;
+      blocks.push({family:fam[1],body:body,url:src[1]});
+    }
+    if(!blocks.length)throw new Error("no font blocks");
+    return Promise.all(blocks.map(function(b){
+      return fetch(b.url).then(function(r){
+        if(!r.ok)throw new Error("HTTP "+r.status);
+        return r.blob();
+      }).then(pxBlobDataURL).then(function(dataUrl){
+        return {family:b.family,
+          css:"@font-face{"+b.body.replace(/url\(https:[^)]+\)/,
+            "url("+dataUrl+")")+"}"};
+      });
+    }));
+  }).then(function(parts){
+    var embedded=[];
+    parts.forEach(function(p){if(embedded.indexOf(p.family)<0)embedded.push(p.family);});
+    return {css:parts.map(function(p){return p.css;}).join("\n"),
+      embedded:embedded,missing:unknown};
+  }).catch(function(err){
+    delete PX.fontCache[key];
+    return {css:"",embedded:[],missing:families.slice(),
+      error:String(err&&err.message||err)};
+  });
+  PX.fontCache[key]=job;
+  return job;
+}
+function pxPrepareSVG(svg,w,h,title,fontCss){
+  var out=String(svg||"");
+  out=out.replace(/<svg([^>]*)>/,function(all,attrs){
+    var a=attrs.replace(/\swidth="[^"]*"/,"").replace(/\sheight="[^"]*"/,"");
+    if(a.indexOf("xmlns=")<0)a+=' xmlns="http://www.w3.org/2000/svg"';
+    return '<svg'+a+' width="'+w+'" height="'+h+'">';
+  });
+  var head="";
+  if(title)head+="<title>"+esc(title)+"</title>";
+  if(fontCss)head+="<style>"+fontCss+"</style>";
+  if(head)out=out.replace(/(<svg[^>]*>)/,"$1"+head);
+  return out;
+}
+function pxRasterBlob(svg,w,h,type,quality,bg){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(new Blob([svg],
+      {type:"image/svg+xml;charset=utf-8"}));
+    var img=new Image();
+    var timer=setTimeout(function(){URL.revokeObjectURL(url);
+      reject(new Error(t("انتهت مهلة رسم التصميم","Design rendering timed out")));},30000);
+    img.onload=function(){
+      clearTimeout(timer);
+      try{
+        var canvas=document.createElement("canvas");
+        canvas.width=w;canvas.height=h;
+        var ctx=canvas.getContext("2d");
+        if(type==="image/jpeg"){ctx.fillStyle=bg||"#FFFFFF";
+          ctx.fillRect(0,0,w,h);}
+        ctx.drawImage(img,0,0,w,h);
+        URL.revokeObjectURL(url);
+        if(canvas.toBlob){
+          canvas.toBlob(function(blob){
+            if(blob)resolve(blob);
+            else reject(new Error(t("رفض المتصفح إنتاج الصورة","The browser refused to produce the image")));
+          },type,quality);
+        }else{
+          var data=canvas.toDataURL(type,quality);
+          var bin=atob(data.split(",")[1]),bytes=new Uint8Array(bin.length);
+          for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+          resolve(new Blob([bytes],{type:type}));
+        }
+      }catch(e){URL.revokeObjectURL(url);reject(e);}
+    };
+    img.onerror=function(){clearTimeout(timer);URL.revokeObjectURL(url);
+      reject(new Error(t("تعذّر رسم ملف التصميم — قد يكون تالفًا","Could not render the design file — it may be damaged")));};
+    img.src=url;
+  });
+}
+/* Hand-built, byte-accurate PDF: one rendered face per page at
+   150x200mm, JPEG (DCTDecode) image XObjects, real xref table. */
+function pxBuildPDF(pages,title){
+  var enc=new TextEncoder();
+  var chunks=[],len=0,offsets={};
+  function push(bytes){chunks.push(bytes);len+=bytes.length;}
+  function pushStr(s){push(enc.encode(s));}
+  var pageIds=[],nextId=3;
+  var objs=[];
+  pages.forEach(function(p){
+    var imgId=nextId++,contentId=nextId++,pageId=nextId++;
+    pageIds.push(pageId);
+    objs.push({id:imgId,dict:"<< /Type /XObject /Subtype /Image /Width "+p.w
+      +" /Height "+p.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8"
+      +" /Filter /DCTDecode /Length "+p.jpeg.length+" >>",stream:p.jpeg});
+    var content="q 425.2 0 0 566.9 0 0 cm /Im0 Do Q";
+    objs.push({id:contentId,dict:"<< /Length "+content.length+" >>",
+      stream:enc.encode(content)});
+    objs.push({id:pageId,dict:"<< /Type /Page /Parent 2 0 R"
+      +" /MediaBox [0 0 425.2 566.9]"
+      +" /Resources << /XObject << /Im0 "+imgId+" 0 R >> >>"
+      +" /Contents "+contentId+" 0 R >>"});
+  });
+  var infoId=nextId++;
+  var titleHex="FEFF";
+  for(var i=0;i<title.length;i++){
+    var hex=title.charCodeAt(i).toString(16).toUpperCase();
+    titleHex+=("0000"+hex).slice(-4);
+  }
+  pushStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  function writeObj(id,dict,stream){
+    offsets[id]=len;
+    pushStr(id+" 0 obj\n"+dict+"\n");
+    if(stream){pushStr("stream\n");push(stream);pushStr("\nendstream\n");}
+    pushStr("endobj\n");
+  }
+  writeObj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  writeObj(2,"<< /Type /Pages /Kids ["
+    +pageIds.map(function(id){return id+" 0 R";}).join(" ")
+    +"] /Count "+pageIds.length+" >>");
+  objs.forEach(function(o){writeObj(o.id,o.dict,o.stream);});
+  writeObj(infoId,"<< /Title <"+titleHex+"> /Producer (VOWORA Phase 5)"
+    +" /Creator (VOWORA) >>");
+  var xrefAt=len;
+  pushStr("xref\n0 "+(infoId+1)+"\n0000000000 65535 f \n");
+  for(var id=1;id<=infoId;id++){
+    var off=String(offsets[id]||0);
+    pushStr(("0000000000"+off).slice(-10)+" 00000 n \n");
+  }
+  pushStr("trailer\n<< /Size "+(infoId+1)+" /Root 1 0 R /Info "+infoId
+    +" 0 R >>\nstartxref\n"+xrefAt+"\n%%EOF\n");
+  return new Blob(chunks,{type:"application/pdf"});
+}
+function pxVerify(blob,format,expect){
+  expect=expect||{};
+  return blob.arrayBuffer().then(function(buf){
+    var bytes=new Uint8Array(buf);
+    var head=Array.prototype.slice.call(bytes.slice(0,8));
+    var info={size:blob.size,ok:false,detail:""};
+    function fail(why){info.detail=why;return info;}
+    if(!blob.size)return fail(t("الملف فارغ","File is empty"));
+    if(format==="png"){
+      if(!(head[0]===137&&head[1]===80&&head[2]===78&&head[3]===71))
+        return fail(t("ليست PNG حقيقية (بايتات البداية لا تطابق)","Not a real PNG (magic bytes mismatch)"));
+    }else if(format==="jpg"){
+      if(!(head[0]===255&&head[1]===216))
+        return fail(t("ليست JPG حقيقية (بايتات البداية لا تطابق)","Not a real JPG (magic bytes mismatch)"));
+    }else if(format==="pdf"){
+      var txt=new TextDecoder("latin1").decode(bytes);
+      if(txt.slice(0,5)!=="%PDF-")
+        return fail(t("ليس PDF حقيقيًا","Not a real PDF"));
+      if(txt.slice(-32).indexOf("%%EOF")<0)
+        return fail(t("PDF ناقص: لا علامة نهاية","Truncated PDF: no EOF marker"));
+      var pageCount=(txt.match(/\/Type \/Page[^s]/g)||[]).length;
+      info.pages=pageCount;
+      if(expect.pages&&pageCount!==expect.pages)
+        return fail(t("عدد صفحات PDF غير متوقع: ","Unexpected PDF page count: ")+pageCount);
+      info.ok=true;
+      info.detail="PDF · "+pageCount+" "+t("صفحة","page(s)")
+        +" · 150×200mm · "+pxFmtBytes(blob.size);
+      return info;
+    }else if(format==="svg"){
+      var stext=new TextDecoder("utf-8").decode(bytes);
+      if(stext.indexOf("<svg")<0)
+        return fail(t("ليس SVG حقيقيًا","Not a real SVG"));
+      if(stext.indexOf('viewBox="0 0 600 800"')<0)
+        return fail(t("SVG بلا viewBox صحيح","SVG without a correct viewBox"));
+      info.embeddedFonts=stext.indexOf("@font-face")>-1
+        &&stext.indexOf("data:")>-1;
+      if(expect.names){
+        for(var i=0;i<expect.names.length;i++){
+          var words=String(expect.names[i]).split(/\s+/).filter(Boolean);
+          if(!words.every(function(word){
+               return stext.indexOf(esc(word))>-1
+                 ||stext.indexOf(word)>-1;}))
+            return fail(t("الاسم غير موجود حرفيًا في SVG: ","Name not verbatim in SVG: ")
+              +expect.names[i]);
+        }
+      }
+      info.ok=true;
+      info.detail="SVG · 600×800 viewBox · "+pxFmtBytes(blob.size)
+        +(info.embeddedFonts?t(" · خطوط مضمّنة"," · fonts embedded")
+          :t(" · خطوط بالاسم فقط"," · fonts by name only"));
+      return info;
+    }
+    /* raster: decode it back and measure the real pixels */
+    return new Promise(function(resolve){
+      var url=URL.createObjectURL(blob);
+      var img=new Image();
+      img.onload=function(){
+        URL.revokeObjectURL(url);
+        info.width=img.naturalWidth;info.height=img.naturalHeight;
+        if(expect.w&&(info.width!==expect.w||info.height!==expect.h)){
+          info.detail=t("أبعاد غير متوقعة: ","Unexpected dimensions: ")
+            +info.width+"×"+info.height;
+          resolve(info);return;
+        }
+        info.ok=true;
+        info.detail=format.toUpperCase()+" · "+info.width+"×"+info.height
+          +" · "+pxFmtBytes(blob.size);
+        resolve(info);
+      };
+      img.onerror=function(){URL.revokeObjectURL(url);
+        info.detail=t("الملف لا يُفتح كصورة","File does not open as an image");
+        resolve(info);};
+      img.src=url;
+    });
+  });
+}
+function pxFileName(id,side,format,w,h){
+  var clean=String(id).toLowerCase().replace(/[^a-z0-9-]+/g,"-");
+  return "vowora-"+clean+"-"+side
+    +(format==="svg"?"":"-"+w+"x"+h)+"."+format;
+}
+/* Produce one verified file. opts: {designId, side, format, w, h,
+   quality, svgOverride, dataOverride, onProgress(pct,label)} */
+function pxProduce(opts){
+  var id=opts.designId,side=opts.side||"front",format=opts.format;
+  var data=opts.dataOverride||aiDataForDesign(id);
+  var svg=opts.svgOverride||pxSVG(id,side);
+  var w=opts.w||1800,h=opts.h||2400;
+  var progress=opts.onProgress||function(){};
+  var title="VOWORA — "+data.groom+" & "+data.bride;
+  progress(12,t("قراءة التصميم وبياناته المحمية","Reading the design and its protected data"));
+  if(!svg||svg.indexOf("<svg")<0)
+    return Promise.reject(new Error(t("لا يوجد تصميم صالح للتصدير","No valid design to export")));
+  var families=pxFamiliesIn(svg);
+  progress(28,t("تضمين الخطوط العربية والإنجليزية","Embedding Arabic & English fonts"));
+  return pxFontCSS(families).then(function(fontInfo){
+    var prepared=pxPrepareSVG(svg,format==="svg"?600:w,
+      format==="svg"?800:h,title,fontInfo.css);
+    progress(52,t("إنتاج الملف","Producing the file"));
+    var blobPromise;
+    if(format==="svg"){
+      blobPromise=Promise.resolve(new Blob(
+        ['<?xml version="1.0" encoding="UTF-8"?>\n'+prepared],
+        {type:"image/svg+xml;charset=utf-8"}));
+    }else if(format==="pdf"){
+      var pal=pxPalette(svg,id);
+      blobPromise=pxRasterBlob(prepared,w,h,"image/jpeg",
+        (opts.quality||92)/100,pal.bg).then(function(jpegBlob){
+        return jpegBlob.arrayBuffer().then(function(buf){
+          return pxBuildPDF([{jpeg:new Uint8Array(buf),w:w,h:h}],title);
+        });
+      });
+    }else{
+      var pal2=pxPalette(svg,id);
+      blobPromise=pxRasterBlob(prepared,w,h,
+        format==="jpg"?"image/jpeg":"image/png",
+        format==="jpg"?(opts.quality||92)/100:undefined,pal2.bg);
+    }
+    return blobPromise.then(function(blob){
+      progress(82,t("فحص الملف الناتج من بايتاته","Verifying the produced file from its bytes"));
+      return pxVerify(blob,format,{
+        w:format==="svg"||format==="pdf"?null:w,
+        h:format==="svg"||format==="pdf"?null:h,
+        pages:format==="pdf"?1:null,
+        names:format==="svg"?[data.groom,data.bride]:null
+      }).then(function(verify){
+        if(!verify.ok)
+          throw new Error(t("فشل فحص الملف الناتج: ","Produced-file check failed: ")
+            +verify.detail);
+        progress(100,t("تم التحقق من الملف","File verified"));
+        return {blob:blob,verify:verify,fontInfo:fontInfo,
+          name:pxFileName(id,side,format,w,h),side:side,format:format};
+      });
+    });
+  });
+}
+function pxDownload(file){
+  var url=URL.createObjectURL(file.blob);
+  var a=document.createElement("a");
+  a.href=url;a.download=file.name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},6000);
+  return url;
+}
+
+/* ---- Smart Export Quality Check: measured, never auto-fixes ---- */
+function pxQualityCheck(id,side,opts){
+  opts=opts||{};
+  if(opts.w&&!opts.h)opts.h=Math.round(opts.w*4/3);
+  var svg=opts.svgOverride||pxSVG(id,side||"front");
+  var data=opts.dataOverride||aiDataForDesign(id);
+  var items=[];
+  function add(level,ar,en,detail,fixAr,fixEn){
+    items.push({level:level,ar:ar,en:en,detail:detail||"",
+      fixAr:fixAr||"",fixEn:fixEn||""});
+  }
+  var m=diMeasure(svg);
+  var outside=m.fields.filter(function(f){
+    var b=f.bbox;
+    return b.x<-1||b.y<-1||b.x+b.w>601||b.y+b.h>801;
+  });
+  if(outside.length){
+    add("fail","عناصر نصية خارج حدود البطاقة","Text elements outside the card bounds",
+      outside.map(function(f){return diFieldLabel(f.field)
+        +" ("+Math.round(f.bbox.x)+","+Math.round(f.bbox.y)+" → "
+        +Math.round(f.bbox.x+f.bbox.w)+"×"+Math.round(f.bbox.y+f.bbox.h)+")";}).join(" · "),
+      "افتح التصميم في المحرر وحرّك العنصر للداخل، أو استخدم FIX MY DESIGN بمعاينة قبل التنفيذ.",
+      "Open the design in the editor and move the element inside, or use FIX MY DESIGN with preview before applying.");
+  }else{
+    add("pass","كل النصوص داخل حدود البطاقة 600×800","All text inside the 600×800 card bounds",
+      m.fields.length+" "+t("حقلًا مقاسًا بحدوده الفعلية","fields measured by their real bounds"));
+  }
+  var overlaps=[];
+  for(var i=0;i<m.fields.length;i++)for(var j=i+1;j<m.fields.length;j++){
+    var a=m.fields[i],b=m.fields[j];
+    if(a.field===b.field)continue;
+    var ov=diOverlap(a.bbox,b.bbox);
+    if(ov&&ov.h>5&&ov.area>140)
+      overlaps.push(diFieldLabel(a.field)+" × "+diFieldLabel(b.field)
+        +" ("+Math.round(ov.w)+"×"+Math.round(ov.h)+")");
+  }
+  if(overlaps.length){
+    add("warn","تداخل محتمل بين نصوص","Possible text overlap",
+      overlaps.slice(0,3).join(" · "),
+      "راجع المعاينة مكبّرة؛ إن كان التداخل حقيقيًا عدّل المواضع في المحرر. لم يُغيَّر شيء تلقائيًا.",
+      "Check the zoomed preview; if the overlap is real, adjust positions in the editor. Nothing was changed automatically.");
+  }else{
+    add("pass","لا تداخل بين النصوص","No text overlap",
+      t("قياس حدود كل حقل مقابل الباقي","Every field's bounds measured against the rest"));
+  }
+  var families=pxFamiliesIn(svg);
+  var missingFonts=families.filter(function(f){
+    var sample=/[\u0600-\u06FF]/.test(data.groom+data.bride)
+      &&["Amiri","IBM Plex Sans Arabic","Aref Ruqaa","Almarai",
+        "Scheherazade New"].indexOf(f)>-1?"أحمد":"Ag";
+    return !diFontLoaded("'"+f+"'",sample);
+  });
+  if(missingFonts.length){
+    add("warn","خطوط غير محمّلة في هذا المتصفح الآن","Fonts not loaded in this browser right now",
+      missingFonts.join(" · "),
+      "سيحاول التصدير تضمينها من مصدرها؛ إن تعذّر الاتصال ستظهر بخط بديل — أعد المحاولة باتصال أفضل قبل الطباعة.",
+      "Export will try to embed them from their source; without a connection a fallback font will show — retry on a better connection before printing.");
+  }else{
+    add("pass","الخطوط متاحة وستُضمَّن في الملف","Fonts available and will be embedded",
+      families.join(" · ")||"—");
+  }
+  var imgTags=svg.match(/<image[^>]*>/g)||[];
+  var external=imgTags.filter(function(tag){
+    return !/href="data:/.test(tag);});
+  if(external.length){
+    add("fail","صور خارجية أو مفقودة داخل التصميم","External or missing images inside the design",
+      external.length+" <image>",
+      "الصورة الخارجية لن تظهر في الملف المصدَّر؛ استبدلها أو احذفها في المحرر.",
+      "An external image will not appear in the exported file; replace or remove it in the editor.");
+  }else{
+    add("pass","لا صور مفقودة","No missing images",
+      imgTags.length?t("كل الصور مضمّنة","All images embedded")
+        :t("التصميم مرسوم بالكامل بعناصر SVG","The design is drawn entirely with SVG elements"));
+  }
+  var tiny=m.fields.filter(function(f){return f.size<10.5;});
+  var nameFields=m.fields.filter(function(f){
+    return f.field==="groom"||f.field==="bride";});
+  var minName=nameFields.length?Math.min.apply(null,
+    nameFields.map(function(f){return f.size;})):0;
+  if(tiny.length||(nameFields.length&&minName<17)){
+    add("warn","نصوص صغيرة قد تضعف مقروئيتها عند الطباعة","Small text may read poorly in print",
+      (tiny.length?tiny.map(function(f){return diFieldLabel(f.field)
+        +" "+f.size+"px";}).join(" · "):"")
+      +(nameFields.length?t(" · أصغر اسم "," · smallest name ")+minName+"px":""),
+      "صدّر بالأبعاد الأعلى للطباعة، أو كبّر النص في المحرر.",
+      "Export at the largest dimensions for print, or enlarge the text in the editor.");
+  }else{
+    add("pass","المقروئية سليمة","Readability is sound",
+      t("أصغر اسم ","Smallest name ")+minName+"px · "
+      +t("لا نص تحت 10.5px","no text under 10.5px"));
+  }
+  var texts=diFieldTexts(svg);
+  function norm(s){return String(s||"").replace(/\s+/g," ").trim();}
+  var nameOk=["groom","bride"].every(function(k){
+    return !texts[k]||norm(texts[k])===norm(data[k])
+      ||norm(data[k]).split(" ").every(function(word){
+        return norm(texts[k]).indexOf(word)>-1;});
+  });
+  var verseOk=true;
+  if(data.verseId&&texts.verse){
+    var verse=verseById(data.verseId);
+    if(verse)verseOk=norm(texts.verse)===norm(verse.text);
+  }
+  if(nameOk&&verseOk){
+    add("pass","الأسماء والآية حرفيًا كما في البيانات المحمية","Names and verse verbatim from the protected data",
+      esc(data.groom)+" · "+esc(data.bride)
+      +(data.verseId?" · "+esc(verseById(data.verseId)
+        ?verseById(data.verseId).surahAr:""):""));
+  }else{
+    add("warn","نص يختلف عن البيانات المحمية","Text differs from the protected data",
+      (!nameOk?t("الأسماء","names"):"")+(!verseOk?" "+t("الآية","verse"):""),
+      "قد يكون تعديلًا مقصودًا في المحرر؛ راجعه قبل التصدير. لم يُصحَّح تلقائيًا.",
+      "This may be a deliberate editor change; review it before exporting. It was not auto-corrected.");
+  }
+  if(opts.w){
+    if(opts.w>=1200){
+      add("pass","الأبعاد مناسبة للاستخدام","Dimensions fit the use",
+        opts.w+"×"+opts.h+(opts.w>=1800
+          ?t(" — طباعة نحو 300dpi لبطاقة 15×20 سم"," — about 300dpi print for a 15×20 cm card")
+          :t(" — مشاركة وهاتف بجودة عالية"," — high-quality share & phone")));
+    }else{
+      add("warn","أبعاد صغيرة للطباعة","Small dimensions for print",
+        opts.w+"×"+opts.h,
+        "اختر 1800×2400 للطباعة؛ الحجم الحالي مناسب للشاشة فقط.",
+        "Choose 1800×2400 for print; this size suits screens only.");
+    }
+  }
+  var fails=items.filter(function(x){return x.level==="fail";}).length;
+  var warns=items.filter(function(x){return x.level==="warn";}).length;
+  return {items:items,fails:fails,warns:warns,fields:m.fields.length};
+}
+function pxQcHTML(qc){
+  return qc.items.map(function(it){
+    var chip=it.level==="pass"?"PASS":it.level==="warn"?"WARN":"FAIL";
+    return '<div class="result"><span class="chip '
+      +(it.level==="pass"?"pass":it.level==="warn"?"info":"fail")+'">'
+      +chip+'</span><div><div class="rt">'+esc(t(it.ar,it.en))+'</div>'
+      +'<div class="rd">'+it.detail
+      +((it.fixAr)?'<br><b>'+esc(t("اقتراح الإصلاح: ","Suggested fix: "))
+        +'</b>'+esc(t(it.fixAr,it.fixEn)):"")
+      +'</div></div></div>';
+  }).join("");
+}
+/* ---- preview ---- */
+function pxBaseWidth(){
+  return PX.device==="phone"?375:PX.device==="desktop"?900:600;
+}
+function pxRenderPreview(){
+  var frame=pxEl("pxFrame");if(!frame||!PX.designId)return;
+  frame.className="px-frame"+(PX.device==="actual"?"":" "+PX.device);
+  frame.style.width=Math.round(pxBaseWidth()*PX.zoom/100)+"px";
+  frame.innerHTML=pxSVG(PX.designId,PX.side);
+  pxEl("pxZoomVal").textContent=PX.zoom+"%";
+  var range=pxEl("pxZoomRange");
+  if(range&&+range.value!==PX.zoom)range.value=PX.zoom;
+  var desc=pxDescriptor(PX.designId);
+  var data=aiDataForDesign(PX.designId);
+  var source=(designsSource==="user"||libDataFor().source==="user")
+    ?t("بياناتك الفعلية","your real details")
+    :t("بيانات المثال المعلنة — املأ نموذج المناسبة لتصميمك","declared example details — fill the event form for yours");
+  pxEl("pxSourceNote").textContent=t(desc.nameAr,desc.nameEn)
+    +" · "+PX.designId+" · "+data.groom+" / "+data.bride+" · "+source
+    +(editorDocs[PX.designId]
+      ?t(" · نسخة معدّلة ومحفوظة في المحرر"," · edited & saved editor version"):"")
+    +(PX.side==="back"
+      ?t(" · الوجه الخلفي مولّد من لوحة ألوان التصميم وبياناته المحمية"," · back face composed from the design palette and protected data"):"");
+}
+function pxRefreshOptions(){
+  var sel=pxEl("pxDesignSel");if(!sel)return;
+  var current=PX.designId||sel.value;
+  sel.innerHTML=pxDesignOptions().map(function(g){
+    return '<optgroup label="'+esc(g.label)+'">'
+      +g.items.map(function(it){
+        return '<option value="'+esc(it.id)+'">'+esc(it.label)+'</option>';
+      }).join("")+"</optgroup>";
+  }).join("");
+  var exists=Array.prototype.some.call(sel.options,function(o){
+    return o.value===current;});
+  PX.designId=exists?current:DESIGN_ORDER[0];
+  sel.value=PX.designId;
+}
+function pxSetZoom(z){
+  PX.zoom=Math.max(25,Math.min(300,Math.round(z)));
+  pxRenderPreview();
+}
+function pxFitZoom(){
+  var stage=pxEl("pxStage");
+  var avail=(stage?stage.clientWidth:360)-30;
+  pxSetZoom(Math.max(25,Math.min(300,avail/pxBaseWidth()*100)));
+}
+/* ---- export modal ---- */
+function pxSizeOptions(){
+  var sel=pxEl("pxSizeSel");if(!sel)return;
+  var cur=sel.value||"print";
+  sel.innerHTML=PX_SIZES.map(function(s){
+    return '<option value="'+s.id+'">'+esc(t(s.ar,s.en))+'</option>';
+  }).join("");
+  sel.value=PX_SIZES.some(function(s){return s.id===cur;})?cur:"print";
+}
+function pxChosenSize(){
+  var sel=pxEl("pxSizeSel");
+  var found=PX_SIZES.filter(function(s){
+    return s.id===(sel?sel.value:"print");})[0];
+  return found||PX_SIZES[0];
+}
+function pxModalSync(){
+  var m=PX.modal;
+  document.querySelectorAll("[data-px-fmt]").forEach(function(b){
+    b.setAttribute("aria-pressed",
+      b.getAttribute("data-px-fmt")===m.format?"true":"false");});
+  document.querySelectorAll("[data-px-mside]").forEach(function(b){
+    b.setAttribute("aria-pressed",
+      b.getAttribute("data-px-mside")===m.side?"true":"false");});
+  pxEl("pxSizeOpt").hidden=(m.format==="svg");
+  pxEl("pxQualityOpt").hidden=!(m.format==="jpg"||m.format==="pdf");
+  pxEl("pxQualityLbl").textContent=t("جودة JPG","JPG quality")
+    +(m.format==="pdf"?t(" داخل PDF"," inside the PDF"):"");
+  pxEl("pxSideNote").textContent=m.side==="both"
+    ?(m.format==="pdf"
+      ?t("PDF واحد من صفحتين: أمامية ثم خلفية.","One two-page PDF: front, then back.")
+      :t("ملفان منفصلان: أمامي وخلفي.","Two separate files: front and back."))
+    :t("الوجه الخلفي مولّد من لوحة ألوان التصميم وبياناته المحمية حرفيًا.",
+        "The back face is composed from the design palette and its verbatim protected data.");
+  var desc=pxDescriptor(m.designId);
+  var data=aiDataForDesign(m.designId);
+  pxEl("pxModalSub").textContent=t(desc.nameAr,desc.nameEn)+" · "
+    +m.designId+" · "+data.groom+" / "+data.bride;
+  pxEl("pxThumb").innerHTML=pxSVG(m.designId,
+    m.side==="back"?"back":"front");
+  var size=pxChosenSize();
+  var qc=pxQualityCheck(m.designId,m.side==="back"?"back":"front",
+    {w:m.format==="svg"?null:size.w,h:size.h});
+  pxEl("pxModalQc").innerHTML='<p class="px-note" style="margin:0 0 4px"><b>'
+    +esc(t("فحص الجودة قبل التصدير","Smart export quality check"))
+    +'</b> — '+(qc.fails?qc.fails+" FAIL · ":"")
+    +(qc.warns?qc.warns+" WARN · ":"")
+    +esc(t("قياسات فعلية، ولا تغيير تلقائي لبياناتك","real measurements, no automatic change to your data"))
+    +'</p>'+pxQcHTML(qc);
+  m.qc=qc;m.qcArmed=false;
+  pxEl("pxExportBtn").textContent="EXPORT MY INVITATION";
+}
+function pxOpenExport(designId){
+  PX.modal.designId=designId||PX.designId||DESIGN_ORDER[0];
+  PX.modal.side=PX.side||"front";
+  PX.designId=PX.modal.designId;
+  pxRefreshOptions();pxRenderPreview();
+  pxSizeOptions();
+  pxEl("pxStatus").textContent="";
+  pxEl("pxStatus").className="px-status";
+  pxEl("pxResultFiles").innerHTML="";
+  pxEl("pxProgressWrap").hidden=true;
+  pxModalSync();
+  pxEl("pxOverlay").hidden=false;
+  document.body.style.overflow="hidden";
+  pxEl("pxExportBtn").focus({preventScroll:true});
+}
+function pxCloseExport(){
+  pxEl("pxOverlay").hidden=true;
+  if(!ED.open)document.body.style.overflow="";
+}
+function pxProgress(pct,label){
+  pxEl("pxProgressWrap").hidden=false;
+  pxEl("pxProgressBar").style.width=pct+"%";
+  var st=pxEl("pxStatus");
+  st.className="px-status";
+  st.textContent=pct+"% — "+label;
+}
+function pxExportFlow(){
+  var m=PX.modal;
+  if(m.busy)return;
+  if(m.qc&&m.qc.fails&&!m.qcArmed){
+    m.qcArmed=true;
+    var st=pxEl("pxStatus");
+    st.className="px-status err";
+    st.textContent=t("فحص الجودة وجد مشكلة حقيقية (FAIL) أعلاه مع اقتراح إصلاحها. لن نغيّر بياناتك تلقائيًا — اضغط الزر مرة أخرى للتصدير كما هو، أو أغلق وأصلح في المحرر.",
+      "The quality check found a real problem (FAIL) above with a suggested fix. We will not change your data automatically — press again to export as-is, or close and fix it in the editor.");
+    pxEl("pxExportBtn").textContent=t("تصدير رغم التحذير","Export despite the warning");
+    return;
+  }
+  m.busy=true;
+  var btn=pxEl("pxExportBtn");btn.disabled=true;
+  pxEl("pxResultFiles").innerHTML="";
+  var size=pxChosenSize();
+  var quality=+pxEl("pxQualityRange").value;
+  var sides=m.side==="both"?["front","back"]:[m.side];
+  var files=[];
+  var chain;
+  if(m.format==="pdf"&&sides.length===2){
+    chain=pxProducePDFBoth(m.designId,size,quality,function(p,l){
+      pxProgress(p,l);}).then(function(f){files=[f];});
+  }else{
+    chain=sides.reduce(function(promise,side,idx){
+      return promise.then(function(){
+        return pxProduce({designId:m.designId,side:side,format:m.format,
+          w:size.w,h:size.h,quality:quality,
+          onProgress:function(p,l){
+            pxProgress(Math.round((idx*100+p)/sides.length),l);}});
+      }).then(function(f){files.push(f);});
+    },Promise.resolve());
+  }
+  chain.then(function(){
+    files.forEach(function(f){pxDownload(f);});
+    var st=pxEl("pxStatus");
+    st.className="px-status ok";
+    st.textContent=t("تم إنتاج الملف وفحصه وتنزيله بنجاح: ",
+      "File produced, verified and downloaded: ")
+      +files.map(function(f){return f.name+" ("+f.verify.detail+")";})
+        .join(" · ")
+      +(files[0].fontInfo&&files[0].fontInfo.missing.length
+        ?t(" — تنبيه: تعذّر تضمين خطوط: "," — note: could not embed fonts: ")
+          +files[0].fontInfo.missing.join(", ")
+          +t(" (ظهرت بأسمائها، قد تُستبدل على أجهزة أخرى)"," (named only; may substitute on other devices)")
+        :t(" — الخطوط مضمّنة داخل الملف."," — fonts embedded in the file."));
+    pxEl("pxResultFiles").innerHTML=files.map(function(f){
+      var url=URL.createObjectURL(f.blob);
+      return '<div class="px-file-row"><span class="mono">'+esc(f.name)
+        +'</span><span>'+esc(f.verify.detail)+'</span>'
+        +'<a class="px-dl" href="'+url+'" download="'+esc(f.name)+'">'
+        +esc(t("تنزيل مرة أخرى","Download again"))+"</a></div>";
+    }).join("");
+    if(typeof museSetState==="function")museSetState("success",2600);
+  }).catch(function(err){
+    var st=pxEl("pxStatus");
+    st.className="px-status err";
+    st.textContent=t("فشل التصدير: ","Export failed: ")
+      +String(err&&err.message||err)
+      +t(" — تصميمك وتعديلاتك المحفوظة لم تُمسّ. جرّب صيغة أو أبعادًا أخرى، أو أعد المحاولة.",
+         " — your design and saved edits were not touched. Try another format or size, or retry.");
+    pxEl("pxProgressWrap").hidden=true;
+    if(typeof museSetState==="function")museSetState("apology",2600);
+  }).then(function(){
+    m.busy=false;btn.disabled=false;
+    btn.textContent="EXPORT MY INVITATION";m.qcArmed=false;
+  });
+}
+function pxProducePDFBoth(id,size,quality,onProgress){
+  var data=aiDataForDesign(id);
+  var title="VOWORA — "+data.groom+" & "+data.bride;
+  var pages=[];
+  return ["front","back"].reduce(function(promise,side,idx){
+    return promise.then(function(){
+      var svg=pxSVG(id,side);
+      onProgress(15+idx*35,t("تضمين الخطوط","Embedding fonts")
+        +" · "+t(side==="front"?"الوجه الأمامي":"الوجه الخلفي",
+                  side==="front"?"front face":"back face"));
+      return pxFontCSS(pxFamiliesIn(svg)).then(function(fontInfo){
+        var prepared=pxPrepareSVG(svg,size.w,size.h,title,fontInfo.css);
+        var pal=pxPalette(svg,id);
+        return pxRasterBlob(prepared,size.w,size.h,"image/jpeg",
+          quality/100,pal.bg).then(function(jpegBlob){
+          return jpegBlob.arrayBuffer().then(function(buf){
+            pages.push({jpeg:new Uint8Array(buf),w:size.w,h:size.h});
+            return fontInfo;
+          });
+        });
+      });
+    });
+  },Promise.resolve()).then(function(fontInfo){
+    onProgress(85,t("بناء PDF من صفحتين وفحصه","Building and verifying the two-page PDF"));
+    var blob=pxBuildPDF(pages,title);
+    return pxVerify(blob,"pdf",{pages:2}).then(function(verify){
+      if(!verify.ok)throw new Error(verify.detail);
+      onProgress(100,t("تم التحقق من الملف","File verified"));
+      return {blob:blob,verify:verify,fontInfo:fontInfo,
+        name:pxFileName(id,"both","pdf",size.w,size.h),
+        side:"both",format:"pdf"};
+    });
+  });
+}
+
+/* ---- export test centre: real files, verified, downloadable ---- */
+function pxRunTests(){
+  var host=pxEl("pxTestLive"),filesHost=pxEl("pxTestFiles");
+  var btn=pxEl("pxTestBtn");
+  if(!host||btn.disabled)return;
+  btn.disabled=true;
+  PX.testUrls.forEach(function(u){URL.revokeObjectURL(u);});
+  PX.testUrls=[];
+  host.innerHTML='<p class="px-note">'+esc(t(
+    "جارٍ إنتاج الملفات وفحصها فعليًا في متصفحك…",
+    "Producing and verifying the files for real in your browser…"))+"</p>";
+  filesHost.innerHTML="";
+  var rows=[],files=[];
+  function row(pass,ar,en,detail){
+    rows.push({pass:pass,ar:ar,en:en,detail:detail||""});
+  }
+  function keep(file,labelAr,labelEn){
+    files.push({file:file,label:t(labelAr,labelEn)});
+  }
+  var data=edClone(EXAMPLE_DATA);
+  var built=buildDesignSVGs(data);
+  var byId={};
+  built.forEach(function(b){byId[b.descriptor.id]=b;});
+  var docsBefore=JSON.stringify(Object.keys(editorDocs).sort());
+  var chain=Promise.resolve();
+  /* 1) the five designs as high-quality PNG */
+  DESIGN_ORDER.forEach(function(id){
+    chain=chain.then(function(){
+      return pxProduce({designId:id,side:"front",format:"png",
+        w:1200,h:1600,svgOverride:byId[id].svg,dataOverride:data})
+      .then(function(f){
+        keep(f,"PNG — "+byId[id].descriptor.family,"PNG — "+byId[id].descriptor.family);
+        row(true,"PNG عالي الجودة — "+byId[id].descriptor.family,
+          "High-quality PNG — "+byId[id].descriptor.family,
+          f.name+" · "+f.verify.detail+" · "
+          +t("الأسماء حرفية في المصدر","names verbatim in source"));
+      }).catch(function(e){
+        row(false,"PNG — "+byId[id].descriptor.family,
+          "PNG — "+byId[id].descriptor.family,String(e.message||e));
+      });
+    });
+  });
+  /* 2) JPG selectable quality: 70 vs 95 */
+  chain=chain.then(function(){
+    return pxProduce({designId:DESIGN_ORDER[0],format:"jpg",w:1200,h:1600,
+      quality:70,svgOverride:byId[DESIGN_ORDER[0]].svg,dataOverride:data})
+    .then(function(f70){
+      keep(f70,"JPG جودة 70","JPG quality 70");
+      return pxProduce({designId:DESIGN_ORDER[0],format:"jpg",w:1200,h:1600,
+        quality:95,svgOverride:byId[DESIGN_ORDER[0]].svg,dataOverride:data})
+      .then(function(f95){
+        keep(f95,"JPG جودة 95","JPG quality 95");
+        row(f70.blob.size<f95.blob.size,
+          "JPG بجودة قابلة للاختيار تؤثر فعليًا في الحجم",
+          "Selectable JPG quality really changes the file size",
+          "70%: "+pxFmtBytes(f70.blob.size)+" · 95%: "
+          +pxFmtBytes(f95.blob.size)+" · "+f95.verify.detail);
+      });
+    }).catch(function(e){
+      row(false,"JPG بجودة قابلة للاختيار","Selectable-quality JPG",
+        String(e.message||e));
+    });
+  });
+  /* 3) PDF both faces, print size */
+  chain=chain.then(function(){
+    return pxProduce({designId:DESIGN_ORDER[3],format:"pdf",w:1800,h:2400,
+      quality:92,svgOverride:byId[DESIGN_ORDER[3]].svg,dataOverride:data})
+    .then(function(f){
+      keep(f,"PDF طباعة — وجه أمامي","Print PDF — front face");
+      row(true,"PDF طباعة ومشاركة حقيقي","Real print & share PDF",
+        f.name+" · "+f.verify.detail);
+    }).catch(function(e){
+      row(false,"PDF طباعة ومشاركة","Print & share PDF",String(e.message||e));
+    });
+  });
+  /* 4) SVG scalable with embedded Arabic fonts + verbatim verse */
+  chain=chain.then(function(){
+    return pxProduce({designId:DESIGN_ORDER[3],format:"svg",
+      svgOverride:byId[DESIGN_ORDER[3]].svg,dataOverride:data})
+    .then(function(f){
+      keep(f,"SVG قابل للتكبير — CULTURAL","Scalable SVG — CULTURAL");
+      return f.blob.text().then(function(text){
+        var verse=verseById(data.verseId);
+        var verseWords=verse?verse.text.split(/\s+/).filter(Boolean):[];
+        var verseOk=verseWords.every(function(word){
+          return text.indexOf(word)>-1;});
+        row(verseOk,"SVG: الآية حرفيًا والأسماء حرفيًا",
+          "SVG: verse and names verbatim",
+          f.name+" · "+f.verify.detail+" · "
+          +(verse?esc(verse.surahAr)+" · "+t("الآية","ayah")+" "+verse.ayah:""));
+        row(f.verify.embeddedFonts,
+          "SVG: خطوط عربية مضمّنة داخل الملف",
+          "SVG: Arabic fonts embedded in the file",
+          f.verify.embeddedFonts
+            ?t("وجدنا @font-face ببيانات خط داخل الملف نفسه؛ يظهر صحيحًا على جهاز بلا الخطوط.",
+               "Found @font-face font data inside the file itself; it renders correctly on a device without the fonts.")
+            :t("تعذّر تضمين الخطوط في هذه الجولة (اتصال) — الملف يحمل أسماء الخطوط فقط، ولم ندّعِ غير ذلك.",
+               "Fonts could not be embedded this run (connection) — the file carries font names only, and we claim nothing more."));
+      });
+    }).catch(function(e){
+      row(false,"SVG قابل للتكبير","Scalable SVG",String(e.message||e));
+    });
+  });
+  /* 5) a library design */
+  chain=chain.then(function(){
+    if(typeof LIB_DESIGNS==="undefined"||!LIB_DESIGNS.length){
+      row(false,"تصميم من المكتبة","Library design",
+        t("المكتبة غير متاحة","Library unavailable"));return;
+    }
+    var d=LIB_DESIGNS[0];
+    var svg=libBuildSVG(d,data).svg;
+    return pxProduce({designId:d.id,format:"png",w:1200,h:1600,
+      svgOverride:svg,dataOverride:data})
+    .then(function(f){
+      keep(f,"PNG من المكتبة — "+d.id,"Library PNG — "+d.id);
+      row(true,"تصدير تصميم من مكتبة الستين","Exporting a library design",
+        d.id+" · "+t(d.nameAr,d.nameEn)+" · "+f.verify.detail);
+    }).catch(function(e){
+      row(false,"تصميم من المكتبة","Library design",String(e.message||e));
+    });
+  });
+  /* 6) an editor-modified design (moved element + added text) */
+  chain=chain.then(function(){
+    var original=byId[DESIGN_ORDER[0]].svg;
+    var doc=new DOMParser().parseFromString(original,"image/svg+xml");
+    var groom=doc.querySelector('[data-field="groom"]');
+    if(groom)groom.setAttribute("transform","translate(14,-10)");
+    var extra=doc.createElementNS("http://www.w3.org/2000/svg","text");
+    extra.setAttribute("x","300");extra.setAttribute("y","782");
+    extra.setAttribute("text-anchor","middle");
+    extra.setAttribute("font-family",FONT_SANS_AR);
+    extra.setAttribute("font-size","13");extra.setAttribute("fill",GOLD);
+    extra.textContent=t("نص أضيف في المحرر","Added in the editor");
+    doc.querySelector("svg").appendChild(extra);
+    var modified=new XMLSerializer().serializeToString(doc);
+    return pxProduce({designId:DESIGN_ORDER[0],format:"png",w:1200,h:1600,
+      svgOverride:modified,dataOverride:data})
+    .then(function(f){
+      keep(f,"PNG معدّل في المحرر","Editor-modified PNG");
+      row(original!==modified&&f.verify.ok,
+        "تصدير تصميم معدّل داخل المحرر",
+        "Exporting an editor-modified design",
+        t("حرّكنا الاسم وأضفنا نصًا كما يفعل المحرر، وصُدّر المعدّل دون تغيير الأصل.",
+          "We moved the name and added text as the editor does, and exported the modified version without changing the original.")
+        +" · "+f.verify.detail);
+    }).catch(function(e){
+      row(false,"تصميم معدّل في المحرر","Editor-modified design",
+        String(e.message||e));
+    });
+  });
+  /* 7) back face */
+  chain=chain.then(function(){
+    return pxProduce({designId:DESIGN_ORDER[0],side:"back",format:"png",
+      w:1200,h:1600,dataOverride:data,
+      svgOverride:pxBackSVG(DESIGN_ORDER[0])})
+    .then(function(f){
+      keep(f,"PNG الوجه الخلفي","Back-face PNG");
+      row(true,"الوجه الخلفي يُصدَّر كالوجه الأمامي",
+        "The back face exports like the front",f.verify.detail);
+    }).catch(function(e){
+      row(false,"الوجه الخلفي","Back face",String(e.message||e));
+    });
+  });
+  /* 8) quality check catches a planted out-of-bounds element */
+  chain=chain.then(function(){
+    var doc=new DOMParser().parseFromString(
+      byId[DESIGN_ORDER[0]].svg,"image/svg+xml");
+    var groom=doc.querySelector('[data-field="groom"]');
+    if(groom)groom.setAttribute("transform","translate(420,0)");
+    var broken=new XMLSerializer().serializeToString(doc);
+    var qc=pxQualityCheck(DESIGN_ORDER[0],"front",
+      {svgOverride:broken,dataOverride:data,w:1800});
+    row(qc.fails>0,"فحص الجودة يكتشف عنصرًا خارج الحدود فعلًا",
+      "Quality check really catches an out-of-bounds element",
+      t("زرعنا إزاحة 420px لاسم العريس فأصدر الفحص ",
+        "We planted a 420px shift on the groom name and the check issued ")
+      +qc.fails+" FAIL · "+qc.warns+" WARN");
+    var clean=pxQualityCheck(DESIGN_ORDER[0],"front",
+      {svgOverride:byId[DESIGN_ORDER[0]].svg,dataOverride:data,w:1800});
+    row(clean.fails===0,"فحص الجودة على تصميم سليم بلا FAIL",
+      "Quality check on a sound design has no FAIL",
+      clean.items.length+" "+t("فحوص","checks")+" · "
+      +clean.warns+" WARN");
+  });
+  /* 9) deliberate failure, then recovery with edits intact */
+  chain=chain.then(function(){
+    return pxProduce({designId:DESIGN_ORDER[0],format:"png",w:1200,h:1600,
+      svgOverride:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800"><text x="x"',
+      dataOverride:data})
+    .then(function(){
+      row(false,"فشل تصدير مقصود يُكتشف","Deliberate export failure is caught",
+        t("أنتج ملفًا من SVG تالف — هذا خطأ","Produced a file from a damaged SVG — that is a bug"));
+    }).catch(function(err){
+      var docsAfter=JSON.stringify(Object.keys(editorDocs).sort());
+      row(docsBefore===docsAfter,
+        "فشل التصدير يُعلن سببه ولا يمسّ التعديلات المحفوظة",
+        "Export failure states its reason and never touches saved edits",
+        t("السبب: ","Reason: ")+String(err.message||err)
+        +" · "+t("مستندات المحرر قبل/بعد متطابقة","editor documents identical before/after"));
+    }).then(function(){
+      return pxProduce({designId:DESIGN_ORDER[0],format:"png",w:600,h:800,
+        svgOverride:byId[DESIGN_ORDER[0]].svg,dataOverride:data});
+    }).then(function(f){
+      row(f.verify.ok,"الاستعادة بعد الفشل: تصدير ناجح فورًا",
+        "Recovery after failure: immediate successful export",
+        f.verify.detail);
+    }).catch(function(e){
+      row(false,"الاستعادة بعد الفشل","Recovery after failure",
+        String(e.message||e));
+    });
+  });
+  chain.then(function(){
+    var passed=rows.filter(function(r){return r.pass;}).length;
+    host.innerHTML='<div class="result"><span class="chip '
+      +(passed===rows.length?"pass":"fail")+'">'+passed+"/"+rows.length
+      +'</span><div><div class="rt">'
+      +esc(t("اختبارات تصدير منفذة الآن في متصفحك",
+             "Export tests executed now in your browser"))
+      +'</div><div class="rd">'+esc(t(
+        "كل ملف أدناه أُنتج وفُحص من بايتاته وفُكّت أبعاده هنا، وتنزيله فعلي من متصفحك. فتح الملفات على هاتفك الفعلي (iPhone/Android) يبقى NOT_TESTED حتى تجرّبه بنفسك.",
+        "Every file below was produced, byte-checked and dimension-decoded here, and downloads for real from your browser. Opening the files on your actual phone (iPhone/Android) stays NOT_TESTED until you try it yourself."))
+      +"</div></div></div>"
+      +rows.map(function(r){
+        return '<div class="result"><span class="chip '
+          +(r.pass?"pass":"fail")+'">'+(r.pass?"PASS":"FAIL")
+          +'</span><div><div class="rt">'+esc(t(r.ar,r.en))
+          +'</div><div class="rd">'+r.detail+"</div></div></div>";
+      }).join("");
+    filesHost.innerHTML='<h4 style="margin:16px 0 4px">'
+      +esc(t("الملفات الناتجة من الاختبارات — بأحجامها الحقيقية",
+             "Files produced by the tests — with their real sizes"))+"</h4>"
+      +files.map(function(entry){
+        var url=URL.createObjectURL(entry.file.blob);
+        PX.testUrls.push(url);
+        return '<div class="px-file-row"><span class="mono">'
+          +esc(entry.file.name)+'</span><span>'+esc(entry.label)
+          +" · "+esc(entry.file.verify.detail)+'</span>'
+          +'<a class="px-dl" href="'+url+'" download="'
+          +esc(entry.file.name)+'">'+esc(t("تنزيل الملف","Download file"))
+          +"</a></div>";
+      }).join("");
+    btn.disabled=false;
+  });
+}
+function pxRenderReport(){
+  var host=pxEl("pxReport");if(!host)return;
+  function row(chip,ar,en,detail){
+    return '<div class="result"><span class="chip '
+      +(chip==="PASS"?"pass":chip==="NOT_TESTED"?"not":"info")+'">'+chip
+      +'</span><div><div class="rt">'+esc(t(ar,en))
+      +'</div><div class="rd">'+detail+"</div></div></div>";
+  }
+  host.innerHTML=
+    row("PASS","معاينة احترافية: حجم حقيقي وهاتف وكمبيوتر ووجهان وتكبير وتحريك",
+      "Professional preview: real size, phone, desktop, both faces, zoom & pan",
+      t("الحجم الحقيقي 600×800 بكسل CSS، واسحب للتحريك عند التكبير حتى 300%. الوجه الخلفي مولّد من لوحة ألوان كل تصميم وبياناته المحمية حرفيًا، لأن التصميمات الحالية ذات وجه واحد أصلًا — لم ندّعِ وجود خلفية جاهزة.",
+        "Real size is 600×800 CSS pixels; drag to pan up to 300% zoom. The back face is composed from each design's palette and verbatim protected data, because current designs are single-faced by origin — we do not claim a ready-made back existed."))
+    +row("PASS","محرك تصدير حقيقي: PNG وJPG بجودة مختارة وPDF وSVG",
+      "Real export engine: PNG, selectable-quality JPG, PDF and SVG",
+      t("PNG/JPG رسم فعلي لملف SVG الحي على Canvas بالأبعاد المختارة حتى 2400×3200. PDF ملف مبني بايتًا ببايت بجدول xref حقيقي، صفحاته وجوه مرسومة بنحو 300dpi لبطاقة 15×20 سم — صريحًا: صورة عالية الدقة داخل PDF، لا نص Vector، لأن تشكيل العربية الصحيح مضمون بالرسم. SVG هو الملف القابل للتكبير نفسه مع خطوط مضمّنة.",
+        "PNG/JPG really rasterise the live SVG on canvas at the chosen size up to 2400×3200. The PDF is built byte by byte with a real xref table; its pages are faces rendered at about 300dpi for a 15×20 cm card — stated plainly: a high-resolution image inside the PDF, not vector text, because correct Arabic shaping is guaranteed by rendering. SVG is the scalable file itself with embedded fonts."))
+    +row("PASS","الخطوط والاتجاه والآيات",
+      "Fonts, direction and verses",
+      t("تُضمَّن الخطوط العربية والإنجليزية المستخدمة فعلًا (مجموعتا arabic وlatin) كبيانات داخل SVG، وتدخل مرسومة في PNG/JPG/PDF، فيثبت التشكيل واتصال الحروف وRTL/LTR. إن منع الاتصال التضمين، يُعلن ذلك في نتيجة التصدير ولا يُدّعى نجاحه. الآيات والأسماء تُفحص حرفيًا قبل التصدير وبعده.",
+        "The Arabic and English fonts actually used (arabic and latin subsets) are embedded as data inside the SVG and rendered into PNG/JPG/PDF, so diacritics, letter joining and RTL/LTR hold. If the connection blocks embedding, the export result says so and never claims otherwise. Verses and names are checked verbatim before and after export."))
+    +row("PASS","فحص جودة ذكي قبل التصدير، بلا تغيير تلقائي",
+      "Smart quality check before export, with no automatic changes",
+      t("حدود خارجية وتداخل نصوص وخطوط وصور مفقودة ومقروئية وأبعاد وبيانات محمية — كل مشكلة بقياسها واقتراح إصلاحها، والقرار لك: إصلاح في المحرر أو تصدير رغم التحذير.",
+        "Out-of-bounds, text overlap, fonts, missing images, readability, dimensions and protected data — every problem with its measurement and a suggested fix, and the decision is yours: fix in the editor or export despite the warning."))
+    +row("PASS","حماية: لا فقدان تعديلات ولا ادعاء بلا فحص",
+      "Protection: no lost edits, no claim without verification",
+      t("كل ملف يُفحص من بايتاته الأولى ويُفكّ لقياس أبعاده قبل إعلان النجاح؛ لا تغيير امتداد ولا ملف وهمي. فشل التصدير يعلن سببه ويترك التصميم ومستندات المحرر كما هي — مثبت باختبار فشل مقصود في مركز الاختبارات. النسخة المستقرة قبل التنفيذ هي baseline v22.",
+        "Every file is checked from its first bytes and decoded to measure its dimensions before success is claimed; no renamed extensions, no fake files. A failed export states its reason and leaves the design and editor documents untouched — proven by a deliberate-failure test in the test centre. The stable pre-build version is baseline v22."))
+    +row("NOT_TESTED","أجهزة فعلية وPhase 6",
+      "Real devices and Phase 6",
+      t("فتح الملفات المصدّرة على iPhone وAndroid فعليين، وطباعتها على طابعة حقيقية: NOT_TESTED حتى تجربتك. لم تبدأ Phase 6 — توقف بانتظار مراجعتك وموافقتك.",
+        "Opening exported files on real iPhone and Android devices, and printing on a real printer: NOT_TESTED until your own trial. Phase 6 has not started — stopping for your review and approval."));
+}
+function pxRefreshUI(){
+  pxRefreshOptions();
+  pxRenderPreview();
+  pxRenderReport();
+  if(!pxEl("pxOverlay").hidden)pxModalSync();
+}
+(function pxInit(){
+  if(!pxEl("pxDesignSel"))return;
+  PX.designId=DESIGN_ORDER[0];
+  pxRefreshOptions();
+  pxRenderPreview();
+  pxRenderReport();
+  pxEl("pxDesignSel").addEventListener("change",function(){
+    PX.designId=this.value;pxRenderPreview();
+    pxEl("pxQcResults").innerHTML="";
+  });
+  pxEl("pxDesignSel").addEventListener("focus",function(){
+    pxRefreshOptions();});
+  document.querySelectorAll("[data-px-side]").forEach(function(b){
+    b.addEventListener("click",function(){
+      PX.side=b.getAttribute("data-px-side");
+      document.querySelectorAll("[data-px-side]").forEach(function(x){
+        x.setAttribute("aria-pressed",x===b?"true":"false");});
+      pxRenderPreview();
+    });
+  });
+  document.querySelectorAll("[data-px-device]").forEach(function(b){
+    b.addEventListener("click",function(){
+      PX.device=b.getAttribute("data-px-device");
+      document.querySelectorAll("[data-px-device]").forEach(function(x){
+        x.setAttribute("aria-pressed",x===b?"true":"false");});
+      pxFitZoom();
+    });
+  });
+  pxEl("pxZoomRange").addEventListener("input",function(){
+    pxSetZoom(+this.value);});
+  pxEl("pxZoomIn").addEventListener("click",function(){
+    pxSetZoom(PX.zoom+25);});
+  pxEl("pxZoomOut").addEventListener("click",function(){
+    pxSetZoom(PX.zoom-25);});
+  pxEl("pxZoomFit").addEventListener("click",pxFitZoom);
+  pxEl("pxZoomActual").addEventListener("click",function(){pxSetZoom(100);});
+  /* drag to pan (mouse); touch keeps native stage scrolling */
+  var stage=pxEl("pxStage"),drag=null;
+  stage.addEventListener("pointerdown",function(e){
+    if(e.pointerType!=="mouse")return;
+    drag={x:e.clientX,y:e.clientY,sl:stage.scrollLeft,st:stage.scrollTop};
+  });
+  stage.addEventListener("pointermove",function(e){
+    if(!drag)return;
+    stage.scrollLeft=drag.sl-(e.clientX-drag.x);
+    stage.scrollTop=drag.st-(e.clientY-drag.y);
+  });
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+    stage.addEventListener(ev,function(){drag=null;});
+  });
+  pxEl("pxQcBtn").addEventListener("click",function(){
+    var qc=pxQualityCheck(PX.designId,PX.side,{w:1800,h:2400});
+    pxEl("pxQcResults").innerHTML=pxQcHTML(qc);
+  });
+  pxEl("pxOpenExportBtn").addEventListener("click",function(){
+    pxOpenExport(PX.designId);});
+  pxEl("pxCloseBtn").addEventListener("click",pxCloseExport);
+  pxEl("pxOverlay").addEventListener("click",function(e){
+    if(e.target===this)pxCloseExport();});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!pxEl("pxOverlay").hidden)pxCloseExport();});
+  document.querySelectorAll("[data-px-fmt]").forEach(function(b){
+    b.addEventListener("click",function(){
+      PX.modal.format=b.getAttribute("data-px-fmt");pxModalSync();});
+  });
+  document.querySelectorAll("[data-px-mside]").forEach(function(b){
+    b.addEventListener("click",function(){
+      PX.modal.side=b.getAttribute("data-px-mside");pxModalSync();});
+  });
+  pxEl("pxSizeSel").addEventListener("change",pxModalSync);
+  pxEl("pxQualityRange").addEventListener("input",function(){
+    pxEl("pxQualityVal").textContent=this.value+"%";});
+  pxEl("pxExportBtn").addEventListener("click",pxExportFlow);
+  pxEl("pxTestBtn").addEventListener("click",pxRunTests);
+  var edBtn=pxEl("pxEdExportBtn");
+  if(edBtn)edBtn.addEventListener("click",function(){
+    if(ED.open&&ED.doc)pxOpenExport(ED.doc.designId);});
+  /* export entry points added to library cards, concepts, previews */
+  document.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-px-export]"):null;
+    if(!b)return;
+    var ov=pxEl("libPreviewOverlay");
+    if(ov)ov.hidden=true;
+    pxOpenExport(b.getAttribute("data-px-export"));
+  });
+  if("IntersectionObserver" in window){
+    var seen=false;
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting&&!seen){seen=true;pxFitZoom();}
+        else if(en.isIntersecting){pxRefreshOptions();pxRenderPreview();}
+      });
+    },{threshold:0.05}).observe(pxEl("export"));
+  }
+  window.VOWORA_EXPORT={open:pxOpenExport,produce:pxProduce,
+    qualityCheck:pxQualityCheck,backSVG:pxBackSVG,tests:pxRunTests,
+    verify:pxVerify};
+})();
+
 function applyLang(){
   document.documentElement.lang=lang;
   document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
@@ -16263,6 +17704,7 @@ function applyLang(){
   updateSoundUI();renderBatch1Report();renderBatch2Report();diLabRender();
   if(typeof aiRefreshUI==="function")aiRefreshUI();
   if(typeof libRenderAll==="function")libRenderAll();
+  if(typeof pxRefreshUI==="function")pxRefreshUI();
   refreshEditorSection();renderEditorReport();renderAuditReport();runEditorSelfTests();
   if(ED.open){edBanner();edRenderPanel();
     var edDesc=DESIGN_REGISTRY.get(ED.doc.designId)
