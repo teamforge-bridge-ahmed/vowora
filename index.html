@@ -962,6 +962,146 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
 .ai-toggle{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-top:16px;cursor:pointer}
 .ai-toggle input{width:20px;height:20px;accent-color:var(--vow-champagne-gold)}
 @media(max-width:560px){.ai-ba{gap:8px}.ai-concept-meta{padding:12px 13px 14px}}
+
+/* ---------- VOWORA MUSE: interactive companion ---------- */
+.muse-fab{position:fixed;right:14px;z-index:215;width:68px;height:68px;border-radius:50%;
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border:2px solid var(--vow-champagne-gold);padding:0;overflow:hidden;cursor:pointer;
+  background:radial-gradient(circle at 50% 32%,#3A2C4A 0,#1D1A2E 62%,#14161F 100%);
+  box-shadow:0 16px 38px -12px rgba(20,22,31,.65),0 0 0 4px rgba(198,161,91,.18)}
+.muse-fab:hover{box-shadow:0 16px 38px -12px rgba(20,22,31,.65),0 0 0 6px rgba(198,161,91,.3)}
+.muse-fab .muse-char{width:132%;height:132%;margin:-8% 0 0 -16%;display:block}
+.muse-fab .muse-dot{position:absolute;inset-inline-end:5px;bottom:5px;width:13px;height:13px;
+  border-radius:50%;background:var(--vow-champagne-gold);border:2px solid #14161F}
+body{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.muse-editor-open .muse-bubble{display:none}
+body.muse-editor-open .muse-fab{width:54px;height:54px;right:12px;
+  bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.muse-editor-open .muse-panel{
+  bottom:calc(162px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  max-height:min(640px,calc(100dvh - 176px))}
+.muse-bubble{position:fixed;right:16px;z-index:216;max-width:min(270px,calc(100vw - 110px));
+  bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--surface);color:var(--page-text);border:1px solid var(--vow-champagne-gold);
+  border-radius:16px;padding:10px 14px;font-size:13.5px;line-height:1.65;cursor:pointer;
+  box-shadow:var(--shadow);text-align:start}
+.muse-bubble b{color:var(--bronze-text)}
+.muse-panel{position:fixed;right:14px;z-index:265;width:min(384px,calc(100vw - 24px));
+  bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  max-height:min(640px,calc(100dvh - 118px));display:flex;flex-direction:column;overflow:hidden;
+  background:var(--surface);color:var(--page-text);border:1px solid var(--vow-champagne-gold);
+  border-radius:22px;box-shadow:0 30px 70px -24px rgba(20,22,31,.6)}
+.muse-panel[hidden]{display:none}
+.muse-head{display:flex;align-items:center;gap:11px;padding:11px 14px;flex:none;
+  background:linear-gradient(120deg,#1D1A2E,#3A2C4A 70%,#5E1F2E);color:#F7F0E4}
+.muse-head .muse-ava{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;
+  border:1.5px solid var(--vow-champagne-gold);
+  background:radial-gradient(circle at 50% 32%,#4A3A5E,#241E38 70%)}
+.muse-head .muse-ava .muse-char{width:132%;height:132%;margin:-8% 0 0 -16%;display:block}
+.muse-head .muse-name{font-family:var(--font-wordmark),serif;letter-spacing:.12em;
+  font-size:14px;line-height:1.3;white-space:nowrap}
+.muse-head .muse-sub{font-size:10.5px;opacity:.85;line-height:1.4;white-space:nowrap}
+.muse-head .muse-status{font-size:11.5px;color:#E8D9B8;line-height:1.4}
+.muse-head .spacer{flex:1}
+.muse-icon-btn{flex:none;width:38px;height:38px;min-height:38px;border-radius:50%;padding:0;
+  border:1px solid rgba(198,161,91,.6);background:transparent;color:#F7F0E4;font-size:15px;
+  display:grid;place-items:center}
+.muse-icon-btn[aria-pressed="true"]{background:var(--vow-champagne-gold);color:#14161F}
+.muse-chat{flex:1 1 auto;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;
+  overscroll-behavior:contain}
+.muse-msg{max-width:92%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.75;
+  overflow-wrap:anywhere}
+.muse-msg.muse-say{align-self:flex-start;background:var(--surface-2);
+  border:1px solid var(--line-soft);border-start-start-radius:5px}
+.muse-msg.muse-user{align-self:flex-end;background:var(--vow-midnight-ink);color:#F7F0E4;
+  border-end-end-radius:5px}
+.muse-msg h4{margin:8px 0 4px;font-size:14px}
+.muse-msg ul{margin:4px 0;padding-inline-start:18px}
+.muse-msg .ai-ba{gap:8px;margin-top:8px}
+.muse-msg .btn{min-height:40px;padding:8px 14px;font-size:13px}
+.muse-suggest{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 10px;flex:none}
+.muse-actions{display:flex;gap:8px;padding:0 14px 10px;flex:none}
+.muse-actions .btn{flex:1;min-height:44px;padding:9px 10px;font-size:13.5px}
+.muse-form{display:flex;gap:8px;padding:11px 14px calc(11px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border-top:1px solid var(--line-soft);flex:none;background:var(--surface)}
+.muse-form input{flex:1;min-width:0;min-height:46px;border:1px solid var(--line);
+  border-radius:999px;padding:10px 16px;font:inherit;font-size:14.5px;
+  background:var(--surface);color:var(--page-text)}
+.muse-send{flex:none;width:46px;height:46px;min-height:46px;border-radius:50%;padding:0;
+  border:1px solid var(--vow-champagne-gold);background:var(--vow-champagne-gold);
+  color:#14161F;font-size:17px;display:grid;place-items:center}
+.muse-panel.is-min .muse-chat,.muse-panel.is-min .muse-suggest,
+.muse-panel.is-min .muse-actions,.muse-panel.is-min .muse-form{display:none}
+@media(max-width:600px){
+  .sound-fab{max-width:calc(100vw - 106px)}
+  .sound-fab .fab-time{display:none}
+  .sound-fab .fab-eq{display:none!important}
+  .sound-fab .fab-mute{letter-spacing:.08em;font-size:11.5px}
+  .muse-fab{width:62px;height:62px;right:12px}
+  .muse-panel{right:12px}
+  .muse-bubble{max-width:212px;font-size:12.5px;padding:8px 11px;right:12px;
+    bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+/* character expressions: one original SVG, state-driven */
+.muse-char .m-bob{animation:museBob 3.4s ease-in-out infinite}
+.muse-char .m-eyes{transform-box:fill-box;transform-origin:center;
+  animation:museBlink 4.8s ease-in-out infinite}
+.muse-char .m-head{transform-box:view-box;transform-origin:60px 80px;
+  transition:transform .45s ease}
+.muse-char .m-brow{transform-box:fill-box;transform-origin:center;transition:transform .35s ease}
+.muse-char .m-iris{transition:transform .35s ease}
+.muse-char .m-mouth>*{display:none}
+.muse-char .m-mouth .m-smile{display:block}
+.muse-char .m-eyes-happy,.muse-char .m-lids{display:none}
+.muse-char .m-spark{opacity:0;transform-box:fill-box;transform-origin:center}
+.muse-char .m-arm{transform-box:view-box;transform-origin:88px 98px;
+  transform:rotate(42deg);transition:transform .4s ease}
+.muse-char[data-state="welcome"] .m-arm,.muse-char[data-state="success"] .m-arm{
+  animation:museWave 1.1s ease-in-out infinite}
+.muse-char[data-state="welcome"] .m-mouth .m-smile,
+.muse-char[data-state="creating"] .m-mouth .m-smile,
+.muse-char[data-state="success"] .m-mouth .m-smile,
+.muse-char[data-state="thinking"] .m-mouth .m-smile,
+.muse-char[data-state="analyzing"] .m-mouth .m-smile,
+.muse-char[data-state="problem"] .m-mouth .m-smile,
+.muse-char[data-state="error"] .m-mouth .m-smile{display:none}
+.muse-char[data-state="welcome"] .m-mouth .m-grin,
+.muse-char[data-state="creating"] .m-mouth .m-grin,
+.muse-char[data-state="success"] .m-mouth .m-grin{display:block}
+.muse-char[data-state="thinking"] .m-mouth .m-oh{display:block;transform:translateX(5px)}
+.muse-char[data-state="analyzing"] .m-mouth .m-flat,
+.muse-char[data-state="problem"] .m-mouth .m-flat{display:block}
+.muse-char[data-state="error"] .m-mouth .m-sorry{display:block}
+.muse-char[data-state="listening"] .m-head{transform:rotate(-3.5deg)}
+.muse-char[data-state="thinking"] .m-head{transform:rotate(4.5deg)}
+.muse-char[data-state="thinking"] .m-iris{transform:translate(1.8px,-1.8px)}
+.muse-char[data-state="thinking"] .m-brow-l{transform:translateY(-1.6px) rotate(-5deg)}
+.muse-char[data-state="analyzing"] .m-head{transform:translateY(1.5px)}
+.muse-char[data-state="analyzing"] .m-lids{display:block}
+.muse-char[data-state="analyzing"] .m-brow-l{transform:translateY(1.6px) rotate(9deg)}
+.muse-char[data-state="analyzing"] .m-brow-r{transform:translateY(1.6px) rotate(-9deg)}
+.muse-char[data-state="creating"] .m-eyes{transform:scale(1.14)}
+.muse-char[data-state="creating"] .m-brow,.muse-char[data-state="success"] .m-brow{
+  transform:translateY(-2.2px)}
+.muse-char[data-state="success"] .m-eyes{display:none}
+.muse-char[data-state="success"] .m-eyes-happy{display:block}
+.muse-char[data-state="success"] .m-bob{animation:museJoy .65s ease-in-out 4}
+.muse-char[data-state="creating"] .m-spark,.muse-char[data-state="success"] .m-spark{
+  opacity:1;animation:museTwinkle 1s ease-in-out infinite}
+.muse-char[data-state="problem"] .m-brow-l{transform:rotate(-11deg)}
+.muse-char[data-state="problem"] .m-brow-r{transform:rotate(11deg)}
+.muse-char[data-state="problem"] .m-head{transform:rotate(-2deg)}
+.muse-char[data-state="error"] .m-brow-l{transform:translateY(-2px) rotate(-15deg)}
+.muse-char[data-state="error"] .m-brow-r{transform:translateY(-2px) rotate(15deg)}
+.muse-char[data-state="error"] .m-head{transform:rotate(-2.5deg) translateY(2.5px)}
+.muse-char[data-state="error"] .m-iris{transform:translateY(1.6px)}
+.muse-char[data-state="problem"] .m-bob,.muse-char[data-state="error"] .m-bob{animation:none}
+@keyframes museBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px)}}
+@keyframes museJoy{0%,100%{transform:translateY(0)}40%{transform:translateY(-4.5px)}}
+@keyframes museBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes museWave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-30deg)}}
+@keyframes museTwinkle{0%,100%{transform:scale(.7) rotate(0deg)}50%{transform:scale(1.15) rotate(20deg)}}
+body.muse-nomotion .muse-char *,body.muse-nomotion .muse-bubble{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -2083,6 +2223,15 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
       <p class="sub" data-ar="المعمارية، الأوامر المدعومة فعلًا ونتيجة كل أمر، مثال قبل/بعد، حماية البيانات، الفشل والاستعادة، بوابات القبول الاثنتا عشرة، وما لم يكتمل — بفصل صريح بين اختبار الكود ومتصفح البناء والهاتف الفعلي." data-en="Architecture, the actually supported commands with each command's result, a before/after example, protected data, failure and recovery, the twelve acceptance gates, and what is incomplete — with code tests, build-browser tests and real-phone tests kept explicitly separate.">المعمارية، الأوامر المدعومة فعلًا ونتيجة كل أمر، مثال قبل/بعد، حماية البيانات، الفشل والاستعادة، بوابات القبول الاثنتا عشرة، وما لم يكتمل — بفصل صريح بين اختبار الكود ومتصفح البناء والهاتف الفعلي.</p>
       <div id="batch3Report"></div>
     </article>
+
+      <article class="card report-card reveal">
+        <h3 data-ar="VOWORA MUSE — الشخصية التفاعلية واختباراتها" data-en="VOWORA MUSE — the interactive companion &amp; her tests">VOWORA MUSE — الشخصية التفاعلية واختباراتها</h3>
+        <p class="sub" data-ar="شخصية SVG أصلية مرسومة بالكود في الركن الأيمن السفلي، فوق شريط الصوت أسفل اليسار دون تغطيته أو تغطية أزرار الموقع، بتسعة تعبيرات (انتظار وترحيب واستماع وتفكير وتحليل وابتكار ونجاح ومشكلة واعتذار) وزر تعطيل حركة يحترم Reduce Motion. نافذتها موصولة فعليًا بمساعد الدفعة الثالثة: التحليل من بيانات التصميم الحقيقية، والأوامر بمعاينة قبل/بعد وموافقتك وUndo، والوصف الحر يولّد خمسة مفاهيم أصلية — كل ذلك محليًا داخل متصفحك، بلا مزود AI خارجي وبلا خدمات مدفوعة، ودون حذف أي وظيفة سابقة. الزر أدناه يختبرها الآن على جهازك: الموضع، عدم التداخل مع الصوت، الفتح والإغلاق، التعبيرات التسعة، اللغة، تعطيل الحركة، التحليل الحقيقي، رفض أمر يمس البيانات المحمية، توليد خمسة مفاهيم فريدة، وسلامة المحرر والصوت. الهاتف الفعلي يبقى NOT_TESTED حتى تجربتك." data-en="An original code-drawn SVG companion in the bottom-right corner, clear of the bottom-left sound bar and of the site's buttons, with nine expressions (idle, welcome, listening, thinking, analysing, creating, success, problem, apology) and a motion-off button that respects Reduce Motion. Her window is really wired to the Batch 3 assistant: analysis from the design's actual data, commands with before/after preview, your approval and Undo, and a free description generating five original concepts — all locally in your browser, no external AI provider, no paid services, and nothing removed. The button below tests her now on your device: position, no overlap with the sound bar, open/close, all nine expressions, language, motion off, real analysis, protected-data refusal, five unique concepts, and editor/audio integrity. A real phone stays NOT_TESTED until your own test.">شخصية SVG أصلية مرسومة بالكود في الركن الأيمن السفلي، فوق شريط الصوت أسفل اليسار دون تغطيته أو تغطية أزرار الموقع، بتسعة تعبيرات وزر تعطيل حركة يحترم Reduce Motion. نافذتها موصولة فعليًا بمساعد الدفعة الثالثة محليًا داخل متصفحك، بلا مزود AI خارجي وبلا خدمات مدفوعة، ودون حذف أي وظيفة سابقة.</p>
+        <div class="test-actions">
+          <button class="btn btn-solid" type="button" id="museTestBtn" data-ar="تشغيل اختبارات VOWORA MUSE" data-en="Run the VOWORA MUSE tests">تشغيل اختبارات VOWORA MUSE</button>
+        </div>
+        <div id="museTestLive" aria-live="polite"></div>
+      </article>
   </section>
 </main>
 
@@ -2167,6 +2316,92 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
     <span class="fab-time" id="soundTime">0:00 / 1:30</span>
   </div>
   <div class="fab-progress" aria-hidden="true"><i id="soundProgressBar"></i></div>
+</div>
+
+<button class="muse-fab" id="museFab" type="button" aria-haspopup="dialog" aria-expanded="false"
+  aria-label="VOWORA MUSE — افتح مساعد التصميم"><svg class="muse-char" data-state="idle" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<g class="m-bob">
+<path d="M60 10 C35 10 25 31 27 53 C28 74 21 92 15 106 L105 106 C99 92 92 74 93 53 C95 31 85 10 60 10 Z" fill="#2A2135"/>
+<circle cx="60" cy="11" r="9.5" fill="#2A2135"/>
+<path d="M50.5 6.5 A10.5 10.5 0 0 1 69.5 6.5" fill="none" stroke="#C6A15B" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="57" y="0.5" width="6" height="6" transform="rotate(45 60 3.5)" fill="#C6A15B"/>
+<path d="M47 14 q-5-2-7-6 q5 0 8 3 Z M73 14 q5-2 7-6 q-5 0-8 3 Z" fill="#B76E79"/>
+<path d="M28 120 C30 101 44 92 60 92 C76 92 90 101 92 120 Z" fill="#5E1F2E"/>
+<path d="M46 94 Q60 106 74 94 L70 92 Q60 101 50 92 Z" fill="#F4CDA7"/>
+<path d="M46 94 Q60 106 74 94" fill="none" stroke="#C6A15B" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="57.6" y="100" width="4.8" height="4.8" transform="rotate(45 60 102.4)" fill="#B76E79"/>
+<path d="M33 100 Q27 110 29 119" fill="none" stroke="#F4CDA7" stroke-width="7" stroke-linecap="round"/>
+<g class="m-arm">
+<path d="M88 98 Q98 86 101 73" fill="none" stroke="#F4CDA7" stroke-width="7" stroke-linecap="round"/>
+<circle cx="101.5" cy="71" r="4.6" fill="#F4CDA7"/>
+<circle cx="88" cy="98" r="7.5" fill="#5E1F2E"/>
+<path d="M82 103 Q88 107 94 103" fill="none" stroke="#C6A15B" stroke-width="2" stroke-linecap="round"/>
+</g>
+<path d="M53 82 h14 v9 q-7 4-14 0 Z" fill="#E9B98C"/>
+<g class="m-head">
+<ellipse cx="60" cy="53" rx="24" ry="27" fill="#F4CDA7"/>
+<path d="M35.5 48 C33 27 45 17.5 60 17.5 C75 17.5 87 27 84.5 48 C79 35 71 29.5 60 30.5 C49 29.5 41 35 35.5 48 Z" fill="#2A2135"/>
+<path d="M36 44 C34.5 58 35.5 70 38 79 L43 77 C40.5 66 40 55 41 46 Z M84 44 C85.5 58 84.5 70 82 79 L77 77 C79.5 66 80 55 79 46 Z" fill="#2A2135"/>
+<circle cx="35" cy="63" r="2.2" fill="#C6A15B"/><path d="M35 65.5 q2.6 4 0 7 q-2.6-3 0-7" fill="#B76E79"/>
+<circle cx="85" cy="63" r="2.2" fill="#C6A15B"/><path d="M85 65.5 q2.6 4 0 7 q-2.6-3 0-7" fill="#B76E79"/>
+<ellipse cx="43" cy="66" rx="5" ry="3" fill="#E8A0A8" opacity=".55"/>
+<ellipse cx="77" cy="66" rx="5" ry="3" fill="#E8A0A8" opacity=".55"/>
+<path class="m-brow m-brow-l" d="M43.5 47.5 Q49.5 44.5 55.5 47" fill="none" stroke="#4A2F28" stroke-width="2.3" stroke-linecap="round"/>
+<path class="m-brow m-brow-r" d="M64.5 47 Q70.5 44.5 76.5 47.5" fill="none" stroke="#4A2F28" stroke-width="2.3" stroke-linecap="round"/>
+<g class="m-eyes">
+<ellipse cx="49.5" cy="55" rx="5.6" ry="6.2" fill="#FFF9F2"/>
+<ellipse cx="70.5" cy="55" rx="5.6" ry="6.2" fill="#FFF9F2"/>
+<g class="m-iris">
+<circle cx="49.5" cy="55.4" r="3.3" fill="#4E3428"/><circle cx="70.5" cy="55.4" r="3.3" fill="#4E3428"/>
+<circle cx="49.5" cy="55.4" r="1.6" fill="#1B1210"/><circle cx="70.5" cy="55.4" r="1.6" fill="#1B1210"/>
+<circle cx="50.7" cy="54" r="1.05" fill="#FFF9F2"/><circle cx="71.7" cy="54" r="1.05" fill="#FFF9F2"/>
+</g>
+<path d="M43.8 53.5 Q49.5 48.6 55.2 53.5 M64.8 53.5 Q70.5 48.6 76.2 53.5" fill="none" stroke="#3A2620" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g class="m-lids" stroke="#3A2620" stroke-width="2.1" stroke-linecap="round" fill="none">
+<path d="M44 52.6 Q49.5 50.4 55 52.6 M65 52.6 Q70.5 50.4 76 52.6"/>
+</g>
+<g class="m-eyes-happy" stroke="#3A2620" stroke-width="2.4" stroke-linecap="round" fill="none">
+<path d="M44 56.5 Q49.5 51 55 56.5 M65 56.5 Q70.5 51 76 56.5"/>
+</g>
+<path d="M60 58.5 Q61.6 63 59.2 65" fill="none" stroke="#D89B72" stroke-width="1.8" stroke-linecap="round"/>
+<g class="m-mouth">
+<path class="m-smile" d="M50 70 Q60 78.5 70 70" fill="none" stroke="#A84A5B" stroke-width="2.7" stroke-linecap="round"/>
+<g class="m-grin"><path d="M48.5 69 Q60 83 71.5 69 Q60 75 48.5 69 Z" fill="#8C3A4B"/><path d="M52 70.6 Q60 74.6 68 70.6 Q60 72.8 52 70.6 Z" fill="#FFF9F2"/></g>
+<circle class="m-oh" cx="60" cy="72.5" r="3.1" fill="#8C3A4B"/>
+<path class="m-flat" d="M54 72 Q60 70.2 66 72" fill="none" stroke="#A84A5B" stroke-width="2.5" stroke-linecap="round"/>
+<path class="m-sorry" d="M53 73.5 Q56.5 70.5 60 73.5 Q63.5 76.5 67 73.5" fill="none" stroke="#A84A5B" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+</g>
+<path class="m-spark" d="M22 26 l1.8 4.6 4.6 1.8 -4.6 1.8 -1.8 4.6 -1.8-4.6 -4.6-1.8 4.6-1.8 Z" fill="#C6A15B"/>
+<path class="m-spark" d="M98 20 l1.5 3.9 3.9 1.5 -3.9 1.5 -1.5 3.9 -1.5-3.9 -3.9-1.5 3.9-1.5 Z" fill="#B76E79"/>
+<path class="m-spark" d="M93 44 l1.2 3.1 3.1 1.2 -3.1 1.2 -1.2 3.1 -1.2-3.1 -3.1-1.2 3.1-1.2 Z" fill="#C6A15B"/>
+</g>
+</svg><span class="muse-dot" aria-hidden="true"></span></button>
+<div class="muse-bubble" id="museBubble" hidden role="button" tabindex="0"></div>
+<div class="muse-panel" id="musePanel" hidden role="dialog" aria-modal="false" aria-label="VOWORA MUSE — Your Creative Wedding Companion">
+  <div class="muse-head">
+    <div class="muse-ava" id="museAva" aria-hidden="true"></div>
+    <div>
+      <div class="muse-name ltr">VOWORA MUSE</div>
+      <div class="muse-sub ltr">Your Creative Wedding Companion</div>
+      <div class="muse-status" id="museStatus" aria-live="polite"></div>
+    </div>
+    <span class="spacer"></span>
+    <button class="muse-icon-btn" id="museMotionBtn" type="button" aria-pressed="false"></button>
+    <button class="muse-icon-btn" id="museMinBtn" type="button">–</button>
+    <button class="muse-icon-btn" id="museCloseBtn" type="button">✕</button>
+  </div>
+  <div class="muse-chat" id="museChat" aria-live="polite"></div>
+  <div class="muse-suggest" id="museSuggest"></div>
+  <div class="muse-actions">
+    <button class="btn btn-solid" id="museAnalyzeBtn" type="button"></button>
+    <button class="btn btn-outline" id="museCreateBtn" type="button"></button>
+  </div>
+  <form class="muse-form" id="museForm">
+    <input id="museInput" type="text" dir="auto" maxlength="400" autocomplete="off">
+    <button class="muse-send" id="museSendBtn" type="submit"></button>
+  </form>
 </div>
 
 <script>
@@ -13845,6 +14080,559 @@ window.VOWORA_AI={analyze:aiAnalyze,propose:aiProposeCommand,
     selectedId:AI.selectedId,undoDepth:AI.undoStack.length,
     proposal:AI.proposal?{command:AI.proposal.command?AI.proposal.command.id:null,
       appliedDone:!!AI.proposal.appliedDone}:null};}};
+
+
+/* ---------- VOWORA MUSE: interactive companion (local, Batch 3 wiring) ----------
+   Original code-drawn SVG character, bottom-right, clear of the
+   bottom-left sound bar. Nine expressions driven by real assistant
+   events; her window calls the actual Batch 3 functions (aiAnalyze,
+   aiProposeCommand/aiApproveProposal, aiGenerateFromUI) — no fake
+   chat, no external AI provider claim, nothing removed. */
+var MUSE={state:"idle",timer:0,greeted:false,bubbleShown:false,lastCtx:"",
+  motionOff:false};
+var MUSE_STATES=["idle","welcome","listening","thinking","analyzing",
+  "creating","success","problem","error"];
+function museEl(id){return document.getElementById(id);}
+function museStatusText(){
+  var map={idle:["جاهزة · مساعد محلي داخل متصفحك","Ready · local assistant in your browser"],
+    welcome:["أهلًا بك في VOWORA","Welcome to VOWORA"],
+    listening:["أسمعك…","Listening…"],
+    thinking:["أفكّر في طلبك…","Thinking about your request…"],
+    analyzing:["أحلّل تصميمك من بياناته الفعلية…","Analysing your design from its actual data…"],
+    creating:["أبتكر خمسة مفاهيم أصلية…","Creating five original concepts…"],
+    success:["تم بنجاح","Done"],
+    problem:["وجدت ما يستحق انتباهك","Something needs your attention"],
+    error:["عذرًا، حدث خطأ داخل المساعد","Sorry, something failed inside the assistant"]};
+  var m=map[MUSE.state]||map.idle;return t(m[0],m[1]);
+}
+function museSetState(state,holdMs){
+  if(MUSE_STATES.indexOf(state)<0)state="idle";
+  MUSE.state=state;
+  document.querySelectorAll(".muse-char").forEach(function(c){
+    c.setAttribute("data-state",state);});
+  var st=museEl("museStatus");if(st)st.textContent=museStatusText();
+  clearTimeout(MUSE.timer);
+  if(holdMs)MUSE.timer=setTimeout(function(){museSetState("idle");},holdMs);
+}
+function museContext(){
+  var sel=museEl("aiDesignSel");
+  var id=(ED.open&&ED.doc&&ED.doc.designId)?ED.doc.designId
+    :(AI.selectedId||(sel&&sel.value)||DESIGN_ORDER[0]);
+  var desc=aiDescriptorFor(id)||DESIGN_REGISTRY.get(id);
+  var data=aiCurrentData();
+  return {id:id,
+    name:desc?t(desc.nameAr,desc.nameEn):id,
+    stage:ED.open?"editing":(AI.concepts.length?"creating":"designing"),
+    groom:data.groom,bride:data.bride};
+}
+function museStageText(ctx){
+  if(ctx.stage==="editing")return t("أنت الآن في مرحلة التعديل داخل المحرر على «"
+    +ctx.name+"» ("+ctx.id+") لـ"+ctx.groom+" و"+ctx.bride+".",
+    "You are editing “"+ctx.name+"” ("+ctx.id+") for "+ctx.groom+" & "
+    +ctx.bride+" in the editor right now.");
+  if(ctx.stage==="creating")return t("أنت في مرحلة الإنشاء: التصميم الحالي للمساعد «"
+    +ctx.name+"» ("+ctx.id+") لـ"+ctx.groom+" و"+ctx.bride
+    +"، ولديك "+AI.concepts.length+" مفهوم مولّد محفوظ.",
+    "You are in the creation stage: the assistant's current design is “"
+    +ctx.name+"” ("+ctx.id+") for "+ctx.groom+" & "+ctx.bride+", with "
+    +AI.concepts.length+" saved generated concepts.");
+  return t("أنت في مرحلة إنشاء الدعوة: التصميم الحالي للمساعد «"+ctx.name
+    +"» ("+ctx.id+") لـ"+ctx.groom+" و"+ctx.bride+".",
+    "You are creating your invitation: the assistant's current design is “"
+    +ctx.name+"” ("+ctx.id+") for "+ctx.groom+" & "+ctx.bride+".");
+}
+function museSay(html){
+  var chat=museEl("museChat");if(!chat)return null;
+  var div=document.createElement("div");
+  div.className="muse-msg muse-say";div.setAttribute("dir","auto");
+  div.innerHTML=html;chat.appendChild(div);
+  chat.scrollTop=chat.scrollHeight;return div;
+}
+function museUserSay(text){
+  var chat=museEl("museChat");if(!chat)return;
+  var div=document.createElement("div");
+  div.className="muse-msg muse-user";div.setAttribute("dir","auto");
+  div.textContent=text;chat.appendChild(div);
+  chat.scrollTop=chat.scrollHeight;
+}
+function museSuggest(){
+  var host=museEl("museSuggest");if(!host)return;
+  var ctx=museContext();
+  var items=[
+    [t("حلّل دعوتي","Analyse my invitation"),"__analyze"],
+    [t("اجعل التصميم أكثر فخامة","Make it more luxurious"),
+     t("اجعل التصميم أكثر فخامة","Make it more luxurious")],
+    [t("أصلح التداخل بين العناصر","Fix the overlapping text"),
+     t("أصلح التداخل بين العناصر","Fix the overlapping text")],
+    [ctx.stage==="editing"
+      ?t("صِف لي تصميمًا جديدًا…","Describe me a new design…")
+      :t("عايز دعوة سودا ودهبي مستوحاة من القمر والنجوم",
+          "A black & gold invitation inspired by the moon and stars"),
+     ctx.stage==="editing"?"__describe"
+      :t("عايز دعوة سودا ودهبي مستوحاة من القمر والنجوم",
+          "A black & gold invitation inspired by the moon and stars")]];
+  host.innerHTML=items.map(function(it){
+    return '<button class="ai-chip" type="button" data-muse-send="'
+      +esc(it[1])+'">'+esc(it[0])+"</button>";}).join("");
+}
+function museLabels(){
+  var fab=museEl("museFab");
+  if(fab)fab.setAttribute("aria-label",t(
+    "VOWORA MUSE — افتح مساعد التصميم","VOWORA MUSE — open the design assistant"));
+  var mb=museEl("museMotionBtn");
+  if(mb){mb.textContent=MUSE.motionOff?"▶":"❚❚";
+    mb.setAttribute("aria-pressed",MUSE.motionOff?"true":"false");
+    mb.setAttribute("aria-label",MUSE.motionOff
+      ?t("تشغيل حركة الشخصية","Turn character motion on")
+      :t("تعطيل حركة الشخصية","Turn character motion off"));
+    mb.title=mb.getAttribute("aria-label");}
+  var min=museEl("museMinBtn");
+  if(min)min.setAttribute("aria-label",t("تصغير نافذة المساعد","Minimise the assistant window"));
+  var cl=museEl("museCloseBtn");
+  if(cl)cl.setAttribute("aria-label",t("إغلاق نافذة المساعد","Close the assistant window"));
+  var an=museEl("museAnalyzeBtn");
+  if(an)an.textContent=t("تحليل التصميم","ANALYZE MY INVITATION");
+  var cr=museEl("museCreateBtn");
+  if(cr)cr.textContent=t("إنشاء مفاهيم جديدة","Create new concepts");
+  var inp=museEl("museInput");
+  if(inp)inp.placeholder=t("صِف دعوتك أو اطلب تعديلًا…",
+    "Describe your invitation or ask for an edit…");
+  var send=museEl("museSendBtn");
+  if(send){send.textContent=lang==="ar"?"◀":"▶";
+    send.setAttribute("aria-label",t("إرسال","Send"));}
+  var st=museEl("museStatus");if(st)st.textContent=museStatusText();
+  museSuggest();
+}
+function museOpen(focusInput){
+  var panel=museEl("musePanel");if(!panel)return;
+  var wasHidden=panel.hidden;
+  panel.hidden=false;panel.classList.remove("is-min");
+  museEl("museFab").setAttribute("aria-expanded","true");
+  museHideBubble();
+  if(wasHidden){
+    var ctx=museContext();
+    var key=ctx.id+"|"+ctx.stage;
+    if(!MUSE.greeted){
+      MUSE.greeted=true;MUSE.lastCtx=key;
+      museSetState("welcome",2600);
+      museSay("<b>"+esc(t("أهلًا! أنا VOWORA MUSE، رفيقتك الإبداعية لتصميم الدعوات.",
+        "Hello! I'm VOWORA MUSE, your creative wedding companion."))+"</b><br>"
+        +esc(museStageText(ctx))+"<br>"
+        +esc(t("اكتب وصفًا فأولّد خمسة مفاهيم أصلية، أو اطلب تعديلًا فأعرض قبل/بعد قبل أي تنفيذ، أو اضغط «تحليل التصميم». كل ذلك محلي داخل متصفحك — لا مزود خارجي ولا بيانات تغادر جهازك، وأسماؤكم وتاريخكم وآياتكم محمية لا أغيّرها أبدًا.",
+          "Write a description and I'll generate five original concepts, ask for an edit and I'll show before/after before applying anything, or press “Analyse”. All of it is local in your browser — no external provider, no data leaves your device, and your names, date and verses are protected and never changed by me.")));
+    }else if(key!==MUSE.lastCtx){
+      MUSE.lastCtx=key;
+      museSay(esc(museStageText(ctx)));
+    }
+  }
+  museSuggest();
+  if(focusInput!==false){var inp=museEl("museInput");if(inp)inp.focus();}
+}
+function museClose(){
+  var panel=museEl("musePanel");if(!panel)return;
+  panel.hidden=true;
+  museEl("museFab").setAttribute("aria-expanded","false");
+  museSetState("idle");
+  museEl("museFab").focus();
+}
+function museHideBubble(){
+  var b=museEl("museBubble");if(b)b.hidden=true;
+}
+function museAnalyze(){
+  var ctx=museContext();
+  museSetState("analyzing");
+  var run=aiGatewayRun(function(){return aiAnalyze(ctx.id);});
+  if(!run.ok||!run.value){
+    museSetState("error",3200);
+    museSay(esc(t("عذرًا، تعذّر تحليل «"+ctx.name+"» داخل المساعد"
+      +(run.error?" ("+run.error+")":"")
+      +" — لم يتغير أي شيء، والمحرر وبقية الموقع يعملان.",
+      "Sorry, “"+ctx.name+"” could not be analysed inside the assistant"
+      +(run.error?" ("+run.error+")":"")
+      +" — nothing changed, and the editor and the rest of the site work.")));
+    return;
+  }
+  var an=run.value;
+  AI.lastAnalysisId=ctx.id;
+  var host=museEl("aiAnalysis");
+  if(host)host.innerHTML=aiAnalysisHTML(an);
+  aiLog(t("حُلّلت دعوتك من بياناتها الفعلية: ","Analysed your invitation from its actual data: ")+ctx.id);
+  function list(items){
+    return "<ul>"+items.map(function(i){
+      return "<li><b>"+esc(t(i.ar,i.en))+"</b> — "
+        +esc(t(i.reasonAr,i.reasonEn))+"</li>";}).join("")+"</ul>";}
+  var issues=an.ctx.review.issues.length;
+  museSay("<b>"+esc(t("تحليل «"+ctx.name+"» — درجة المراجعة المقاسة "
+      +an.ctx.review.scores.overall+"/100",
+      "Analysis of “"+ctx.name+"” — measured review score "
+      +an.ctx.review.scores.overall+"/100"))+"</b>"
+    +"<h4>"+esc(t("نقاط القوة","Strengths"))+"</h4>"+list(an.strengths)
+    +"<h4>"+esc(t("المشكلات المقاسة","Measured problems"))+"</h4>"+list(an.problems)
+    +"<h4>"+esc(t("فرص التحسين — كل اقتراح بسبب","Opportunities — every suggestion with a reason"))
+    +"</h4>"+list(an.opportunities)
+    +(ED.open?"":'<div class="ai-actions"><button class="btn btn-outline" type="button" data-muse-goto="batch3">'
+      +esc(t("التقرير الكامل في قسم المساعد","Full report in the assistant section"))
+      +"</button></div>"));
+  museSetState(issues?"problem":"success",3200);
+}
+function museProposal(p){
+  AI.proposal=p;
+  var html=aiProposalHTML(p)
+    .replace('id="aiApproveBtn"','id="museApproveBtn"')
+    .replace('id="aiRejectBtn"','id="museRejectBtn"')
+    .replace('id="aiProposalStatus"','id="museProposalStatus"');
+  var div=museSay(html);
+  if(p.protected||p.error){museSetState("problem",3400);return;}
+  if(p.unsupported||p.noop){museSetState("thinking",2200);return;}
+  museSetState("thinking");
+  var approve=div.querySelector("#museApproveBtn");
+  var reject=div.querySelector("#museRejectBtn");
+  if(approve)approve.addEventListener("click",function(){
+    var res=aiApproveProposal(AI.proposal);
+    var status=div.querySelector("#museProposalStatus");
+    if(res.ok){
+      approve.disabled=true;if(reject)reject.disabled=true;
+      var undo=museEl("aiUndoBtn");if(undo)undo.disabled=false;
+      if(status)status.textContent=(res.mode==="example"
+        ?t("نُفّذ على المثال التجريبي للمعاينة — لم يُحفظ شيء. Undo متاح في قسم المساعد.",
+           "Applied to the worked example for preview — nothing saved. Undo is in the assistant section.")
+        :res.saved?t("نُفّذ وحُفظ على جهازك، والنسخة السابقة في سجل النسخ. Undo متاح في قسم المساعد.",
+           "Applied and saved on your device; the previous version is in Version History. Undo is in the assistant section.")
+        :t("نُفّذ ظاهرًا لكن الحفظ لم يكتمل (مساحة التخزين) — لم أدّعِ غير ذلك.",
+           "Applied on screen but saving did not complete (storage) — I claim nothing more."));
+      aiLog(t("نُفّذ أمر بموافقتك: ","Applied a command with your approval: ")
+        +t(AI.proposal.command.ar,AI.proposal.command.en));
+      aiRenderConcepts();
+      museSetState("success",3400);
+    }else{
+      if(status)status.textContent=res.reason==="already-applied"
+        ?t("منع تكرار: هذا الاقتراح نُفّذ من قبل، فلن يُنفَّذ ثانية.",
+           "Repeat blocked: this proposal was already applied and will not run again.")
+        :res.reason==="stale"
+        ?t("تغيّر التصميم منذ المعاينة، فأعد طلب الأمر قبل التنفيذ.",
+           "The design changed since the preview; ask again before applying.")
+        :t("لم يُنفَّذ: "+res.reason,"Not applied: "+res.reason);
+      museSetState("problem",3200);
+    }
+  });
+  if(reject)reject.addEventListener("click",function(){
+    AI.proposal=null;
+    div.innerHTML="<p>"+esc(t(
+      "رُفض الاقتراح — التصميم كما هو حرفيًا، ولم يُحفظ أي تغيير.",
+      "Proposal rejected — the design is exactly as it was, and no change was saved."))+"</p>";
+    aiLog(t("رُفض اقتراح دون أي تغيير","Rejected a proposal with no change"));
+    museSetState("idle");
+  });
+}
+function museGenerate(text,answered){
+  var desc=museEl("aiDesc");
+  if(desc)desc.value=text;
+  museSetState("creating");
+  var before={};
+  AI.concepts.forEach(function(c){before[c.id]=true;});
+  setTimeout(function(){
+    AI.seed=1;
+    aiGenerateFromUI(1,answered);
+    if(AI.question){
+      museSetState("thinking");
+      museSay("<b>"+esc(t(
+        "وصفك غامض قليلًا — سؤال واحد فقط: أي إحساس تريده أولًا؟",
+        "Your description is a little vague — one question only: which feeling comes first?"))
+        +'</b><div class="ai-chips">'
+        +[["ملكي أسود وذهبي","Royal black & gold"],["ورد أبيض رومانسي","Romantic white roses"],
+          ["بسيط هادئ وأنيق","Calm elegant minimal"],["مختلف غير تقليدي","Different & unconventional"]]
+          .map(function(q){return '<button class="ai-chip" type="button" data-muse-answer="'
+            +esc(q[0])+'">'+esc(t(q[0],q[1]))+"</button>";}).join("")
+        +"</div>");
+      return;
+    }
+    var fresh=AI.concepts.filter(function(c){return !before[c.id];});
+    if(!fresh.length){
+      museSetState("error",3400);
+      museSay(esc(t("عذرًا، لم تُولَّد مفاهيم هذه المرة — التفاصيل في قسم المساعد، والمحرر لم يتأثر. جرّب وصفًا آخر.",
+        "Sorry, no concepts were generated this time — details are in the assistant section, and the editor is unaffected. Try another description.")));
+      return;
+    }
+    museSay("<b>"+esc(t("ولّدت "+fresh.length+" مفاهيم أصلية مختلفة التكوين من وصفك:",
+        "I generated "+fresh.length+" original, differently-composed concepts from your description:"))
+      +"</b><ul>"+fresh.map(function(c){
+        return "<li><span class=\"ltr\">"+esc(c.id)+"</span> — "
+          +esc(t(c.nameAr,c.nameEn))+" · "+esc(t("أصالة ","originality "))
+          +c.originality.score+"/100</li>";}).join("")+"</ul>"
+      +esc(t("الأصالة مقارنة بمكتبة VOWORA فقط، وكل مفهوم قابل للتحرير في المحرر وبياناتكم المحمية حرفية كما هي.",
+        "Originality is compared against the VOWORA library only; every concept is editable in the editor and your protected data is verbatim."))
+      +(ED.open?"":'<div class="ai-actions"><button class="btn btn-solid" type="button" data-muse-goto="aiConcepts">'
+        +esc(t("عرض المفاهيم الخمسة","View the five concepts"))+"</button></div>"));
+    museSetState("success",3600);
+    museSuggest();
+  },MUSE.motionOff?0:420);
+}
+function museSend(raw){
+  var text=String(raw||"").trim();
+  if(!text)return;
+  museUserSay(text);
+  var norm=aiNorm(text);
+  if(/^(مرحبا|اهلا|هلا|سلام|hello|hi|hey|مساعده|مساعدة|help)\b/.test(norm)
+     ||norm==="مرحبا"||norm==="اهلا"||norm==="hello"||norm==="hi"){
+    museSetState("welcome",2400);
+    museSay(esc(t("أهلًا بك! "+museStageText(museContext())
+      +" صِف دعوتك بكلماتك فأولّد خمسة مفاهيم، أو اطلب تعديلًا من الأوامر المدعومة فأعرض قبل/بعد، أو اطلب تحليل التصميم.",
+      "Hello! "+museStageText(museContext())
+      +" Describe your invitation in your own words for five concepts, ask for a supported edit to see before/after, or ask me to analyse the design.")));
+    return;
+  }
+  if(/حلل|تحليل|راجع|analyze|analyse|review/.test(norm)
+     &&!/اجعل|make/.test(norm)){museAnalyze();return;}
+  museSetState("thinking");
+  var ctx=museContext();
+  var run=aiGatewayRun(function(){return aiProposeCommand(ctx.id,text);});
+  if(!run.ok){
+    museSetState("error",3400);
+    museSay(esc(t("عذرًا، فشل المساعد داخليًا ("+run.error
+      +") — لم يتغير أي تصميم، والمحرر وبقية الموقع يعملان.",
+      "Sorry, the assistant failed internally ("+run.error
+      +") — no design changed, and the editor and the rest of the site work.")));
+    return;
+  }
+  if(run.value.unsupported){museGenerate(text,false);return;}
+  museProposal(run.value);
+}
+function museRunTests(){
+  var host=museEl("museTestLive");if(!host)return;
+  host.innerHTML="";
+  var passed=0,total=0;
+  function row(ok,titleAr,titleEn,detail){
+    total++;if(ok)passed++;
+    var div=document.createElement("div");div.className="result";
+    div.innerHTML='<span class="chip '+(ok?"pass":"fail")+'">'
+      +(ok?"PASS":"FAIL")+'</span><div><div class="rt">'
+      +esc(t(titleAr,titleEn))+'</div><div class="rd">'
+      +esc(detail)+"</div></div>";
+    host.appendChild(div);return ok;
+  }
+  var fab=museEl("museFab"),panel=museEl("musePanel"),sound=museEl("soundFab");
+  var fr=fab.getBoundingClientRect(),sr=sound.getBoundingClientRect();
+  row(fr.width>=56&&window.innerWidth-fr.right<=20
+      &&window.innerHeight-fr.bottom<=24,
+    "الشخصية في الركن الأيمن السفلي","Companion in the bottom-right corner",
+    Math.round(fr.width)+"×"+Math.round(fr.height)+"px · right gap "
+    +Math.round(window.innerWidth-fr.right)+"px · bottom gap "
+    +Math.round(window.innerHeight-fr.bottom)+"px");
+  var overlap=!(fr.right<=sr.left||sr.right<=fr.left
+    ||fr.bottom<=sr.top||sr.bottom<=fr.top);
+  row(!overlap,"لا تداخل مع شريط الصوت أسفل اليسار",
+    "No overlap with the bottom-left sound bar",
+    "sound "+Math.round(sr.width)+"×"+Math.round(sr.height)
+    +"px @left "+Math.round(sr.left)+" · muse @left "+Math.round(fr.left));
+  var wasHidden=panel.hidden;
+  museOpen(false);
+  var pr=panel.getBoundingClientRect();
+  var opened=!panel.hidden&&pr.width<=window.innerWidth;
+  museClose();
+  row(opened&&panel.hidden,"فتح وإغلاق النافذة وملاءمتها للشاشة",
+    "Window opens, closes and fits the screen",
+    "panel "+Math.round(pr.width)+"px ≤ viewport "+window.innerWidth+"px");
+  if(!wasHidden)museOpen(false);
+  var statesOk=MUSE_STATES.every(function(st){
+    museSetState(st);
+    return document.querySelector(".muse-char").getAttribute("data-state")===st;});
+  museSetState("idle");
+  row(statesOk&&MUSE_STATES.length===9,"التعبيرات التسعة كلها تعمل",
+    "All nine expressions work",MUSE_STATES.join(" · "));
+  row(document.documentElement.dir===(lang==="ar"?"rtl":"ltr")
+      &&museEl("museAnalyzeBtn").textContent.length>0
+      &&museStatusText().length>0,
+    "اللغة والاتجاه RTL/LTR","Language and RTL/LTR direction",
+    "lang="+lang+" dir="+document.documentElement.dir+" · "
+    +museEl("museAnalyzeBtn").textContent);
+  var prevMotion=MUSE.motionOff;
+  museSetMotion(true);
+  var bob=document.querySelector(".muse-char .m-bob");
+  var anim=getComputedStyle(bob).animationName;
+  museSetMotion(prevMotion);
+  row(anim==="none","زر تعطيل الحركة يوقف الأنيميشن فعلًا",
+    "Motion-off button really stops the animation",
+    "computed animation-name with motion off: "+anim);
+  var ctx=museContext();
+  var an=aiAnalyze(ctx.id);
+  row(!!an&&typeof an.ctx.review.scores.overall==="number",
+    "تحليل حقيقي من بيانات التصميم الحالي",
+    "Real analysis from the current design's data",
+    ctx.id+" · score "+(an?an.ctx.review.scores.overall:"—")+"/100 · "
+    +(an?an.problems.length:0)+" measured problem entries");
+  var prot=aiProposeCommand(ctx.id,"غيّر اسم العريس");
+  row(prot.protected===true,"رفض أمر يمس البيانات المحمية",
+    "Protected-data command refused",
+    "«غيّر اسم العريس» → protected refusal, nothing applied");
+  var gen=aiGenerateConcepts("ملكي أسود وذهبي قمر ونجوم",aiCurrentData(),
+    {seed:7,unique:true,persist:false});
+  var ids=gen.concepts.map(function(c){return c.id;});
+  row(gen.concepts.length===5
+      &&ids.filter(function(v,i){return ids.indexOf(v)===i;}).length===5,
+    "وصف حر يولّد خمسة مفاهيم فريدة",
+    "Free description generates five unique concepts",ids.join(" · "));
+  row(!!museEl("editorOverlay")&&typeof ED==="object"&&!!sound
+      &&document.querySelectorAll("audio").length===1,
+    "المحرر والصوت سليمان دون تعطيل",
+    "Editor and audio intact, nothing disabled",
+    "editor overlay present · ED.open="+ED.open+" · one audio element");
+  var sum=document.createElement("p");sum.className="sub";
+  sum.textContent=t("النتيجة: "+passed+"/"+total
+    +" — اختبارات متصفح حية على جهازك؛ الهاتف الفعلي NOT_TESTED حتى تجربتك، ولا PASS لما لم يُنفَّذ.",
+    "Result: "+passed+"/"+total
+    +" — live browser tests on your device; a real phone stays NOT_TESTED until your own test, and no PASS for anything not run.");
+  host.appendChild(sum);
+  museSetState(passed===total?"success":"problem",3200);
+}
+function museSetMotion(off){
+  MUSE.motionOff=!!off;
+  document.body.classList.toggle("muse-nomotion",MUSE.motionOff);
+  try{localStorage.setItem("vowora.muse.motion",MUSE.motionOff?"off":"on");}
+  catch(e){}
+  museLabels();
+}
+(function museInit(){
+  var fab=museEl("museFab"),panel=museEl("musePanel");
+  if(!fab||!panel)return;
+  var ava=museEl("museAva");
+  var clone=fab.querySelector(".muse-char").cloneNode(true);
+  ava.appendChild(clone);
+  var saved=null;
+  try{saved=localStorage.getItem("vowora.muse.motion");}catch(e){}
+  var reduce=window.matchMedia
+    &&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  museSetMotion(saved?saved==="off":!!reduce);
+  museLabels();
+  fab.addEventListener("click",function(){
+    if(panel.hidden)museOpen(true);else museClose();});
+  museEl("museCloseBtn").addEventListener("click",museClose);
+  museEl("museMinBtn").addEventListener("click",function(){
+    panel.classList.toggle("is-min");});
+  museEl("museMotionBtn").addEventListener("click",function(){
+    museSetMotion(!MUSE.motionOff);
+    if(!MUSE.motionOff)museSetState("welcome",1800);});
+  museEl("museAnalyzeBtn").addEventListener("click",museAnalyze);
+  museEl("museCreateBtn").addEventListener("click",function(){
+    var inp=museEl("museInput");
+    var text=inp.value.trim();
+    if(text){inp.value="";museUserSay(text);museGenerate(text,false);}
+    else{
+      museSetState("listening",2600);
+      museSay(esc(t("اكتب وصف الدعوة التي تتخيلها في الحقل بالأسفل — بكلماتك البسيطة، عربي أو إنجليزي — ثم اضغط إرسال أو «إنشاء مفاهيم جديدة»، وسأولّد خمسة مفاهيم مختلفة التكوين.",
+        "Write the invitation you imagine in the field below — in your own simple words, Arabic or English — then press send or “Create new concepts”, and I'll generate five differently-composed concepts.")));
+      inp.focus();
+    }
+  });
+  museEl("museForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var inp=museEl("museInput");
+    var text=inp.value;inp.value="";
+    museSend(text);
+  });
+  var listenTimer=0;
+  museEl("museInput").addEventListener("input",function(){
+    if(MUSE.state==="idle"||MUSE.state==="listening"){
+      museSetState("listening");
+      clearTimeout(listenTimer);
+      listenTimer=setTimeout(function(){
+        if(MUSE.state==="listening")museSetState("idle");},2600);
+    }
+  });
+  panel.addEventListener("click",function(e){
+    var chip=e.target.closest?e.target.closest(
+      "[data-muse-send],[data-muse-answer],[data-muse-goto],[data-ai-cmd]"):null;
+    if(!chip)return;
+    if(chip.dataset.museSend){
+      var v=chip.dataset.museSend;
+      if(v==="__analyze")museAnalyze();
+      else if(v==="__describe"){
+        museSetState("listening",2600);
+        museSay(esc(t("صِف لي الدعوة التي تتخيلها في الحقل بالأسفل، وسأبتكر خمسة مفاهيم أصلية دون لمس بياناتكم المحمية.",
+          "Describe the invitation you imagine in the field below, and I'll create five original concepts without touching your protected data.")));
+        museEl("museInput").focus();
+      }else museSend(v);
+    }else if(chip.dataset.museAnswer){
+      var text=(AI.question&&AI.question.text?AI.question.text+" — ":"")
+        +chip.dataset.museAnswer;
+      AI.question=null;
+      museUserSay(chip.dataset.museAnswer);
+      museGenerate(text,true);
+    }else if(chip.dataset.museGoto){
+      var target=museEl(chip.dataset.museGoto);
+      museClose();
+      if(target)target.scrollIntoView({behavior:MUSE.motionOff?"auto":"smooth"});
+    }else if(chip.dataset.aiCmd){
+      e.stopPropagation();
+      var cmd=AI_COMMANDS.filter(function(c){
+        return c.id===chip.dataset.aiCmd;})[0];
+      if(cmd)museSend(t(cmd.ar,cmd.en));
+    }
+  },true);
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!panel.hidden)museClose();});
+  /* editor: hide the fab so she never covers editor controls; the
+     toolbar's VOWORA AI button opens her over the editor instead */
+  var overlay=museEl("editorOverlay");
+  function syncEditor(){
+    document.body.classList.toggle("muse-editor-open",!overlay.hidden);}
+  if(window.MutationObserver)
+    new MutationObserver(syncEditor).observe(overlay,
+      {attributes:true,attributeFilter:["hidden"]});
+  syncEditor();
+  var edAi=museEl("edAiAssistant");
+  if(edAi)edAi.addEventListener("click",function(e){
+    e.stopImmediatePropagation();e.preventDefault();
+    var ctx=museContext();
+    AI.selectedId=ctx.id;
+    var sel=museEl("aiDesignSel");
+    if(sel&&(DESIGN_REGISTRY.get(ctx.id)||aiConceptById(ctx.id)))
+      sel.value=ctx.id;
+    museOpen(false);
+    museSetState("welcome",2200);
+  },true);
+  /* expressions follow real events in the existing assistant UI */
+  document.addEventListener("click",function(e){
+    var el=e.target.closest?e.target.closest(
+      "#aiAnalyzeBtn,#aiGenerateBtn,#aiFiveNewBtn,#aiCommandBtn,#aiApproveBtn,[data-ai-act]"):null;
+    if(!el)return;
+    if(el.id==="aiAnalyzeBtn")museSetState("analyzing",2600);
+    else if(el.id==="aiGenerateBtn"||el.id==="aiFiveNewBtn")
+      setTimeout(function(){
+        museSetState(AI.question?"thinking":"success",3000);},60);
+    else if(el.id==="aiCommandBtn")museSetState("thinking",2400);
+    else if(el.id==="aiApproveBtn")museSetState("success",3000);
+    else if(el.dataset.aiAct==="select")museSetState("success",2200);
+    else if(el.dataset.aiAct==="develop")museSetState("creating",2400);
+  });
+  /* language switch re-labels her window (RTL/LTR follows the page) */
+  if(window.MutationObserver)
+    new MutationObserver(function(){museLabels();})
+      .observe(document.documentElement,
+        {attributes:true,attributeFilter:["lang","dir"]});
+  var testBtn=museEl("museTestBtn");
+  if(testBtn)testBtn.addEventListener("click",museRunTests);
+  /* one gentle welcome: wave + a single bubble, never repeated */
+  museSetState("welcome",2800);
+  setTimeout(function(){
+    if(MUSE.bubbleShown||!panel.hidden||ED.open)return;
+    MUSE.bubbleShown=true;
+    var b=museEl("museBubble");
+    b.innerHTML="<b>VOWORA MUSE</b> · "+esc(t(
+      "أهلًا! اضغط عليّ للتحليل أو ابتكار مفاهيم من وصفك.",
+      "Hello! Tap me to analyse or create concepts from your description."));
+    b.hidden=false;
+    setTimeout(museHideBubble,6500);
+  },1100);
+  var bubble=museEl("museBubble");
+  bubble.addEventListener("click",function(){museOpen(true);});
+  bubble.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();museOpen(true);}});
+  window.VOWORA_MUSE={open:museOpen,close:museClose,send:museSend,
+    analyze:museAnalyze,setState:museSetState,context:museContext,
+    setMotion:museSetMotion,tests:museRunTests,
+    state:function(){return {expression:MUSE.state,motionOff:MUSE.motionOff,
+      panelOpen:!panel.hidden};}};
+})();
 
 function applyLang(){
   document.documentElement.lang=lang;
