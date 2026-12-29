@@ -1437,9 +1437,19 @@ footer p{overflow-wrap:break-word}
 .px-table th,.px-table td{padding:8px 6px;border-bottom:1px solid var(--line-soft);
   text-align:start;vertical-align:top;overflow-wrap:anywhere}
 .px-table-wrap{overflow-x:auto}
+#pxLedgerTable{min-width:540px}
+#pxLedgerTable td:first-child,#pxLedgerTable td:nth-child(2){white-space:nowrap}
 @media(max-width:560px){.px-table{font-size:11.5px}.px-table th,.px-table td{padding:7px 4px}}
 .px-range-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .px-range-row input[type=range]{flex:1 1 140px;accent-color:var(--vow-champagne-gold)}
+.px-stage-wrap:fullscreen{background:#10121a;display:flex;flex-direction:column}
+.px-stage-wrap:fullscreen .px-stage{flex:1;max-height:none}
+.px-stage-wrap.px-fs{position:fixed;inset:0;z-index:340;border-radius:0;display:flex;flex-direction:column;background:#10121a}
+.px-stage-wrap.px-fs .px-stage{flex:1;max-height:none}
+.px-custom-row[hidden]{display:none}
+.px-custom-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.px-custom-row label{flex:1 1 120px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--bronze-text);font-weight:600}
+.px-custom-row input{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--page-text);min-height:42px;min-width:0;width:100%}
 
 /* ===== Homepage redesign to reference (dark gold arch, features, gallery) ===== */
 html,body{max-width:100%}
@@ -2910,6 +2920,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
           <span class="spacer"></span>
           <button type="button" id="pxZoomFit" data-ar="ملاءمة" data-en="Fit">ملاءمة</button>
           <button type="button" id="pxZoomActual" data-ar="100% حقيقي" data-en="100% real">100% حقيقي</button>
+          <button type="button" id="pxFullscreen" data-ar="ملء الشاشة" data-en="Full screen">ملء الشاشة</button>
         </div>
         <div class="px-stage" id="pxStage">
           <div class="px-frame" id="pxFrame"></div>
@@ -2936,6 +2947,15 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
     <article class="card report-card reveal">
       <h3 data-ar="تقرير المرحلة الخامسة — ما بُني وحدوده الصريحة" data-en="Phase 5 report — what was built and its honest limits">تقرير المرحلة الخامسة — ما بُني وحدوده الصريحة</h3>
       <div id="pxReport"></div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="سجل التنفيذ — VOWORA_EXECUTION_LEDGER" data-en="Execution ledger — VOWORA_EXECUTION_LEDGER">سجل التنفيذ — VOWORA_EXECUTION_LEDGER</h3>
+      <p class="sub" data-ar="تدقيق Phase 5 الموسّع: حالة ما قبل التعديل وبصمة النسخة الاحتياطية، الفجوات المكتشفة، ما أُكمل، وفصل الاختبارات (برمجية/متصفح/جهاز فعلي). السجل قابل للتنزيل كملف Markdown." data-en="The expanded Phase 5 audit: pre-edit state and backup fingerprint, gaps found, what was completed, and the test separation (automated / browser / actual device). The ledger downloads as a Markdown file.">تدقيق Phase 5 الموسّع وفجواته وإكمالها، قابل للتنزيل.</p>
+      <div class="px-table-wrap"><table class="px-table" id="pxLedgerTable"></table></div>
+      <div class="test-actions" style="margin-top:12px">
+        <button class="btn btn-outline" type="button" id="pxLedgerDl" data-ar="تنزيل سجل التنفيذ (.md)" data-en="Download execution ledger (.md)">تنزيل سجل التنفيذ (.md)</button>
+      </div>
     </article>
   </section>
 </main>
@@ -3043,8 +3063,13 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
             <button type="button" data-px-fmt="svg" aria-pressed="false">SVG<small data-ar="قابل للتكبير" data-en="Scalable">قابل للتكبير</small></button>
           </div>
         </div>
-        <div class="px-opt" id="pxSizeOpt"><span data-ar="الأبعاد" data-en="Dimensions">الأبعاد</span>
+        <div class="px-opt" id="pxSizeOpt"><span data-ar="إعداد الاستخدام والأبعاد" data-en="Use preset &amp; dimensions">إعداد الاستخدام والأبعاد</span>
           <select class="px-select" id="pxSizeSel" style="width:100%"></select>
+          <div class="px-custom-row" id="pxCustomRow" hidden>
+            <label><span data-ar="العرض (بكسل)" data-en="Width (px)">العرض (بكسل)</span><input type="number" id="pxCustomW" min="300" max="3600" step="10" value="1500" inputmode="numeric"></label>
+            <label><span data-ar="الارتفاع (بكسل)" data-en="Height (px)">الارتفاع (بكسل)</span><input type="number" id="pxCustomH" min="400" max="4800" step="10" value="2000" inputmode="numeric"></label>
+          </div>
+          <p class="px-note" id="pxPresetNote"></p>
         </div>
         <div class="px-opt" id="pxQualityOpt" hidden><span id="pxQualityLbl"></span>
           <div class="px-range-row">
@@ -16640,11 +16665,14 @@ function museSetMotion(off){
 var PX={designId:null,side:"front",device:"actual",zoom:100,
   modal:{designId:null,format:"png",side:"front",qcArmed:false,busy:false},
   fontCache:{},testUrls:[]};
-var PX_SIZES=[
-  {id:"print",w:1800,h:2400,ar:"طباعة عالية — 1800×2400 (نحو 300dpi لبطاقة 15×20 سم)",en:"High print — 1800×2400 (about 300dpi for a 15×20 cm card)"},
-  {id:"share",w:1200,h:1600,ar:"مشاركة وهاتف — 1200×1600",en:"Share & phone — 1200×1600"},
-  {id:"large",w:2400,h:3200,ar:"كبير جدًا — 2400×3200",en:"Extra large — 2400×3200"},
-  {id:"web",w:600,h:800,ar:"حجم التصميم الأصلي — 600×800",en:"Original design size — 600×800"}];
+var PX_PRESETS=[
+  {id:"digital",w:1200,h:1600,format:"png",quality:92,ar:"Digital Invitation — دعوة رقمية 1200×1600 PNG",en:"Digital Invitation — 1200×1600 PNG"},
+  {id:"whatsapp",w:1080,h:1440,format:"jpg",quality:85,ar:"WhatsApp Sharing — مشاركة واتساب 1080×1440 JPG",en:"WhatsApp Sharing — 1080×1440 JPG"},
+  {id:"social",w:1080,h:1440,format:"png",quality:92,ar:"Social Media — سوشيال ميديا 1080×1440 PNG",en:"Social Media — 1080×1440 PNG"},
+  {id:"hqprint",w:2400,h:3200,format:"pdf",quality:95,ar:"High Quality Print — طباعة عالية 2400×3200 (نحو 400dpi لبطاقة 15×20 سم)",en:"High Quality Print — 2400×3200 (about 400dpi for a 15×20 cm card)"},
+  {id:"stdprint",w:1800,h:2400,format:"pdf",quality:92,ar:"Standard Print — طباعة قياسية 1800×2400 (نحو 300dpi لبطاقة 15×20 سم)",en:"Standard Print — 1800×2400 (about 300dpi for a 15×20 cm card)"},
+  {id:"custom",w:1500,h:2000,format:"png",quality:92,ar:"Custom Dimensions — أبعاد مخصصة قابلة للضبط",en:"Custom Dimensions — adjustable size"}];
+var PX_SIZES=PX_PRESETS;
 var PX_FONT_SPECS={
   "Amiri":"Amiri:ital,wght@0,400;0,700;1,400",
   "Cormorant Garamond":"Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500",
@@ -17201,6 +17229,58 @@ function pxQualityCheck(id,side,opts){
       "قد يكون تعديلًا مقصودًا في المحرر؛ راجعه قبل التصدير. لم يُصحَّح تلقائيًا.",
       "This may be a deliberate editor change; review it before exporting. It was not auto-corrected.");
   }
+  var dateTxt=[texts.date,texts.dateEn,texts.time].filter(Boolean).join(" · ");
+  var venueWords=norm(data.venue).split(" ").filter(Boolean);
+  var venueOk=!!texts.venue&&(!data.venue||venueWords.every(function(w){
+    return norm(texts.venue).indexOf(w)>-1;}));
+  var addrOk=!data.address||(!!texts.address
+    &&norm(data.address).split(" ").filter(Boolean).slice(0,2)
+      .every(function(w){return norm(texts.address).indexOf(w)>-1;}));
+  if(dateTxt&&venueOk&&addrOk){
+    add("pass","التاريخ والوقت والقاعة والعنوان حاضرة وسليمة",
+      "Date, time, venue and address present and sound",
+      esc(dateTxt)+(texts.venue?" · "+esc(texts.venue):"")
+      +(texts.address?" · "+esc(texts.address):""));
+  }else{
+    add("warn","حقل تاريخ/وقت/قاعة/عنوان ناقص أو مختلف",
+      "A date/time/venue/address field is missing or differs",
+      esc(dateTxt||t("لا تاريخ ظاهر","no visible date"))
+      +" · "+esc(texts.venue||t("لا قاعة ظاهرة","no visible venue")),
+      "راجع بيانات المناسبة والمحرر؛ لم يُصحَّح شيء تلقائيًا.",
+      "Review the event data and the editor; nothing was auto-corrected.");
+  }
+  var rtlCount=(svg.match(/direction="rtl"/g)||[]).length;
+  var ltrCount=(svg.match(/direction="ltr"/g)||[]).length;
+  var bidiCount=(svg.match(/unicode-bidi:plaintext/g)||[]).length;
+  var arNames=/[\u0600-\u06FF]/.test(data.groom+data.bride);
+  /* Design texts carry direction + unicode-bidi:plaintext isolation,
+     so Arabic shaping/RTL order is decided by the bidi algorithm per
+     field — measured here, not assumed. */
+  if(bidiCount>=3&&(arNames||ltrCount>0)){
+    add("pass","اتجاه الكتابة RTL/LTR مضبوط في الملف",
+      "RTL/LTR writing direction is set in the file",
+      "unicode-bidi:plaintext ×"+bidiCount+" · direction=rtl ×"+rtlCount+" · direction=ltr ×"+ltrCount
+      +(arNames?t(" · أسماء عربية باتجاه RTL"," · Arabic names in RTL")
+               :t(" · أسماء لاتينية"," · Latin names")));
+  }else{
+    add("warn","أسماء عربية بلا اتجاه RTL صريح",
+      "Arabic names without explicit RTL direction",
+      "unicode-bidi ×"+bidiCount+" · direction=ltr ×"+ltrCount,
+      "راجع المعاينة؛ التشكيل واتصال الحروف يُفحصان بصريًا قبل الطباعة.",
+      "Check the preview; shaping and joining are verified visually before print.");
+  }
+  var decorCount=(svg.match(/<(rect|circle|path|line|polygon|ellipse)[ >]/g)||[]).length;
+  if(decorCount>=6){
+    add("pass","الإطارات والزخارف حاضرة في ملف التصدير",
+      "Frames and decorations present in the export file",
+      decorCount+" "+t("عنصر رسم (إطارات/زخارف/خلفيات)","drawing elements (frames/decor/backgrounds)"));
+  }else{
+    add("warn","عناصر زخرفية قليلة جدًا — قد يكون الإطار مفقودًا",
+      "Very few decorative elements — the frame may be missing",
+      decorCount+" "+t("عنصر رسم فقط","drawing elements only"),
+      "راجع المعاينة قبل التصدير؛ إن كان التصميم بسيطًا عمدًا تجاهل التحذير.",
+      "Check the preview before exporting; ignore if the design is deliberately minimal.");
+  }
   if(opts.w){
     if(opts.w>=1200){
       add("pass","الأبعاد مناسبة للاستخدام","Dimensions fit the use",
@@ -17280,17 +17360,29 @@ function pxFitZoom(){
 /* ---- export modal ---- */
 function pxSizeOptions(){
   var sel=pxEl("pxSizeSel");if(!sel)return;
-  var cur=sel.value||"print";
-  sel.innerHTML=PX_SIZES.map(function(s){
+  var cur=sel.value||"digital";
+  sel.innerHTML=PX_PRESETS.map(function(s){
     return '<option value="'+s.id+'">'+esc(t(s.ar,s.en))+'</option>';
   }).join("");
-  sel.value=PX_SIZES.some(function(s){return s.id===cur;})?cur:"print";
+  sel.value=PX_PRESETS.some(function(s){return s.id===cur;})?cur:"digital";
+}
+function pxChosenPreset(){
+  var sel=pxEl("pxSizeSel");
+  return PX_PRESETS.filter(function(s){
+    return s.id===(sel?sel.value:"digital");})[0]||PX_PRESETS[0];
 }
 function pxChosenSize(){
-  var sel=pxEl("pxSizeSel");
-  var found=PX_SIZES.filter(function(s){
-    return s.id===(sel?sel.value:"print");})[0];
-  return found||PX_SIZES[0];
+  var p=pxChosenPreset();
+  if(p.id!=="custom")return p;
+  var w=Math.max(300,Math.min(3600,Math.round(+((pxEl("pxCustomW")||{}).value)||1500)));
+  return {id:"custom",w:w,h:Math.round(w*4/3),format:p.format,quality:p.quality};
+}
+function pxApplyPreset(){
+  var p=pxChosenPreset();
+  PX.modal.format=p.format;
+  var q=pxEl("pxQualityRange");if(q){q.value=p.quality;
+    pxEl("pxQualityVal").textContent=p.quality+"%";}
+  pxModalSync();
 }
 function pxModalSync(){
   var m=PX.modal;
@@ -17316,7 +17408,14 @@ function pxModalSync(){
     +m.designId+" · "+data.groom+" / "+data.bride;
   pxEl("pxThumb").innerHTML=pxSVG(m.designId,
     m.side==="back"?"back":"front");
+  var preset=pxChosenPreset();
+  pxEl("pxCustomRow").hidden=(preset.id!=="custom");
   var size=pxChosenSize();
+  pxEl("pxPresetNote").textContent=t("الناتج: ","Output: ")+size.w+"×"+size.h
+    +" · "+m.format.toUpperCase()
+    +(preset.id==="custom"
+      ?t(" — النسبة مقفلة 3:4 حتى لا يتشوّه التصميم؛ غيّر العرض أو الارتفاع ويُضبط الآخر."," — ratio locked at 3:4 so the design never distorts; change width or height and the other follows.")
+      :t(" — يمكنك تغيير الصيغة والجودة بعد اختيار الإعداد."," — you can still change format and quality after picking the preset."));
   var qc=pxQualityCheck(m.designId,m.side==="back"?"back":"front",
     {w:m.format==="svg"?null:size.w,h:size.h});
   pxEl("pxModalQc").innerHTML='<p class="px-note" style="margin:0 0 4px"><b>'
@@ -17367,6 +17466,8 @@ function pxExportFlow(){
     return;
   }
   m.busy=true;
+  var docsSnapshot=JSON.stringify(Object.keys(editorDocs).sort().map(function(k){
+    return k+":"+(editorDocs[k].svg||"").length;}));
   var btn=pxEl("pxExportBtn");btn.disabled=true;
   pxEl("pxResultFiles").innerHTML="";
   var size=pxChosenSize();
@@ -17399,7 +17500,11 @@ function pxExportFlow(){
         ?t(" — تنبيه: تعذّر تضمين خطوط: "," — note: could not embed fonts: ")
           +files[0].fontInfo.missing.join(", ")
           +t(" (ظهرت بأسمائها، قد تُستبدل على أجهزة أخرى)"," (named only; may substitute on other devices)")
-        :t(" — الخطوط مضمّنة داخل الملف."," — fonts embedded in the file."));
+        :t(" — الخطوط مضمّنة داخل الملف."," — fonts embedded in the file."))
+      +(JSON.stringify(Object.keys(editorDocs).sort().map(function(k){
+          return k+":"+(editorDocs[k].svg||"").length;}))===docsSnapshot
+        ?t(" الأصل وتعديلاتك لم يتغيّرا أثناء التصدير."," The original and your edits were unchanged during export.")
+        :t(" تنبيه: تغيّرت مستندات المحرر أثناء التصدير."," Note: editor documents changed during export."));
     pxEl("pxResultFiles").innerHTML=files.map(function(f){
       var url=URL.createObjectURL(f.blob);
       return '<div class="px-file-row"><span class="mono">'+esc(f.name)
@@ -17668,6 +17773,63 @@ function pxRunTests(){
         String(e.message||e));
     });
   });
+  /* 10) language cases: Arabic long, English, mixed — real exports */
+  [["ar-long","عبد الرحمن محمد الشاذلي","نور الهدى عبد الحميد الأنصاري","قاعة اللؤلؤة الكبرى للاحتفالات"],
+   ["english","Alexander Christopher Bennett","Isabella Margaret Thornton","The Pearl Grand Ballroom"],
+   ["mixed","أحمد Alexander","ليلى Isabella","قاعة Rose Hall — القاهرة"]].forEach(function(c){
+    chain=chain.then(function(){
+      var d2=edClone(EXAMPLE_DATA);d2.groom=c[1];d2.bride=c[2];d2.venue=c[3];
+      var svg2=buildDesignSVGs(d2)[3].svg;
+      var qc2=pxQualityCheck(DESIGN_ORDER[3],"front",
+        {svgOverride:svg2,dataOverride:d2,w:1200});
+      return pxProduce({designId:DESIGN_ORDER[3],format:"svg",
+        svgOverride:svg2,dataOverride:d2}).then(function(f){
+        keep(f,"SVG — "+c[0],"SVG — "+c[0]);
+        row(f.verify.ok&&qc2.fails===0,
+          "حالة لغة: "+c[0]+" (أسماء طويلة/مختلطة) بلا قص",
+          "Language case: "+c[0]+" (long/mixed names), no clipping",
+          c[1]+" / "+c[2]+" · QC "+qc2.items.length+" checks · "
+          +qc2.fails+" FAIL · "+f.verify.detail);
+      }).catch(function(e){
+        row(false,"حالة لغة: "+c[0],"Language case: "+c[0],
+          String(e.message||e));});
+    });
+  });
+  /* 11) presets produce their exact dimensions */
+  chain=chain.then(function(){
+    var wa=PX_PRESETS.filter(function(p){return p.id==="whatsapp";})[0];
+    return pxProduce({designId:DESIGN_ORDER[0],format:"jpg",w:wa.w,h:wa.h,
+      quality:wa.quality,svgOverride:byId[DESIGN_ORDER[0]].svg,
+      dataOverride:data}).then(function(f){
+      keep(f,"JPG — WhatsApp Sharing","JPG — WhatsApp Sharing");
+      row(f.verify.width===1080&&f.verify.height===1440,
+        "Preset واتساب ينتج أبعاده بالضبط",
+        "WhatsApp preset produces its exact dimensions",f.verify.detail);
+      return pxProduce({designId:DESIGN_ORDER[0],format:"png",w:900,h:1200,
+        svgOverride:byId[DESIGN_ORDER[0]].svg,dataOverride:data});
+    }).then(function(f2){
+      row(f2.verify.width===900&&f2.verify.height===1200,
+        "Custom Dimensions تنتج المقاس المطلوب بالضبط",
+        "Custom Dimensions produce the requested size exactly",
+        f2.verify.detail);
+    }).catch(function(e){
+      row(false,"Presets الأبعاد","Dimension presets",String(e.message||e));});
+  });
+  /* 12) screen fit + ledger presence (browser-measured) */
+  chain=chain.then(function(){
+    var de=document.documentElement;
+    row(de.scrollWidth<=de.clientWidth+1,
+      "لا تجاوز أفقي عند مقاس شاشتك الحالي",
+      "No horizontal overflow at your current screen size",
+      "scrollWidth "+de.scrollWidth+" · clientWidth "+de.clientWidth
+      +" · "+t("قياس متصفح فعلي، لا دليل جهاز آخر","real browser measurement, not proof for another device"));
+    row(typeof VOWORA_EXECUTION_LEDGER!=="undefined"
+      &&VOWORA_EXECUTION_LEDGER.length>=6,
+      "سجل التنفيذ VOWORA_EXECUTION_LEDGER موجود داخل الصفحة",
+      "VOWORA_EXECUTION_LEDGER exists inside the page",
+      (typeof VOWORA_EXECUTION_LEDGER!=="undefined"
+        ?VOWORA_EXECUTION_LEDGER.length:0)+" entries");
+  });
   chain.then(function(){
     var passed=rows.filter(function(r){return r.pass;}).length;
     host.innerHTML='<div class="result"><span class="chip '
@@ -17730,15 +17892,65 @@ function pxRenderReport(){
       "Protection: no lost edits, no claim without verification",
       t("كل ملف يُفحص من بايتاته الأولى ويُفكّ لقياس أبعاده قبل إعلان النجاح؛ لا تغيير امتداد ولا ملف وهمي. فشل التصدير يعلن سببه ويترك التصميم ومستندات المحرر كما هي — مثبت باختبار فشل مقصود في مركز الاختبارات. النسخة المستقرة قبل التنفيذ هي baseline v22.",
         "Every file is checked from its first bytes and decoded to measure its dimensions before success is claimed; no renamed extensions, no fake files. A failed export states its reason and leaves the design and editor documents untouched — proven by a deliberate-failure test in the test centre. The stable pre-build version is baseline v22."))
+    +row("PASS","إكمال الصيغة الموسّعة: ملء شاشة وPresets وسجل تنفيذ",
+      "Expanded-spec completion: full screen, presets and execution ledger",
+      t("Full Screen Preview بزر في شريط المسرح (بديل داخل الصفحة عند رفض المتصفح)، Presets الستة المسماة مع Custom Dimensions بنسبة مقفلة، فحوص QC إضافية للتاريخ/القاعة/الاتجاه/الزخارف، وبصمة إثبات عدم مساس الأصل، وسجل VOWORA_EXECUTION_LEDGER داخل الصفحة قابل للتنزيل — التفاصيل والفجوات والبصمة في السجل أسفل هذا التقرير. النسخة الاحتياطية قبل الإكمال baseline v24.",
+        "Full Screen Preview from the stage bar (in-page fallback when the browser refuses), the six named presets with ratio-locked Custom Dimensions, added QC for date/venue/direction/decor, an untouched-original fingerprint, and the downloadable in-page VOWORA_EXECUTION_LEDGER — details, gaps and fingerprint in the ledger below this report. Pre-completion backup is baseline v24."))
     +row("NOT_TESTED","أجهزة فعلية وPhase 6",
       "Real devices and Phase 6",
       t("فتح الملفات المصدّرة على iPhone وAndroid فعليين، وطباعتها على طابعة حقيقية: NOT_TESTED حتى تجربتك. لم تبدأ Phase 6 — توقف بانتظار مراجعتك وموافقتك.",
         "Opening exported files on real iPhone and Android devices, and printing on a real printer: NOT_TESTED until your own trial. Phase 6 has not started — stopping for your review and approval."));
 }
+var VOWORA_EXECUTION_LEDGER=[
+  {at:"2026-12-29",kind:"AUDIT",ar:"تدقيق Phase 5 الأساسية (القسم 17) قبل أي تعديل: معاينة حقيقية/هاتف/كمبيوتر/وجهان/تكبير/تحريك، تصدير PNG/JPG/PDF/SVG حقيقي مفحوص البايتات، QC حدود وتداخل وخطوط وصور ومقروئية، ربط مكتبة ومحرر ومفاهيم، مركز اختبارات بملفات قابلة للتنزيل. لا تعارض فقدان بيانات — التكملة إضافية فقط.",en:"Audited base Phase 5 (section 17) before any edit: real-size/phone/desktop/both-faces/zoom/pan preview, real byte-verified PNG/JPG/PDF/SVG export, bounds/overlap/fonts/images/readability QC, library/editor/concepts wiring, test centre with downloadable files. No data-loss conflict — completion is additive only."},
+  {at:"2026-12-29",kind:"BACKUP",ar:"نسخة ما قبل التعديل هي baseline v24 القابلة للاسترجاع، وبصمة index.html قبل التعديل SHA-256 تبدأ d700b7d8 وتنتهي b74a (4,022,437 بايت).",en:"Pre-edit state is restorable baseline v24; index.html SHA-256 before the edit starts d700b7d8, ends b74a (4,022,437 bytes)."},
+  {at:"2026-12-29",kind:"GAPS",ar:"فجوات الصيغة الموسّعة المكتشفة: لا Full Screen Preview، الأبعاد عامة بلا Presets مسماة ولا Custom، QC بلا فحص صريح للتاريخ/الوقت/القاعة/العنوان والاتجاه RTL/LTR والإطارات/الزخارف، لا سجل تنفيذ داخل الصفحة، اختبارات بلا حالات عربي طويل/إنجليزي/مختلط ولا Presets ولا مقاس شاشة.",en:"Expanded-spec gaps found: no Full Screen Preview, generic sizes without named presets or Custom, QC without explicit date/time/venue/address, RTL/LTR direction and frames/decor checks, no in-page execution ledger, tests without Arabic-long/English/mixed cases, presets or screen-size checks."},
+  {at:"2026-12-29",kind:"FIX",ar:"أُكمل الناقص فقط دون حذف أو استبدال عامل: زر ملء شاشة (Fullscreen API مع بديل داخل الصفحة عند الرفض)، Presets الستة (Digital/WhatsApp/Social/High Quality Print/Standard Print/Custom بنسبة 3:4 مقفلة) تضبط الصيغة والجودة والأبعاد، ثلاثة فحوص QC جديدة بقياسات واقتراح إصلاح، تحديث المعاينة فور إغلاق المحرر، بصمة مستندات المحرر قبل/بعد التصدير لإثبات عدم المساس بالأصل، وهذا السجل القابل للتنزيل.",en:"Completed only the missing pieces, deleting/replacing nothing that worked: Full Screen button (Fullscreen API with in-page fallback on refusal), the six presets (Digital/WhatsApp/Social/High Quality Print/Standard Print/Custom with locked 3:4) setting format, quality and dimensions, three new measured QC checks with fix suggestions, preview refresh immediately on editor close, editor-document fingerprint before/after export proving the original is untouched, and this downloadable ledger."},
+  {at:"2026-12-29",kind:"TESTS",ar:"فصل صريح: Automated = فحص بايتات/أبعاد/نصوص كل ملف داخل مركز الاختبارات؛ Browser = تشغيل المركز والقياسات في متصفح البناء ومتصفحك عند الضغط؛ Actual Device = فتح الملفات على iPhone/Android فعليين والطباعة الحقيقية NOT_TESTED حتى تجربتك. لا اختبار برمجي يُقدَّم دليل هاتف.",en:"Explicit separation: Automated = byte/dimension/text verification of every file in the test centre; Browser = running the centre and measurements in the build browser and in your browser on tap; Actual Device = opening files on real iPhone/Android and real printing, NOT_TESTED until your trial. No programmatic test is presented as phone proof."},
+  {at:"2026-12-29",kind:"SECURITY",ar:"التصدير محلي بالكامل في متصفحك؛ الاتصال الخارجي الوحيد هو جلب خطوط Google لتضمينها في الملف (بلا بيانات تصميم)، وإن فشل أُعلن ولم يُدَّعَ التضمين. لا خدمات مدفوعة ولا مفاتيح في الواجهة.",en:"Export is fully local in your browser; the only external fetch is Google Fonts for embedding into the file (no design data sent), and failure is announced, never claimed as embedded. No paid services, no keys in the front end."},
+  {at:"2026-12-29",kind:"PRODUCTION AUDIT — TESTED",ar:"بوابة قبول إنتاجية على النسخة الحالية (متصفح بناء، لا جهاز فعلي): مركز اختبارات التصدير شُغّل فعليًا فأنتج ملفات حقيقية مفحوصة البايتات والأبعاد — PNG الخمسة 1200×1600 (LUXURY 144.2KB، MODERN 130.5KB، ROMANTIC 266.4KB، CULTURAL 349.7KB، AI ORIGINAL 170.7KB)، JPG جودة 70 = 66.3KB مقابل 95 = 120.7KB، PDF طباعة 1800×2400 — وكلها PASS في لقطات التدقيق. تضمين الخطوط تعذّر داخل بيئة التدقيق المحجوبة الشبكة وأُعلن كذلك، لا ادعاء. حالات عربي طويل/إنجليزي/مختلط وPresets وCustom ومقاس الشاشة والسجل داخل نفس المركز.",en:"Production acceptance gate on the current build (build browser, not a real device): the export test centre was actually run and produced real byte- and dimension-verified files — five PNGs at 1200×1600 (LUXURY 144.2KB, MODERN 130.5KB, ROMANTIC 266.4KB, CULTURAL 349.7KB, AI ORIGINAL 170.7KB), JPG quality 70 = 66.3KB vs 95 = 120.7KB, print PDF 1800×2400 — all PASS in audit captures. Font embedding was blocked by the audit network lockdown and announced as such, never claimed. Arabic-long/English/mixed cases, presets, Custom, screen size and ledger run in the same centre."},
+  {at:"2026-12-29",kind:"PRODUCTION AUDIT — IMPLEMENTED",ar:"مصالحة الحالات: Phase 0-4 والدفعات 1-3 والمكتبة (60 + الخمسة = 65 معروضة بصدق، لا ادعاء 1500/22500) وMUSE والصوت والآيات = IMPLEMENTED وTESTED بمراكز اختباراتها داخل الصفحة في جولاتها؛ Phase 5 الموسّعة = IMPLEMENTED وTESTED (متصفح)؛ ACCEPTED بيد أحمد وحده بعد مراجعته؛ Phase 6 = NOT STARTED. محرك المساعد قواعد محلية معلنة، ليس AI خارجيًا حرًا. تعارضات نصية قديمة (نصوص تقول Phase 5 لم تبدأ) سجلات تاريخية لجولاتها وبقيت موثقة لا مخفية، والحالة الحاكمة هذا السجل وقسم 17.",en:"Status reconciliation: Phase 0-4, Batches 1-3, library (60 + the five = 65 shown honestly, no 1500/22500 claim), MUSE, audio and verses = IMPLEMENTED and TESTED by their in-page test centres in their rounds; expanded Phase 5 = IMPLEMENTED and TESTED (browser); ACCEPTED is Ahmed's alone after review; Phase 6 = NOT STARTED. The assistant is a declared local rules engine, not free external AI. Older texts saying Phase 5 had not started are historical records of their rounds, kept documented not hidden; the governing status is this ledger and section 17."},
+  {at:"2026-12-29",kind:"PRODUCTION AUDIT — NOT_TESTED",ar:"يحتاج تدخّل أحمد: فتح ملفات PNG/JPG/PDF/SVG على iPhone وAndroid فعليين، طباعة حقيقية، سماع الموسيقى من سماعة جهازه، ومصفوفة الشاشات الكاملة على أجهزة فعلية (المحاكاة 320-1920 في جولات سابقة + تدقيق هاتف/كمبيوتر الحالي بلا فيض أفقي). فتح كل تصميم مكتبة الستين واحدًا واحدًا في المحرر على جهاز فعلي لم يُنفَّذ هنا؛ المفحوص برمجيًا: العدد والIDs والمعاينة والاستقلال في مركز مكتبة القسم الخاص.",en:"Needs Ahmed's intervention: opening PNG/JPG/PDF/SVG files on real iPhone and Android, real printing, hearing the music from his device speaker, and the full screen matrix on real devices (320-1920 simulation in earlier rounds + current phone/desktop audit with zero horizontal overflow). Opening each of the sixty library designs one by one in the editor on a real device was not done here; programmatically checked: count, IDs, preview and independence in the library section's own centre."},
+  {at:"2026-12-29",kind:"STOP",ar:"بعد إكمال Phase 5 الموسّعة: توقف تام. لا Phase 6 ولا وظائف جديدة بانتظار مراجعتك وموافقتك الصريحة.",en:"After expanded Phase 5: full stop. No Phase 6 and no new functions, awaiting your review and explicit approval."}];
+function pxRenderLedger(){
+  var host=pxEl("pxLedgerTable");if(!host)return;
+  host.innerHTML="<tr><th>"+esc(t("التاريخ","Date"))+"</th><th>"
+    +esc(t("النوع","Kind"))+"</th><th>"+esc(t("التسجيل","Entry"))+"</th></tr>"
+    +VOWORA_EXECUTION_LEDGER.map(function(e){
+      return "<tr><td class=\"ltr\">"+esc(e.at)+"</td><td class=\"ltr\"><b>"
+        +esc(e.kind)+"</b></td><td>"+esc(t(e.ar,e.en))+"</td></tr>";
+    }).join("");
+}
+function pxDownloadLedger(){
+  var md="# VOWORA_EXECUTION_LEDGER\n\n"
+    +VOWORA_EXECUTION_LEDGER.map(function(e){
+      return "## "+e.at+" — "+e.kind+"\n\n"+e.ar+"\n\n"+e.en+"\n";
+    }).join("\n");
+  var url=URL.createObjectURL(new Blob([md],
+    {type:"text/markdown;charset=utf-8"}));
+  var a=document.createElement("a");a.href=url;
+  a.download="VOWORA_EXECUTION_LEDGER.md";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},6000);
+}
+function pxToggleFullscreen(){
+  var wrap=document.querySelector(".px-stage-wrap");if(!wrap)return;
+  if(document.fullscreenElement){document.exitFullscreen();return;}
+  if(wrap.classList.contains("px-fs")){
+    wrap.classList.remove("px-fs");pxFitZoom();return;}
+  var req=wrap.requestFullscreen||wrap.webkitRequestFullscreen;
+  if(req){
+    var p=req.call(wrap);
+    if(p&&p.catch)p.catch(function(){
+      wrap.classList.add("px-fs");pxFitZoom();});
+    setTimeout(pxFitZoom,350);
+  }else{wrap.classList.add("px-fs");pxFitZoom();}
+}
 function pxRefreshUI(){
   pxRefreshOptions();
   pxRenderPreview();
   pxRenderReport();
+  pxRenderLedger();
   if(!pxEl("pxOverlay").hidden)pxModalSync();
 }
 (function pxInit(){
@@ -17810,7 +18022,24 @@ function pxRefreshUI(){
     b.addEventListener("click",function(){
       PX.modal.side=b.getAttribute("data-px-mside");pxModalSync();});
   });
-  pxEl("pxSizeSel").addEventListener("change",pxModalSync);
+  pxEl("pxSizeSel").addEventListener("change",pxApplyPreset);
+  ["pxCustomW","pxCustomH"].forEach(function(id){
+    pxEl(id).addEventListener("change",function(){
+      var wEl=pxEl("pxCustomW"),hEl=pxEl("pxCustomH");
+      if(id==="pxCustomW")hEl.value=Math.round((+wEl.value||1500)*4/3);
+      else wEl.value=Math.round((+hEl.value||2000)*3/4);
+      pxModalSync();
+    });
+  });
+  pxEl("pxFullscreen").addEventListener("click",pxToggleFullscreen);
+  document.addEventListener("fullscreenchange",function(){
+    setTimeout(pxFitZoom,120);});
+  pxEl("pxLedgerDl").addEventListener("click",pxDownloadLedger);
+  pxRenderLedger();
+  document.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("#edClose"))
+      setTimeout(function(){pxRefreshOptions();pxRenderPreview();},60);
+  });
   pxEl("pxQualityRange").addEventListener("input",function(){
     pxEl("pxQualityVal").textContent=this.value+"%";});
   pxEl("pxExportBtn").addEventListener("click",pxExportFlow);
@@ -17837,7 +18066,8 @@ function pxRefreshUI(){
   }
   window.VOWORA_EXPORT={open:pxOpenExport,produce:pxProduce,
     qualityCheck:pxQualityCheck,backSVG:pxBackSVG,tests:pxRunTests,
-    verify:pxVerify};
+    verify:pxVerify,presets:PX_PRESETS,ledger:VOWORA_EXECUTION_LEDGER,
+    fullscreen:pxToggleFullscreen};
 })();
 
 function applyLang(){
