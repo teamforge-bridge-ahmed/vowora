@@ -1104,6 +1104,9 @@ body.muse-editor-open .muse-panel{
 body.muse-nomotion .muse-char *,body.muse-nomotion .muse-bubble{animation:none!important;transition:none!important}
 
 /* ---------- Phase 4: Global Design Library ---------- */
+.lib-fav[aria-pressed="true"]{color:#B76E79;border-color:#B76E79;font-weight:700}
+.lib-fav-filter{display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.lib-fav-filter input{width:20px;height:20px;accent-color:#B76E79}
 .lib-controls{display:grid;gap:10px;margin:0 0 14px}
 .lib-search{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;
   padding:10px 16px;font:inherit;font-size:15px;background:var(--surface);color:var(--page-text)}
@@ -1595,7 +1598,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
   <div class="features-in">
     <div class="feature">
       <span class="f-ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7.5-4.6-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1.1 5.5 3.4C14 6.1 15.5 5 17.5 5 21 5 23 8.5 21.5 12c-2 4.4-9.5 9-9.5 9Z" transform="scale(.92) translate(1,0)"/></svg></span>
-      <h3 data-ar="65 تصميمًا حقيقيًا" data-en="65 real designs">65 تصميمًا حقيقيًا</h3>
+      <h3 id="featDesignCount" data-ar="تصميمات حقيقية" data-en="Real designs">تصميمات حقيقية</h3>
       <p data-ar="مكتبة عالمية متنوعة تنمو نحو 2000+" data-en="A diverse global library growing toward 2000+">مكتبة عالمية متنوعة تنمو نحو 2000+</p>
     </div>
     <div class="feature">
@@ -2737,7 +2740,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
       <span class="en-name ltr">Phase 04 · Library + Music + Muse</span>
     </div>
     <hr class="hairline">
-    <p class="sec-lede reveal" data-ar="دفعة أولى من 60 تصميمًا حقيقيًا على 15 مدرسة فنية، كل تصميم بتكوين وبصمة ومعاينة حقيقية وقابل للتحرير مستقلًا في المحرر الحالي — والعدد المعروض هو الموجود المتحقق فقط. معها تجربة موسيقى هادئة تبدأ تلقائيًا بمستوى منخفض وFade-in، واعتماد صورتك المرفقة شخصية VOWORA MUSE الرسمية الوحيدة. لا وظيفة سابقة حُذفت أو أُضعفت، ولم تبدأ Phase 5." data-en="A first batch of 60 real designs across 15 art schools, each with its own composition, fingerprint and real preview, independently editable in the current editor — and the number shown is only what verifiably exists. With it, a quiet music experience that starts automatically at a low level with a fade-in, and your attached photo adopted as the one official VOWORA MUSE. No earlier function was removed or weakened, and Phase 5 has not started.">دفعة أولى من 60 تصميمًا حقيقيًا على 15 مدرسة فنية، كل تصميم بتكوين وبصمة ومعاينة حقيقية وقابل للتحرير مستقلًا في المحرر الحالي — والعدد المعروض هو الموجود المتحقق فقط. معها تجربة موسيقى هادئة تبدأ تلقائيًا بمستوى منخفض وFade-in، واعتماد صورتك المرفقة شخصية VOWORA MUSE الرسمية الوحيدة. لا وظيفة سابقة حُذفت أو أُضعفت، ولم تبدأ Phase 5.</p>
+    <p class="sec-lede reveal" data-ar="دفعتان حقيقيتان: 120 تصميمًا على 15 مدرسة فنية (60 + 60)، كل تصميم بتكوين وبصمة ومعاينة حقيقية وقابل للتحرير مستقلًا في المحرر الحالي، ومعها الخمسة الأصلية يصبح المعروض 125 تصميمًا. الرقم المعروض هو الموجود فعلًا والمتحقق منه؛ المكتبة تنمو على دفعات نحو 2000+ ولا يُدّعى وجودها قبل إنتاجها والتحقق منها." data-en="Two real batches: 120 designs across 15 art schools (60 + 60), each with its own composition, fingerprint and real preview, independently editable in the current editor; with the original five the displayed total is 125. The number shown is what actually exists and is verified; the library grows in batches toward 2000+, never claimed before it is produced and verified.">دفعتان حقيقيتان: 120 تصميمًا على 15 مدرسة فنية (60 + 60)، كل تصميم بتكوين وبصمة ومعاينة حقيقية وقابل للتحرير مستقلًا في المحرر الحالي، ومعها الخمسة الأصلية يصبح المعروض 125 تصميمًا. الرقم المعروض هو الموجود فعلًا والمتحقق منه؛ المكتبة تنمو على دفعات نحو 2000+ ولا يُدّعى وجودها قبل إنتاجها والتحقق منها.</p>
 
     <div class="lib-controls reveal">
       <input class="lib-search" id="libSearch" type="search" dir="auto" autocomplete="off"
@@ -2750,6 +2753,9 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
         <label><span data-ar="المدرسة الفنية" data-en="Art school">المدرسة الفنية</span><select id="libSchool"></select></label>
         <label><span data-ar="الطابع" data-en="Mood">الطابع</span><select id="libMood"></select></label>
         <label><span data-ar="الترتيب" data-en="Sort">الترتيب</span><select id="libSort"></select></label>
+        <label class="lib-fav-filter"><input type="checkbox" id="libFavOnly">
+          <span data-ar="المفضلة فقط" data-en="Favorites only">المفضلة فقط</span>
+          <span id="libFavCount">(0)</span></label>
       </div>
     </div>
     <p class="lib-count" id="libCount" aria-live="polite"></p>
@@ -2760,10 +2766,10 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
 
     <article class="card report-card reveal">
       <h3 data-ar="تقرير المكتبة وOriginality Engine" data-en="Library &amp; Originality Engine report">تقرير المكتبة وOriginality Engine</h3>
-      <p class="sub" data-ar="العدد الحقيقي، المدارس، أعلى تشابه مقاس وحد الرفض، وقائمة الستين بـDesign IDs وبصماتها." data-en="The real count, the schools, the highest measured similarity and rejection threshold, and the list of sixty with Design IDs and fingerprints.">العدد الحقيقي، المدارس، أعلى تشابه مقاس وحد الرفض، وقائمة الستين بـDesign IDs وبصماتها.</p>
+      <p class="sub" data-ar="العدد الحقيقي، المدارس، أعلى تشابه مقاس وحد الرفض، وقائمة الـ120 بـDesign IDs وبصماتها ودفعاتها." data-en="The real count, the schools, the highest measured similarity and rejection threshold, and the list of the 120 with Design IDs, fingerprints and batches.">العدد الحقيقي، المدارس، أعلى تشابه مقاس وحد الرفض، وقائمة الـ120 بـDesign IDs وبصماتها ودفعاتها.</p>
       <div id="libReport"></div>
       <details class="lib-details">
-        <summary data-ar="قائمة التصميمات الستين — Design IDs والبصمات" data-en="The sixty designs — Design IDs and fingerprints">قائمة التصميمات الستين — Design IDs والبصمات</summary>
+        <summary data-ar="قائمة التصميمات الـ120 — Design IDs والبصمات" data-en="The 120 designs — Design IDs and fingerprints">قائمة التصميمات الـ120 — Design IDs والبصمات</summary>
         <ol class="lib-list" id="libDesignList"></ol>
       </details>
     </article>
@@ -2788,7 +2794,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
 
     <article class="card report-card reveal">
       <h3 data-ar="اختبارات المرحلة الرابعة على جهازك الآن" data-en="Phase 4 tests — on your device now">اختبارات المرحلة الرابعة على جهازك الآن</h3>
-      <p class="sub" data-ar="الزر يفحص فعليًا في متصفحك: فرادة الستين وبصماتها، رفض المتشابه، البيانات الحرفية والآية في الستين، البحث والفلاتر، استقلال الحفظ، حالة الموسيقى، وصورة الشخصية الرسمية. فصل واضح بين اختبار المتصفح والجهاز الفعلي." data-en="The button really checks in your browser: uniqueness of the sixty and their fingerprints, near-duplicate refusal, verbatim data and verse in all sixty, search and filters, save independence, music state, and the official character photo. Browser tests and real-device tests are kept clearly separate.">الزر يفحص فعليًا في متصفحك: فرادة الستين وبصماتها، رفض المتشابه، البيانات الحرفية والآية في الستين، البحث والفلاتر، استقلال الحفظ، حالة الموسيقى، وصورة الشخصية الرسمية. فصل واضح بين اختبار المتصفح والجهاز الفعلي.</p>
+      <p class="sub" data-ar="الزر يفحص فعليًا في متصفحك: فرادة الـ120 وبصماتها، رفض المتشابه، البيانات الحرفية والآية في الـ120، البحث والفلاتر، استقلال الحفظ، حالة الموسيقى، وصورة الشخصية الرسمية. فصل واضح بين اختبار المتصفح والجهاز الفعلي." data-en="The button really checks in your browser: uniqueness of the 120 and their fingerprints, near-duplicate refusal, verbatim data and verse in all 120, search and filters, save independence, music state, and the official character photo. Browser tests and real-device tests are kept clearly separate.">الزر يفحص فعليًا في متصفحك: فرادة الـ120 وبصماتها، رفض المتشابه، البيانات الحرفية والآية في الـ120، البحث والفلاتر، استقلال الحفظ، حالة الموسيقى، وصورة الشخصية الرسمية. فصل واضح بين اختبار المتصفح والجهاز الفعلي.</p>
       <div class="test-actions">
         <button class="btn btn-solid" type="button" id="libTestBtn" data-ar="تشغيل اختبارات المرحلة الرابعة" data-en="Run the Phase 4 tests">تشغيل اختبارات المرحلة الرابعة</button>
       </div>
@@ -2887,8 +2893,8 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
 
     <article class="card report-card reveal">
       <h3 data-ar="المعاينة الاحترافية — Professional Preview" data-en="Professional Preview">المعاينة الاحترافية — Professional Preview</h3>
-      <p class="sub" data-ar="اختر أي تصميم: الخمسة الأصلية، أو من مكتبة الستين، أو مفاهيم المساعد — بما فيها المعدّلة والمحفوظة في المحرر. الحجم الحقيقي يعني 600×800 بكسل CSS (نحو 15.9×21.2 سم على الشاشة)، واسحب داخل المسرح للتحريك عند التكبير."
-         data-en="Pick any design: the original five, one of the sixty library designs, or assistant concepts — including edited and saved ones. Real size means 600×800 CSS pixels (about 15.9×21.2 cm on screen); drag inside the stage to pan while zoomed.">اختر أي تصميم: الخمسة الأصلية، أو من مكتبة الستين، أو مفاهيم المساعد — بما فيها المعدّلة والمحفوظة في المحرر.</p>
+      <p class="sub" data-ar="اختر أي تصميم: الخمسة الأصلية، أو من مكتبة الـ120، أو مفاهيم المساعد — بما فيها المعدّلة والمحفوظة في المحرر. الحجم الحقيقي يعني 600×800 بكسل CSS (نحو 15.9×21.2 سم على الشاشة)، واسحب داخل المسرح للتحريك عند التكبير."
+         data-en="Pick any design: the original five, one of the 120 library designs, or assistant concepts — including edited and saved ones. Real size means 600×800 CSS pixels (about 15.9×21.2 cm on screen); drag inside the stage to pan while zoomed.">اختر أي تصميم: الخمسة الأصلية، أو من مكتبة الـ120، أو مفاهيم المساعد — بما فيها المعدّلة والمحفوظة في المحرر.</p>
       <div class="px-controls">
         <div class="px-field">
           <label for="pxDesignSel" data-ar="التصميم" data-en="Design">التصميم</label>
@@ -5083,11 +5089,12 @@ function renderRegistryInfo(){
     "السجل يعمل: "+DESIGN_ORDER.length+" تصميمات مسجّلة في "+Object.keys(families).length+" عائلات",
     "Registry live: "+DESIGN_ORDER.length+" designs registered across "+Object.keys(families).length+" families",
     "registerDesign(descriptor) · Map by id · family index · schema: "+DESIGN_REQUIRED.join(", "));
-  addResult(host,"INFO",
-    "المكتبة العالمية بدأت: 60 تصميمًا في قسم 15 + هذه الخمسة الأصلية",
-    "The global library has begun: 60 designs in section 15 + these original five",
-    t("الموجود المتحقق الآن 65 تصميمًا (60 مكتبة على 15 مدرسة + 5 أصلية). هدف 2000+ يُبنى على دفعات باعتمادك، ولا يُعرض الرقم قبل وجوده فعليًا.",
-      "What verifiably exists now is 65 designs (60 library across 15 schools + 5 originals). The 2000+ goal is built in batches with your approval; the number is never shown before it exists."));
+  var libN=(typeof LIB_DESIGNS!=="undefined"&&LIB_DESIGNS)?LIB_DESIGNS.length:0;
+  if(libN)addResult(host,"INFO",
+    "المكتبة العالمية: "+libN+" تصميمًا في قسم 15 + هذه الخمسة الأصلية",
+    "The global library: "+libN+" designs in section 15 + these original five",
+    t("الموجود المتحقق الآن "+(libN+DESIGN_ORDER.length)+" تصميمًا ("+libN+" مكتبة على 15 مدرسة + 5 أصلية). هدف 2000+ يُبنى على دفعات باعتمادك، ولا يُعرض الرقم قبل وجوده فعليًا.",
+      "What verifiably exists now is "+(libN+DESIGN_ORDER.length)+" designs ("+libN+" library across 15 schools + 5 originals). The 2000+ goal is built in batches with your approval; the number is never shown before it exists."));
   DESIGN_ORDER.forEach(function(id){
     var d=DESIGN_REGISTRY.get(id);
     addResult(host,"INFO",d.family+" · "+t(d.nameAr,d.nameEn),d.family+" · "+d.nameEn,
@@ -14952,6 +14959,72 @@ var LIB_PALETTES={
      libPal("#FFF9F5","#FBECE2","#43322E","#93776C","#D89AA8","#B76E79","#F8E2D8",0),
      libPal("#2A2028","#3A2C38","#F9EEF2","#D8C4CE","#E3A8BC","#C6A15B","#463646",1),
      libPal("#F9F4FA","#EEE4F2","#372E42","#7A6E8F","#B88AC0","#C97B9A","#E6D8EE",0)]};
+/* Batch 2 palettes (indices 4-7 per school): 60 further tonal
+   identities so batch-2 designs never cycle batch-1 colours. */
+var LIB_PALETTES2={
+ RL:[libPal("#2A1A1E","#3E242C","#F7F0E4","#DCC4C8","#D9B36C","#B76E79","#4A2E38",1),
+     libPal("#F4EAD8","#EADFC2","#2A2118","#6B5638","#96754A","#B76E79","#E6D8B8",0),
+     libPal("#12161F","#1C2432","#F2EDE3","#B9C4CE","#E3C98F","#7FA3B8","#28344A",1),
+     libPal("#1E1428","#2E1F3E","#F7F0E4","#CDBEDC","#C6A15B","#9A7BB8","#3E2C52",1)],
+ EE:[libPal("#0E3A30","#17503F","#F7F0E4","#C9DCD2","#E3C98F","#7FB69E","#1F5C4A",1),
+     libPal("#EEF2E4","#DFE8CC","#173F2E","#4A6B52","#96754A","#2E7D64","#D8E4C4",0),
+     libPal("#0B2A33","#123A46","#F2F7F5","#BCD2D8","#C6A15B","#5E93A8","#1B4A5A",1),
+     libPal("#14342A","#1E4A3A","#F7F0E4","#C4D8CE","#D9B36C","#B76E79","#285C4A",1)],
+ MR:[libPal("#FDF6F2","#F8E8E0","#43322E","#93776C","#C08A7E","#D9B8A6","#F3E0D6",0),
+     libPal("#F7F5F0","#ECE6DA","#33302B","#7E776B","#B08D4F","#C99A9C","#E8DFCE",0),
+     libPal("#FBF4F6","#F4E2EA","#3E2F38","#8A7280","#A86B84","#D9B8A6","#EFD8E2",0),
+     libPal("#F4F8F4","#E2EEE2","#2E3A32","#6E7F72","#7D9B76","#C99A9C","#DCE9DC",0)],
+ FG:[libPal("#FCF6EA","#F4E6CC","#43352A","#8A7560","#C97B5A","#7D9B76","#EFDFC2",0),
+     libPal("#F6FAF0","#E4EFD8","#33402C","#6E7F63","#B76E79","#5E7D52","#DCE9CC",0),
+     libPal("#FFF6F0","#FBE4D4","#4A3428","#96755F","#C08A9A","#A8B98A","#F6DCC6",0),
+     libPal("#F5F1FA","#E6DCF2","#3A3049","#7A6E8F","#9A7BB8","#C97B9A","#E0D2EE",0)],
+ ME:[libPal("#FFFFFF","#F0EDE6","#14161F","#5A5A62","#B76E79","#C6A15B","#E9E4D8",0),
+     libPal("#F2EFE9","#E2DCD0","#1C1E24","#5F646E","#96754A","#14161F","#DCD4C4",0),
+     libPal("#191B22","#242833","#F2EFE9","#B9BDC9","#D9B36C","#B76E79","#2E3444",1),
+     libPal("#FCFBF7","#F1EEE6","#14161F","#5A5A62","#96754A","#B76E79","#E9E4D8",0)],
+ AH:[libPal("#F0E2C4","#E2CFA4","#4A3418","#7A5C36","#8C4A2F","#96754A","#E8D8B4",0),
+     libPal("#2A1E12","#3A2A18","#F3E9D2","#D8C49A","#D9B36C","#C97B5A","#463420",1),
+     libPal("#EDE0C2","#DEC9A0","#3E2C14","#75582E","#5E7D52","#8C6A2F","#E2D2AC",0),
+     libPal("#1C2A22","#283A30","#F3E9D2","#C4CDB4","#D9B36C","#A8B98A","#34463C",1)],
+ IR:[libPal("#0C352C","#12453A","#F7F0E4","#C9DCD2","#E3C98F","#C6A15B","#1A5244",1),
+     libPal("#F4EDDC","#EADFC2","#0F3D33","#4A6B5E","#96754A","#2E7D64","#E6D8B8",0),
+     libPal("#0E1A26","#16283A","#F2EDE3","#B9C4CE","#D9B36C","#7FA3B8","#1E3448",1),
+     libPal("#10382E","#185044","#F7F0E4","#D8E4D2","#C6A15B","#E3C98F","#206050",1)],
+ CW:[libPal("#F8EEDC","#F0DDBE","#4A3A22","#8A7350","#B08D4F","#B76E79","#EFDFC2",0),
+     libPal("#FBF2E2","#F4E2C4","#43331E","#8F7A58","#C6A15B","#C99A9C","#F1E2C6",0),
+     libPal("#2E2418","#40321F","#F7EEDD","#DCC7A8","#E3C98F","#B76E79","#4C3C28",1),
+     libPal("#F9F0DE","#F1DFC0","#4E3E28","#93795A","#A87F45","#D9B8A6","#EEDFC6",0)],
+ VR:[libPal("#F4E8D4","#EAD6B8","#4E3A2A","#8A6F55","#A86B5A","#96754A","#E6D2B2",0),
+     libPal("#F1E4D0","#E2CDAE","#453324","#82664C","#B76E79","#8C7A5A","#DEC8A6",0),
+     libPal("#34281E","#44342A","#F6EDE0","#DCC7A8","#C99A9C","#D9B36C","#503E30",1),
+     libPal("#F8F0E2","#EDDEC4","#503C2C","#93755C","#96754A","#A8B98A","#EAD8B8",0)],
+ CL:[libPal("#1A1C22","#242833","#F2EFE9","#B9BDC9","#D9B36C","#D8D2C4","#2E3444",1),
+     libPal("#F2F0EA","#E4E0D6","#1C1E24","#5F646E","#B08D4F","#14161F","#DCD6C8",0),
+     libPal("#20242E","#2C323F","#F7F0E4","#C4C9D4","#C6A15B","#B76E79","#363E4E",1),
+     libPal("#EAE6DE","#DCD4C6","#24262C","#666A72","#96754A","#7A7F88","#D2CABC",0)],
+ MC:[libPal("#0C1226","#162040","#EEF0FA","#B9C0DC","#E3C98F","#9AA8D8","#202C52",1),
+     libPal("#101831","#1C2A4E","#F2F0FA","#C4C9E4","#C6A15B","#B76E79","#283662",1),
+     libPal("#0A0F1E","#121C36","#EDEFF8","#AEB6D4","#D8D2C4","#E3C98F","#1A2648",1),
+     libPal("#181F3E","#26305C","#F4F2FA","#C9CEE8","#D9B36C","#C99A9C","#323E70",1)],
+ AM:[libPal("#F5EEDC","#EBDCBC","#173F3A","#4A6B62","#C97B5A","#2E7D74","#E6D8B4",0),
+     libPal("#153A34","#1D4E46","#F7F0E4","#C4D8CE","#D9B36C","#C97B5A","#256055",1),
+     libPal("#FAF4E8","#F0E2C6","#43302A","#82665A","#2E7D74","#D9B36C","#EADCB8",0),
+     libPal("#281F16","#382C1E","#F7F0E4","#DCC7A8","#2E9B8A","#E3C98F","#443624",1)],
+ CP:[libPal("#F0F8F6","#DCEEE8","#1E3A42","#5A7A82","#B08D4F","#7FB3B0","#D2E8E0",0),
+     libPal("#E6F2F6","#D0E4EE","#16303E","#4E6E7E","#C97B9A","#5E93A8","#C6DEEA",0),
+     libPal("#142E3C","#1C4054","#F2F7F5","#BCD2D8","#E3C98F","#7FB3B0","#24506A",1),
+     libPal("#FAF6EE","#F0E6D2","#2E3A3A","#6E7A72","#96754A","#8AB0A4","#EADCC2",0)],
+ AD:[libPal("#0E0E12","#18181F","#F4EAD2","#C9BC9A","#D9B36C","#E3C98F","#24242E",1),
+     libPal("#F2E8D0","#E6D8B4","#14161F","#5A5240","#96754A","#14161F","#E0D0A8",0),
+     libPal("#12121C","#1D1D2C","#F7F0E4","#B9BDC9","#C6A15B","#B76E79","#28283C",1),
+     libPal("#1A1824","#262238","#F2EDE3","#C4BED4","#E3C98F","#9A8AB8","#322C4A",1)],
+ SB:[libPal("#FCF2F4","#F8E0E8","#3E2F36","#8A6E7A","#C97B9A","#A8B98A","#F4D6E0",0),
+     libPal("#FFF6F0","#FAE6D8","#43322E","#93776C","#D89AA8","#B76E79","#F6DCCE",0),
+     libPal("#281E26","#382A36","#F9EEF2","#D8C4CE","#E3A8BC","#D9B36C","#443444",1),
+     libPal("#F7F0F8","#EAE0F0","#372E42","#7A6E8F","#B88AC0","#C97B9A","#E2D2EC",0)]
+};
+Object.keys(LIB_PALETTES2).forEach(function(k){
+  LIB_PALETTES[k]=LIB_PALETTES[k].concat(LIB_PALETTES2[k]);});
 /* Typography pairings: name font by script + body + label. Only
    fonts already loaded by the page are used, each with a fallback. */
 var LIB_FONTS={
@@ -15030,6 +15103,72 @@ var LIB_ROWS=[
 ["SB","ليل الساكورا","Sakura Night","bottom-anchor","none","sakura","fashion-serif","vignette","names-first","lower-third","airy","w,e","ar,en,ar-en","japanese-inspired","dark,blush","dramatic,romantic","ساكورا وردية على ليل داكن والاسمان في الثلث السفلي.","Pink sakura on a dark night, names in the lower third."],
 ["SB","حديقة كيوتو","Kyoto Garden","corner","thin-inset","leaves","classic-book","solid","names-first","corner-cluster","airy","w,e","ar,en","japanese-inspired","lavender,blush","calm,minimal","ركن حديقة هادئ بأوراق خفيفة والاسمان في ركن سفلي.","A quiet garden corner with light leaves, names in the lower corner."]];
 
+/* The 60 batch-2 designs (2026-12-29): four further compositions
+   per school, each layout new to its school, originality-checked
+   against the original five, batch 1 and earlier batch-2 rows. */
+var LIB_ROWS2=[
+["RL","سيف القصر المائل","Palace Diagonal","diagonal","corner-marks","laurel","wordmark","radial","names-first","diagonal","balanced","w,e","en,ar-en","royal-european","black,gold","luxurious,bold","قطر ملكي بإكليل غار، الاسمان على طرفي قطر ذهبي كسيف قصر.","A royal diagonal with laurel; names at the two ends of a gold palace slash."],
+["RL","إكليل العرش","Throne Wreath","wreath","double-line","royal-crest","royal-serif","radial","verse-first","wreath-center","balanced","w,n,k","ar,ar-en","","navy,gold","luxurious,ceremonial","إكليل دائري يعلوه شعار العرش، والآية والاسمان في قلب الإكليل.","A circular wreath crowned by the throne crest, verse and names at its heart."],
+["RL","قاعة المرايا","Hall of Mirrors","gallery","oval","pearl-dots","fashion-serif","gradient","type-first","center","balanced","w,e","ar,en,ar-en","","burgundy,gold","luxurious,classic","لوحة معرض بيضاوية بنقاط لؤلؤية كقاعة مرايا قصرية هادئة.","An oval gallery panel with pearl dots, like a quiet palace hall of mirrors."],
+["RL","ختم الملك","Royal Seal","inset","double-line","geometric-star","classic-book","pattern-diamond","names-first","inset-center","dense","n,k,w","ar,ar-en","islamic","teal,gold","ceremonial,serene","بطاقة داخلية مزاحة كختم ملكي بنجوم هندسية والآية في صدرها.","An offset inner card like a royal seal, geometric stars and the verse at its head."],
+["EE","لؤلؤة الزمرد","Emerald Pearl","medallion","double-line","pearl-dots","script-romance","gradient","type-first","medallion","balanced","w,e","ar,en","","ivory,emerald","romantic,calm","ميدالية فاتحة بنقاط لؤلؤية زمردية والاسمان بخط انسيابي.","A pale medallion with emerald pearl dots and flowing names."],
+["EE","درج الحديقة الزمردية","Emerald Garden Steps","staircase","corner-marks","leaves","fashion-serif","gradient","type-first","staircase","balanced","w,e","ar,en,ar-en","","emerald,cream","calm,classic","أوراق زمردية وعناصر تنحدر كدرج حديقة من الأعلى إلى الأسفل.","Emerald leaves with elements descending like garden steps."],
+["EE","ركن اليشم","Jade Corner","corner","none","florals","calligraphy","gradient","names-first","corner-cluster","balanced","w,n","ar,ar-en","","emerald,gold","serene,romantic","الاسمان في ركن سفلي بخط عربي بارز وزهرة تقابلهما من الأعلى.","Names in a lower corner in bold Arabic calligraphy, a flower answering above."],
+["EE","أشرطة الواحة","Oasis Bands","bands","double-line","tiles","script-romance","bands","verse-first","band-center","airy","n,k","ar,ar-en","islamic","emerald,ivory","heritage,serene","أشرطة واحة بإطار بلاط والآية في الشريط الأول.","Oasis bands with a tile border, the verse in the first strip."],
+["MR","قوس النسيم","Breeze Arch","arch","arch-frame","minimal-dot","script-romance","gradient","names-first","arch-center","airy","w,e","ar,en,ar-en","","white,blush","minimal,dreamy","قوس رفيع ونقطة واحدة، والاسمان يتنفسان داخل القوس.","A fine arch and a single dot; the names breathe inside the arch."],
+["MR","دائرة الهدوء","Circle of Calm","medallion","none","minimal-dot","editorial-sans","solid","type-first","medallion","airy","e,w","en,ar-en","","ivory,rose","minimal,modern","دائرة هادئة بلا إطار، نص تحريري بسيط في قلبها.","A calm frameless circle with simple editorial text at its heart."],
+["MR","أفق وردي","Rose Horizon","horizon","double-line","sun-rays","fashion-serif","gradient","verse-first","above-horizon","balanced","w,e","ar,en","","blush,gold","romantic,dreamy","شمس صغيرة على أفق وردي فاتح والاسمان فوق خط الأفق.","A small sun on a pale rose horizon, names above the line."],
+["MR","عمودا الورد","Twin Rose Columns","twin","thin-inset","florals","script-romance","solid","names-first","twin-columns","balanced","w,e","ar,en,ar-en","","white,rose","romantic,balanced","عمودان متقابلان للعروسين تفصلهما زهرة ومحور رفيع.","Two facing columns for the couple, split by a flower and a fine axis."],
+["FG","لوحة البستان","Orchard Panel","gallery","corner-marks","leaves","classic-book","solid","verse-first","center","balanced","w,n","ar,ar-en","","cream,sage","serene,classic","لوحة بستان بأوراق في الزوايا والآية تتصدر قبل الاسمين.","An orchard panel with corner leaves, the verse leading before the names."],
+["FG","باقة المساء","Evening Bouquet","bottom-anchor","double-line","florals","script-romance","gradient","type-first","lower-third","dense","w,e","ar,en","","lavender,rose","romantic,dreamy","باقة علوية وسماء مسائية، والاسمان يستقران في الثلث السفلي.","A bouquet above an evening sky, names resting in the lower third."],
+["FG","ممر الورد المائل","Rose Diagonal Path","diagonal","thin-inset","sakura","fashion-serif","solid","names-first","diagonal","balanced","w,e","ar,en","japanese-inspired","peach,cream","romantic,joyful","بتلات على قطر مائل والاسمان على طرفي الممر.","Petals along a diagonal path, names at its two ends."],
+["FG","شجرتا الحديقة","Two Garden Trees","twin","corner-marks","leaves","script-romance","gradient","names-first","twin-columns","airy","w,e,k","ar,ar-en","","sage,cream","romantic,calm","عمودان كشجرتين متقابلتين وأوراق تظلل الاسمين.","Two columns like facing trees, leaves shading the names."],
+["ME","صفحة بيضاء","White Page","stack","none","editorial-rule","editorial-sans","gradient","names-first","center","airy","e,w","en,ar-en","fashion-editorial","white,black","modern,minimal","صفحة مجلة بيضاء بخطين تحريريين ونص مكدّس بصرامة.","A white magazine page with two editorial rules and strictly stacked text."],
+["ME","قوس تحريري","Editorial Arch","arch","single-line","minimal-dot","modern-grotesk","solid","type-first","arch-center","balanced","w,e","ar,en,ar-en","","cream,black","modern,bold","قوس خطي بسيط ونص عصري داخل إطار مجلة.","A simple line arch with contemporary text inside a magazine frame."],
+["ME","ركن المجلة","Magazine Corner","corner","double-line","editorial-rule","fashion-serif","split-tone","names-first","corner-cluster","balanced","w,e","en,ar-en","fashion-editorial","white,rose","modern,romantic","الاسمان في ركن سفلي كتوقيع مجلة أزياء.","Names in a lower corner like a fashion magazine signature."],
+["ME","حرفا الغلاف","Cover Initials","monogram","double-line","minimal-dot","wordmark","radial","date-hero","center","airy","w,e","ar,en,ar-en","","black,gold","modern,luxurious","حرفا العروسين عملاقان خلف تاريخ كبير كغلاف مجلة.","The couple's initials giant behind a large date, like a magazine cover."],
+["AH","ميدالية الرمل","Sand Medallion","medallion","single-line","tiles","calligraphy","pattern-diamond","verse-first","medallion","balanced","n,k,w","ar,ar-en","","sand,brown","heritage,ceremonial","ميدالية رملية ببلاطات على محيطها والآية في قلبها.","A sand medallion with tiles on its rim, the verse at its heart."],
+["AH","لوحة الدار","House Panel","gallery","tile-border","geometric-star","classic-book","radial","type-first","center","balanced","w,n","ar,ar-en","","cream,terracotta","heritage,warm","لوحة دار بإطار بلاط ونجمة هندسية تعلو التكوين.","A house panel with tile border and a geometric star crowning it."],
+["AH","ركن المخطوطة","Manuscript Corner","corner","corner-marks","vintage-scroll","classic-book","radial","names-first","corner-cluster","dense","w,e","ar,en","","sepia,cream","heritage,vintage","الاسمان في ركن مخطوطة بزوايا مزخرفة عتيقة.","Names in a manuscript corner with vintage scrolled corners."],
+["AH","برجا الدار","Twin House Towers","twin","double-line","tiles","calligraphy","gradient","type-first","twin-columns","dense","n,k,w","ar,ar-en","","brown,gold","heritage,bold","برجان مدبّبان للعروسين وآية تعلو التكوين التراثي.","Two pointed towers for the couple, a verse crowning the heritage composition."],
+["IR","قوس المحراب","Mihrab Arch","arch","arch-frame","geometric-star","calligraphy","gradient","type-first","arch-center","dense","n,k","ar,ar-en","islamic","emerald,gold","serene,ceremonial","قوس محراب مدبّب بنجوم هندسية والآية الموثقة في صدره — بطاقة صامتة.","A pointed mihrab arch with geometric stars and the verified verse at its head — a silent card."],
+["IR","رواق النور المكدّس","Stacked Light Arcade","stack","single-line","tiles","royal-serif","solid","verse-first","center","dense","n,k","ar,ar-en","islamic","ivory,emerald","serene,classic","تكوين مكدّس بإطار مزدوج وبلاطات على الحواف والآية أولًا.","A stacked composition with double frame and edge tiles, verse first."],
+["IR","أفق السلام","Peace Horizon","horizon","double-line","moon-stars","calligraphy","radial","names-first","above-horizon","airy","n,k,w","ar,ar-en","islamic","navy,gold","serene,dreamy","هلال ونجوم على أفق ليلي والاسمان فوق خط السلام.","Crescent and stars on a night horizon, names above the peace line."],
+["IR","درج الرواق","Arcade Steps","staircase","double-line","geometric-star","classic-book","gradient","type-first","staircase","airy","n,k","ar,ar-en","islamic","emerald,ivory","balanced,serene","عناصر تنحدر كدرج رواق ونجوم هندسية ترافقها.","Elements descending like arcade steps, geometric stars alongside."],
+["CW","قوس الشمبين","Champagne Arch","arch","pointed-arch","bubbles","script-romance","gradient","type-first","arch-center","balanced","w,e","ar,en,ar-en","","champagne,gold","joyful,romantic","قوس شمبين بفقاعات صاعدة والاسمان بخط انسيابي داخله.","A champagne arch with rising bubbles and flowing names inside."],
+["CW","لوحة الاحتفال","Celebration Panel","gallery","thin-inset","pearl-dots","wordmark","solid","names-first","center","balanced","w,e","en,ar-en","","ivory,champagne","luxurious,joyful","لوحة احتفال بنقاط لؤلؤية وإطار رفيع أنيق.","A celebration panel with pearl dots and an elegant fine frame."],
+["CW","ركن الكأس","Toast Corner","corner","double-line","bubbles","script-romance","solid","names-first","corner-cluster","dense","e,w","en,ar-en","","champagne,blush","joyful,romantic","الاسمان في ركن هادئ وفقاعات تحتفل من الأعلى.","Names in a quiet corner, bubbles celebrating from above."],
+["CW","أشرطة الذهب","Gold Bands","bands","single-line","pearl-dots","wordmark","bands","names-first","band-center","airy","w,e","ar,en,ar-en","","gold,cream","luxurious,modern","أشرطة ذهبية أفقية كل معلومة في شريطها.","Horizontal gold bands, each fact in its own strip."],
+["VR","قوس الذكرى","Memory Arch","arch","arch-frame","vintage-scroll","classic-book","vignette","verse-first","arch-center","airy","w,n","ar,ar-en","","sepia,rose","vintage,serene","قوس ذكرى بزوايا مزخرفة والآية أو الرسالة في صدره.","A memory arch with scrolled corners, verse or message at its head."],
+["VR","ميدالية الجدة","Grandmother's Medallion","medallion","oval","florals","script-romance","radial","names-first","medallion","dense","w,e","ar,en","","cream,rose","vintage,romantic","ميدالية بيضاوية بزهور عتيقة والاسمان في قلبها.","An oval medallion with vintage flowers, names at its heart."],
+["VR","أفق الرسائل","Letters Horizon","horizon","thin-inset","leaves","classic-book","gradient","type-first","above-horizon","dense","w,e","ar,en","","cream,sage","vintage,calm","أوراق خفيفة على أفق دافئ والاسمان فوقه كرسالة قديمة.","Light leaves on a warm horizon, names above it like an old letter."],
+["VR","قطر الصورة القديمة","Old Photo Diagonal","diagonal","corner-marks","vintage-scroll","fashion-serif","vignette","names-first","diagonal","airy","w,e","ar,en,ar-en","","sepia,brown","vintage,dramatic","قطر كصورة قديمة والاسمان على طرفيه بزوايا مزخرفة.","A diagonal like an old photograph, names at its ends with scrolled corners."],
+["CL","قوس معاصر","Contemporary Arch","arch","pointed-arch","minimal-dot","modern-grotesk","radial","names-first","arch-center","dense","w,e","ar,en,ar-en","","charcoal,silver","modern,minimal","قوس خطي معاصر ونقطة واحدة وفخامة بلا زخرفة زائدة.","A contemporary line arch, one dot, luxury without excess ornament."],
+["CL","شبكة فاخرة","Luxury Grid","bands","none","editorial-rule","editorial-sans","bands","type-first","band-center","airy","w,e","en,ar-en","","white,charcoal","modern,bold","أشرطة شبكية صارمة كواجهة معمارية فاخرة.","Strict grid bands like a luxury architectural facade."],
+["CL","قاعدة الليل","Night Base","bottom-anchor","thin-inset","pearl-dots","fashion-serif","gradient","names-first","lower-third","balanced","w,e","ar,en","","charcoal,gold","luxurious,dramatic","ليل داكن بنقاط لؤلؤية والاسمان يستقران في القاعدة.","A dark night with pearl dots, names resting at the base."],
+["CL","درج معاصر","Contemporary Steps","staircase","corner-marks","minimal-dot","wordmark","vignette","names-first","staircase","balanced","w,e","ar,en,ar-en","","ivory,gold","modern,classic","عناصر تنحدر بانتظام معاصر من الأعلى إلى الأسفل.","Elements descending in contemporary order from top to bottom."],
+["MC","قوس المجرة","Galaxy Arch","arch","arch-frame","moon-stars","wordmark","vignette","type-first","arch-center","balanced","w,e","ar,en,ar-en","","navy,gold","dreamy,luxurious","قوس مجرة بهلال ونجوم والاسمان داخل القوس الليلي.","A galaxy arch with crescent and stars, names inside the night arch."],
+["MC","لوحة النجوم","Star Panel","gallery","thin-inset","moon-stars","calligraphy","gradient","names-first","center","airy","w,e,k","ar,ar-en","","navy,blush","dreamy,serene","لوحة نجوم بإطار رفيع وآية أو رسالة تتصدر المشهد.","A star panel with fine frame, verse or message leading the scene."],
+["MC","ركن القمر","Moon Corner","corner","none","moon-stars","script-romance","gradient","type-first","corner-cluster","dense","w,e","ar,en","","navy,silver","dreamy,romantic","الاسمان في ركن سفلي وهلال يقابلهما من الأعلى.","Names in a lower corner, a crescent answering from above."],
+["MC","مدار مائل","Diagonal Orbit","diagonal","double-line","aurora","wordmark","split-tone","names-first","diagonal","airy","w,e","en,ar-en","contemporary","navy,teal","dreamy,bold","شفق متموج على قطر ليلي والاسمان على طرفي المدار.","Waving aurora on a night diagonal, names at the orbit's ends."],
+["AM","قوس قرطبة","Cordoba Arch","arch","pointed-arch","tiles","calligraphy","radial","type-first","arch-center","airy","n,k,w","ar,ar-en","andalusian","teal,gold","heritage,ceremonial","قوس قرطبي مدبّب ببلاطات والآية في صدر القوس.","A pointed Cordoba arch with tiles, the verse at the arch's head."],
+["AM","لوحة الفناء","Courtyard Panel","gallery","tile-border","waves","fashion-serif","vignette","names-first","center","balanced","w,e","ar,en,ar-en","andalusian","cream,terracotta","warm,romantic","لوحة فناء بموجات نافورة وإطار بلاط أندلسي.","A courtyard panel with fountain waves and an Andalusian tile border."],
+["AM","ميدالية الأندلس","Andalusian Medallion","medallion","double-line","geometric-star","calligraphy","radial","type-first","medallion","airy","w,n","ar,ar-en","andalusian","ivory,teal","heritage,serene","ميدالية أندلسية بنجمة هندسية والاسمان في قلبها.","An Andalusian medallion with a geometric star, names at its heart."],
+["AM","أفق غرناطة","Granada Horizon","horizon","double-line","palm","classic-book","radial","type-first","above-horizon","balanced","w,e","ar,ar-en","andalusian","sand,teal","heritage,dreamy","نخلة وقمر على أفق غرناطة والاسمان فوق الخط.","A palm and moon on Granada's horizon, names above the line."],
+["CP","قوس الموجة","Wave Arch","arch","arch-frame","waves","fashion-serif","vignette","names-first","arch-center","dense","w,e","ar,en,ar-en","coastal","seafoam,gold","calm,romantic","قوس موجة بحري والاسمان فوق الماء داخل القوس.","A sea-wave arch, names above the water inside it."],
+["CP","لوحة اللؤلؤ","Pearl Panel","gallery","double-line","pearl-dots","script-romance","solid","verse-first","center","dense","w,e","ar,ar-en","coastal","blue,blush","calm,serene","لوحة لؤلؤية بنقاط صدفية وآية أو رسالة تتصدرها.","A pearl panel with shell dots, verse or message leading it."],
+["CP","درج الشاطئ","Shore Steps","staircase","corner-marks","waves","editorial-sans","solid","verse-first","staircase","balanced","w,e","ar,en","coastal","sand,seafoam","modern,calm","عناصر تنحدر كدرج شاطئ وموجات ترافقها.","Elements descending like shore steps, waves alongside."],
+["CP","قاع البحر الهادئ","Quiet Sea Floor","bottom-anchor","none","bubbles","fashion-serif","gradient","verse-first","lower-third","dense","w,e","en,ar-en","coastal","navy,gold","calm,dreamy","فقاعات تصعد من قاع هادئ والاسمان في الثلث السفلي.","Bubbles rising from a quiet floor, names in the lower third."],
+["AD","ميدالية ديكو","Deco Medallion","medallion","arch-frame","deco-fan","royal-serif","vignette","names-first","medallion","balanced","w,e","en,ar-en","fashion-editorial","black,gold","bold,luxurious","ميدالية ديكو بمروحة مشعة والاسمان في قلبها.","A deco medallion with a radiating fan, names at its heart."],
+["AD","لوحة الجاز","Jazz Panel","gallery","deco-step","deco-fan","fashion-serif","gradient","verse-first","center","airy","w,e","ar,en,ar-en","","black,rose","dramatic,luxurious","لوحة جاز بإطار مدرّج ومروحة ذهبية تعلوها.","A jazz panel with stepped frame and a gold fan above it."],
+["AD","ركن ديكو","Deco Corner","corner","deco-step","deco-fan","wordmark","radial","names-first","corner-cluster","airy","w,e","en,ar-en","fashion-editorial","cream,black","bold,classic","الاسمان في ركن سفلي ومروحة ديكو تقابلهما من الأعلى.","Names in a lower corner, a deco fan answering from above."],
+["AD","قطر نوار","Noir Diagonal","diagonal","deco-step","minimal-dot","editorial-sans","split-tone","names-first","diagonal","dense","w,e","ar,en,ar-en","","plum,gold","bold,dramatic","قطر نوار حاد والاسمان على طرفيه بإطار مدرّج.","A sharp noir diagonal, names at its ends with a stepped frame."],
+["SB","قوس الساكورا","Sakura Arch","arch","arch-frame","sakura","script-romance","split-tone","verse-first","arch-center","dense","w,e","ar,en","japanese-inspired","blush,white","romantic,dreamy","قوس ساكورا ببتلات متساقطة والاسمان داخل القوس.","A sakura arch with falling petals, names inside the arch."],
+["SB","ميدالية كيوتو","Kyoto Medallion","medallion","thin-inset","sakura","classic-book","gradient","verse-first","medallion","balanced","w,e,k","ar,ar-en","japanese-inspired","cream,blush","serene,classic","ميدالية كيوتو ببتلات على محيطها وآية أو رسالة في قلبها.","A Kyoto medallion with petals on its rim, verse or message at its heart."],
+["SB","لوحة الحديقة اليابانية","Japanese Garden Panel","gallery","double-line","leaves","classic-book","gradient","type-first","center","dense","w,e","ar,en","japanese-inspired","lavender,blush","calm,minimal","لوحة حديقة يابانية بأوراق خفيفة وفراغ محسوب.","A Japanese garden panel with light leaves and measured emptiness."],
+["SB","أفق البتلات","Petal Horizon","horizon","arch-frame","sakura","fashion-serif","gradient","names-first","above-horizon","dense","w,e","ar,en,ar-en","japanese-inspired","dark,blush","romantic,dramatic","بتلات على أفق مسائي والاسمان فوق خط الأفق.","Petals on an evening horizon, names above the line."]
+];
+
 function libHash(s){return typeof aiHash==="function"?aiHash(s):String(s.length);}
 function libFingerprint(d){
   return {composition:d.layout+"/"+d.hierarchy+"/"+d.namePlace+"/"+d.neg,
@@ -15046,7 +15185,8 @@ var LIB_DESIGNS=[],LIB_REJECTED=[];
     return {id:id,layout:o.composition,hierarchy:o.layout,namePlace:o.layout,
       neg:"balanced",typo:o.typography,decor:o.decor,frame:o.frame,bg:o.background};
   });
-  LIB_ROWS.forEach(function(r){
+  function registerBatch(rows,batch){
+  rows.forEach(function(r){
     var school=libSchool(r[0]);
     perSchool[r[0]]=(perSchool[r[0]]||0)+1;
     var n=perSchool[r[0]];
@@ -15056,8 +15196,10 @@ var LIB_DESIGNS=[],LIB_REJECTED=[];
       occasions:r[11].split(",").map(function(c){return LIB_OCC[c];}),
       languages:r[12].split(","),culture:r[13]||school.culture,
       colors:r[14].split(","),mood:r[15].split(","),
-      descAr:r[16],descEn:r[17],pal:LIB_PALETTES[r[0]][n-1],
-      added:"2026-12-29",isNew:true,family:"LIBRARY · "+school.en};
+      descAr:r[16],descEn:r[17],
+      pal:LIB_PALETTES[r[0]][(n-1)%LIB_PALETTES[r[0]].length],
+      added:"2026-12-29",batch:batch,isNew:false,
+      family:"LIBRARY · "+school.en};
     d.fingerprint=libFingerprint(d);
     d.fpHash=libHash(d.id+"|"+d.fingerprint.composition+"|"+d.typo+"|"
       +d.decor+"|"+d.frame+"|"+d.bg);
@@ -15067,6 +15209,12 @@ var LIB_DESIGNS=[],LIB_REJECTED=[];
     if(check.accepted){LIB_DESIGNS.push(d);accepted.push(d);}
     else LIB_REJECTED.push(d);
   });
+  }
+  registerBatch(LIB_ROWS,1);
+  if(typeof LIB_ROWS2!=="undefined")registerBatch(LIB_ROWS2,2);
+  var latestBatch=LIB_DESIGNS.reduce(function(a,d){
+    return Math.max(a,d.batch||1);},1);
+  LIB_DESIGNS.forEach(function(d){d.isNew=(d.batch||1)===latestBatch;});
 })();
 function libSimilarity(a,b){
   var score=0;
@@ -15240,10 +15388,14 @@ function libDecor(d,zone){
           +'" fill="none" stroke="'+(i%2?b:a)+'" stroke-width="2.4" opacity="0.75"/>';});
       break;
     case "sun-rays":
-      out+='<circle cx="300" cy="430" r="62" fill="'+a+'" opacity="0.9"/>';
+      /* Sunrise disc sitting on the horizon line, top rays omitted:
+         the disc and rays must never cross the names above it
+         (audit 2026-12-29: bride name over the gold disc). */
+      out+='<circle cx="300" cy="480" r="40" fill="'+a+'" opacity="0.9"/>';
       for(var i=0;i<12;i++){var ang=Math.PI*i/6;
-        out+='<line x1="'+(300+76*Math.cos(ang)).toFixed(0)+'" y1="'+(430+76*Math.sin(ang)).toFixed(0)
-          +'" x2="'+(300+98*Math.cos(ang)).toFixed(0)+'" y2="'+(430+98*Math.sin(ang)).toFixed(0)
+        if(Math.abs(Math.sin(ang))>0.85)continue;
+        out+='<line x1="'+(300+54*Math.cos(ang)).toFixed(0)+'" y1="'+(480+54*Math.sin(ang)).toFixed(0)
+          +'" x2="'+(300+72*Math.cos(ang)).toFixed(0)+'" y2="'+(480+72*Math.sin(ang)).toFixed(0)
           +'" stroke="'+a+'" stroke-width="3"/>';}
       break;
     case "deco-fan":
@@ -15285,12 +15437,14 @@ function libDecor(d,zone){
           +'<circle cx="'+(q[0]+44*sx)+'" cy="'+(q[1]+30*sy)+'" r="3.5" fill="'+b+'"/>';});
       break;
     case "palm":
-      out+='<path d="M96 470 Q104 360 128 300" fill="none" stroke="'+a+'" stroke-width="5"/>';
+      /* Fronds shortened and crown moved left/down so they frame the
+         names instead of crossing them (audit 2026-12-29). */
+      out+='<path d="M84 480 Q92 390 110 332" fill="none" stroke="'+a+'" stroke-width="5"/>';
       [-70,-38,-8,24,54].forEach(function(deg){
         var a5=deg*Math.PI/180;
-        out+='<path d="M128 300 Q'+(128+62*Math.cos(a5)).toFixed(0)+" "
-          +(300+62*Math.sin(a5)-26).toFixed(0)+" "+(128+118*Math.cos(a5)).toFixed(0)
-          +" "+(300+118*Math.sin(a5)+16).toFixed(0)+'" fill="none" stroke="'+b+'" stroke-width="4"/>';});
+        out+='<path d="M110 332 Q'+(110+44*Math.cos(a5)).toFixed(0)+" "
+          +(332+44*Math.sin(a5)-20).toFixed(0)+" "+(110+82*Math.cos(a5)).toFixed(0)
+          +" "+(332+82*Math.sin(a5)+14).toFixed(0)+'" fill="none" stroke="'+b+'" stroke-width="4"/>';});
       out+='<circle cx="492" cy="150" r="34" fill="'+a+'" opacity="0.9"/>';
       break;
     case "editorial-rule":
@@ -15400,7 +15554,17 @@ function libInitials(data){
   function first(n){var t=String(n||"").trim();return t?Array.from(t)[0]:"";}
   return first(data.groom)+" · "+first(data.bride);
 }
-/* ---- 20 composition layouts ---- */
+/* Tall top-centre decor reserves vertical space: layouts start their
+   text flow below it instead of overlapping it (audit 2026-12-29:
+   royal crest over the event type, deco fan over the groom name). */
+function libTopReserve(d){
+  if(d.decor==="royal-crest")return 182;
+  if(d.decor==="deco-fan")return 174;
+  if(d.decor==="moon-stars")return 166;
+  if(d.decor==="rings")return 142;
+  return 0;
+}
+/* ---- 18 composition layouts ---- */
 function libRenderLayout(d,data,uid,s){
   var p=d.pal,out=libBg(d,uid),bottom=0,code=invPrimary(data);
   var airy=d.neg==="airy",dense=d.neg==="dense";
@@ -15408,7 +15572,7 @@ function libRenderLayout(d,data,uid,s){
   switch(d.layout){
     case "arch": {
       out+=decor("top")+libFrame(d);
-      var f1=libFlow(d,data,300,airy?196:168,392,s,"middle");
+      var f1=libFlow(d,data,300,Math.max(airy?196:168,libTopReserve(d)),392,s,"middle");
       out+=f1.svg+libBrand(d);bottom=f1.bottom;break;}
     case "medallion": {
       out+=decor("field")+libFrame(d);
@@ -15450,13 +15614,13 @@ function libRenderLayout(d,data,uid,s){
         +'<text x="556" y="400" text-anchor="middle" transform="rotate(-90 556 400)" font-family="'
         +"'Marcellus','Amiri',serif"+'" font-size="17" letter-spacing="8" direction="ltr" fill="'
         +p.accent+'">VOWORA</text>'+decor("top");
-      var f2=libFlow(d,data,252,150,420,s,"middle");
+      var f2=libFlow(d,data,252,Math.max(150,libTopReserve(d)),420,s,"middle");
       out+=f2.svg;bottom=f2.bottom;break;}
     case "diagonal": {
       out+='<polygon points="0,470 600,300 600,430 0,600" fill="'+p.soft+'" opacity="0.65"/>'
         +'<line x1="0" y1="470" x2="600" y2="300" stroke="'+p.accent+'" stroke-width="1.6"/>'
         +decor("corners")+libFrame(d);
-      var hd3=libHead(d,data,300,128,440,s,"middle");
+      var hd3=libHead(d,data,300,Math.max(128,libTopReserve(d)),440,s,"middle");
       var fontG=libNameFont(d,data.groom),fontB=libNameFont(d,data.bride);
       var nl=nameLayout(data.groom,data.bride,330,50*s,fontG,fontB);
       var gY=318,bY=452;
@@ -15473,18 +15637,19 @@ function libRenderLayout(d,data,uid,s){
       out+='<text data-field="dateDay" x="500" y="206" text-anchor="middle" font-family="'
         +libFonts(d).en+'" font-size="104" fill="'+p.accent+'" opacity="0.9" direction="ltr">'
         +(pd2?pd2.day:"")+"</text>";
-      var hd4=libHead(d,data,78,168,400,s,"start");
+      var hd4=libHead(d,data,78,Math.max(168,libTopReserve(d)),400,s,"start");
       var nm4=libNames(d,data,78,hd4.bottom+16*s,420,s,"start",null,56);
       var dt5=libDetails(d,data,78,nm4.bottom+40*s,440,s,"start");
       out+=hd4.svg+nm4.svg+dt5.svg+libBrand(d,78,752,"start");bottom=dt5.bottom;break;}
     case "top-banner": {
-      out+='<rect width="600" height="318" fill="'+p.soft+'"/>'
-        +'<rect y="318" width="600" height="4" fill="'+p.accent+'"/>'
+      var reserve5=libTopReserve(d);
+      var hd5=libHead(d,data,300,reserve5?reserve5+8:86,460,s,"middle",p.ink,true);
+      var nm5=libNames(d,data,300,hd5.bottom+8*s,470,s,"middle",p.ink,52);
+      var bannerH=Math.max(318,nm5.bottom+34);
+      out+='<rect width="600" height="'+Math.round(bannerH)+'" fill="'+p.soft+'"/>'
+        +'<rect y="'+Math.round(bannerH)+'" width="600" height="4" fill="'+p.accent+'"/>'
         +decor("top")+libFrame(d);
-      var bannerInk=p.dark?p.ink:p.ink;
-      var hd5=libHead(d,data,300,86,460,s,"middle",bannerInk,true);
-      var nm5=libNames(d,data,300,hd5.bottom+8*s,470,s,"middle",bannerInk,52);
-      var dt6=libDetails(d,data,300,372,460,s,"middle",null,{verseTop:true});
+      var dt6=libDetails(d,data,300,bannerH+54,460,s,"middle",null,{verseTop:true});
       out+=hd5.svg+nm5.svg+dt6.svg+libBrand(d);bottom=dt6.bottom;break;}
     case "bottom-anchor": {
       out+=decor("top")+libFrame(d);
@@ -15501,24 +15666,24 @@ function libRenderLayout(d,data,uid,s){
         +'<rect x="88" y="104" width="452" height="618" fill="'+p.accent+'" opacity="0.22"/>'
         +'<rect x="70" y="86" width="452" height="618" fill="'+p.soft+'" opacity="0.72"/>'
         +libFrame(d);
-      var f4=libFlow(d,data,296,150,396,s,"middle");
+      var f4=libFlow(d,data,296,Math.max(150,libTopReserve(d)),396,s,"middle");
       out+=f4.svg+libBrand(d,296,756);bottom=f4.bottom;break;}
     case "bands": {
       out+=decor("top")+libFrame(d);
-      var f5=libFlow(d,data,300,138,460,s,"middle");
+      var f5=libFlow(d,data,300,Math.max(138,libTopReserve(d)),460,s,"middle");
       out+=f5.svg+libBrand(d);bottom=f5.bottom;break;}
     case "monogram": {
       out+=decor("corners")+libFrame(d)
         +'<text x="300" y="452" text-anchor="middle" font-family="'+libFonts(d).en
         +'" font-size="230" fill="'+p.accent+'" opacity="0.16" direction="ltr">'
         +esc(libInitials(data))+"</text>";
-      var f6=libFlow(d,data,300,168,460,s,"middle");
+      var f6=libFlow(d,data,300,Math.max(168,libTopReserve(d)),460,s,"middle");
       out+=f6.svg+libBrand(d);bottom=f6.bottom;break;}
     case "twin": {
       out+=decor("top")+libFrame(d)
         +'<line x1="300" y1="238" x2="300" y2="500" stroke="'+p.accent+'" stroke-width="1.2"/>'
         +diamond(300,368,13,p.accent);
-      var hd7=libHead(d,data,300,128,460,s,"middle");
+      var hd7=libHead(d,data,300,Math.max(128,libTopReserve(d)),460,s,"middle");
       var fontG2=libNameFont(d,data.groom),fontB2=libNameFont(d,data.bride);
       var nl2=nameLayout(data.groom,data.bride,238,44*s,fontG2,fontB2);
       out+=hd7.svg
@@ -15532,13 +15697,13 @@ function libRenderLayout(d,data,uid,s){
       out+=decor("top")+libFrame(d)
         +'<line x1="60" y1="468" x2="540" y2="468" stroke="'+p.accent+'" stroke-width="1.6"/>'
         +'<line x1="110" y1="486" x2="490" y2="486" stroke="'+p.accent2+'" stroke-width="1" opacity="0.7"/>';
-      var hd8=libHead(d,data,300,128,460,s,"middle");
+      var hd8=libHead(d,data,300,Math.max(128,libTopReserve(d)),460,s,"middle");
       var nm7=libNames(d,data,300,hd8.bottom+12*s,460,s,"middle");
       var dt9=libDetails(d,data,300,524,460,s,"middle");
       out+=hd8.svg+nm7.svg+dt9.svg+libBrand(d);bottom=dt9.bottom;break;}
     case "staircase": {
       out+=decor("corners")+libFrame(d);
-      var hd9=libHead(d,data,80,138,400,s,"start");
+      var hd9=libHead(d,data,80,Math.max(138,libTopReserve(d)),400,s,"start");
       var nm8=libNames(d,data,300,hd9.bottom+44*s,460,s,"middle");
       var dt10=libDetails(d,data,520,nm8.bottom+44*s,440,s,"end");
       out+=hd9.svg+nm8.svg+dt10.svg+libBrand(d,80,752,"start");bottom=dt10.bottom;break;}
@@ -15550,7 +15715,7 @@ function libRenderLayout(d,data,uid,s){
       out+=f7.svg+libBrand(d,300,716);bottom=f7.bottom;break;}
     default: { /* stack */
       out+=decor(d.decor==="florals"||d.decor==="vintage-scroll"?"corners":"top")+libFrame(d);
-      var f8=libFlow(d,data,300,dense?132:(airy?188:156),460,s,"middle");
+      var f8=libFlow(d,data,300,Math.max(dense?132:(airy?188:156),libTopReserve(d)),460,s,"middle");
       out+=f8.svg+libBrand(d);bottom=f8.bottom;break;}
   }
   return {svg:out,bottom:bottom+10};
@@ -15583,8 +15748,34 @@ function libDescriptorFor(id){
 
 /* ---- library UI: search, filters, paging, preview, editor ---- */
 var LIB_UI={q:"",occasion:"",language:"",culture:"",color:"",school:"",
-  mood:"",sort:"featured",shown:12};
+  mood:"",sort:"featured",shown:12,favOnly:false};
 var LIB_USAGE={}; /* real opens this session, this device only */
+/* Favorites (production audit 2026-12-29: the audit checklist required
+   them and they did not exist). Stored on this device only, like the
+   editor documents and sound preference; no account, no cloud. */
+var LIB_FAV_KEY="vowora.library.favorites.v1";
+var LIB_FAVS=(function(){
+  try{var raw=JSON.parse(localStorage.getItem(LIB_FAV_KEY)||"[]");
+    return Array.isArray(raw)?raw.filter(function(x){return typeof x==="string";}):[];}
+  catch(e){return [];}
+})();
+function libIsFav(id){return LIB_FAVS.indexOf(id)>-1;}
+function libToggleFav(id){
+  var i=LIB_FAVS.indexOf(id),nowFav;
+  if(i>-1){LIB_FAVS.splice(i,1);nowFav=false;}
+  else{LIB_FAVS.push(id);nowFav=true;}
+  try{localStorage.setItem(LIB_FAV_KEY,JSON.stringify(LIB_FAVS));}catch(e){}
+  libRenderGrid();
+  return nowFav;
+}
+function libFavBtnHTML(d){
+  var fav=libIsFav(d.id);
+  return '<button class="btn btn-outline lib-fav" type="button" data-lib-fav="'
+    +esc(d.id)+'" aria-pressed="'+fav+'" aria-label="'
+    +esc(t(fav?"إزالة من المفضلة":"إضافة إلى المفضلة",
+           fav?"Remove from favorites":"Add to favorites"))+'">'
+    +(fav?"♥ ":"♡ ")+esc(t("مفضلة","Favorite"))+"</button>";
+}
 function libUsageCount(id){return LIB_USAGE[id]||0;}
 function libNoteUsage(id){LIB_USAGE[id]=(LIB_USAGE[id]||0)+1;}
 var LIB_CULTURES=[["arabic-heritage","تراث عربي","Arabic heritage"],
@@ -15611,6 +15802,7 @@ function libFiltered(){
     if(LIB_UI.color&&d.colors.indexOf(LIB_UI.color)<0)return false;
     if(LIB_UI.school&&d.school!==LIB_UI.school)return false;
     if(LIB_UI.mood&&d.mood.indexOf(LIB_UI.mood)<0)return false;
+    if(LIB_UI.favOnly&&!libIsFav(d.id))return false;
     if(q){
       var hay=aiNorm(d.id+" "+d.nameAr+" "+d.nameEn+" "+d.descAr+" "+d.descEn
         +" "+libSchool(d.school).en+" "+libSchool(d.school).ar+" "
@@ -15620,7 +15812,8 @@ function libFiltered(){
     return true;
   });
   if(LIB_UI.sort==="new")list.sort(function(a,b){
-    return b.added.localeCompare(a.added)||a.id.localeCompare(b.id);});
+    return (b.batch||1)-(a.batch||1)
+      ||b.added.localeCompare(a.added)||a.id.localeCompare(b.id);});
   else if(LIB_UI.sort==="used")list.sort(function(a,b){
     return libUsageCount(b.id)-libUsageCount(a.id)||a.id.localeCompare(b.id);});
   else if(LIB_UI.sort==="name")list.sort(function(a,b){
@@ -15641,7 +15834,7 @@ function libCardHTML(d,data,source){
     +'<p class="desc">'+esc(t(d.descAr,d.descEn))+"</p>"
     +'<div class="lib-id ltr" style="text-align:start">'+esc(d.id)
     +" · FP "+esc(d.fpHash)
-    +(d.isNew?" · "+esc(t("جديد — دفعة 1","NEW — batch 1")):"")
+    +(d.isNew?" · "+esc(t("جديد — دفعة "+(d.batch||1),"NEW — batch "+(d.batch||1))):"")
     +(edited?" · "+esc(t("معدّل ومحفوظ","edited & saved")):"")
     +(libUsageCount(d.id)?" · "+esc(t("فُتح ","opened "))+libUsageCount(d.id)
       +esc(t(" مرة هذه الجلسة","× this session")):"")
@@ -15654,6 +15847,7 @@ function libCardHTML(d,data,source){
     +esc(d.id)+'">'+esc(t("افتح في المحرر","Open in editor"))+"</button>"
     +'<button class="btn btn-outline" type="button" data-lib-act="assistant" data-id="'
     +esc(d.id)+'">'+esc(t("للمساعد","Assistant"))+"</button>"
+    +libFavBtnHTML(d)
     +"</div></div></article>";
 }
 function libRenderGrid(){
@@ -15667,17 +15861,25 @@ function libRenderGrid(){
       "لا تصميم يطابق هذه الفلاتر — جرّب تخفيف شرط أو مسح البحث.",
       "No design matches these filters — loosen a condition or clear the search."))+"</div>";
   var count=document.getElementById("libCount");
+  var batchCounts={};
+  LIB_DESIGNS.forEach(function(d){batchCounts[d.batch||1]=(batchCounts[d.batch||1]||0)+1;});
+  var batchTxt=Object.keys(batchCounts).sort().map(function(b){
+    return t("دفعة "+b+": "+batchCounts[b],"batch "+b+": "+batchCounts[b]);}).join(" · ");
   if(count)count.innerHTML=t(
     "<b>"+list.length+"</b> تصميمًا مطابقًا من <b>"+LIB_DESIGNS.length
-      +"</b> في مكتبة الدفعة الأولى (15 مدرسة) + الخمسة الأصلية في القسم 09 = <b>"
+      +"</b> في المكتبة (15 مدرسة؛ "+batchTxt+") + الخمسة الأصلية في القسم 09 = <b>"
       +(LIB_DESIGNS.length+DESIGN_ORDER.length)+"</b> تصميمًا موجودًا ومتحققًا الآن. "
+      +"مفضّلاتك على هذا الجهاز: <b>"+LIB_FAVS.length+"</b>. "
       +"الهدف 2000+ يُبنى على دفعات، ولا يُعرض الرقم قبل وجوده. المعاينة "
       +(ctx.source==="user"?"ببياناتك الحالية.":"ببيانات المثال المعلنة — أنشئ تصميماتك من القسم 08 فتظهر بياناتك هنا."),
     "<b>"+list.length+"</b> matching of <b>"+LIB_DESIGNS.length
-      +"</b> in the batch-1 library (15 schools) + the original five in section 09 = <b>"
+      +"</b> in the library (15 schools; "+batchTxt+") + the original five in section 09 = <b>"
       +(LIB_DESIGNS.length+DESIGN_ORDER.length)+"</b> designs existing and verified now. "
+      +"Your favorites on this device: <b>"+LIB_FAVS.length+"</b>. "
       +"The 2000+ goal is built in batches; the number is never shown before it exists. Previews use "
       +(ctx.source==="user"?"your current details.":"the declared example details — generate yours in section 08 and they appear here."));
+  var favCount=document.getElementById("libFavCount");
+  if(favCount)favCount.textContent="("+LIB_FAVS.length+")";
   var more=document.getElementById("libMoreBtn");
   if(more){
     more.hidden=list.length<=LIB_UI.shown;
@@ -15804,6 +16006,7 @@ function libPreview(d){
     +esc(d.id)+'">'+esc(t("افتح في المحرر","Open in editor"))+"</button>"
     +'<button class="btn btn-outline" type="button" data-px-export="'
     +esc(d.id)+'">'+esc(t("معاينة وتصدير","Preview & export"))+"</button>"
+    +libFavBtnHTML(d)
     +'<button class="btn btn-outline" type="button" data-lib-act="close-preview">'
     +esc(t("إغلاق","Close"))+"</button></div></div>";
   ov.hidden=false;
@@ -15827,11 +16030,15 @@ function libRenderReport(){
     if(d.originality.maxSimilarity>maxSim){
       maxSim=d.originality.maxSimilarity;
       maxPair=d.id+" ↔ "+d.originality.nearest;}});
+  var batchCounts2={};
+  LIB_DESIGNS.forEach(function(d){batchCounts2[d.batch||1]=(batchCounts2[d.batch||1]||0)+1;});
+  var batchTxt2=Object.keys(batchCounts2).sort().map(function(b){
+    return t("دفعة "+b+": "+batchCounts2[b],"batch "+b+": "+batchCounts2[b]);}).join(" · ");
   libReportRow(host,"PASS",
-    "مكتبة الدفعة الأولى: "+LIB_DESIGNS.length+" تصميمًا حقيقيًا على "
-      +Object.keys(schools).length+" مدرسة",
-    "Batch-1 library: "+LIB_DESIGNS.length+" real designs across "
-      +Object.keys(schools).length+" schools",
+    "المكتبة: "+LIB_DESIGNS.length+" تصميمًا حقيقيًا على "
+      +Object.keys(schools).length+" مدرسة ("+batchTxt2+")",
+    "Library: "+LIB_DESIGNS.length+" real designs across "
+      +Object.keys(schools).length+" schools ("+batchTxt2+")",
     esc(LIB_SCHOOLS.map(function(s){
       return s.en+" "+(schools[s.key]||0);}).join(" · "))
     +esc(t(" — كل تصميم بمعاينة حقيقية ببياناتك، قابل للتخصيص والتحرير مستقلًا في المحرر الحالي، وبصمة تركيبية وبصرية. الرقم المعروض هو الموجود المتحقق فقط: "
@@ -15855,14 +16062,15 @@ function libRenderReport(){
   libReportRow(host,"INFO",
     "البحث والفلاتر وبيانات الاستخدام الصادقة",
     "Search, filters and honest usage data",
-    esc(t("فلاتر فعلية: مناسبة، لغة، ثقافة، لون، مدرسة، طابع، وبحث بالاسم وDesign ID والوصف، وترتيب بالأحدث. «الأكثر فتحًا» يحسب فتحات حقيقية على هذا الجهاز في هذه الجلسة فقط — لا بيانات استخدام مختلقة ولا أرقام تسويقية.",
-      "Working filters: occasion, language, culture, colour, school, mood, plus search by name, Design ID and description, and newest-first sorting. “Most opened” counts only real opens on this device in this session — no invented usage data and no marketing numbers.")));
+    esc(t("فلاتر فعلية: مناسبة، لغة، ثقافة، لون، مدرسة، طابع، مفضلة فقط، وبحث بالاسم وDesign ID والوصف، وترتيب بالأحدث (أحدث دفعة أولًا). المفضلة محفوظة على هذا الجهاز فقط. «الأكثر فتحًا» يحسب فتحات حقيقية على هذا الجهاز في هذه الجلسة فقط — لا بيانات استخدام مختلقة ولا أرقام تسويقية.",
+      "Working filters: occasion, language, culture, colour, school, mood, favorites only, plus search by name, Design ID and description, and newest-first sorting (latest batch first). Favorites are stored on this device only. “Most opened” counts only real opens on this device in this session — no invented usage data and no marketing numbers.")));
   var listHost=document.getElementById("libDesignList");
   if(listHost){
     listHost.innerHTML=LIB_DESIGNS.map(function(d){
       return "<li><span class=\"ltr\">"+esc(d.id)+"</span> — "
         +esc(t(d.nameAr,d.nameEn))+" · "+esc(libSchool(d.school).en)
         +" · "+esc(d.layout)+"/"+esc(d.frame)+"/"+esc(d.decor)
+        +" · "+esc(t("دفعة "+(d.batch||1),"batch "+(d.batch||1)))
         +" · FP "+esc(d.fpHash)+"</li>";}).join("");
   }
   var music=document.getElementById("libMusicReport");
@@ -15916,14 +16124,21 @@ function libRunTests(){
       +'<div class="rd">'+esc(detail)+"</div></div>";
     host.appendChild(div);return ok;
   }
-  var ids={},fps={},schools={};
+  var ids={},fps={},schools={},batches={};
   LIB_DESIGNS.forEach(function(d){ids[d.id]=true;fps[d.fpHash]=true;
-    schools[d.school]=(schools[d.school]||0)+1;});
-  row(LIB_DESIGNS.length===60&&Object.keys(ids).length===60
-      &&Object.keys(fps).length===60&&Object.keys(schools).length===15
-      &&LIB_SCHOOLS.every(function(s){return schools[s.key]===4;}),
-    "60 تصميمًا فريدًا: Design IDs وبصمات لا تتكرر، 15 مدرسة × 4",
-    "60 unique designs: no repeated Design IDs or fingerprints, 15 schools × 4",
+    schools[d.school]=(schools[d.school]||0)+1;
+    batches[d.batch||1]=(batches[d.batch||1]||0)+1;});
+  var perSchoolN=LIB_DESIGNS.length/15;
+  row(Object.keys(ids).length===LIB_DESIGNS.length
+      &&Object.keys(fps).length===LIB_DESIGNS.length
+      &&Object.keys(schools).length===15
+      &&LIB_SCHOOLS.every(function(s){return schools[s.key]===perSchoolN;}),
+    LIB_DESIGNS.length+" تصميمًا فريدًا: Design IDs وبصمات لا تتكرر، 15 مدرسة × "+perSchoolN
+      +" (دفعات: "+Object.keys(batches).sort().map(function(b){
+        return b+"="+batches[b];}).join(" · ")+")",
+    LIB_DESIGNS.length+" unique designs: no repeated Design IDs or fingerprints, 15 schools × "+perSchoolN
+      +" (batches: "+Object.keys(batches).sort().map(function(b){
+        return b+"="+batches[b];}).join(" · ")+")",
     LIB_DESIGNS.length+" designs · "+Object.keys(ids).length+" IDs · "
       +Object.keys(fps).length+" fingerprints · "
       +Object.keys(schools).length+" schools");
@@ -15956,16 +16171,16 @@ function libRunTests(){
     if(doc.querySelectorAll("text").length<8
       ||doc.querySelectorAll("image").length!==0)editableOk=false;
   });
-  row(verbatimOk,"بيانات محمية حرفية والآية كاملة في الستين كلها (أسماء طويلة)",
-    "Protected data verbatim and the full verse in all sixty (long names)",
-    "groom/bride/venue/address/verse checked in 60/60 SVGs · worst bottom "
-      +Math.round(worst)+"/800");
-  row(editableOk,"نصوص حية قابلة للتحرير في الستين — صفر صور مسطحة",
-    "Live editable text in all sixty — zero flattened images",
+  row(verbatimOk,"بيانات محمية حرفية والآية كاملة في التصميمات كلها (أسماء طويلة)",
+    "Protected data verbatim and the full verse in every design (long names)",
+    "groom/bride/venue/address/verse checked in "+LIB_DESIGNS.length+"/"
+      +LIB_DESIGNS.length+" SVGs · worst bottom "+Math.round(worst)+"/800");
+  row(editableOk,"نصوص حية قابلة للتحرير في التصميمات كلها — صفر صور مسطحة",
+    "Live editable text in every design — zero flattened images",
     "every design ≥8 tagged text elements, 0 image elements");
   var savedUI=JSON.stringify(LIB_UI);
   LIB_UI={q:"",occasion:"nikah",language:"",culture:"islamic",color:"",
-    school:"",mood:"",sort:"featured",shown:12};
+    school:"",mood:"",sort:"featured",shown:12,favOnly:false};
   var islamicNikah=libFiltered();
   LIB_UI.q="VOW-LIB-RL-01";LIB_UI.occasion="";LIB_UI.culture="";
   var byId=libFiltered();
@@ -15991,6 +16206,24 @@ function libRunTests(){
     "Independence and saving: a library design document saves and reloads without touching others",
     probe.id+" saved via edSaveDoc to isolated storage and reloaded; "
       +"neighbour document unchanged; your real documents untouched");
+  var favProbe=LIB_DESIGNS[LIB_DESIGNS.length-1];
+  var favWas=libIsFav(favProbe.id);
+  if(!favWas)libToggleFav(favProbe.id);
+  var favStored=false;
+  try{favStored=JSON.parse(localStorage.getItem(LIB_FAV_KEY)||"[]")
+    .indexOf(favProbe.id)>-1;}catch(e){}
+  var savedUI2=JSON.stringify(LIB_UI);
+  LIB_UI={q:"",occasion:"",language:"",culture:"",color:"",school:"",
+    mood:"",sort:"featured",shown:12,favOnly:true};
+  var favFiltered=libFiltered();
+  LIB_UI=JSON.parse(savedUI2);
+  if(!favWas)libToggleFav(favProbe.id);
+  row(favStored&&favFiltered.length===LIB_FAVS.length+(favWas?0:1)
+      &&favFiltered.every(function(d){return libIsFav(d.id)||d.id===favProbe.id;}),
+    "المفضلة: حفظ على الجهاز وفلتر «المفضلة فقط» يعمل",
+    "Favorites: stored on device and the favorites-only filter works",
+    favProbe.id+" stored="+favStored+" · favorites-only → "
+      +favFiltered.length+" designs · restored after test");
   var st=window.VOWORA_SOUND?window.VOWORA_SOUND.state():null;
   row(!!st&&st.audioElements===1&&st.targetVolume<=0.25&&st.fadeMs>=4000
       &&st.loop===false,
@@ -16015,15 +16248,25 @@ function libRunTests(){
     "registry "+DESIGN_ORDER.length+" designs · editor/assistant/muse present");
   var sum=document.createElement("p");sum.className="sub";
   sum.textContent=t("النتيجة: "+passed+"/"+total
-    +" — اختبارات متصفح حية على جهازك الآن. أجهزة Android/iPhone الفعلية وسماع الموسيقى من السماعة NOT_TESTED حتى تجربتك وتأكيدك، ولا PASS لما لم يُنفَّذ. لم تبدأ Phase 5.",
+    +" — اختبارات متصفح حية على جهازك الآن. أجهزة Android/iPhone الفعلية وسماع الموسيقى من السماعة NOT_TESTED حتى تجربتك وتأكيدك، ولا PASS لما لم يُنفَّذ.",
     "Result: "+passed+"/"+total
-    +" — live browser tests on your device now. Real Android/iPhone devices and hearing the music from the speaker stay NOT_TESTED until your own test and confirmation; no PASS for anything not run. Phase 5 has not started.");
+    +" — live browser tests on your device now. Real Android/iPhone devices and hearing the music from the speaker stay NOT_TESTED until your own test and confirmation; no PASS for anything not run.");
   host.appendChild(sum);
   if(typeof museSetState==="function")
     museSetState(passed===total?"success":"problem",3200);
 }
+function libUpdateCounts(){
+  var el=document.getElementById("featDesignCount");
+  if(el){
+    var total=LIB_DESIGNS.length+DESIGN_ORDER.length;
+    el.dataset.ar=total+" تصميمًا حقيقيًا";
+    el.dataset.en=total+" real designs";
+    el.textContent=t(el.dataset.ar,el.dataset.en);
+  }
+  if(typeof renderRegistryInfo==="function")renderRegistryInfo();
+}
 function libRenderAll(){
-  libRenderControls();libRenderGrid();libRenderReport();
+  libRenderControls();libRenderGrid();libRenderReport();libUpdateCounts();
 }
 (function libInit(){
   var grid=document.getElementById("libGrid");if(!grid)return;
@@ -16041,7 +16284,17 @@ function libRenderAll(){
   var more=document.getElementById("libMoreBtn");
   if(more)more.addEventListener("click",function(){
     LIB_UI.shown+=12;libRenderGrid();});
+  var favOnly=document.getElementById("libFavOnly");
+  if(favOnly)favOnly.addEventListener("change",function(){
+    LIB_UI.favOnly=favOnly.checked;LIB_UI.shown=12;libRenderGrid();});
   document.addEventListener("click",function(e){
+    var favBtn=e.target.closest?e.target.closest("[data-lib-fav]"):null;
+    if(favBtn){
+      var nowFav=libToggleFav(favBtn.getAttribute("data-lib-fav"));
+      showToast(nowFav?t("أُضيف إلى مفضّلاتك على هذا الجهاز","Added to your favorites on this device")
+                      :t("أُزيل من المفضلة","Removed from favorites"));
+      return;
+    }
     var btn=e.target.closest?e.target.closest("[data-lib-act]"):null;
     if(!btn)return;
     var act=btn.getAttribute("data-lib-act");
@@ -16087,6 +16340,8 @@ function libRenderAll(){
     schools:LIB_SCHOOLS,byId:libById,similarity:libSimilarity,
     originalityCheck:libOriginalityCheck,buildSVG:libBuildSVG,
     openEditor:libOpenEditor,filtered:libFiltered,tests:libRunTests,
+    favorites:function(){return LIB_FAVS.slice();},toggleFav:libToggleFav,
+    isFav:libIsFav,
     usage:function(){return JSON.parse(JSON.stringify(LIB_USAGE));}};
 })();
 
@@ -16663,7 +16918,8 @@ function museSetMotion(off){
    deletes or replaces earlier functions; a failed export leaves the
    design and its saved edits untouched. */
 var PX={designId:null,side:"front",device:"actual",zoom:100,
-  modal:{designId:null,format:"png",side:"front",qcArmed:false,busy:false},
+  modal:{designId:null,format:"png",side:"front",qcArmed:false,busy:false,
+    cancelled:false,cancelNote:false},
   fontCache:{},testUrls:[]};
 var PX_PRESETS=[
   {id:"digital",w:1200,h:1600,format:"png",quality:92,ar:"Digital Invitation — دعوة رقمية 1200×1600 PNG",en:"Digital Invitation — 1200×1600 PNG"},
@@ -16723,6 +16979,14 @@ function pxDesignOptions(){
 }
 function pxFrontSVG(id){return diCurrentSVG(id);}
 function pxPalette(svg,id){
+  /* Library designs carry their exact palette; the back face must use
+     it, not a guessed ivory (audit 2026-12-29: dark design exported
+     with a light back because the gradient rect has no hex fill and
+     the family lookup missed). */
+  var lib=(typeof libById==="function")?libById(id):null;
+  if(lib&&lib.pal)return {bg:lib.pal.bg.toUpperCase(),
+    ink:lib.pal.ink.toUpperCase(),accent:lib.pal.accent.toUpperCase(),
+    dark:!!lib.pal.dark};
   var counts={},order=[];
   var re=/fill="(#[0-9a-fA-F]{6})"/g,m;
   while((m=re.exec(svg))){var c=m[1].toUpperCase();
@@ -16735,6 +16999,8 @@ function pxPalette(svg,id){
       if(f){bg=f[1].toUpperCase();break;}
     }
   }
+  if(!bg){var stop=/stop-color="(#[0-9a-fA-F]{6})"/.exec(svg);
+    if(stop)bg=stop[1].toUpperCase();}
   if(!bg){var d=pxDescriptor(id);bg=(DI_BG[d.family]||IVORY).toUpperCase();}
   var accent=GOLD,best=-1;
   order.forEach(function(c){
@@ -17440,9 +17706,18 @@ function pxOpenExport(designId){
   pxModalSync();
   pxEl("pxOverlay").hidden=false;
   document.body.style.overflow="hidden";
+  if(PX.modal.cancelNote){
+    PX.modal.cancelNote=false;
+    var cst=pxEl("pxStatus");cst.className="px-status err";
+    cst.textContent=t("أُلغي التصدير السابق عند إغلاق النافذة أثناء العمل — لم يُنزَّل أي ملف، وتصميمك وتعديلاتك كما هي.",
+      "The previous export was cancelled when the window closed mid-work — no file was downloaded, and your design and edits are untouched.");
+  }
   pxEl("pxExportBtn").focus({preventScroll:true});
 }
 function pxCloseExport(){
+  /* Closing mid-export cancels it: no surprise download after close
+     (audit 2026-12-29). The chain checks the flag before downloading. */
+  if(PX.modal.busy)PX.modal.cancelled=true;
   pxEl("pxOverlay").hidden=true;
   if(!ED.open)document.body.style.overflow="";
 }
@@ -17489,6 +17764,7 @@ function pxExportFlow(){
     },Promise.resolve());
   }
   chain.then(function(){
+    if(m.cancelled){m.cancelled=false;m.cancelNote=true;return;}
     files.forEach(function(f){pxDownload(f);});
     var st=pxEl("pxStatus");
     st.className="px-status ok";
@@ -17514,6 +17790,7 @@ function pxExportFlow(){
     }).join("");
     if(typeof museSetState==="function")museSetState("success",2600);
   }).catch(function(err){
+    if(m.cancelled){m.cancelled=false;m.cancelNote=true;return;}
     var st=pxEl("pxStatus");
     st.className="px-status err";
     st.textContent=t("فشل التصدير: ","Export failed: ")
@@ -17677,7 +17954,7 @@ function pxRunTests(){
       svgOverride:svg,dataOverride:data})
     .then(function(f){
       keep(f,"PNG من المكتبة — "+d.id,"Library PNG — "+d.id);
-      row(true,"تصدير تصميم من مكتبة الستين","Exporting a library design",
+      row(true,"تصدير تصميم من مكتبة الـ120","Exporting a library design",
         d.id+" · "+t(d.nameAr,d.nameEn)+" · "+f.verify.detail);
     }).catch(function(e){
       row(false,"تصميم من المكتبة","Library design",String(e.message||e));
@@ -17896,6 +18173,14 @@ function pxRenderReport(){
       "Expanded-spec completion: full screen, presets and execution ledger",
       t("Full Screen Preview بزر في شريط المسرح (بديل داخل الصفحة عند رفض المتصفح)، Presets الستة المسماة مع Custom Dimensions بنسبة مقفلة، فحوص QC إضافية للتاريخ/القاعة/الاتجاه/الزخارف، وبصمة إثبات عدم مساس الأصل، وسجل VOWORA_EXECUTION_LEDGER داخل الصفحة قابل للتنزيل — التفاصيل والفجوات والبصمة في السجل أسفل هذا التقرير. النسخة الاحتياطية قبل الإكمال baseline v24.",
         "Full Screen Preview from the stage bar (in-page fallback when the browser refuses), the six named presets with ratio-locked Custom Dimensions, added QC for date/venue/direction/decor, an untouched-original fingerprint, and the downloadable in-page VOWORA_EXECUTION_LEDGER — details, gaps and fingerprint in the ledger below this report. Pre-completion backup is baseline v24."))
+    +row("PASS","بوابة تدقيق الإنتاج 2026-12-29: إغلاق فجوات مثبتة بالفحص",
+      "Production Audit gate 2026-12-29: gaps closed with evidence",
+      t("تدقيق مستقل في متصفح بناء (Chromium) على الكود والسلوك الفعلي لا نصوص الموقع: تصدير PNG/JPG/PDF/SVG من تصميم محرّر حقيقي وفُحصت الملفات نفسها بايتات وأبعادًا ونصوصًا، والمكتبة فُتح كل تصميم فيها في المحرر واحدًا واحدًا، والمحرر والبيانات والمساعد وMUSE والصوت والآيات والResponsive على 13 مقاسًا عربيًا وإنجليزيًا. فجوات وُجدت وأُصلحت من جذورها: مفضلة المكتبة كانت غائبة فأُضيفت كاملة، إغلاق نافذة التصدير أثناء العمل كان يسمح بتنزيل متأخر فصار إلغاءً صريحًا بلا ملف، الوجه الخلفي لتصميم مكتبة داكن كان يخرج فاتحًا فصار من لوحة التصميم نفسها، وزخارف (شعار ملكي/مروحة/شمس/نخلة) كانت تلامس النصوص فحُجز لها مكانها فوق التكوين. التفاصيل والأرقام في سجل التنفيذ أسفله.",
+        "An independent build-browser (Chromium) audit of actual code and behaviour, not site copy: PNG/JPG/PDF/SVG exported from a real edited design and the files themselves inspected byte-wise, dimensions and texts; every library design opened in the editor one by one; editor, data, assistant, MUSE, audio, verses and responsive at 13 widths in Arabic and English. Gaps found and fixed at the root: library favourites were missing and are now complete; closing the export window mid-work allowed a late download and is now an explicit cancel with no file; a dark library design's back face came out light and now uses the design's own palette; decor (crest/fan/sun/palm) touched texts and now reserves its space above the composition. Details and numbers in the execution ledger below."))
+    +row("PASS","دفعة المكتبة الثانية: 120 مكتبة + 5 أصلية = 125 معروضة بصدق",
+      "Library batch 2: 120 library + 5 originals = 125 shown honestly",
+      t("60 تصميمًا جديدًا على نفس 15 مدرسة (أربعة لكل مدرسة، VOW-LIB-XX-05 إلى 08)، كلٌّ بتخطيط جديد على مدرسته ولوحة ألوان جديدة وبصمة وDesign ID فريد، وOriginality Engine فحصها ضد الخمسة الأصلية والدفعة الأولى وداخل الدفعة: أعلى تشابه للدفعة الثانية 0.58 تحت حد الرفض 0.62، وصفر مرفوض. البحث والفلاتر والمفضلة والمعاينة والمحرر والتصدير تشمل الـ120 كلها. لا ادعاء 2000 قبل وجوده؛ النمو على دفعات. توقف بعدها لمراجعتك.",
+        "60 new designs across the same 15 schools (four per school, VOW-LIB-XX-05 to 08), each with a layout new to its school, a new palette, a fingerprint and a unique Design ID; the Originality Engine checked them against the original five, batch 1 and within the batch: batch-2 maximum similarity 0.58 under the 0.62 rejection threshold, zero rejected. Search, filters, favourites, preview, editor and export cover all 120. No 2000 claim before it exists; growth continues in batches. Stopping here for your review."))
     +row("NOT_TESTED","أجهزة فعلية وPhase 6",
       "Real devices and Phase 6",
       t("فتح الملفات المصدّرة على iPhone وAndroid فعليين، وطباعتها على طابعة حقيقية: NOT_TESTED حتى تجربتك. لم تبدأ Phase 6 — توقف بانتظار مراجعتك وموافقتك.",
@@ -17911,7 +18196,14 @@ var VOWORA_EXECUTION_LEDGER=[
   {at:"2026-12-29",kind:"PRODUCTION AUDIT — TESTED",ar:"بوابة قبول إنتاجية على النسخة الحالية (متصفح بناء، لا جهاز فعلي): مركز اختبارات التصدير شُغّل فعليًا فأنتج ملفات حقيقية مفحوصة البايتات والأبعاد — PNG الخمسة 1200×1600 (LUXURY 144.2KB، MODERN 130.5KB، ROMANTIC 266.4KB، CULTURAL 349.7KB، AI ORIGINAL 170.7KB)، JPG جودة 70 = 66.3KB مقابل 95 = 120.7KB، PDF طباعة 1800×2400 — وكلها PASS في لقطات التدقيق. تضمين الخطوط تعذّر داخل بيئة التدقيق المحجوبة الشبكة وأُعلن كذلك، لا ادعاء. حالات عربي طويل/إنجليزي/مختلط وPresets وCustom ومقاس الشاشة والسجل داخل نفس المركز.",en:"Production acceptance gate on the current build (build browser, not a real device): the export test centre was actually run and produced real byte- and dimension-verified files — five PNGs at 1200×1600 (LUXURY 144.2KB, MODERN 130.5KB, ROMANTIC 266.4KB, CULTURAL 349.7KB, AI ORIGINAL 170.7KB), JPG quality 70 = 66.3KB vs 95 = 120.7KB, print PDF 1800×2400 — all PASS in audit captures. Font embedding was blocked by the audit network lockdown and announced as such, never claimed. Arabic-long/English/mixed cases, presets, Custom, screen size and ledger run in the same centre."},
   {at:"2026-12-29",kind:"PRODUCTION AUDIT — IMPLEMENTED",ar:"مصالحة الحالات: Phase 0-4 والدفعات 1-3 والمكتبة (60 + الخمسة = 65 معروضة بصدق، لا ادعاء 1500/22500) وMUSE والصوت والآيات = IMPLEMENTED وTESTED بمراكز اختباراتها داخل الصفحة في جولاتها؛ Phase 5 الموسّعة = IMPLEMENTED وTESTED (متصفح)؛ ACCEPTED بيد أحمد وحده بعد مراجعته؛ Phase 6 = NOT STARTED. محرك المساعد قواعد محلية معلنة، ليس AI خارجيًا حرًا. تعارضات نصية قديمة (نصوص تقول Phase 5 لم تبدأ) سجلات تاريخية لجولاتها وبقيت موثقة لا مخفية، والحالة الحاكمة هذا السجل وقسم 17.",en:"Status reconciliation: Phase 0-4, Batches 1-3, library (60 + the five = 65 shown honestly, no 1500/22500 claim), MUSE, audio and verses = IMPLEMENTED and TESTED by their in-page test centres in their rounds; expanded Phase 5 = IMPLEMENTED and TESTED (browser); ACCEPTED is Ahmed's alone after review; Phase 6 = NOT STARTED. The assistant is a declared local rules engine, not free external AI. Older texts saying Phase 5 had not started are historical records of their rounds, kept documented not hidden; the governing status is this ledger and section 17."},
   {at:"2026-12-29",kind:"PRODUCTION AUDIT — NOT_TESTED",ar:"يحتاج تدخّل أحمد: فتح ملفات PNG/JPG/PDF/SVG على iPhone وAndroid فعليين، طباعة حقيقية، سماع الموسيقى من سماعة جهازه، ومصفوفة الشاشات الكاملة على أجهزة فعلية (المحاكاة 320-1920 في جولات سابقة + تدقيق هاتف/كمبيوتر الحالي بلا فيض أفقي). فتح كل تصميم مكتبة الستين واحدًا واحدًا في المحرر على جهاز فعلي لم يُنفَّذ هنا؛ المفحوص برمجيًا: العدد والIDs والمعاينة والاستقلال في مركز مكتبة القسم الخاص.",en:"Needs Ahmed's intervention: opening PNG/JPG/PDF/SVG files on real iPhone and Android, real printing, hearing the music from his device speaker, and the full screen matrix on real devices (320-1920 simulation in earlier rounds + current phone/desktop audit with zero horizontal overflow). Opening each of the sixty library designs one by one in the editor on a real device was not done here; programmatically checked: count, IDs, preview and independence in the library section's own centre."},
-  {at:"2026-12-29",kind:"STOP",ar:"بعد إكمال Phase 5 الموسّعة: توقف تام. لا Phase 6 ولا وظائف جديدة بانتظار مراجعتك وموافقتك الصريحة.",en:"After expanded Phase 5: full stop. No Phase 6 and no new functions, awaiting your review and explicit approval."}];
+  {at:"2026-12-29",kind:"STOP",ar:"بعد إكمال Phase 5 الموسّعة: توقف تام. لا Phase 6 ولا وظائف جديدة بانتظار مراجعتك وموافقتك الصريحة.",en:"After expanded Phase 5: full stop. No Phase 6 and no new functions, awaiting your review and explicit approval."},
+  {at:"2026-12-29",kind:"PRODUCTION AUDIT — TESTED",ar:"تدقيق إنتاجي مستقل جديد على النسخة الحالية، مصدره الكود والسلوك الفعلي في متصفح بناء Chromium لا نصوص الموقع: 65 فحصًا آليًا (مكتبة 16، تصدير 16، محرر 8، مساعد/MUSE 10، Responsive 8، صوت/آيات 7) كلها PASS بعد الإصلاحات. التصدير من تصميم مكتبة محرّر فعليًا (VOW-LIB-RL-01 بتعديل لون من واجهة المحرر): PNG 1200×1600، JPG 1080×1440، PDF صفحة واحدة 150×200مم، SVG viewBox 600×800 بنصوص وآية حرفية وخطوط مضمّنة (Amiri/Cormorant/IBM Plex Sans Arabic/Manrope/Marcellus، بلا خط مفقود)، وجه خلفي ووجهان PDF صفحتين؛ أسماء طويلة ومختلطة وإنجليزية وتشكيل بلا قص؛ فشل نظيف بلا فقدان تعديلات؛ ضغط مكرر محروس. المكتبة: معاينة كل تصميم وفتحه في المحرر واحدًا واحدًا واستقلال التعديل وفلاتر وبحث وتصفح. المحرر: حفظ تلقائي وReload وUndo/Redo ونسخ مسماة واستعادة بتأكيد وفشل تخزين مُعلن بلا انهيار وآية حرفية. المساعد محرك قواعد محلي (لا AI خارجي حر): تحليل فعلي، أمر عربي وإنجليزي بمعاينة وموافقة وUndo وحماية بيانات، رفض صريح لغير المدعوم والمحمي، خمسة مفاهيم مختلفة البصمات، MUSE تفتح وتجيب وتغلق دون تعطيل المحرر. Responsive: 13 مقاسًا 320–1920 عربيًا وإنجليزيًا بلا تجاوز أفقي، ونوافذ MUSE والتصدير والمحرر داخل الشاشة عند 320/390. الصوت: عنصر واحد، 90 ثانية، بلا تكرار، مستوى 0.18 وFade 6 ثوانٍ، كتم محفوظ، إسلامي صامت، 16 آية مجمّدة بمصادرها. محاكاة متصفح بناء فقط؛ الأجهزة الفعلية NOT_TESTED.",en:"A fresh independent production audit of the current version, sourced from actual code and behaviour in a Chromium build browser, not site copy: 65 automated checks (library 16, export 16, editor 8, assistant/MUSE 10, responsive 8, audio/verses 7), all PASS after fixes. Export from a genuinely edited library design (VOW-LIB-RL-01 recoloured via the editor UI): PNG 1200x1600, JPG 1080x1440, one-page PDF 150x200mm, SVG viewBox 600x800 with verbatim texts and verse and embedded fonts (Amiri/Cormorant/IBM Plex Sans Arabic/Manrope/Marcellus, none missing), back face and a two-page both-faces PDF; long, mixed, English and diacritised names without clipping; clean failure with no lost edits; double-press guarded. Library: every design previewed and opened in the editor one by one, edit independence, filters, search, paging. Editor: autosave, reload, Undo/Redo, named versions, confirmed restore, announced storage failure without crash, verbatim verse. The assistant is a local rules engine (not free external AI): real analysis, Arabic and English commands with preview, approval, Undo and data protection, explicit refusal of unsupported and protected requests, five fingerprint-distinct concepts, MUSE opens, answers and closes without breaking the editor. Responsive: 13 widths 320-1920 in Arabic and English with no horizontal overflow; MUSE, export and editor sheets inside the screen at 320/390. Audio: one element, 90 seconds, no loop, level 0.18, 6-second fade, persisted mute, Islamic silence, 16 frozen verses with sources. Build-browser simulation only; real devices NOT_TESTED."},
+  {at:"2026-12-29",kind:"PRODUCTION AUDIT — IMPLEMENTED",ar:"فجوات وُجدت بالتدقيق وأُصلحت من جذورها مع Regression: (1) مفضلة المكتبة كانت غائبة تمامًا رغم اشتراطها — أُضيفت كاملة: زر قلب على البطاقة والمعاينة، فلتر «المفضلة فقط» بعدّاد، حفظ محلي يبقى بعد Reload، وصف في تقرير المكتبة واختبار داخل الصفحة. (2) إغلاق نافذة التصدير أثناء العمل كان يسمح باكتمال التنزيل لاحقًا بصمت — صار إلغاءً صريحًا: لا ملف، وإشعار عند إعادة الفتح بأن التصميم وتعديلاته لم تُمس. (3) الوجه الخلفي لتصميم مكتبة داكن كان يخرج عاجيًا فاتحًا لأن لوحة الألوان لم تجد لونًا صريحًا في تدرّج المكتبة — صار يأخذ لوحة التصميم نفسه (خلفية/حبر/لون مميز) مع بديل من أول لون تدرّج. (4) زخارف تلامس النصوص بصريًا (شعار ملكي فوق نوع المناسبة في RL-01 وRL-04، مروحة فوق الاسم في AD-01، قرص شمس تحت اسم العروس في EE-04/AD-04، سعف نخلة عبر الاسم في AH-04) — حُجز مكان للزخارف الطويلة فوق التكوين، وشريط علوي ديناميكي الارتفاع، وشمس على خط الأفق بأشعة لا تعبر الأسماء، ونخلة مؤطرة لا عابرة؛ وتحقّق بصري قبل/بعد بورقة اتصال. (5) عدّاد «65» في شريط المميزات كان ثابتًا — صار محسوبًا من السجل الفعلي. (6) تعليق «20 تخطيطًا» صُحّح إلى 18 الفعلية. لا overflow-x:hidden إخفاءً ولا تعطيل وظائف.",en:"Gaps found by the audit and fixed at the root with regression: (1) Library favourites were entirely absent despite being required — now complete: heart toggle on card and preview, a favourites-only filter with count, local persistence across reload, report wording and an in-page test. (2) Closing the export window mid-work let the download finish silently afterwards — now an explicit cancel: no file, and a notice on reopen that the design and edits were untouched. (3) A dark library design's back face came out light ivory because palette lookup found no flat colour in the library gradient — it now takes the design's own palette (background/ink/accent) with a first-gradient-stop fallback. (4) Decor visually touching texts (royal crest over the event type in RL-01/RL-04, fan over the name in AD-01, sun disc under the bride's name in EE-04/AD-04, palm fronds across the name in AH-04) — tall decor now reserves space above the composition, the top banner sizes dynamically, the sun sits on the horizon with rays that never cross names, and the palm frames instead of crossing; verified visually before/after by contact sheet. (5) The features-strip '65' counter was hardcoded — now computed from the actual registry. (6) A '20 layouts' comment corrected to the real 18. No overflow-x:hidden hiding and no disabled functions."},
+  {at:"2026-12-29",kind:"LIBRARY BATCH 2 — TESTED",ar:"بقرار أحمد بعد التدقيق: دفعة مكتبة ثانية حقيقية 60 تصميمًا على نفس 15 مدرسة (VOW-LIB-XX-05 إلى 08)، ليصبح الإجمالي 120 مكتبة + 5 أصلية = 125 معروضة بصدق في كل موضع حالي. كل تصميم: Design ID فريد (120/120)، اسم ووصف عربي/إنجليزي، تخطيط جديد على مدرسته، لوحة ألوان جديدة (60 لوحة، مؤشرات 4–7 لكل مدرسة)، بصمة تركيبية، مناسبات/لغات/ثقافة/ألوان/طابع. Originality Engine فحص كل مرشح ضد الخمسة الأصلية والدفعة الأولى وسابق الدفعة الثانية بحد رفض 0.62: صفر مرفوض، أعلى تشابه للدفعة الثانية 0.58، وأعلى زوج عالمي 0.62 من الدفعة الأولى (RL-02 ~ EE-01) عند الحد لا فوقه. تحقق فعلي: معاينة 120/120 بأسماء طويلة وآية بلا تجاوز سفلي، فتح 120/120 في المحرر واحدًا واحدًا، استقلال تعديل، فلاتر (مدرسة RL=8، عقد قران=30، إنجليزي=79، ثقافة إسلامية=11، رومانسي=35)، بحث بالمعرّف والعربية وحالة لا نتائج وإعادة ضبط 120، مفضلة محفوظة، تصفح 12→24، معاينة وتنزيل من المكتبة، ورقة اتصال بصرية للستين الجديدة وقياس حدود نصوص الـ120 كلها داخل البطاقة (إصلاح زخرفة AD-07 من شمس عابرة للاسم إلى مروحة ديكو، تشابهها الأقصى 0.50). اختبارات المكتبة داخل الصفحة 14/14. لا ادعاء 1500/22500/2000 موجودة؛ النمو نحو 2000+ على دفعات فقط.",en:"By Ahmed's decision after the audit: a real second library batch of 60 designs across the same 15 schools (VOW-LIB-XX-05 to 08), making 120 library + 5 originals = 125 shown honestly everywhere current. Each design: unique Design ID (120/120), Arabic/English name and description, a layout new to its school, a new palette (60 palettes, indices 4-7 per school), a composition fingerprint, occasions/languages/culture/colours/mood. The Originality Engine checked every candidate against the original five, batch 1 and earlier batch 2 at the 0.62 rejection threshold: zero rejected, batch-2 maximum similarity 0.58, and the global closest pair 0.62 from batch 1 (RL-02 ~ EE-01), at the threshold not above it. Verified in behaviour: 120/120 previews with long names and verse and no bottom overflow, 120/120 opened in the editor one by one, edit independence, filters (school RL=8, nikah=30, English=79, Islamic culture=11, romantic=35), search by ID and Arabic with no-match state and reset to 120, persisted favourites, paging 12->24, preview and download from the library, a visual contact sheet of the new sixty and measured text bounds for all 120 inside the card (AD-07 decor fixed from a name-crossing sun to a deco fan; its maximum similarity 0.50). In-page library tests 14/14. No claim of 1500/22500/2000 existing; growth toward 2000+ in batches only."},
+  {at:"2026-12-29",kind:"LEDGER RECONCILIATION — IMPLEMENTED",ar:"مصالحة حالات بلا حذف تاريخ ولا إخفاء إخفاق: Phase 0–4 والدفعات 1–3 وMUSE والمكتبة بدفعتيها وPhase 5 الموسّعة وبوابة تدقيق الإنتاج: TESTED في متصفح بناء، وقبولها النهائي ACCEPTED بيد أحمد وحده ولم يُسجَّل نيابة عنه. Phase 6: NOT STARTED. أي نص قديم يصف 60/65 كحالة حالية حُدّث إلى 120/125، وبقيت قيود الدفعة الأولى التاريخية كما هي موصوفة بزمنها. المساعد يوصف بدقة محرك قواعد محليًا، لا نموذج AI خارجيًا حرًا، ولا خدمات مدفوعة ولا مفاتيح في المتصفح.",en:"Status reconciliation without deleting history or hiding failures: Phases 0-4, batches 1-3, MUSE, the library in both batches, expanded Phase 5 and the Production Audit gate are TESTED in a build browser; final ACCEPTED is Ahmed's decision alone and was not recorded on his behalf. Phase 6: NOT STARTED. Any old text describing 60/65 as the current state was updated to 120/125, while historical batch-1 entries remain as written for their time. The assistant is described accurately as a local rules engine, not a free external AI model; no paid services and no keys in the browser."},
+  {at:"2026-12-29",kind:"PRODUCTION AUDIT — NOT_TESTED",ar:"يحتاج تدخّل أحمد ولا يُدّعى: فتح ملفات PNG/JPG/PDF/SVG على iPhone وiPad وAndroid فعليين، طباعة حقيقية، سماع الموسيقى من سماعة الجهاز وحكم راحتها، تجربة المفضلة والدفعة الثانية على هاتفه، ومصفوفة متصفحات/أجهزة فعلية (Safari/Firefox/Edge/Samsung Internet). كل ما سبق محاكاة Chromium في متصفح بناء. القبول النهائي ACCEPTED قراره بعد مراجعته.",en:"Needs Ahmed's intervention and is not claimed: opening PNG/JPG/PDF/SVG files on real iPhone, iPad and Android, real printing, hearing the music from the device speaker and judging its comfort, trying favourites and batch 2 on his phone, and a real browser/device matrix (Safari/Firefox/Edge/Samsung Internet). Everything above is Chromium build-browser simulation. Final ACCEPTED is his decision after review."},
+  {at:"2026-12-29",kind:"STOP",ar:"بعد بوابة تدقيق الإنتاج وإغلاق فجواتها ودفعة المكتبة الثانية (120 + 5 = 125): توقف تام لمراجعة أحمد وموافقته. لا Phase 6 ولا دفعة ثالثة ولا وظائف جديدة من تلقاء النفس.",en:"After the Production Audit gate, its gap closures and library batch 2 (120 + 5 = 125): full stop for Ahmed's review and approval. No Phase 6, no third batch and no new functions unasked."},
+];
 function pxRenderLedger(){
   var host=pxEl("pxLedgerTable");if(!host)return;
   host.innerHTML="<tr><th>"+esc(t("التاريخ","Date"))+"</th><th>"
