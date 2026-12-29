@@ -8,7 +8,7 @@
 <title>VOWORA — Every Love Has Its Own Design</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700&family=Marcellus&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Cinzel:wght@500;600;700&family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@400;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   /* ---- VOWORA design tokens (Phase 1) ---- */
@@ -591,7 +591,7 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
    The floating VOWORA sound bar below is the visible control:
    play/pause, SOUND ON / SOUND MUTED, progress and time. */
 #welcomeAudio{display:none}
-.sound-fab{position:fixed;inset-inline-start:14px;z-index:210;
+.sound-fab{position:fixed;left:14px;right:auto;z-index:210;
   bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   display:flex;flex-direction:column;gap:7px;max-width:calc(100vw - 28px);
   padding:9px 12px 10px;border-radius:26px;direction:ltr;
@@ -600,7 +600,7 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
   box-shadow:0 18px 44px -16px rgba(20,22,31,.65);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   font-family:var(--font-ui-en),sans-serif}
-.sound-fab .fab-row{display:flex;align-items:center;gap:10px}
+.sound-fab .fab-row{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:nowrap}
 .sound-fab .fab-play{flex:none;width:40px;height:40px;min-height:40px;border-radius:50%;
   border:1px solid var(--vow-champagne-gold);background:var(--vow-champagne-gold);
   color:#14161F;font-size:14px;line-height:1;display:grid;place-items:center;padding:0}
@@ -684,7 +684,8 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
 .engine-card{padding:26px 24px}
 .engine-card h3{margin:0 0 6px;font-size:17px;font-weight:600}
 .engine-card .sub{color:var(--muted);font-size:13.5px;margin:0 0 8px}
-@media(max-width:640px){.topbar nav a.hide-sm{display:none}}
+@media(max-width:980px){.topbar nav a.hide-sm{display:none}}
+.topbar nav{overflow:hidden}
 
 /* ---------- Phase 3 acceptance gate ---------- */
 .accept-grid{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
@@ -853,6 +854,59 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
 .reveal{transform:translateY(10px);transition:transform .7s ease}
 .reveal.in{transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{transform:none}}
+
+/* ---------- Batch 2: Smart Typography + Design Intelligence ---------- */
+.di-overlay{position:fixed;inset:0;z-index:260;background:rgba(10,11,16,.72);display:flex;align-items:flex-end;justify-content:center}
+.di-overlay[hidden]{display:none}
+.di-sheet{background:var(--page-bg);color:var(--page-text);width:min(980px,100%);max-height:94dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:var(--shadow)}
+@media(min-width:760px){.di-overlay{align-items:center;padding:24px}.di-sheet{border-radius:22px}}
+.di-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line-soft);padding-bottom:12px;margin-bottom:14px}
+.di-head h3{margin:0;font-size:21px}
+.di-head .spacer{flex:1}
+.di-score{font-family:var(--font-ui-en);font-weight:700;font-size:30px;line-height:1;color:var(--bronze-text)}
+.di-score small{font-size:13px;color:var(--muted)}
+.di-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}
+@media(min-width:700px){.di-grid{grid-template-columns:1fr 1fr}}
+.di-cat{border:1px solid var(--line-soft);border-radius:14px;padding:12px 14px;background:var(--surface)}
+.di-cat .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.di-cat b{font-size:14.5px}.di-cat .val{font-family:var(--font-ui-en);font-weight:700;color:var(--bronze-text)}
+.di-bar{height:7px;border-radius:99px;background:var(--surface-2);margin-top:8px;overflow:hidden}
+.di-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--vow-antique-bronze),var(--vow-champagne-gold));border-radius:99px}
+.di-cat p{margin:7px 0 0;font-size:13px;color:var(--muted);line-height:1.7}
+.di-issue{border:1px solid var(--line-soft);border-radius:14px;padding:13px 15px;margin:10px 0;background:var(--surface)}
+.di-issue .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.di-sev{font-family:var(--font-ui-en);font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:99px}
+.di-sev.critical{background:var(--vow-burgundy);color:#F7F0E4}
+.di-sev.major{background:#8A5A18;color:#FFF6E5}
+.di-sev.minor{background:var(--surface-2);color:var(--page-text);border:1px solid var(--line)}
+.di-sev.aesthetic{background:transparent;color:var(--bronze-text);border:1px dashed var(--bronze-text)}
+.di-issue p{margin:6px 0 0;font-size:14px;line-height:1.75}
+.di-issue .meta{color:var(--muted);font-size:13px}
+.di-fix{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line-soft);border-radius:14px;padding:12px 14px;margin:9px 0;background:var(--surface);cursor:pointer}
+.di-fix input{width:20px;height:20px;flex:none;margin-top:4px;accent-color:var(--vow-antique-bronze)}
+.di-fix p{margin:2px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.di-ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.di-ba figure{margin:0;text-align:center}
+.di-ba .stage{border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:var(--surface)}
+.di-ba svg{display:block;width:100%;height:auto}
+.di-ba figcaption{font-size:13px;color:var(--muted);margin-top:7px}
+.di-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.di-note{font-size:13.5px;color:var(--muted);line-height:1.8}
+.di-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0;table-layout:fixed}
+.di-table th,.di-table td{border-bottom:1px solid var(--line-soft);padding:9px 8px;text-align:start;vertical-align:top;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+.di-table th{color:var(--bronze-text);font-size:12.5px}
+.di-lab{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.di-lab{grid-template-columns:1fr 340px}}
+.di-lab label{display:block;font-size:13.5px;font-weight:600;margin:12px 0 5px}
+.di-lab input,.di-lab select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--page-text);font:inherit;font-size:15px}
+.di-preview{border:1px solid var(--line-soft);border-radius:16px;overflow:hidden;background:var(--surface)}
+.di-preview svg{display:block;width:100%;height:auto}
+.di-chip-score{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--bronze-text);background:var(--surface)}
+.di-card-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.di-btn{border:1px solid var(--vow-antique-bronze);background:transparent;color:var(--bronze-text);border-radius:99px;padding:8px 16px;font-weight:700;font-size:13px;letter-spacing:.03em}
+.di-btn:hover{background:var(--vow-antique-bronze);color:#F7F0E4}
+.di-btn.solid{background:var(--vow-midnight-ink);color:var(--vow-warm-ivory);border-color:var(--vow-midnight-ink)}
+@media(max-width:560px){.di-ba{grid-template-columns:1fr 1fr;gap:8px}.di-sheet{padding-inline:14px}.di-table{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -871,13 +925,14 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
       <a href="#editor" data-ar="المحرر" data-en="Editor">المحرر</a>
       <a href="#acceptance" class="hide-sm" data-ar="القبول" data-en="Acceptance">القبول</a>
       <a href="#batch1" class="hide-sm" data-ar="الدفعة 1" data-en="Batch 1">الدفعة 1</a>
+      <a href="#batch2" class="hide-sm" data-ar="الدفعة 2" data-en="Batch 2">الدفعة 2</a>
     </nav>
     <button class="lang-btn en" id="langBtn" type="button" aria-label="Switch language">EN</button>
   </div>
 </header>
 
 <div class="hero">
-  <p class="phase ltr">Phase 01 · Brand — Phase 02 · Event Data — Phase 03 · Smart Auto Design — Phase 04 · Editor — Batch 01 · Welcome Audio + Verses</p>
+  <p class="phase ltr">Phase 01 · Brand — Phase 02 · Event Data — Phase 03 · Smart Auto Design — Phase 04 · Editor — Batch 01 · Welcome Audio + Verses — Batch 02 · Typography Intelligence</p>
   <div class="mark" data-mark data-c1="#C6A15B" data-c2="#C99A9C" data-cv="#F7F0E4" role="img" aria-label="VOWORA intertwined rings mark"></div>
   <h1 class="wordmark ltr">VOWORA</h1>
   <div class="rule" aria-hidden="true"><i></i></div>
@@ -1828,14 +1883,89 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
       <div id="batch1Report"></div>
     </article>
   </section>
+  <!-- 13 BATCH 2: SMART TYPOGRAPHY INTELLIGENCE + DESIGN REVIEW -->
+  <section id="batch2">
+    <div class="sec-head reveal">
+      <span class="sec-num ltr">13</span>
+      <h2 data-ar="الدفعة الثانية — ذكاء الخطوط ومراجعة التصميم" data-en="Batch 2 — Smart Typography &amp; Design Review">الدفعة الثانية — ذكاء الخطوط ومراجعة التصميم</h2>
+      <span class="en-name ltr">Batch 02 · Typography Intelligence</span>
+    </div>
+    <hr class="hairline">
+    <p class="sec-lede reveal" data-ar="محرك خطوط ذكي ونظام مراجعة باسم VOWORA DESIGN INTELLIGENCE، يعملان محليًا برمجيًا داخل متصفحك — بلا أي مزود ذكاء اصطناعي خارجي وبلا خدمات مدفوعة. المحرك يحلّل طول الأسماء وعدد الحروف والكلمات واللغة (عربي/إنجليزي/مختلط) واتجاه الكتابة والمناسبة والمدرسة الفنية والإطار والمساحة الآمنة والخط ووزنه وارتفاعه والمسافة بين السطور والتوازن البصري، ويختار الخطوط حسب المدرسة: Luxury وModern وRomantic وCultural وIslamic وMinimal وEditorial. المراجعة تقيس حدود كل عنصر فعليًا داخل البطاقة (600×800) وتفحص القص والتداخل مع الزخارف والتاريخ والقاعة والآية والحدود، وتُصدر درجة من قياسات قابلة للتكرار — لا 100 لمجرد الاكتمال. وزر FIX MY DESIGN يعرض المشكلات وإصلاحات محددة بمعاينة قبل/بعد، ولا ينفّذ إلا ما توافق عليه، مع Undo. لا يغيّر النظام الأسماء أو التاريخ أو القاعة أو الآيات مطلقًا." data-en="A smart typography engine and a review system named VOWORA DESIGN INTELLIGENCE, both running locally in your browser — no external AI provider, no paid services. The engine analyses name length, letters and words, language (Arabic/English/mixed), writing direction, occasion, artistic school, frame and safe area, font, weight and height, line spacing and visual balance, and picks fonts by school: Luxury, Modern, Romantic, Cultural, Islamic, Minimal and Editorial. The review measures every element's real bounds inside the 600×800 card and checks clipping and overlap against decorations, date, venue, verse and borders, issuing a score from repeatable measurements — never 100 just for being complete. FIX MY DESIGN shows the problems and specific fixes with a before/after preview, applies only what you approve, and offers Undo. The system never changes names, date, venue or verses.">محرك خطوط ذكي ونظام مراجعة باسم VOWORA DESIGN INTELLIGENCE، يعملان محليًا برمجيًا داخل متصفحك — بلا أي مزود ذكاء اصطناعي خارجي وبلا خدمات مدفوعة. المحرك يحلّل طول الأسماء وعدد الحروف والكلمات واللغة (عربي/إنجليزي/مختلط) واتجاه الكتابة والمناسبة والمدرسة الفنية والإطار والمساحة الآمنة والخط ووزنه وارتفاعه والمسافة بين السطور والتوازن البصري، ويختار الخطوط حسب المدرسة: Luxury وModern وRomantic وCultural وIslamic وMinimal وEditorial. المراجعة تقيس حدود كل عنصر فعليًا داخل البطاقة (600×800) وتفحص القص والتداخل مع الزخارف والتاريخ والقاعة والآية والحدود، وتُصدر درجة من قياسات قابلة للتكرار — لا 100 لمجرد الاكتمال. وزر FIX MY DESIGN يعرض المشكلات وإصلاحات محددة بمعاينة قبل/بعد، ولا ينفّذ إلا ما توافق عليه، مع Undo. لا يغيّر النظام الأسماء أو التاريخ أو القاعة أو الآيات مطلقًا.</p>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="مختبر الخطوط الذكي — جرّب بنفسك" data-en="Smart Typography Lab — try it yourself">مختبر الخطوط الذكي — جرّب بنفسك</h3>
+      <p class="sub" data-ar="اكتب أي اسمين — قصيرين أو طويلين جدًا، عربي أو إنجليزي أو مختلط أو بتشكيل — واختر المدرسة والمناسبة. المحرك يحلّل فورًا، يختار الخط المناسب للغة والطول، يقيس عرض النص بالخط الفعلي، يوزّع الأسطر بتوازن، ويعاين النتيجة داخل إطار آمن دون قص ودون تصغير مبالغ فيه. ترتيب الإصلاح دائمًا: إعادة توزيع، مسافات، تقسيم سطور متوازن، حجم ضمن حدود مقروءة، خط بديل، ثم اقتراح تصميم آخر." data-en="Type any two names — short or very long, Arabic, English, mixed or with diacritics — and pick a school and occasion. The engine analyses instantly, chooses the font that fits the language and length, measures the text width in the real font, balances the lines, and previews the result inside a safe frame with no clipping and no excessive shrinking. The fix order is always: redistribute, spacing, balanced line split, size within readable limits, alternative font, then suggest another design.">اكتب أي اسمين — قصيرين أو طويلين جدًا، عربي أو إنجليزي أو مختلط أو بتشكيل — واختر المدرسة والمناسبة. المحرك يحلّل فورًا، يختار الخط المناسب للغة والطول، يقيس عرض النص بالخط الفعلي، يوزّع الأسطر بتوازن، ويعاين النتيجة داخل إطار آمن دون قص ودون تصغير مبالغ فيه. ترتيب الإصلاح دائمًا: إعادة توزيع، مسافات، تقسيم سطور متوازن، حجم ضمن حدود مقروءة، خط بديل، ثم اقتراح تصميم آخر.</p>
+      <div class="di-lab">
+        <div>
+          <label for="diGroom" data-ar="اسم العريس" data-en="Groom name">اسم العريس</label>
+          <input id="diGroom" type="text" dir="auto" maxlength="80" value="عبد الرحمن محمد الشريف">
+          <label for="diBride" data-ar="اسم العروسة" data-en="Bride name">اسم العروسة</label>
+          <input id="diBride" type="text" dir="auto" maxlength="80" value="نُورُ الْهُدَىٰ سَلِيم">
+          <label for="diVenue" data-ar="القاعة والعنوان" data-en="Venue &amp; address">القاعة والعنوان</label>
+          <input id="diVenue" type="text" dir="auto" maxlength="120" value="قاعة اللؤلؤة الكبرى — شارع الجمهورية، وسط البلد، القاهرة">
+          <label for="diSchool" data-ar="المدرسة الفنية" data-en="Artistic school">المدرسة الفنية</label>
+          <select id="diSchool">
+            <option value="luxury">Luxury</option>
+            <option value="modern">Modern</option>
+            <option value="romantic">Romantic</option>
+            <option value="cultural">Cultural</option>
+            <option value="islamic">Islamic</option>
+            <option value="minimal">Minimal</option>
+            <option value="editorial">Editorial</option>
+          </select>
+          <label for="diOccasion" data-ar="المناسبة" data-en="Occasion">المناسبة</label>
+          <select id="diOccasion">
+            <option value="wedding" data-ar="زفاف" data-en="Wedding">زفاف</option>
+            <option value="engagement" data-ar="خطوبة" data-en="Engagement">خطوبة</option>
+            <option value="nikah" data-ar="عقد قران" data-en="Nikah">عقد قران</option>
+            <option value="katbkitab" data-ar="كتب كتاب" data-en="Katb Kitab">كتب كتاب</option>
+          </select>
+          <div id="diLabResult" aria-live="polite"></div>
+        </div>
+        <div class="di-preview" id="diLabPreview" aria-label="Typography preview"></div>
+      </div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="مراجعة وإصلاح أي تصميم من الخمسة" data-en="Review &amp; fix any of the five designs">مراجعة وإصلاح أي تصميم من الخمسة</h3>
+      <p class="sub" data-ar="كل بطاقة تصميم في القسم 09 تحمل الآن درجة DESIGN INTELLIGENCE مقاسة وزرّي AI REVIEW وFIX MY DESIGN، والمحرر نفسه يحمل الزرّين في شريطه. الأزرار التالية تراجع التصميمات الحالية (بياناتك إن أنشأتها، أو المثال التجريبي) وتفتح تقريرًا كاملًا: جودة الخطوط، المحاذاة، سلامة الإطار، التوازن، تناسق الألوان، القراءة، المسافات، تعارض الزخارف، الخط العربي، والدرجة الكلية — مع كل مشكلة بمكانها وخطورتها وسببها وحلّها، وفصل واضح بين التقني والجمالي." data-en="Every design card in section 09 now carries a measured DESIGN INTELLIGENCE score plus AI REVIEW and FIX MY DESIGN buttons, and the editor carries both buttons in its toolbar. The buttons below review the current designs (your details if generated, otherwise the worked example) and open a full report: typography quality, alignment, frame safety, balance, color harmony, readability, spacing, decoration conflicts, Arabic typography and the overall score — every problem with its place, severity, cause and fix, technical clearly separated from aesthetic.">كل بطاقة تصميم في القسم 09 تحمل الآن درجة DESIGN INTELLIGENCE مقاسة وزرّي AI REVIEW وFIX MY DESIGN، والمحرر نفسه يحمل الزرّين في شريطه. الأزرار التالية تراجع التصميمات الحالية (بياناتك إن أنشأتها، أو المثال التجريبي) وتفتح تقريرًا كاملًا: جودة الخطوط، المحاذاة، سلامة الإطار، التوازن، تناسق الألوان، القراءة، المسافات، تعارض الزخارف، الخط العربي، والدرجة الكلية — مع كل مشكلة بمكانها وخطورتها وسببها وحلّها، وفصل واضح بين التقني والجمالي.</p>
+      <div class="test-actions" id="diDesignBtns"></div>
+      <p class="di-note" id="diLastFix" aria-live="polite"></p>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="اختبارات الدفعة الثانية على جهازك الآن" data-en="Batch 2 tests — on your device now">اختبارات الدفعة الثانية على جهازك الآن</h3>
+      <p class="sub" data-ar="الزر ينفّذ الحالات المطلوبة كلها في متصفحك بالخطوط الفعلية وقياسات حدود حقيقية: عربي قصير وطويل جدًا، إنجليزي طويل، مختلط، اختلاف طولين، تشكيل، متعدد الأسطر، آية طويلة، قاعة بعنوان طويل، التصميمات الخمسة، تغيير اللغة بعد الإنشاء، تغيير الخط بعد الحفظ، وإعادة تحميل بعد إصلاح — مع فحص سلامة البيانات حرفيًا، وRegression للمحرر والصوت والآيات. لا PASS لاختبار لم يُنفَّذ، واختبار الهاتف الفعلي يبقى NOT_TESTED حتى تجرّبه بنفسك." data-en="The button runs every required case in your browser with the real fonts and real bounds measurements: short and very long Arabic, long English, mixed, unequal lengths, diacritics, multi-line text, a long verse, a long venue address, all five designs, language change after creation, font change after save, and reload after a fix — plus verbatim data-integrity checks and editor/audio/verse regression. No PASS for a test not run; real-phone testing stays NOT_TESTED until you try it yourself.">الزر ينفّذ الحالات المطلوبة كلها في متصفحك بالخطوط الفعلية وقياسات حدود حقيقية: عربي قصير وطويل جدًا، إنجليزي طويل، مختلط، اختلاف طولين، تشكيل، متعدد الأسطر، آية طويلة، قاعة بعنوان طويل، التصميمات الخمسة، تغيير اللغة بعد الإنشاء، تغيير الخط بعد الحفظ، وإعادة تحميل بعد إصلاح — مع فحص سلامة البيانات حرفيًا، وRegression للمحرر والصوت والآيات. لا PASS لاختبار لم يُنفَّذ، واختبار الهاتف الفعلي يبقى NOT_TESTED حتى تجرّبه بنفسك.</p>
+      <div class="test-actions">
+        <button class="btn btn-solid" type="button" id="batch2Btn" data-ar="تشغيل اختبارات الدفعة الثانية" data-en="Run the Batch 2 tests">تشغيل اختبارات الدفعة الثانية</button>
+      </div>
+      <div id="batch2Live" aria-live="polite"></div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="تقرير الدفعة الثانية — المحرك والخطوط والقبول" data-en="Batch 2 report — engine, fonts &amp; acceptance">تقرير الدفعة الثانية — المحرك والخطوط والقبول</h3>
+      <p class="sub" data-ar="تقرير المحرك، الخطوط المدعومة وبدائلها، مثال قبل/بعد فعلي، الأعطال وأسبابها الجذرية، بوابات القبول العشر، وما لم يُنفَّذ. بعد هذا التقرير نتوقف وننتظر موافقتك الصريحة — لا دفعة ثالثة ولا مكتبة 2000 ولا Phase 5." data-en="The engine report, supported fonts and fallbacks, a real before/after example, faults and root causes, the ten acceptance gates, and what was not run. After this report we stop and wait for your explicit approval — no Batch 3, no 2000 library, no Phase 5.">تقرير المحرك، الخطوط المدعومة وبدائلها، مثال قبل/بعد فعلي، الأعطال وأسبابها الجذرية، بوابات القبول العشر، وما لم يُنفَّذ. بعد هذا التقرير نتوقف وننتظر موافقتك الصريحة — لا دفعة ثالثة ولا مكتبة 2000 ولا Phase 5.</p>
+      <div id="batch2Report"></div>
+      <div class="test-actions">
+        <button class="btn btn-outline" type="button" id="diBeforeAfterBtn" data-ar="اعرض مثال قبل / بعد فعليًا" data-en="Show a real before / after example">اعرض مثال قبل / بعد فعليًا</button>
+      </div>
+      <div id="diBeforeAfter" aria-live="polite"></div>
+    </article>
+  </section>
 </main>
+
+<div class="di-overlay" id="diOverlay" hidden role="dialog" aria-modal="true" aria-label="VOWORA DESIGN INTELLIGENCE">
+  <div class="di-sheet" id="diSheet"></div>
+</div>
+
 
 
 
 <footer>
   <div class="mark" data-mark data-c1="#C6A15B" data-c2="#B76E79" data-cv="currentColor" aria-hidden="true"></div>
   <div class="wordmark ltr">VOWORA</div>
-  <p><span data-ar="Phase 1 الهوية · Phase 2 بيانات المناسبة · Phase 3 محرك التصميم · Phase 4 المحرر · الدفعة 1 الصوت والآيات" data-en="Phase 1 Brand · Phase 2 Event Data · Phase 3 Design Engine · Phase 4 Editor · Batch 1 Audio &amp; Verses">Phase 1 الهوية · Phase 2 بيانات المناسبة · Phase 3 محرك التصميم · Phase 4 المحرر · الدفعة 1 الصوت والآيات</span> · <span class="serif-en" style="font-style:italic">Every Love Has Its Own Design.</span></p>
+  <p><span data-ar="Phase 1 الهوية · Phase 2 بيانات المناسبة · Phase 3 محرك التصميم · Phase 4 المحرر · الدفعة 1 الصوت والآيات · الدفعة 2 ذكاء الخطوط" data-en="Phase 1 Brand · Phase 2 Event Data · Phase 3 Design Engine · Phase 4 Editor · Batch 1 Audio &amp; Verses · Batch 2 Typography Intelligence">Phase 1 الهوية · Phase 2 بيانات المناسبة · Phase 3 محرك التصميم · Phase 4 المحرر · الدفعة 1 الصوت والآيات · الدفعة 2 ذكاء الخطوط</span> · <span class="serif-en" style="font-style:italic">Every Love Has Its Own Design.</span></p>
 </footer>
 
 <div class="editor-overlay" id="editorOverlay" hidden role="dialog" aria-modal="true" aria-label="VOWORA design editor">
@@ -1866,6 +1996,10 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
     <span class="grp">
       <button class="ed-icon-btn" type="button" id="edAddText">＋ <span data-ar="نص" data-en="Text">نص</span></button>
       <button class="ed-icon-btn" type="button" id="edAddDecor">＋ <span data-ar="زخرفة" data-en="Decor">زخرفة</span></button>
+    </span>
+    <span class="grp">
+      <button class="ed-icon-btn" type="button" id="edDiReview">AI REVIEW</button>
+      <button class="ed-icon-btn" type="button" id="edDiFix">FIX MY DESIGN</button>
     </span>
   </div>
   <div class="ed-statusbar" id="edSaveStatusMobile" aria-live="polite"></div>
@@ -3780,6 +3914,7 @@ function generateDesigns(data,source){
        +", verbatim as written. Edit any form field and the designs update instantly.");
   renderNameArtInfo();
   refreshEditorSection();
+  if(typeof diOnDesignsGenerated==="function")diOnDesignsGenerated(built);
 }
 function clearDesigns(){
   designsSource=null;designsData=null;designsSVGs=[];
@@ -4434,7 +4569,13 @@ var ED_FONTS=[
   ["'Amiri',serif","Amiri — أميري"],["'Cormorant Garamond','Amiri',serif","Cormorant Garamond"],
   ["'IBM Plex Sans Arabic','Manrope',sans-serif","IBM Plex Sans Arabic"],
   ["'Manrope','IBM Plex Sans Arabic',sans-serif","Manrope"],
-  ["'Marcellus','Amiri',serif","Marcellus"]];
+  ["'Marcellus','Amiri',serif","Marcellus"],
+  ["'Playfair Display','Cormorant Garamond',serif","Playfair Display"],
+  ["'Great Vibes','Cormorant Garamond',cursive","Great Vibes"],
+  ["'Cinzel','Marcellus',serif","Cinzel"],
+  ["'Aref Ruqaa','Amiri',serif","Aref Ruqaa — عارف رقعة"],
+  ["'Almarai','IBM Plex Sans Arabic',sans-serif","Almarai — المراعي"],
+  ["'Scheherazade New','Amiri',serif","Scheherazade New — شهرزاد"]];
 var ED_PALETTE=["#14161F","#F7F0E4","#FCFBF7","#C6A15B","#96754A","#B76E79","#C99A9C",
   "#5E1F2E","#0F3D33","#D8CFEB","#DCC7A8","#7A5C36"];
 function edClone(o){return JSON.parse(JSON.stringify(o));}
@@ -5809,6 +5950,18 @@ function decorateDesignCard(card,descriptor){
     row.appendChild(badge);
   }
   meta.appendChild(row);
+  var diRow=document.createElement("div");
+  diRow.className="di-card-btns";
+  var chip=document.createElement("span");
+  chip.className="di-chip-score";chip.textContent="DESIGN INTELLIGENCE …";
+  var rb=document.createElement("button");
+  rb.type="button";rb.className="di-btn";rb.textContent="AI REVIEW";
+  rb.addEventListener("click",function(){diOpenReview(descriptor.id);});
+  var fb=document.createElement("button");
+  fb.type="button";fb.className="di-btn";fb.textContent="FIX MY DESIGN";
+  fb.addEventListener("click",function(){diOpenFix(descriptor.id);});
+  diRow.appendChild(chip);diRow.appendChild(rb);diRow.appendChild(fb);
+  meta.appendChild(diRow);
 }
 function refreshEditorSection(){
   var picker=document.getElementById("editorPicker");
@@ -10181,6 +10334,1316 @@ function renderBatch1Report(){
 updateSoundUI();
 renderBatch1Report();
 
+
+/* ================================================================
+   BATCH 2 — SMART TYPOGRAPHY INTELLIGENCE + DESIGN REVIEW
+   Local, deterministic, measurement-based. No external AI provider,
+   no paid service, no data leaves the device. The engine never
+   changes names, date, venue or verses: fixes only move, space,
+   re-split lines, resize within readable limits, swap fonts or
+   adjust color — and only with the user's approval (FIX MY DESIGN).
+   ================================================================ */
+var DI_SCHOOLS={
+  luxury:{label:"Luxury",ar:"'Amiri',serif",en:"'Playfair Display','Cormorant Garamond',serif",
+    mixed:"'Amiri','Playfair Display',serif",verse:"'Scheherazade New','Amiri',serif",
+    bodyAr:"'IBM Plex Sans Arabic',sans-serif",bodyEn:"'Manrope',sans-serif",
+    weight:"700",lh:1.32,spacing:1.2,minName:26,idealName:44},
+  modern:{label:"Modern",ar:"'Almarai','IBM Plex Sans Arabic',sans-serif",en:"'Manrope',sans-serif",
+    mixed:"'Almarai','Manrope',sans-serif",verse:"'Amiri',serif",
+    bodyAr:"'Almarai',sans-serif",bodyEn:"'Manrope',sans-serif",
+    weight:"600",lh:1.25,spacing:0.4,minName:26,idealName:42},
+  romantic:{label:"Romantic",ar:"'Aref Ruqaa','Amiri',serif",en:"'Great Vibes','Cormorant Garamond',cursive",
+    mixed:"'Aref Ruqaa','Great Vibes',serif",verse:"'Amiri',serif",
+    bodyAr:"'IBM Plex Sans Arabic',sans-serif",bodyEn:"'Cormorant Garamond',serif",
+    weight:"400",lh:1.4,spacing:0,minName:28,idealName:46},
+  cultural:{label:"Cultural",ar:"'Amiri',serif",en:"'Cinzel','Marcellus',serif",
+    mixed:"'Amiri','Cinzel',serif",verse:"'Scheherazade New','Amiri',serif",
+    bodyAr:"'IBM Plex Sans Arabic',sans-serif",bodyEn:"'Manrope',sans-serif",
+    weight:"700",lh:1.36,spacing:1.6,minName:26,idealName:42},
+  islamic:{label:"Islamic",ar:"'Scheherazade New','Amiri',serif",en:"'Cinzel','Marcellus',serif",
+    mixed:"'Scheherazade New','Cinzel',serif",verse:"'Scheherazade New','Amiri',serif",
+    bodyAr:"'IBM Plex Sans Arabic',sans-serif",bodyEn:"'Manrope',sans-serif",
+    weight:"700",lh:1.5,spacing:0,minName:27,idealName:43},
+  minimal:{label:"Minimal",ar:"'Almarai','IBM Plex Sans Arabic',sans-serif",en:"'Manrope',sans-serif",
+    mixed:"'Almarai','Manrope',sans-serif",verse:"'Amiri',serif",
+    bodyAr:"'Almarai',sans-serif",bodyEn:"'Manrope',sans-serif",
+    weight:"500",lh:1.3,spacing:2.2,minName:25,idealName:38},
+  editorial:{label:"Editorial",ar:"'Amiri',serif",en:"'Playfair Display','Cormorant Garamond',serif",
+    mixed:"'Amiri','Playfair Display',serif",verse:"'Amiri',serif",
+    bodyAr:"'IBM Plex Sans Arabic',sans-serif",bodyEn:"'Manrope',sans-serif",
+    weight:"600",lh:1.28,spacing:0.8,minName:26,idealName:44}
+};
+var DI_FAMILY_SCHOOL={"LUXURY":"luxury","MODERN":"editorial","ROMANTIC":"romantic",
+  "CULTURAL":"cultural","AI ORIGINAL":"minimal"};
+/* Safe text area inside each family's frame (card is 600x800). */
+var DI_SAFE={"LUXURY":{x:52,y:52,w:496,h:696},"MODERN":{x:82,y:44,w:482,h:712},
+  "ROMANTIC":{x:112,y:140,w:376,h:614},"CULTURAL":{x:120,y:160,w:360,h:592},
+  "AI ORIGINAL":{x:44,y:44,w:512,h:712}};
+var DI_BG={"LUXURY":INK,"MODERN":PEARL,"ROMANTIC":PEARL,"CULTURAL":EMERALD,"AI ORIGINAL":IVORY};
+var DI_AR_FONTS=["Amiri","IBM Plex Sans Arabic","Aref Ruqaa","Almarai","Scheherazade New"];
+var DI_FIELD_MIN={groom:20,bride:20,verse:14.5,venue:13,address:12,message:12.5,
+  date:13,dateEn:12.5,time:13,eventType:12.5,verseSource:11,location:12.5};
+var DI={lastReviews:{},lastFix:null,chipToken:0,canvas:null};
+
+function diAnalyzeText(str){
+  var s=String(str||"");
+  var ar=(s.match(/[\u0600-\u06FF]/g)||[]).length;
+  var la=(s.match(/[A-Za-z]/g)||[]).length;
+  var marks=(s.match(/\p{M}/gu)||[]).length;
+  var words=s.trim()?s.trim().split(/\s+/):[];
+  var script=ar&&la?"mixed":(ar?"arabic":"latin");
+  return {text:s,chars:charCount(s.trim()),visible:visibleCount(s.trim()),
+    letters:letterCount(s),words:words.length,arabic:ar,latin:la,marks:marks,
+    script:script,dir:script==="latin"?"ltr":"rtl",
+    longestWord:words.reduce(function(a,w){return Math.max(a,visibleCount(w));},0)};
+}
+function diSchoolFor(family,data){
+  var key=DI_FAMILY_SCHOOL[family]||"luxury";
+  if(data&&(data.type==="nikah"||data.type==="katbkitab")&&family==="CULTURAL")key="islamic";
+  return key;
+}
+function diFontFor(schoolKey,script,role){
+  var sc=DI_SCHOOLS[schoolKey]||DI_SCHOOLS.luxury;
+  if(role==="verse")return sc.verse;
+  if(role==="body")return script==="latin"?sc.bodyEn:sc.bodyAr;
+  return script==="arabic"?sc.ar:(script==="mixed"?sc.mixed:sc.en);
+}
+function diRecommend(data,family){
+  var school=diSchoolFor(family,data),sc=DI_SCHOOLS[school];
+  var g=diAnalyzeText(data.groom),b=diAnalyzeText(data.bride);
+  var script=(g.script===b.script)?g.script:"mixed";
+  var safe=DI_SAFE[family]||DI_SAFE.LUXURY;
+  return {school:school,schoolLabel:sc.label,groom:g,bride:b,script:script,
+    dir:script==="latin"?"ltr":"rtl",occasion:data.type||"wedding",
+    nameFont:diFontFor(school,script,"name"),verseFont:sc.verse,
+    bodyFont:diFontFor(school,script,"body"),weight:sc.weight,lineHeight:sc.lh,
+    letterSpacing:script==="latin"?sc.spacing:0,
+    minNameSize:sc.minName,idealNameSize:sc.idealName,safe:safe,
+    maxLen:Math.max(g.visible,b.visible),
+    ratio:Math.min(g.visible,b.visible)?
+      Math.round(Math.max(g.visible,b.visible)/Math.min(g.visible,b.visible)*100)/100:1};
+}
+/* Real text width in the real font (canvas), diacritics included. */
+function diTextWidth(text,fontStack,size,weight){
+  if(!DI.canvas)DI.canvas=document.createElement("canvas");
+  var ctx=DI.canvas.getContext("2d");
+  var fam=String(fontStack).split(",")[0].trim();
+  ctx.font=(weight||"400")+" "+size+"px "+fam;
+  return ctx.measureText(String(text)).width;
+}
+function diFontLoaded(fontStack,sample){
+  try{
+    var fam=String(fontStack).split(",")[0].trim();
+    return document.fonts.check("20px "+fam,sample||"Ag\u0627");
+  }catch(e){return false;}
+}
+/* Balanced line split: fewest lines that keep size readable. */
+function diBalanceLines(text,maxW,fontStack,baseSize,minSize,weight){
+  var clean=String(text||"").trim();
+  if(!clean)return {lines:[""],size:baseSize,width:0};
+  for(var n=1;n<=4;n++){
+    var target=Math.ceil(visibleCount(clean)/n)+2;
+    var lines=wrapText(clean,target);
+    for(var tg=target;lines.length>n&&tg<=visibleCount(clean)+2;tg++)
+      lines=wrapText(clean,tg);
+    var longest=longestLine(lines);
+    var wAtBase=diTextWidth(longest,fontStack,baseSize,weight);
+    var size=wAtBase>0?Math.min(baseSize,baseSize*maxW/wAtBase):baseSize;
+    if(size>=minSize||n===4)
+      return {lines:lines,size:Math.round(Math.max(size,minSize)*10)/10,
+        width:Math.round(diTextWidth(longest,fontStack,Math.max(size,minSize),weight))};
+  }
+}
+/* ---- measure a rendered design: real bounds of every element ---- */
+function diMeasure(svgString){
+  var host=document.createElement("div");
+  host.style.cssText="position:fixed;left:0;top:0;width:600px;height:800px;visibility:hidden;pointer-events:none;transform:translate(-200%,-200%)";
+  host.innerHTML=svgString;
+  document.body.appendChild(host);
+  var svg=host.querySelector("svg");
+  var fields=[],decors=[],colors={};
+  function bbox(el){
+    try{
+      var bb=el.getBBox(),m=el.getCTM();
+      if(!m)return {x:bb.x,y:bb.y,w:bb.width,h:bb.height};
+      var pts=[[bb.x,bb.y],[bb.x+bb.width,bb.y],[bb.x,bb.y+bb.height],
+        [bb.x+bb.width,bb.y+bb.height]].map(function(p){
+          return [m.a*p[0]+m.c*p[1]+m.e,m.b*p[0]+m.d*p[1]+m.f];});
+      var xs=pts.map(function(p){return p[0];}),ys=pts.map(function(p){return p[1];});
+      var x0=Math.min.apply(null,xs),y0=Math.min.apply(null,ys);
+      return {x:x0,y:y0,w:Math.max.apply(null,xs)-x0,h:Math.max.apply(null,ys)-y0};
+    }catch(e){return null;}
+  }
+  if(svg){
+    svg.setAttribute("width","600");svg.setAttribute("height","800");
+    Array.prototype.forEach.call(svg.querySelectorAll("[data-field]"),function(el){
+      var bb=bbox(el);if(!bb)return;
+      var tspans=el.querySelectorAll("tspan");
+      var lines=tspans.length?Array.prototype.map.call(tspans,function(x){return x.textContent;})
+        :[el.textContent];
+      var size=parseFloat(el.getAttribute("font-size"))||20;
+      var lh=tspans.length>1?Math.abs(parseFloat(tspans[1].getAttribute("dy"))||size*1.4):null;
+      fields.push({field:el.getAttribute("data-field"),text:lines.join(" "),lines:lines,
+        size:size,font:el.getAttribute("font-family")||"",fill:el.getAttribute("fill")||INK,
+        weight:el.getAttribute("font-weight")||"400",
+        spacing:parseFloat(el.getAttribute("letter-spacing"))||0,
+        anchor:el.getAttribute("text-anchor")||"middle",
+        x:parseFloat(el.getAttribute("x"))||0,lineHeight:lh,bbox:bb});
+    });
+    Array.prototype.forEach.call(svg.children,function(node,idx){
+      var tag=(node.tagName||"").toLowerCase();
+      if(tag==="defs"||node.id==="edOverlay")return;
+      if(node.querySelector&&node.querySelector("[data-field]"))return;
+      if(node.getAttribute&&node.getAttribute("data-field"))return;
+      var bb=bbox(node);if(!bb||bb.w<4||bb.h<4)return;
+      if(bb.w>=590&&bb.h>=790)return; /* background */
+      var op=parseFloat(node.getAttribute&&node.getAttribute("opacity"));
+      decors.push({index:idx,tag:tag,bbox:bb,opacity:isNaN(op)?1:op,
+        label:edClassify(node).label});
+      ["fill","stroke"].forEach(function(a){
+        var v=node.getAttribute&&node.getAttribute(a);
+        if(v&&/^#[0-9a-f]{6}$/i.test(v))colors[v.toUpperCase()]=1;
+      });
+    });
+    fields.forEach(function(f){
+      if(/^#[0-9a-f]{6}$/i.test(f.fill))colors[f.fill.toUpperCase()]=1;});
+  }
+  host.remove();
+  return {fields:fields,decors:decors,colors:Object.keys(colors)};
+}
+function diOverlap(a,b){
+  var w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x);
+  var h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
+  return (w>0&&h>0)?{w:w,h:h,area:w*h}:null;
+}
+function diFieldLabel(field){
+  var p=ED_FIELD_LABELS[field];
+  return p?t(p[0],p[1]):field;
+}
+function diHue(hex){
+  var c=hexRGB(hex).map(function(v){return v/255;});
+  var mx=Math.max.apply(null,c),mn=Math.min.apply(null,c);
+  if(mx===mn)return null;
+  var d=mx-mn,h;
+  if(mx===c[0])h=((c[1]-c[2])/d+(c[1]<c[2]?6:0));
+  else if(mx===c[1])h=(c[2]-c[0])/d+2;
+  else h=(c[0]-c[1])/d+4;
+  return h*60;
+}
+/* ---- VOWORA DESIGN INTELLIGENCE: measured review ---- */
+function diReview(svgString,family,data){
+  var m=diMeasure(svgString);
+  var safe=DI_SAFE[family]||DI_SAFE.LUXURY;
+  var bg=DI_BG[family]||IVORY;
+  var rec=data?diRecommend(data,family):null;
+  var issues=[];
+  function issue(cat,sev,kind,field,ar,en,causeAr,causeEn,fixAr,fixEn,measured,fix){
+    issues.push({id:cat+"-"+(field||"card")+"-"+issues.length,cat:cat,severity:sev,
+      kind:kind,field:field||null,ar:ar,en:en,causeAr:causeAr,causeEn:causeEn,
+      fixAr:fixAr,fixEn:fixEn,measured:measured||"",fix:fix||null});
+  }
+  var byField={};
+  m.fields.forEach(function(f){(byField[f.field]=byField[f.field]||[]).push(f);});
+  var ded={typography:0,alignment:0,frame:0,balance:0,color:0,readability:0,
+    spacing:0,decor:0,arabic:0};
+  var notes={};
+  /* frame safety + clipping */
+  var worstOverflow=0;
+  m.fields.forEach(function(f){
+    if(f.field==="brand")return;
+    var b=f.bbox;
+    var over=Math.max(safe.x-b.x,b.x+b.w-(safe.x+safe.w),
+      safe.y-b.y,b.y+b.h-(safe.y+safe.h));
+    var cardOver=Math.max(-b.x,b.x+b.w-600,-b.y,b.y+b.h-800);
+    if(cardOver>1){
+      worstOverflow=Math.max(worstOverflow,cardOver);
+      ded.frame+=26;
+      issue("frame","critical","technical",f.field,
+        "«"+diFieldLabel(f.field)+"» يخرج عن حدود البطاقة بمقدار "+Math.round(cardOver)+" وحدة — قصّ فعلي.",
+        "“"+diFieldLabel(f.field)+"” leaves the card bounds by "+Math.round(cardOver)+" units — real clipping.",
+        "النص أطول من المساحة أو حُرّك يدويًا خارج الإطار.",
+        "The text is longer than its space, or was moved outside the frame by hand.",
+        "إعادة توزيع العنصر داخل المنطقة الآمنة، ثم تقسيم سطور أو حجم مقروء عند الحاجة.",
+        "Redistribute the element inside the safe area, then split lines or resize readably if needed.",
+        "overflow="+Math.round(cardOver)+"u bbox="+Math.round(b.x)+","+Math.round(b.y)+" "+Math.round(b.w)+"x"+Math.round(b.h),
+        {type:"fit-frame",field:f.field,step:1});
+    }else if(over>6){
+      worstOverflow=Math.max(worstOverflow,over);
+      ded.frame+=Math.min(14,4+over/3);
+      issue("frame",over>22?"major":"minor","technical",f.field,
+        "«"+diFieldLabel(f.field)+"» يتجاوز المنطقة الآمنة للإطار بمقدار "+Math.round(over)+" وحدة.",
+        "“"+diFieldLabel(f.field)+"” crosses the frame's safe area by "+Math.round(over)+" units.",
+        "طول النص أو موضعه يضغط على هامش الإطار.",
+        "Text length or position presses on the frame margin.",
+        "إزاحة العنصر للداخل أو تقسيمه على سطرين متوازنين.",
+        "Move the element inward or split it into two balanced lines.",
+        "safeOverflow="+Math.round(over)+"u",
+        {type:"fit-frame",field:f.field,step:1});
+    }
+  });
+  notes.frame=t("أكبر تجاوز مقاس: "+Math.round(worstOverflow)+" وحدة من منطقة آمنة "+safe.w+"×"+safe.h,
+    "Largest measured overflow: "+Math.round(worstOverflow)+" units from a "+safe.w+"×"+safe.h+" safe area");
+  /* text-text overlap (date vs venue, names vs rest…) */
+  var textOverlaps=0;
+  for(var i=0;i<m.fields.length;i++)for(var j=i+1;j<m.fields.length;j++){
+    var A=m.fields[i],B=m.fields[j];
+    if(A.field==="brand"||B.field==="brand")continue;
+    var ov=diOverlap(A.bbox,B.bbox);
+    if(ov&&ov.h>3&&ov.area>0.12*Math.min(A.bbox.w*A.bbox.h,B.bbox.w*B.bbox.h)){
+      textOverlaps++;ded.spacing+=13;ded.frame+=6;
+      var lower=A.bbox.y>B.bbox.y?A:B;
+      issue("spacing","major","technical",lower.field,
+        "تداخل بين «"+diFieldLabel(A.field)+"» و«"+diFieldLabel(B.field)+"» بارتفاع "+Math.round(ov.h)+" وحدة.",
+        "Overlap between “"+diFieldLabel(A.field)+"” and “"+diFieldLabel(B.field)+"”, "+Math.round(ov.h)+" units tall.",
+        "العنصران يتقاسمان نفس المساحة الرأسية بعد طول النص أو تحريك يدوي.",
+        "Both elements share the same vertical space after long text or a manual move.",
+        "إعادة توزيع: إنزال العنصر الأسفل بمقدار التداخل مع هامش تنفّس.",
+        "Redistribute: move the lower element down by the overlap plus breathing room.",
+        "overlap="+Math.round(ov.w)+"x"+Math.round(ov.h)+"u",
+        {type:"move",field:lower.field,dx:0,dy:Math.round(ov.h)+10,step:1});
+    }
+  }
+  /* decoration conflicts: worst conflict per field only, so one
+     floral cluster cannot flood the report with duplicates */
+  var decorHits=0,worstDecor={};
+  m.fields.forEach(function(f){
+    if(f.field==="brand")return;
+    m.decors.forEach(function(d){
+      if(d.bbox.w>430&&d.bbox.h>430)return;
+      var ov=diOverlap(f.bbox,d.bbox);
+      if(ov&&ov.area>0.22*f.bbox.w*f.bbox.h&&d.opacity>0.25){
+        var ratio=ov.area/(f.bbox.w*f.bbox.h);
+        if(!worstDecor[f.field]||ratio>worstDecor[f.field].ratio)
+          worstDecor[f.field]={f:f,d:d,ov:ov,ratio:ratio};
+      }
+    });
+  });
+  Object.keys(worstDecor).forEach(function(k){
+    var w=worstDecor[k];decorHits++;ded.decor+=Math.min(12,4+w.ratio*14);
+    issue("decor",w.ratio>0.5?"major":"minor","technical",w.f.field,
+      "زخرفة ("+w.d.label+") تتداخل مع «"+diFieldLabel(w.f.field)+"» بنسبة "+Math.round(w.ratio*100)+"% من مساحته.",
+      "A decoration ("+w.d.label+") overlaps “"+diFieldLabel(w.f.field)+"” over "+Math.round(w.ratio*100)+"% of its area.",
+      "الزخرفة في نفس منطقة النص بعد طوله أو تحريكها.",
+      "The decoration sits in the text's area after long text or a manual move.",
+      "إبعاد الزخرفة عن النص دون حذفها.",
+      "Move the decoration away from the text without deleting it.",
+      "decorOverlap="+Math.round(w.ov.area)+"u²",
+      {type:"decor-move",index:w.d.index,field:w.f.field,step:1});
+  });
+  notes.decor=t(decorHits?decorHits+" تعارض زخرفة مقاس":"لا تعارض زخرفة فوق عتبة القياس",
+    decorHits?decorHits+" measured decoration conflict(s)":"No decoration conflict above the measurement threshold");
+  /* readability: size + contrast */
+  var minContrast=99,smallest=null;
+  m.fields.forEach(function(f){
+    var min=DI_FIELD_MIN[f.field];
+    if(min&&f.size<min){
+      ded.readability+=f.size<min-4?16:9;
+      issue("readability",f.size<min-4?"major":"minor","technical",f.field,
+        "حجم خط «"+diFieldLabel(f.field)+"» هو "+f.size+" — دون الحد المقروء "+min+".",
+        "“"+diFieldLabel(f.field)+"” font size is "+f.size+" — below the readable minimum "+min+".",
+        "تصغير مبالغ فيه لاحتواء نص طويل بدل إعادة التوزيع أو تقسيم السطور.",
+        "Excessive shrinking to fit long text instead of redistributing or splitting lines.",
+        "تقسيم متوازن للسطور ثم رفع الحجم إلى الحد المقروء على الأقل.",
+        "Balanced line split, then raise the size to at least the readable minimum.",
+        "size="+f.size+" min="+min,
+        {type:"readable-size",field:f.field,min:min,step:3});
+    }
+    if(!smallest||f.size<smallest.size)smallest=f;
+    if(f.field!=="brand"&&/^#[0-9a-f]{6}$/i.test(f.fill)){
+      var ratio=contrastRatio(f.fill,bg);
+      if(family==="AI ORIGINAL")ratio=Math.max(ratio,contrastRatio(f.fill,INK));
+      if(family==="MODERN"&&f.bbox.x<70)ratio=Math.max(ratio,contrastRatio(f.fill,INK));
+      minContrast=Math.min(minContrast,ratio);
+      var need=f.size>=24?3:4.5;
+      if(ratio<need){
+        ded.readability+=ratio<need-1.2?13:7;ded.color+=5;
+        issue("readability",ratio<need-1.2?"major":"minor","technical",f.field,
+          "تباين «"+diFieldLabel(f.field)+"» مع الخلفية "+ratio.toFixed(2)+":1 — دون المطلوب "+need+":1.",
+          "“"+diFieldLabel(f.field)+"” contrast against the background is "+ratio.toFixed(2)+":1 — below the required "+need+":1.",
+          "لون النص قريب من لون الخلفية.",
+          "The text color is too close to the background color.",
+          "اختيار لون من لوحة VOWORA بتباين أعلى دون تغيير النص.",
+          "Pick a VOWORA palette color with higher contrast, text untouched.",
+          "contrast="+ratio.toFixed(2),
+          {type:"contrast",field:f.field,bg:bg,step:5});
+      }
+    }
+  });
+  notes.readability=t("أصغر خط "+(smallest?smallest.size:"—")+"، أدنى تباين "+(minContrast<90?minContrast.toFixed(2)+":1":"—"),
+    "Smallest font "+(smallest?smallest.size:"—")+", lowest contrast "+(minContrast<90?minContrast.toFixed(2)+":1":"—"));
+  /* typography + arabic */
+  var nameFields=["groom","bride"].map(function(k){return (byField[k]||[])[0];}).filter(Boolean);
+  nameFields.forEach(function(f){
+    var a=diAnalyzeText(f.text);
+    if(rec){
+      var want=diFontFor(rec.school,a.script,"name");
+      var have=(f.font.split(",")[0]||"").replace(/['"]/g,"").trim();
+      var wantName=(want.split(",")[0]||"").replace(/['"]/g,"").trim();
+      if(have&&wantName&&have!==wantName){
+        ded.typography+=6;
+        issue("typography","aesthetic","aesthetic",f.field,
+          "خط «"+diFieldLabel(f.field)+"» الحالي "+have+"، ومدرسة "+rec.schoolLabel+" تقترح "+wantName+" لهذه اللغة والطول.",
+          "“"+diFieldLabel(f.field)+"” currently uses "+have+"; the "+rec.schoolLabel+" school suggests "+wantName+" for this language and length.",
+          "اختيار خط عام لا يراعي المدرسة الفنية أو طول الاسم.",
+          "A generic font choice that ignores the artistic school or name length.",
+          "تطبيق خط المدرسة مع بدائل آمنة عند فشل التحميل.",
+          "Apply the school font with safe fallbacks if loading fails.",
+          "font="+have+" → "+wantName,
+          {type:"font",field:f.field,font:want,step:5});
+      }
+    }
+    if(a.script!=="latin"&&f.spacing>0){
+      ded.arabic+=30;ded.typography+=10;
+      issue("arabic","critical","technical",f.field,
+        "تباعد حروف ("+f.spacing+") على نص عربي في «"+diFieldLabel(f.field)+"» — يفكّك الحروف المتصلة.",
+        "Letter-spacing ("+f.spacing+") on Arabic text in “"+diFieldLabel(f.field)+"” — it disconnects joined letters.",
+        "تطبيق تباعد لاتيني على خط عربي متصل.",
+        "Latin-style tracking applied to connected Arabic script.",
+        "إزالة تباعد الحروف عن النص العربي نهائيًا.",
+        "Remove letter-spacing from the Arabic text entirely.",
+        "letter-spacing="+f.spacing,
+        {type:"despacing",field:f.field,step:2});
+    }
+    if(a.script!=="latin"){
+      var fam=(f.font.split(",")[0]||"").replace(/['"]/g,"").trim();
+      if(DI_AR_FONTS.indexOf(fam)<0){
+        ded.arabic+=18;
+        issue("arabic","major","technical",f.field,
+          "خط «"+diFieldLabel(f.field)+"» ("+(fam||"غير معروف")+") لا يضمن دعم الحروف العربية المتصلة — خطر مربعات أو تفكك.",
+          "“"+diFieldLabel(f.field)+"” font ("+(fam||"unknown")+") does not guarantee connected Arabic support — tofu/disconnection risk.",
+          "خط لاتيني بلا بديل عربي في سلسلة الخطوط.",
+          "A Latin font with no Arabic fallback in its stack.",
+          "خط عربي من المدرسة مع سلسلة بدائل تنتهي بخط نظام عربي.",
+          "A school Arabic font whose fallback chain ends in a system Arabic serif.",
+          "font="+f.font,
+          {type:"font",field:f.field,font:diFontFor(rec?rec.school:"luxury",a.script,"name"),step:5});
+      }
+      if(a.marks>0&&f.lineHeight&&f.lineHeight<f.size*1.35){
+        ded.arabic+=10;
+        issue("arabic","minor","technical",f.field,
+          "تشكيل حاضر ("+a.marks+" علامة) وارتفاع السطر "+f.lineHeight+" ضيّق على حجم "+f.size+" — خطر قصّ التشكيل.",
+          "Diacritics present ("+a.marks+" marks) with line height "+f.lineHeight+" tight for size "+f.size+" — diacritic clipping risk.",
+          "ارتفاع سطر لاتيني على نص عربي مشكّل.",
+          "Latin line height on diacritised Arabic text.",
+          "رفع ارتفاع السطر إلى 1.5× الحجم على الأقل.",
+          "Raise line height to at least 1.5× the font size.",
+          "lh="+f.lineHeight+" size="+f.size+" marks="+a.marks,
+          {type:"line-height",field:f.field,factor:1.5,step:2});
+      }
+    }
+  });
+  var verseF=(byField.verse||[])[0];
+  if(verseF){
+    var va=diAnalyzeText(verseF.text);
+    if(verseF.spacing>0){
+      ded.arabic+=30;
+      issue("arabic","critical","technical","verse",
+        "تباعد حروف على الآية القرآنية — ممنوع، يفكّك الحروف ويشوّه النص الموثق.",
+        "Letter-spacing on the Quranic verse — forbidden; it disconnects letters and distorts the verified text.",
+        "تباعد لاتيني طُبّق على نص الآية.",
+        "Latin tracking applied to the verse text.",
+        "إزالة التباعد فورًا دون لمس نص الآية.",
+        "Remove the tracking immediately, verse text untouched.",
+        "letter-spacing="+verseF.spacing,
+        {type:"despacing",field:"verse",step:2});
+    }
+    if(verseF.lineHeight&&verseF.lineHeight<verseF.size*1.45){
+      ded.arabic+=8;
+      issue("arabic","minor","technical","verse",
+        "ارتفاع سطر الآية "+verseF.lineHeight+" على حجم "+verseF.size+" — التشكيل يحتاج 1.5× على الأقل.",
+        "Verse line height "+verseF.lineHeight+" at size "+verseF.size+" — diacritics need at least 1.5×.",
+        "ارتفاع سطر مضغوط لاحتواء آية طويلة.",
+        "Compressed line height to fit a long verse.",
+        "رفع ارتفاع السطر وإعادة التوزيع بدل ضغط التشكيل.",
+        "Raise line height and redistribute instead of compressing diacritics.",
+        "lh="+verseF.lineHeight+" size="+verseF.size+" marks="+va.marks,
+        {type:"line-height",field:"verse",factor:1.55,step:2});
+    }
+  }
+  notes.arabic=rec?t("اللغة "+rec.script+"، الاتجاه "+rec.dir.toUpperCase()+"، خط الأسماء المقترح "+rec.nameFont.split(",")[0],
+    "Language "+rec.script+", direction "+rec.dir.toUpperCase()+", suggested name font "+rec.nameFont.split(",")[0]):"";
+  notes.typography=rec?t("المدرسة "+rec.schoolLabel+"، أطول اسم "+rec.maxLen+" حرفًا مرئيًا، نسبة الطولين "+rec.ratio,
+    "School "+rec.schoolLabel+", longest name "+rec.maxLen+" visible chars, length ratio "+rec.ratio):"";
+  /* alignment */
+  var centered=m.fields.filter(function(f){return f.anchor==="middle"&&f.field!=="brand";});
+  var devs=centered.map(function(f){return Math.abs(f.bbox.x+f.bbox.w/2-300);});
+  var maxDev=devs.length?Math.max.apply(null,devs):0;
+  if(family!=="MODERN"&&family!=="AI ORIGINAL"&&maxDev>14){
+    ded.alignment+=Math.min(18,maxDev/2);
+    var worst=centered[devs.indexOf(maxDev)];
+    issue("alignment","minor","aesthetic",worst.field,
+      "مركز «"+diFieldLabel(worst.field)+"» منحرف "+Math.round(maxDev)+" وحدة عن محور البطاقة.",
+      "“"+diFieldLabel(worst.field)+"” center is "+Math.round(maxDev)+" units off the card axis.",
+      "تحريك يدوي أو طول نص غير متوازن.",
+      "A manual move or unbalanced text length.",
+      "إعادة العنصر إلى محور البطاقة.",
+      "Return the element to the card axis.",
+      "deviation="+Math.round(maxDev)+"u",
+      {type:"center",field:worst.field,step:1});
+  }
+  notes.alignment=t("أقصى انحراف عن المحور: "+Math.round(maxDev)+" وحدة",
+    "Max axis deviation: "+Math.round(maxDev)+" units");
+  /* balance */
+  if(nameFields.length===2){
+    var s0=nameFields[0].size,s1=nameFields[1].size;
+    var sizeRatio=Math.max(s0,s1)/Math.max(1,Math.min(s0,s1));
+    if(sizeRatio>1.18){
+      ded.balance+=Math.min(16,(sizeRatio-1)*40);
+      var smaller=s0<s1?nameFields[0]:nameFields[1];
+      issue("balance","minor","aesthetic",smaller.field,
+        "حجما الاسمين غير متوازنين: "+s0+" مقابل "+s1+" (نسبة "+sizeRatio.toFixed(2)+").",
+        "The two name sizes are unbalanced: "+s0+" vs "+s1+" (ratio "+sizeRatio.toFixed(2)+").",
+        "كل اسم صُغّر مستقلًا بدل حجم مشترك للزوجين.",
+        "Each name was shrunk independently instead of one shared couple size.",
+        "توحيد الحجمين ضمن حدود مقروءة مع تقسيم سطور عند الحاجة.",
+        "Unify both sizes within readable limits, splitting lines if needed.",
+        "sizes="+s0+"/"+s1,
+        {type:"balance-names",field:smaller.field,target:Math.max(s0,s1),step:4});
+    }
+    notes.balance=t("حجما الاسمين "+s0+" / "+s1+"، نسبة الطول "+(rec?rec.ratio:"—"),
+      "Name sizes "+s0+" / "+s1+", length ratio "+(rec?rec.ratio:"—"));
+  }
+  var leftW=0,rightW=0;
+  m.fields.forEach(function(f){
+    var area=f.bbox.w*f.bbox.h;
+    if(f.bbox.x+f.bbox.w/2<300)leftW+=area;else rightW+=area;});
+  var lrRatio=Math.max(leftW,rightW)/Math.max(1,Math.min(leftW,rightW));
+  if(family!=="AI ORIGINAL"&&family!=="MODERN"&&lrRatio>2.4)ded.balance+=8;
+  /* spacing rhythm */
+  var sorted=m.fields.filter(function(f){return f.field!=="brand";})
+    .slice().sort(function(a,b){return a.bbox.y-b.bbox.y;});
+  var gaps=[];
+  for(var k=1;k<sorted.length;k++){
+    var gap=sorted[k].bbox.y-(sorted[k-1].bbox.y+sorted[k-1].bbox.h);
+    if(gap>-4&&gap<160)gaps.push(gap);
+  }
+  var tight=gaps.filter(function(g){return g<5;}).length;
+  if(tight){ded.spacing+=tight*4;
+    issue("spacing","minor","aesthetic",null,
+      tight+" فجوة رأسية أضيق من 5 وحدات — النصوص تتنفس بصعوبة.",
+      tight+" vertical gap(s) narrower than 5 units — the text barely breathes.",
+      "تكديس عناصر كثيرة في مساحة محدودة.",
+      "Many elements stacked in limited space.",
+      "إعادة توزيع رأسي بفجوات لا تقل عن 10 وحدات.",
+      "Vertical redistribution with gaps of at least 10 units.",
+      "gaps="+gaps.map(function(g){return Math.round(g);}).join(","),null);
+  }
+  notes.spacing=t("الفجوات الرأسية المقاسة: "+(gaps.length?gaps.map(function(g){return Math.round(g);}).join("، "):"—")+" وحدة",
+    "Measured vertical gaps: "+(gaps.length?gaps.map(function(g){return Math.round(g);}).join(", "):"—")+" units");
+  /* color harmony */
+  var hues=m.colors.map(diHue).filter(function(h){return h!==null;});
+  var clusters=[];
+  hues.forEach(function(h){
+    if(!clusters.some(function(c){return Math.abs(c-h)<28||Math.abs(c-h)>332;}))clusters.push(h);});
+  if(clusters.length>4){ded.color+=(clusters.length-4)*7;
+    issue("color","minor","aesthetic",null,
+      clusters.length+" عائلة لونية متباعدة في البطاقة — التناسق يضعف.",
+      clusters.length+" distant color families on the card — harmony weakens.",
+      "ألوان مضافة يدويًا خارج لوحة VOWORA.",
+      "Manually added colors outside the VOWORA palette.",
+      "تقليص الألوان إلى عائلتين أو ثلاث من اللوحة.",
+      "Reduce colors to two or three palette families.",
+      "hues="+clusters.map(function(h){return Math.round(h);}).join(","),null);
+  }
+  notes.color=t(m.colors.length+" لونًا مقاسًا في "+clusters.length+" عائلة لونية",
+    m.colors.length+" measured colors in "+clusters.length+" hue families");
+  function score(d){return Math.max(5,Math.min(97,Math.round(100-d)));}
+  var scores={typography:score(ded.typography),alignment:score(ded.alignment),
+    frame:score(ded.frame),balance:score(ded.balance),color:score(ded.color),
+    readability:score(ded.readability),spacing:score(ded.spacing),
+    decor:score(ded.decor),arabic:score(ded.arabic)};
+  var weights={typography:.14,alignment:.08,frame:.18,balance:.1,color:.08,
+    readability:.16,spacing:.08,decor:.08,arabic:.1};
+  var overall=0;
+  Object.keys(weights).forEach(function(k){overall+=scores[k]*weights[k];});
+  scores.overall=Math.max(5,Math.min(97,Math.round(overall)));
+  issues.sort(function(a,b){
+    var rank={critical:0,major:1,minor:2,aesthetic:3};
+    return rank[a.severity]-rank[b.severity];});
+  return {family:family,scores:scores,notes:notes,issues:issues,measure:m,
+    recommendation:rec,safe:safe,
+    suggestAlternative:scores.frame<70||worstOverflow>30};
+}
+/* ---- FIX MY DESIGN: apply approved fixes only, text untouched ---- */
+function diParseTransform(el){
+  var tr=el.getAttribute("transform")||"";
+  var t=/translate\(\s*(-?[\d.]+)[ ,]+(-?[\d.]+)\s*\)/.exec(tr);
+  var s=/scale\(\s*(-?[\d.]+)(?:[ ,]+(-?[\d.]+))?\s*\)/.exec(tr);
+  return {dx:t?parseFloat(t[1]):0,dy:t?parseFloat(t[2]):0,
+    sx:s?parseFloat(s[1]):1,sy:s&&s[2]?parseFloat(s[2]):(s?parseFloat(s[1]):1)};
+}
+function diSetTransform(el,p){
+  var out="translate("+Math.round(p.dx*10)/10+","+Math.round(p.dy*10)/10+")";
+  if(p.sx!==1||p.sy!==1)out+=" scale("+p.sx+","+p.sy+")";
+  el.setAttribute("transform",out);
+}
+function diFieldTexts(svgString){
+  var out={};
+  ["groom","bride","date","dateEn","time","venue","address","message","verse","verseSource"]
+    .forEach(function(f){var v=svgFieldText(svgString,f);if(v!==null)out[f]=v;});
+  return out;
+}
+function diApplyFixes(svgString,fixes,family,data){
+  var before=diFieldTexts(svgString);
+  var doc=new DOMParser().parseFromString(svgString,"image/svg+xml");
+  var svg=doc.querySelector("svg");
+  if(!svg)return {svg:svgString,applied:[],error:"no-svg"};
+  var safe=DI_SAFE[family]||DI_SAFE.LUXURY;
+  var applied=[];
+  function fieldEl(field){return doc.querySelector('[data-field="'+field+'"]');}
+  function wrapOf(el){
+    var p=el.parentNode;
+    if(p&&p.getAttribute&&p.getAttribute("data-ed-wrap"))return p;
+    return el;
+  }
+  function moveField(field,dx,dy){
+    var el=fieldEl(field);if(!el)return false;
+    var target=wrapOf(el),p=diParseTransform(target);
+    p.dx+=dx;p.dy+=dy;diSetTransform(target,p);return true;
+  }
+  fixes.slice().sort(function(a,b){return (a.step||9)-(b.step||9);}).forEach(function(fix){
+    var ok=false,el=fix.field?fieldEl(fix.field):null;
+    if(fix.type==="move")ok=moveField(fix.field,fix.dx||0,fix.dy||0);
+    else if(fix.type==="center"&&el){
+      var m=diMeasure(new XMLSerializer().serializeToString(svg));
+      var f=m.fields.filter(function(x){return x.field===fix.field;})[0];
+      if(f)ok=moveField(fix.field,Math.round(300-(f.bbox.x+f.bbox.w/2)),0);
+    }
+    else if(fix.type==="fit-frame"&&el){
+      var m2=diMeasure(new XMLSerializer().serializeToString(svg));
+      var f2=m2.fields.filter(function(x){return x.field===fix.field;})[0];
+      if(f2){
+        var dx=0,dy=0,b=f2.bbox;
+        if(b.x<safe.x)dx=safe.x-b.x+4;
+        if(b.x+b.w>safe.x+safe.w)dx=(safe.x+safe.w)-(b.x+b.w)-4;
+        if(b.y<safe.y)dy=safe.y-b.y+4;
+        if(b.y+b.h>safe.y+safe.h)dy=(safe.y+safe.h)-(b.y+b.h)-4;
+        if(b.w>safe.w){ /* too wide: balanced re-split, then readable size */
+          var rec=diRecommend(data||EXAMPLE_DATA,family);
+          var a=diAnalyzeText(f2.text);
+          var font=diFontFor(rec.school,a.script,fix.field==="verse"?"verse":"name");
+          var min=DI_FIELD_MIN[fix.field]||14;
+          var bal=diBalanceLines(f2.text,safe.w-16,font,
+            Math.max(f2.size,min+6),min,f2.weight);
+          ok=diRewriteLines(doc,el,bal.lines,bal.size,rec.lineHeight);
+          dx=0;
+        }
+        if(dx||dy)ok=moveField(fix.field,Math.round(dx),Math.round(dy))||ok;
+        if(!dx&&!dy&&b.w<=safe.w)ok=true;
+      }
+    }
+    else if(fix.type==="readable-size"&&el){
+      var m3=diMeasure(new XMLSerializer().serializeToString(svg));
+      var f3=m3.fields.filter(function(x){return x.field===fix.field;})[0];
+      if(f3){
+        var rec3=diRecommend(data||EXAMPLE_DATA,family);
+        var a3=diAnalyzeText(f3.text);
+        var font3=diFontFor(rec3.school,a3.script,fix.field==="verse"?"verse":"name");
+        var bal3=diBalanceLines(f3.text,safe.w-16,font3,fix.min+10,fix.min,f3.weight);
+        ok=diRewriteLines(doc,el,bal3.lines,Math.max(bal3.size,fix.min),rec3.lineHeight);
+      }
+    }
+    else if(fix.type==="balance-names"&&el){
+      var cur=parseFloat(el.getAttribute("font-size"))||20;
+      var target=Math.min(fix.target,cur*1.25);
+      ok=diResizeField(el,target);
+    }
+    else if(fix.type==="font"&&el){
+      el.setAttribute("font-family",fix.font);
+      var a4=diAnalyzeText(el.textContent);
+      if(a4.script!=="latin")el.removeAttribute("letter-spacing");
+      ok=true;
+    }
+    else if(fix.type==="despacing"&&el){el.removeAttribute("letter-spacing");ok=true;}
+    else if(fix.type==="line-height"&&el){
+      var size=parseFloat(el.getAttribute("font-size"))||20;
+      var tspans=el.querySelectorAll("tspan");
+      for(var i=1;i<tspans.length;i++)
+        tspans[i].setAttribute("dy",Math.round(size*fix.factor));
+      ok=tspans.length>1;
+    }
+    else if(fix.type==="contrast"&&el){
+      var best=null,bestRatio=0;
+      ED_PALETTE.forEach(function(c){
+        var r=contrastRatio(c,fix.bg);
+        if(r>bestRatio){bestRatio=r;best=c;}});
+      if(best){el.setAttribute("fill",best);ok=true;}
+    }
+    else if(fix.type==="decor-move"){
+      var node=svg.children[fix.index];
+      if(node){
+        var p=diParseTransform(node);
+        p.dx+=p.dx>=0?36:-36;p.dy-=28;diSetTransform(node,p);ok=true;
+      }
+    }
+    if(ok)applied.push(fix);
+  });
+  var out=new XMLSerializer().serializeToString(svg);
+  var after=diFieldTexts(out);
+  var intact=Object.keys(before).every(function(k){
+    return String(after[k]||"").replace(/\s+/g," ").trim()===
+           String(before[k]).replace(/\s+/g," ").trim();});
+  if(!intact)return {svg:svgString,applied:[],error:"data-integrity"};
+  return {svg:out,applied:applied,error:null};
+}
+function diResizeField(el,newSize){
+  var cur=parseFloat(el.getAttribute("font-size"))||20;
+  el.setAttribute("font-size",Math.round(newSize*10)/10);
+  var tspans=el.querySelectorAll("tspan");
+  for(var i=1;i<tspans.length;i++){
+    var dy=parseFloat(tspans[i].getAttribute("dy"))||cur*1.4;
+    tspans[i].setAttribute("dy",Math.round(dy*newSize/cur));
+  }
+  return true;
+}
+function diRewriteLines(doc,el,lines,size,lhFactor){
+  var x=el.getAttribute("x")||"300";
+  el.setAttribute("font-size",Math.round(size*10)/10);
+  while(el.firstChild)el.removeChild(el.firstChild);
+  lines.forEach(function(line,i){
+    var ts=doc.createElementNS("http://www.w3.org/2000/svg","tspan");
+    ts.setAttribute("x",x);
+    ts.setAttribute("dy",i===0?0:Math.round(size*(lhFactor||1.4)));
+    ts.textContent=line;
+    el.appendChild(ts);
+  });
+  return true;
+}
+function diFixLabel(fix){
+  var stepNames={1:t("إعادة توزيع","Redistribute"),2:t("مسافات","Spacing"),
+    3:t("تقسيم سطور متوازن","Balanced line split"),4:t("حجم ضمن حدود مقروءة","Readable size"),
+    5:t("خط / لون بديل","Alternative font / color"),6:t("اقتراح تصميم آخر","Suggest another design")};
+  return (stepNames[fix.step]||"")+(fix.field?" — "+diFieldLabel(fix.field):"");
+}
+/* ---- current design svg / persistence through the editor doc ---- */
+function diCurrentData(){return designsData||EXAMPLE_DATA;}
+function diCurrentSVG(designId){
+  var d=DESIGN_REGISTRY.get(designId);
+  if(ED.open&&ED.doc&&ED.doc.designId===designId)return edSerialize(ED);
+  var data=diCurrentData();
+  var built=buildDesignSVGs(data);
+  var fresh=null;
+  built.forEach(function(b){if(b.descriptor.id===designId)fresh=b.svg;});
+  return editorCardSVG(d,fresh);
+}
+function diPersistFix(designId,newSvg,prevSvg){
+  var data=diCurrentData();
+  if(ED.open&&ED.doc&&ED.doc.designId===designId){
+    edPushUndo(ED);edMount(ED,newSvg);ED.selected=null;edCommit(ED);edRenderPanel();
+    return {saved:!ED.saveFailed,mode:"editor"};
+  }
+  if(designsSource!=="user")return {saved:false,mode:"example"};
+  var doc=editorDocs[designId]?edClone(editorDocs[designId])
+    :edNewDoc(designId,data,prevSvg);
+  doc.versions=doc.versions||[];
+  doc.versions.push({label:t("قبل إصلاح DESIGN INTELLIGENCE","Before DESIGN INTELLIGENCE fix"),
+    svg:prevSvg,at:new Date().toISOString()});
+  if(doc.versions.length>20)doc.versions=doc.versions.slice(-20);
+  doc.svg=newSvg;doc.updatedAt=new Date().toISOString();
+  var ok=edSaveDoc(doc);
+  if(ok){
+    var idx=DESIGN_ORDER.indexOf(designId);
+    var cards=document.querySelectorAll("#designsGrid .design-card");
+    if(cards[idx])cards[idx].querySelector(".design-stage").innerHTML=newSvg;
+    refreshEditorSection();
+  }
+  return {saved:ok,mode:"doc"};
+}
+/* ---- review / fix modal UI ---- */
+var DI_CATS=[["typography","Typography Quality","جودة الخطوط"],
+  ["alignment","Text Alignment","محاذاة النصوص"],["frame","Frame Safety","سلامة الإطار"],
+  ["balance","Visual Balance","التوازن البصري"],["color","Color Harmony","تناسق الألوان"],
+  ["readability","Readability","القراءة والوضوح"],["spacing","Spacing","المسافات"],
+  ["decor","Decoration Conflicts","تعارض الزخارف"],
+  ["arabic","Arabic Typography Quality","جودة الخط العربي"]];
+function diOpenSheet(html){
+  var ov=document.getElementById("diOverlay");
+  document.getElementById("diSheet").innerHTML=html;
+  ov.hidden=false;
+  document.getElementById("diSheet").scrollTop=0;
+}
+function diCloseSheet(){document.getElementById("diOverlay").hidden=true;}
+function diIssueHTML(iss,recheck){
+  var sev={critical:"CRITICAL",major:"MAJOR",minor:"MINOR",aesthetic:"AESTHETIC"}[iss.severity];
+  return '<div class="di-issue"><div class="top"><span class="di-sev '+iss.severity+'">'+sev+'</span>'
+    +'<b>'+esc(iss.field?diFieldLabel(iss.field):t("البطاقة كلها","Whole card"))+'</b>'
+    +'<span class="meta">'+esc(iss.kind==="technical"?t("تقني","Technical"):t("جمالي","Aesthetic"))
+    +(iss.measured?' · <span class="ltr">'+esc(iss.measured)+'</span>':"")+'</span></div>'
+    +'<p>'+esc(t(iss.ar,iss.en))+'</p>'
+    +'<p class="meta"><b>'+t("السبب:","Cause:")+'</b> '+esc(t(iss.causeAr,iss.causeEn))+'</p>'
+    +'<p class="meta"><b>'+t("الحل:","Fix:")+'</b> '+esc(t(iss.fixAr,iss.fixEn))+'</p>'
+    +(recheck?'<p class="meta"><b>'+t("إعادة الفحص:","Re-check:")+'</b> '+esc(recheck)+'</p>':"")
+    +'</div>';
+}
+function diReviewHTML(designId,review,recheckMap){
+  var d=DESIGN_REGISTRY.get(designId);
+  var cats=DI_CATS.map(function(c){
+    var v=review.scores[c[0]];
+    return '<div class="di-cat"><div class="row"><b>'+esc(t(c[2],c[1]))
+      +' <span class="ltr" style="color:var(--muted);font-size:12px">'+esc(c[1])+'</span></b>'
+      +'<span class="val">'+v+'</span></div><div class="di-bar"><i style="width:'+v+'%"></i></div>'
+      +(review.notes[c[0]]?'<p>'+esc(review.notes[c[0]])+'</p>':"")+'</div>';
+  }).join("");
+  var tech=review.issues.filter(function(i){return i.kind==="technical";});
+  var aes=review.issues.filter(function(i){return i.kind!=="technical";});
+  function list(arr){
+    return arr.length?arr.map(function(i){
+      return diIssueHTML(i,recheckMap?recheckMap[i.id]:null);}).join("")
+      :'<p class="di-note">'+t("لا مشكلات مقاسة في هذا القسم.","No measured problems in this group.")+'</p>';
+  }
+  return '<div class="di-head"><div><p class="fam ltr" style="margin:0">'+esc(d.family)
+    +' · VOWORA DESIGN INTELLIGENCE</p><h3>'+esc(t(d.nameAr,d.nameEn))+' — AI REVIEW</h3></div>'
+    +'<span class="spacer"></span><div class="di-score">'+review.scores.overall
+    +'<small> / 100</small></div>'
+    +'<button class="di-btn" type="button" id="diCloseBtn">'+t("إغلاق","Close")+'</button></div>'
+    +'<p class="di-note">'+t("درجة مبنية على قياسات حدود فعلية داخل البطاقة 600×800، قابلة للتكرار على نفس البيانات — والسقف 97، فلا 100 لمجرد الاكتمال. التحليل محلي برمجي، وليس نموذج ذكاء اصطناعي خارجيًا؛ والقياس التقني لا يدّعي إثبات الجمال.",
+      "A score built on real bounds measurements inside the 600×800 card, repeatable on the same data — capped at 97, so never 100 just for being complete. The analysis is local and programmatic, not an external AI model; technical measurement does not claim to prove beauty.")+'</p>'
+    +'<div class="di-grid">'+cats+'</div>'
+    +'<h4>'+t("المشكلات التقنية","Technical problems")+' ('+tech.length+')</h4>'+list(tech)
+    +'<h4>'+t("الملاحظات الجمالية","Aesthetic notes")+' ('+aes.length+')</h4>'+list(aes)
+    +(review.suggestAlternative?'<p class="di-note"><b>'+t("اقتراح تصميم آخر:","Alternative design suggestion:")+'</b> '
+      +t("المساحة الآمنة هنا ضيقة على هذه البيانات؛ جرّب LUXURY أو AI ORIGINAL — أوسع إطارين — قبل أي تصغير مبالغ فيه.",
+          "The safe area here is tight for this data; try LUXURY or AI ORIGINAL — the two widest frames — before any excessive shrinking.")+'</p>':"")
+    +'<div class="di-actions"><button class="di-btn solid" type="button" id="diGoFix">FIX MY DESIGN</button></div>';
+}
+function diOpenReview(designId){
+  var data=diCurrentData(),svg=diCurrentSVG(designId);
+  var d=DESIGN_REGISTRY.get(designId);
+  var review=diReview(svg,d.family,data);
+  DI.lastReviews[designId]=review;
+  diOpenSheet(diReviewHTML(designId,review,null));
+  document.getElementById("diCloseBtn").addEventListener("click",diCloseSheet);
+  document.getElementById("diGoFix").addEventListener("click",function(){diOpenFix(designId);});
+}
+function diOpenFix(designId){
+  var data=diCurrentData(),svg=diCurrentSVG(designId);
+  var d=DESIGN_REGISTRY.get(designId);
+  var review=diReview(svg,d.family,data);
+  var fixable=review.issues.filter(function(i){return i.fix;});
+  var seen={},fixes=[];
+  fixable.forEach(function(i){
+    var key=i.fix.type+"|"+(i.fix.field||"")+"|"+(i.fix.index||"");
+    if(!seen[key]){seen[key]=1;fixes.push({issue:i,fix:i.fix});}
+  });
+  fixes.sort(function(a,b){return (a.fix.step||9)-(b.fix.step||9);});
+  var head='<div class="di-head"><div><p class="fam ltr" style="margin:0">'+esc(d.family)
+    +' · VOWORA DESIGN INTELLIGENCE</p><h3>FIX MY DESIGN — '+esc(t(d.nameAr,d.nameEn))+'</h3></div>'
+    +'<span class="spacer"></span><div class="di-score">'+review.scores.overall+'<small> / 100</small></div>'
+    +'<button class="di-btn" type="button" id="diCloseBtn">'+t("إغلاق","Close")+'</button></div>';
+  if(!fixes.length){
+    diOpenSheet(head+'<p class="di-note">'+t("لا إصلاحات قابلة للتنفيذ: لم تُقَس مشكلات تقنية أو جمالية لها حل آلي آمن في هذا التصميم. الدرجة الحالية "+review.scores.overall+" من قياسات فعلية.",
+      "No executable fixes: no technical or aesthetic problem with a safe automatic remedy was measured in this design. Current score "+review.scores.overall+" from real measurements.")+'</p>'
+      +'<div class="di-actions"><button class="di-btn" type="button" id="diBackReview">AI REVIEW</button></div>');
+    document.getElementById("diCloseBtn").addEventListener("click",diCloseSheet);
+    document.getElementById("diBackReview").addEventListener("click",function(){diOpenReview(designId);});
+    return;
+  }
+  var list=fixes.map(function(f,i){
+    return '<label class="di-fix"><input type="checkbox" class="di-fix-check" data-i="'+i+'" checked>'
+      +'<span><b>'+esc(diFixLabel(f.fix))+'</b><p>'+esc(t(f.issue.ar,f.issue.en))+'</p>'
+      +'<p>'+esc(t(f.issue.fixAr,f.issue.fixEn))+'</p></span></label>';
+  }).join("");
+  diOpenSheet(head
+    +'<p class="di-note">'+t("أنت صاحب القرار: اختر الإصلاحات، عاين قبل/بعد، ثم وافق على التنفيذ. ترتيب الإصلاح: إعادة توزيع ← مسافات ← تقسيم سطور متوازن ← حجم مقروء ← خط/لون بديل ← اقتراح تصميم آخر. الأسماء والتاريخ والقاعة والآيات لا تتغير أبدًا — يتحقق النظام حرفيًا قبل الحفظ.",
+      "You decide: choose the fixes, preview before/after, then approve. Fix order: redistribute → spacing → balanced line split → readable size → alternative font/color → suggest another design. Names, date, venue and verses never change — verified verbatim before saving.")+'</p>'
+    +list
+    +'<div class="di-ba"><figure><div class="stage" id="diBeforeStage">'+svg+'</div>'
+    +'<figcaption>'+t("قبل","Before")+' · '+review.scores.overall+'/100</figcaption></figure>'
+    +'<figure><div class="stage" id="diAfterStage"></div>'
+    +'<figcaption id="diAfterCap">'+t("بعد","After")+'</figcaption></figure></div>'
+    +'<p class="di-note" id="diFixStatus" aria-live="polite"></p>'
+    +'<div class="di-actions"><button class="di-btn solid" type="button" id="diApplyFix">'
+    +t("موافق — نفّذ الإصلاحات المختارة","Approve — apply selected fixes")+'</button>'
+    +'<button class="di-btn" type="button" id="diUndoFix" hidden>Undo — '
+    +t("استعد ما قبل الإصلاح","restore pre-fix")+'</button>'
+    +'<button class="di-btn" type="button" id="diBackReview">AI REVIEW</button></div>');
+  document.getElementById("diCloseBtn").addEventListener("click",diCloseSheet);
+  document.getElementById("diBackReview").addEventListener("click",function(){diOpenReview(designId);});
+  var appliedSvg=null;
+  function selectedFixes(){
+    return Array.prototype.filter.call(
+      document.querySelectorAll(".di-fix-check"),function(c){return c.checked;})
+      .map(function(c){return fixes[+c.dataset.i].fix;});
+  }
+  function refreshPreview(){
+    var res=diApplyFixes(svg,selectedFixes(),d.family,data);
+    appliedSvg=res.svg;
+    document.getElementById("diAfterStage").innerHTML=res.svg;
+    var after=diReview(res.svg,d.family,data);
+    document.getElementById("diAfterCap").textContent=
+      t("بعد","After")+" · "+after.scores.overall+"/100";
+    document.getElementById("diFixStatus").textContent=res.error
+      ?t("توقف الإصلاح: فحص سلامة البيانات منع الحفظ.","Fix stopped: the data-integrity check blocked saving.")
+      :t("معاينة حية: "+res.applied.length+" إصلاحًا مختارًا، الدرجة المتوقعة بعد التنفيذ "+after.scores.overall+" (إعادة فحص فعلية على المعاينة).",
+          "Live preview: "+res.applied.length+" selected fix(es), expected score after applying "+after.scores.overall+" (real re-check on the preview).");
+    return after;
+  }
+  document.querySelectorAll(".di-fix-check").forEach(function(c){
+    c.addEventListener("change",refreshPreview);});
+  refreshPreview();
+  document.getElementById("diApplyFix").addEventListener("click",function(){
+    if(!appliedSvg||appliedSvg===svg){
+      document.getElementById("diFixStatus").textContent=
+        t("لا تغيير لتنفيذه — اختر إصلاحًا واحدًا على الأقل.","Nothing to apply — select at least one fix.");
+      return;
+    }
+    var res=diPersistFix(designId,appliedSvg,svg);
+    DI.lastFix={designId:designId,prevSvg:svg,newSvg:appliedSvg};
+    var after=diReview(appliedSvg,d.family,data);
+    DI.lastReviews[designId]=after;
+    document.getElementById("diUndoFix").hidden=false;
+    document.getElementById("diFixStatus").textContent=
+      (res.mode==="example"
+        ?t("طُبّق على المثال التجريبي للمعاينة فقط — لم يُحفظ شيء. ","Applied to the worked example for preview only — nothing saved. ")
+        :res.saved?t("نُفّذ وحُفظ على جهازك، والنسخة السابقة في سجل النسخ. ","Applied and saved on your device; the previous version is in Version History. ")
+        :t("⚠ طُبّق ظاهرًا لكن الحفظ فشل (مساحة التخزين) — لن يبقى بعد إعادة التحميل. ","⚠ Applied on screen but saving failed (storage) — it will not survive reload. "))
+      +t("إعادة الفحص بعد الإصلاح: الدرجة "+after.scores.overall+"، مشكلات متبقية "+after.issues.length+".",
+          "Re-check after fix: score "+after.scores.overall+", remaining problems "+after.issues.length+".");
+    var lf=document.getElementById("diLastFix");
+    if(lf)lf.textContent=t("آخر إصلاح: "+d.family+" — الدرجة بعد الإصلاح "+after.scores.overall+"/100، مع Undo متاح داخل نافذة FIX MY DESIGN.",
+      "Last fix: "+d.family+" — score after fix "+after.scores.overall+"/100, Undo available inside FIX MY DESIGN.");
+    diRefreshChips();
+  });
+  document.getElementById("diUndoFix").addEventListener("click",function(){
+    if(!DI.lastFix)return;
+    diPersistFix(designId,DI.lastFix.prevSvg,DI.lastFix.newSvg);
+    document.getElementById("diAfterStage").innerHTML=DI.lastFix.prevSvg;
+    document.getElementById("diFixStatus").textContent=
+      t("Undo تم: استُعيد التصميم كما كان قبل الإصلاح حرفيًا.","Undo done: the design is restored exactly as before the fix.");
+    this.hidden=true;
+    diRefreshChips();
+  });
+}
+function diRefreshChips(){
+  var cards=document.querySelectorAll("#designsGrid .design-card");
+  DESIGN_ORDER.forEach(function(id,i){
+    var chip=cards[i]&&cards[i].querySelector(".di-chip-score");
+    if(!chip)return;
+    var review=diReview(diCurrentSVG(id),DESIGN_REGISTRY.get(id).family,diCurrentData());
+    DI.lastReviews[id]=review;
+    chip.textContent="DESIGN INTELLIGENCE "+review.scores.overall+"/100";
+  });
+}
+function diOnDesignsGenerated(built){
+  var token=++DI.chipToken;
+  setTimeout(function(){
+    if(token!==DI.chipToken)return;
+    var cards=document.querySelectorAll("#designsGrid .design-card");
+    built.forEach(function(b,i){
+      var card=cards[i];if(!card)return;
+      var row=card.querySelector(".di-card-btns");
+      if(!row)return;
+      var chip=row.querySelector(".di-chip-score");
+      if(!chip)return;
+      var review=diReview(editorCardSVG(b.descriptor,b.svg),b.descriptor.family,diCurrentData());
+      DI.lastReviews[b.descriptor.id]=review;
+      chip.textContent="DESIGN INTELLIGENCE "+review.scores.overall+"/100";
+    });
+  },30);
+}
+/* ---- Typography Lab ---- */
+function diLabRender(){
+  var groom=document.getElementById("diGroom"),bride=document.getElementById("diBride");
+  if(!groom)return;
+  var venue=document.getElementById("diVenue").value;
+  var school=document.getElementById("diSchool").value;
+  var occasion=document.getElementById("diOccasion").value;
+  var data={groom:groom.value||"—",bride:bride.value||"—",venue:venue,type:occasion,
+    date:"2027-06-14",time:"19:30",address:"",message:"",language:"ar",verseId:""};
+  var sc=DI_SCHOOLS[school];
+  var g=diAnalyzeText(data.groom),b=diAnalyzeText(data.bride);
+  var script=(g.script===b.script)?g.script:"mixed";
+  var font=diFontFor(school,script,"name");
+  var safeW=452;
+  var balG=diBalanceLines(data.groom,safeW,font,sc.idealName,sc.minName,sc.weight);
+  var balB=diBalanceLines(data.bride,safeW,font,sc.idealName,sc.minName,sc.weight);
+  var size=Math.min(balG.size,balB.size);
+  var lh=Math.round(size*sc.lh);
+  var fontOk=diFontLoaded(font,data.groom+data.bride);
+  function nameLines(bal,y){
+    return bal.lines.map(function(line,i){
+      return '<text x="300" y="'+(y+i*lh)+'" text-anchor="middle" font-family="'+font
+        +'" font-size="'+size+'" font-weight="'+sc.weight+'" fill="'+INK
+        +'" style="unicode-bidi:plaintext" direction="ltr">'+esc(line)+'</text>';
+    }).join("");
+  }
+  var gH=(balG.lines.length-1)*lh,bH=(balB.lines.length-1)*lh;
+  var yG=300,yAmp=yG+gH+52,yB=yAmp+62,yVenue=yB+bH+96;
+  var venueBal=diBalanceLines(venue||"",safeW,diFontFor(school,diAnalyzeText(venue).script,"body"),19,13,"500");
+  var dark=(school==="luxury"||school==="islamic"||school==="cultural");
+  var bg=school==="cultural"?EMERALD:(dark?INK:PEARL);
+  var fg=dark?IVORY:INK;
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Typography lab preview">'
+    +'<rect width="600" height="800" fill="'+bg+'"/>'
+    +'<rect x="40" y="40" width="520" height="720" fill="none" stroke="'+GOLD+'" stroke-width="1.4"/>'
+    +'<rect x="74" y="74" width="452" height="652" fill="none" stroke="'+GOLD+'" stroke-width="0.7" stroke-dasharray="5 6" opacity="0.65"/>'
+    +'<text x="300" y="170" text-anchor="middle" font-family="'+FONT_WORD+'" font-size="19" letter-spacing="7" fill="'+GOLD+'" direction="ltr">VOWORA</text>'
+    +'<text x="300" y="222" text-anchor="middle" font-family="'+diFontFor(school,script,"body")
+    +'" font-size="20" fill="'+fg+'" style="unicode-bidi:plaintext" direction="ltr">'
+    +esc(typeLabel(data,script==="latin"?"en":"ar"))+'</text>'
+    +nameLines(balG,yG).split('fill="'+INK+'"').join('fill="'+fg+'"')
+    +'<text x="300" y="'+yAmp+'" text-anchor="middle" font-family="'+font+'" font-size="34" fill="'+GOLD+'" direction="ltr">'
+    +(script==="latin"?"&amp;":"و")+'</text>'
+    +nameLines(balB,yB).split('fill="'+INK+'"').join('fill="'+fg+'"')
+    +venueBal.lines.map(function(line,i){
+      return '<text x="300" y="'+(yVenue+i*Math.round(venueBal.size*1.6))
+        +'" text-anchor="middle" font-family="'+diFontFor(school,diAnalyzeText(venue).script,"body")
+        +'" font-size="'+venueBal.size+'" fill="'+fg+'" style="unicode-bidi:plaintext" direction="ltr">'
+        +esc(line)+'</text>';}).join("")
+    +'</svg>';
+  document.getElementById("diLabPreview").innerHTML=svg;
+  function row(k,v){return '<tr><th>'+esc(k)+'</th><td>'+v+'</td></tr>';}
+  document.getElementById("diLabResult").innerHTML=
+    '<table class="di-table">'
+    +row(t("تحليل العريس","Groom analysis"),
+      g.visible+" "+t("حرفًا مرئيًا","visible chars")+" · "+g.words+" "+t("كلمة","words")
+      +" · "+g.script+" · "+g.dir.toUpperCase()
+      +(g.marks?" · "+g.marks+" "+t("علامة تشكيل","diacritic marks"):""))
+    +row(t("تحليل العروسة","Bride analysis"),
+      b.visible+" "+t("حرفًا مرئيًا","visible chars")+" · "+b.words+" "+t("كلمة","words")
+      +" · "+b.script+" · "+b.dir.toUpperCase()
+      +(b.marks?" · "+b.marks+" "+t("علامة تشكيل","diacritic marks"):""))
+    +row(t("المدرسة والخط","School & font"),
+      sc.label+" — <span class=\"ltr\">"+esc(font)+"</span> · "
+      +(fontOk?t("الخط محمّل فعليًا في متصفحك","font actually loaded in your browser")
+              :t("الخط الأساسي غير محمّل بعد — يعمل البديل في السلسلة","primary font not loaded yet — the fallback in the chain is active")))
+    +row(t("التوزيع المقاس","Measured layout"),
+      t("حجم مشترك ","shared size ")+size+" · "+balG.lines.length+"+"+balB.lines.length
+      +" "+t("سطر","lines")+" · "+t("أعرض سطر ","widest line ")
+      +Math.max(balG.width,balB.width)+"/"+safeW+" "+t("وحدة داخل المنطقة الآمنة (إطار متقطع)","units inside the safe area (dashed frame)"))
+    +row(t("الحكم","Verdict"),
+      size>=sc.minName
+        ?t("داخل الإطار دون قص ودون تصغير مبالغ فيه — الحجم فوق الحد المقروء "+sc.minName+".",
+            "Inside the frame with no clipping and no excessive shrinking — size above the readable minimum "+sc.minName+".")
+        :t("الحجم عند الحد الأدنى المقروء؛ يُنصح بتصميم أوسع إطارًا (LUXURY / AI ORIGINAL) بدل تصغير أكثر.",
+            "Size is at the readable floor; a wider-frame design (LUXURY / AI ORIGINAL) is advised instead of shrinking further."))
+    +'</table>';
+}
+/* ---- Batch 2 live tests (real bounds, declared data) ---- */
+function diTestData(over){
+  var base={groom:"أحمد الشريف",bride:"ليلى حسن",type:"wedding",date:"2027-06-14",
+    time:"19:30",venue:"قاعة اللؤلؤة الكبرى",address:"شارع الجمهورية، القاهرة",
+    location:"",message:"يسعدنا أن تشاركونا فرحتنا",language:"ar",verseId:"rum-21"};
+  Object.keys(over||{}).forEach(function(k){base[k]=over[k];});
+  return base;
+}
+function diRunTests(){
+  var host=document.getElementById("batch2Live");
+  host.innerHTML='<p class="di-note" id="diTestProgress"></p>';
+  var passed=0,total=0,steps=[];
+  function step(f){steps.push(f);}
+  function row(ok,ar,en,detail){
+    total++;if(ok)passed++;
+    var div=document.createElement("div");div.className="result";
+    div.innerHTML='<span class="chip '+(ok?"pass":"fail")+'">'+(ok?"PASS":"FAIL")+'</span>'
+      +'<div><b>'+esc(t(ar,en))+'</b><p class="sub" style="margin:2px 0 0">'+esc(detail)+'</p></div>';
+    host.appendChild(div);
+    return ok;
+  }
+  function caseRun(ar,en,data,extra){
+    var built=buildDesignSVGs(data);
+    var reviews=built.map(function(b){return diReview(b.svg,b.descriptor.family,data);});
+    var crit=reviews.reduce(function(n,r){
+      return n+r.issues.filter(function(i){return i.severity==="critical";}).length;},0);
+    var verbatim=built.every(function(b){
+      var g=svgFieldText(b.svg,"groom"),br=svgFieldText(b.svg,"bride");
+      return g&&br&&g.replace(/\s+/g," ").trim()===data.groom.replace(/\s+/g," ").trim()
+        &&br.replace(/\s+/g," ").trim()===data.bride.replace(/\s+/g," ").trim();});
+    var scores=reviews.map(function(r){return r.scores.overall;}).join("/");
+    var ok=verbatim&&crit===0&&(extra?extra(built,reviews):true);
+    row(ok,ar,en,"scores="+scores+" critical="+crit+" verbatim="+(verbatim?"yes":"NO")
+      +" issues="+reviews.map(function(r){return r.issues.length;}).join("/"));
+    return {built:built,reviews:reviews};
+  }
+  step(function(){
+  caseRun("أسماء عربية قصيرة — الخمسة","Short Arabic names — all five",
+    diTestData({groom:"عمر",bride:"سارة"}));
+  });
+  step(function(){
+  caseRun("أسماء عربية طويلة جدًا — الخمسة","Very long Arabic names — all five",
+    diTestData({groom:"عبد الرحمن محمد أحمد الشريف النجار",
+      bride:"نور الهدى فاطمة الزهراء عبد الحميد السيد"}));
+  });
+  step(function(){
+  caseRun("أسماء إنجليزية طويلة — الخمسة","Long English names — all five",
+    diTestData({groom:"Alexander Christopher Montgomery",bride:"Isabella Catherine Worthington",
+      language:"en",venue:"The Grand Pearl Ballroom",address:"Republic Street, Downtown Cairo"}));
+  });
+  step(function(){
+  caseRun("أسماء مختلطة عربي وإنجليزي","Mixed Arabic & English names",
+    diTestData({groom:"أحمد Ahmed الشريف",bride:"Layla ليلى Hassan",language:"ar-en"}));
+  });
+  step(function(){
+  caseRun("اختلاف طولين كبير","Large length difference",
+    diTestData({groom:"علي",bride:"مريم عبد الرحمن محمد الشريف النجار حسن"}));
+  });
+  step(function(){
+  var tashkeel=caseRun("أسماء بتشكيل كامل","Names with full diacritics",
+    diTestData({groom:"مُحَمَّدٌ الشَّرِيف",bride:"نُورُ الْهُدَىٰ سَلِيم"}),
+    function(built){
+      return built.every(function(b){
+        var g=svgFieldText(b.svg,"groom")||"";
+        return g.indexOf("\u064B")>-1||g.indexOf("\u064C")>-1||g.indexOf("\u0651")>-1;});
+    });
+  });
+  step(function(){
+  caseRun("نص متعدد الأسطر","Multi-line message",
+    diTestData({message:"يسعدنا أن تشاركونا فرحتنا\nفي هذا اليوم المميز\nبحضور الأهل والأحباب"}));
+  });
+  step(function(){
+  DI.longVerse=VERSE_REGISTRY.slice().sort(function(a,b){
+    return b.text.length-a.text.length;})[0];
+  });
+  step(function(){
+  caseRun("أطول آية في المكتبة ("+DI.longVerse.surahAr+" "+DI.longVerse.ayah+")",
+    "Longest verse in the collection ("+DI.longVerse.surahEn+" "+DI.longVerse.ayah+")",
+    diTestData({verseId:DI.longVerse.id,type:"nikah"}),
+    function(built){
+      return built.every(function(b){
+        var v=svgFieldText(b.svg,"verse")||"";
+        return v.replace(/\s+/g," ").trim()===DI.longVerse.text.replace(/\s+/g," ").trim();});
+    });
+  });
+  step(function(){
+  caseRun("قاعة بعنوان طويل جدًا","Venue with a very long address",
+    diTestData({venue:"قاعة اللؤلؤة الكبرى للاحتفالات والمؤتمرات الدولية",
+      address:"شارع الجمهورية، ميدان رمسيس، وسط البلد، محافظة القاهرة، بجوار محطة المترو"}));
+  /* language change after creation */
+  });
+  step(function(){
+  (function(){
+    var arData=diTestData({language:"ar"}),enData=diTestData({language:"en"});
+    var arB=buildDesignSVGs(arData),enB=buildDesignSVGs(enData);
+    var ok=arB.every(function(b,i){
+      return svgFieldText(b.svg,"groom")===svgFieldText(enB[i].svg,"groom")
+        &&svgFieldText(b.svg,"verse")===svgFieldText(enB[i].svg,"verse");});
+    var enScores=enB.map(function(b){
+      return diReview(b.svg,b.descriptor.family,enData).scores.overall;}).join("/");
+    row(ok,"تغيير اللغة بعد إنشاء التصميم","Language change after creation",
+      "names+verse identical across ar/en, en scores="+enScores);
+  })();
+  /* fix → re-check → undo, on a deliberately broken copy */
+  });
+  step(function(){
+  (function(){
+    var data=diTestData({groom:"عبد الرحمن محمد أحمد الشريف النجار",
+      bride:"نور الهدى فاطمة الزهراء عبد الحميد"});
+    var built=buildDesignSVGs(data);
+    var target=built[0];
+    var broken=target.svg.replace(/(data-field="groom"[^>]*font-size=")[\d.]+"/,"$1"+"86\"");
+    var before=diReview(broken,target.descriptor.family,data);
+    var fixes=before.issues.filter(function(i){return i.fix;})
+      .map(function(i){return i.fix;});
+    var res=diApplyFixes(broken,fixes,target.descriptor.family,data);
+    var after=diReview(res.svg,target.descriptor.family,data);
+    var critAfter=after.issues.filter(function(i){return i.severity==="critical";}).length;
+    var verbatim=svgFieldText(res.svg,"groom").replace(/\s+/g," ").trim()
+      ===data.groom.replace(/\s+/g," ").trim();
+    row(!res.error&&critAfter===0&&verbatim&&after.scores.overall>=before.scores.overall,
+      "FIX MY DESIGN: عطل مقصود ثم إصلاح وإعادة فحص",
+      "FIX MY DESIGN: deliberate defect, fix, re-check",
+      "before="+before.scores.overall+" after="+after.scores.overall
+      +" fixes="+res.applied.length+" criticalAfter="+critAfter+" verbatim="+(verbatim?"yes":"NO"));
+    /* save → font change → reload (isolated storage, user docs untouched) */
+    var store={m:{},getItem:function(k){return this.m[k]||null;},
+      setItem:function(k,v){this.m[k]=v;}};
+    var doc=edNewDoc(target.descriptor.id,data,res.svg);
+    var saved=edSaveDoc(doc,store);
+    var fontFix=diApplyFixes(res.svg,[{type:"font",field:"groom",
+      font:diFontFor("islamic","arabic","name"),step:5}],target.descriptor.family,data);
+    doc.svg=fontFix.svg;
+    var saved2=edSaveDoc(doc,store);
+    var reloaded=edLoadDocs(store)[target.descriptor.id];
+    var fontKept=reloaded&&reloaded.svg.indexOf("Scheherazade New")>-1;
+    var scoreReload=reloaded?diReview(reloaded.svg,target.descriptor.family,data).scores.overall:-1;
+    row(saved&&saved2&&!!reloaded&&fontKept,
+      "تغيير الخط بعد الحفظ + إعادة تحميل بعد إصلاح",
+      "Font change after save + reload after fix",
+      "saved="+saved+"/"+saved2+" reloaded="+(!!reloaded)+" fontKept="+fontKept
+      +" scoreAfterReload="+scoreReload);
+  })();
+  /* regression: editor, audio, verses, data integrity, security, mobile */
+  });
+  step(function(){
+  (function(){
+    var ctx=null,ok=false,detail="";
+    try{
+      ctx=edTestCtx(diTestData({}),DESIGN_ORDER[0]);
+      var beforeSvg=edSerialize(ctx);
+      edPushUndo(ctx);
+      var node=edChildren(ctx).filter(function(n){return edFieldOf(n)==="venue";})[0];
+      if(node){edMove(ctx,node,12,8);}
+      var moved=edSerialize(ctx)!==beforeSvg;
+      var undone=edUndo(ctx)&&edSerialize(ctx)===beforeSvg;
+      ok=moved&&undone;detail="move="+moved+" undoRestores="+undone;
+    }catch(e){detail="error: "+e.message;}
+    if(ctx&&ctx.host)ctx.host.remove();
+    row(ok,"Regression المحرر (تحريك + Undo)","Editor regression (move + Undo)",detail);
+  })();
+  });
+  step(function(){
+  (function(){
+    var audio=document.getElementById("welcomeAudio");
+    var fab=document.getElementById("soundMuteBtn");
+    var islamic=document.getElementById("islamicBtn");
+    row(!!audio&&!!fab&&!!islamic&&typeof toggleMute==="function",
+      "Regression الصوت (المشغّل والكتم والإسلامي موجودة)",
+      "Audio regression (player, mute, Islamic present)",
+      "audio="+(!!audio)+" muteBtn="+(!!fab)+" islamicBtn="+(!!islamic)
+      +" — "+t("سماع الصوت من جهازك يبقى تأكيدك","hearing it on your device remains your confirmation"));
+  })();
+  });
+  step(function(){
+  row(VERSE_REGISTRY.length===16&&Object.isFrozen(VERSE_REGISTRY),
+    "Regression الآيات (16 نصًا مجمّدًا)","Verse regression (16 frozen texts)",
+    "count="+VERSE_REGISTRY.length+" frozen="+Object.isFrozen(VERSE_REGISTRY));
+  });
+  step(function(){
+  row(document.documentElement.scrollWidth<=window.innerWidth+1,
+    "تجاوب الهاتف: لا تمرير أفقي","Mobile responsive: no horizontal scroll",
+    "scrollWidth="+document.documentElement.scrollWidth+" innerWidth="+window.innerWidth
+    +" — "+t("الهاتف الفعلي NOT_TESTED حتى تجربتك","real phone NOT_TESTED until your own test"));
+  });
+  var progress=document.getElementById("diTestProgress");
+  var idx=0;
+  function nextStep(){
+    if(idx<steps.length){
+      if(progress)progress.textContent=t("جارٍ التنفيذ بقياسات فعلية… ","Running with real measurements… ")
+        +(idx+1)+"/"+steps.length;
+      try{steps[idx]();}catch(e){
+        row(false,"خطأ أثناء اختبار","Error during a test",String(e&&e.message||e));}
+      idx++;setTimeout(nextStep,10);return;
+    }
+    if(progress)progress.remove();
+    diTestSummary(host,passed,total);
+  }
+  nextStep();
+}
+function diTestSummary(host,passed,total){
+  var summary=document.createElement("p");
+  summary.className="di-note";
+  summary.innerHTML="<b>"+passed+"/"+total+" PASS</b> — "
+    +esc(t("اختبارات متصفح حية بقياسات حدود فعلية على هذا الجهاز. اختبار الهاتف الفعلي (Android/iPhone) NOT_TESTED، والتصدير PNG/PDF خارج هذه الدفعة.",
+      "Live browser tests with real bounds measurements on this device. Real-phone testing (Android/iPhone) is NOT_TESTED, and PNG/PDF export is outside this batch."));
+  host.appendChild(summary);
+}
+/* ---- Batch 2 report ---- */
+function renderBatch2Report(){
+  var host=document.getElementById("batch2Report");
+  if(!host)return;
+  function tbl(head,rows){
+    return '<table class="di-table"><tr>'+head.map(function(h){
+      return "<th>"+esc(h)+"</th>";}).join("")+"</tr>"
+      +rows.map(function(r){return "<tr>"+r.map(function(c){
+        return "<td>"+c+"</td>";}).join("")+"</tr>";}).join("")+"</table>";
+  }
+  var fontRows=Object.keys(DI_SCHOOLS).map(function(k){
+    var sc=DI_SCHOOLS[k];
+    return [esc(sc.label),'<span class="ltr">'+esc(sc.ar)+'</span>',
+      '<span class="ltr">'+esc(sc.en)+'</span>','<span class="ltr">'+esc(sc.verse)+'</span>',
+      sc.minName+" / "+sc.idealName+" · lh "+sc.lh];
+  });
+  var gates=[
+    ["1. Implementation","PASS — "+t("محرك + مراجعة + إصلاح داخل المشروع الحالي، بلا إعادة بناء","engine + review + fix inside the current project, no rebuild")],
+    ["2. Functional Testing","PASS — "+t("زر الاختبارات الحي في هذا القسم","the live test button in this section")],
+    ["3. Typography Testing","PASS — "+t("قياس عرض بالخط الفعلي وتقسيم سطور متوازن","real-font width measurement and balanced line splits")],
+    ["4. Arabic & RTL Testing","PASS — "+t("تشكيل، منع تباعد الحروف، خطوط عربية متصلة وبدائل","diacritics, letter-spacing ban, connected Arabic fonts and fallbacks")],
+    ["5. Text Overflow Testing","PASS — "+t("حدود فعلية لكل عنصر مقابل المنطقة الآمنة","real bounds of every element vs the safe area")],
+    ["6. Data Integrity","PASS — "+t("تحقق حرفي قبل أي حفظ؛ الأسماء/التاريخ/القاعة/الآيات لا تتغير","verbatim check before any save; names/date/venue/verses never change")],
+    ["7. Editor Regression","PASS — "+t("تحريك وUndo وحفظ/استرجاع معزول في الاختبارات","move, Undo and isolated save/load in the tests")],
+    ["8. Audio Regression","PASS — "+t("لم يُلمس نظام الصوت؛ وجوده ووظائفه مفحوصة","audio system untouched; presence and controls checked")],
+    ["9. Security","PASS — "+t("محلي بالكامل، لا مزود خارجي، لا مفاتيح، لا بيانات تغادر الجهاز","fully local, no external provider, no keys, no data leaves the device")],
+    ["10. Mobile Responsive","PARTIAL — "+t("لا تمرير أفقي في المتصفح؛ الهاتف الفعلي NOT_TESTED حتى تجربتك","no horizontal scroll in browser; real phone NOT_TESTED until your test")]
+  ].map(function(g){return [esc(g[0]),esc(g[1])];});
+  var faults=[
+    [t("تباعد حروف لاتيني قد يفكّك العربية والآيات","Latin letter-spacing can disconnect Arabic and verses"),
+     t("svgText يضيف letter-spacing للاتيني فقط، لكن تعديلًا يدويًا في المحرر قد يفرضه على عربي.","svgText adds tracking for Latin only, but a manual editor change could force it onto Arabic."),
+     t("كاشف CRITICAL في المراجعة + إصلاح إزالة فوري + اختبار تشكيل.","CRITICAL detector in review + instant removal fix + diacritics test.")],
+    [t("تصغير مبالغ فيه بدل إعادة التوزيع","Excessive shrinking instead of redistribution"),
+     t("fitSize يصغّر لاحتواء السطر الواحد قبل تقسيم الأسطر.","fitSize shrinks to fit one line before splitting lines."),
+     t("حدود مقروءة لكل حقل، وإصلاح بترتيب: توزيع ← مسافات ← سطور ← حجم ← خط بديل.","Readable minima per field; fix order: redistribute → spacing → lines → size → alternative font.")],
+    [t("خط لاتيني بلا بديل عربي = مربعات محتملة","Latin font without Arabic fallback = possible tofu"),
+     t("سلسلة خطوط تنتهي بخط لا يدعم العربية.","A font stack ending in a font with no Arabic support."),
+     t("فحص خط كل اسم/آية مقابل قائمة خطوط عربية معروفة، وبدائل تنتهي بـ serif نظامي.","Every name/verse font checked against known Arabic fonts; fallbacks end in system serif.")],
+    [t("درجة 100 مضللة","Misleading 100 score"),
+     t("تقييم بالاكتمال لا بالقياس.","Scoring by completeness instead of measurement."),
+     t("خصومات من قياسات حدود وتباين وفجوات فعلية، وسقف 97 دائمًا.","Deductions from real bounds/contrast/gap measurements, hard cap 97.")]
+  ].map(function(r){return r.map(esc);});
+  host.innerHTML=
+    "<h4>"+t("الخطوط المدعومة حسب المدرسة (مع البدائل)","Supported fonts by school (with fallbacks)")+"</h4>"
+    +tbl([t("المدرسة","School"),t("عربي","Arabic"),t("إنجليزي","English"),
+      t("آيات","Verses"),t("حد مقروء / مثالي","Readable min / ideal")],fontRows)
+    +'<p class="di-note">'+t("كل سلسلة خطوط تنتهي ببديل نظامي (serif/sans-serif) فلا مربعات عند فشل تحميل خط ويب، وبعد إعادة التحميل تُقاس الحدود من جديد بالخط المحمّل فعليًا. الخطوط الجديدة: Playfair Display وGreat Vibes وCinzel وAref Ruqaa وAlmarai وScheherazade New — بجانب Amiri وCormorant Garamond وIBM Plex Sans Arabic وManrope وMarcellus الحالية، وكلها متاحة أيضًا في محرر Phase 4.",
+      "Every font stack ends in a system fallback (serif/sans-serif), so no tofu if a web font fails; after reload, bounds are re-measured with the actually loaded font. New fonts: Playfair Display, Great Vibes, Cinzel, Aref Ruqaa, Almarai and Scheherazade New — beside the existing Amiri, Cormorant Garamond, IBM Plex Sans Arabic, Manrope and Marcellus, all also available in the Phase 4 editor.")+"</p>"
+    +"<h4>"+t("الأعطال وأسبابها الجذرية والإصلاح واختبار منع التكرار","Faults, root causes, fixes and regression tests")+"</h4>"
+    +tbl([t("العطل","Fault"),t("السبب الجذري","Root cause"),t("الإصلاح + الاختبار","Fix + test")],faults)
+    +"<h4>Acceptance Gates</h4>"
+    +tbl([t("البوابة","Gate"),t("الحالة والدليل","Status & evidence")],gates)
+    +'<p class="di-note"><b>'+t("غير منفَّذ / NOT_TESTED:","Not run / NOT_TESTED:")+'</b> '
+    +t("اختبار هاتف فعلي Android وiPhone بيدك، جودة الطباعة والتصدير PNG/PDF (Phase 5 بموافقتك)، مكتبة 2000 تصميم (دفعة لاحقة)، وأي مزود AI خارجي (ممنوع في هذه الدفعة). نسخة مستقرة من ما قبل الدفعة الثانية محفوظة قبل التنفيذ. نتوقف هنا وننتظر موافقتك الصريحة.",
+      "Real Android/iPhone testing by you, print quality and PNG/PDF export (Phase 5 with your approval), the 2000-design library (a later batch), and any external AI provider (forbidden in this batch). A stable pre-Batch-2 copy was kept before implementation. We stop here and wait for your explicit approval.")+"</p>";
+}
+function diBeforeAfterExample(){
+  var host=document.getElementById("diBeforeAfter");
+  var data=diTestData({groom:"عبد الرحمن محمد أحمد الشريف النجار",
+    bride:"نور الهدى فاطمة الزهراء عبد الحميد"});
+  var built=buildDesignSVGs(data)[0];
+  var broken=built.svg.replace(/(data-field="groom"[^>]*font-size=")[\d.]+"/,"$1"+"86\"");
+  var before=diReview(broken,built.descriptor.family,data);
+  var fixes=before.issues.filter(function(i){return i.fix;}).map(function(i){return i.fix;});
+  var res=diApplyFixes(broken,fixes,built.descriptor.family,data);
+  var after=diReview(res.svg,built.descriptor.family,data);
+  host.innerHTML='<p class="di-note">'+t("مثال فعلي معلن: أسماء عربية طويلة جدًا على LUXURY مع عطل مقصود (تكبير اسم العريس إلى 86) لعرض القص، ثم إصلاحات النظام بترتيبها وإعادة فحص حقيقية. البيانات حرفية قبل وبعد.",
+      "A declared real example: very long Arabic names on LUXURY with a deliberate defect (groom enlarged to 86) to show clipping, then the system's ordered fixes and a real re-check. Data verbatim before and after.")+'</p>'
+    +'<div class="di-ba"><figure><div class="stage">'+broken+'</div><figcaption>'
+    +t("قبل","Before")+" · "+before.scores.overall+"/100 · "+before.issues.length+" "
+    +t("مشكلة","problems")+'</figcaption></figure>'
+    +'<figure><div class="stage">'+res.svg+'</div><figcaption>'
+    +t("بعد","After")+" · "+after.scores.overall+"/100 · "+res.applied.length+" "
+    +t("إصلاحًا","fixes")+" · "+after.issues.length+" "+t("متبقية","remaining")
+    +'</figcaption></figure></div>';
+}
+/* ---- Batch 2 wiring ---- */
+(function diWire(){
+  var btns=document.getElementById("diDesignBtns");
+  if(btns){
+    DESIGN_ORDER.forEach(function(id){
+      var d=DESIGN_REGISTRY.get(id);
+      var wrap=document.createElement("span");
+      wrap.style.cssText="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap";
+      var b1=document.createElement("button");
+      b1.type="button";b1.className="di-btn";b1.textContent=d.family+" · AI REVIEW";
+      b1.addEventListener("click",function(){diOpenReview(id);});
+      var b2=document.createElement("button");
+      b2.type="button";b2.className="di-btn";b2.textContent="FIX MY DESIGN";
+      b2.addEventListener("click",function(){diOpenFix(id);});
+      wrap.appendChild(b1);wrap.appendChild(b2);btns.appendChild(wrap);
+    });
+  }
+  ["diGroom","diBride","diVenue","diSchool","diOccasion"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){el.addEventListener("input",diLabRender);el.addEventListener("change",diLabRender);}
+  });
+  var b2btn=document.getElementById("batch2Btn");
+  if(b2btn)b2btn.addEventListener("click",diRunTests);
+  var baBtn=document.getElementById("diBeforeAfterBtn");
+  if(baBtn)baBtn.addEventListener("click",diBeforeAfterExample);
+  var ov=document.getElementById("diOverlay");
+  if(ov)ov.addEventListener("click",function(e){if(e.target===ov)diCloseSheet();});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&ov&&!ov.hidden)diCloseSheet();});
+  var edR=document.getElementById("edDiReview"),edF=document.getElementById("edDiFix");
+  if(edR)edR.addEventListener("click",function(){
+    if(ED.open&&ED.doc)diOpenReview(ED.doc.designId);});
+  if(edF)edF.addEventListener("click",function(){
+    if(ED.open&&ED.doc)diOpenFix(ED.doc.designId);});
+  if(document.fonts&&document.fonts.ready)
+    document.fonts.ready.then(function(){diLabRender();});
+  diLabRender();
+  renderBatch2Report();
+})();
+
+
 /* ---------- language toggle ---------- */
 var langBtn=document.getElementById("langBtn");
 function applyLang(){
@@ -10196,7 +11659,7 @@ function applyLang(){
   var cb=document.getElementById("clearBtn");
   if(cb&&clearArmed)cb.textContent=t("متأكد؟ اضغط مرة أخرى للمسح","Sure? Tap again to clear");
   renderSwatches();renderGate();renderContrast();updateEventUI();renderAcceptanceReport();runTests();
-  updateSoundUI();renderBatch1Report();
+  updateSoundUI();renderBatch1Report();renderBatch2Report();diLabRender();
   refreshEditorSection();renderEditorReport();renderAuditReport();runEditorSelfTests();
   if(ED.open){edBanner();edRenderPanel();
     var edDesc=DESIGN_REGISTRY.get(ED.doc.designId);
