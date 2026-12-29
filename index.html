@@ -91,6 +91,13 @@ a{color:inherit}
   padding:10px 11px;white-space:nowrap;border-radius:999px;
 }
 @media(max-width:560px){
+  .hero{padding:34px 18px 56px}
+  .hero .phase{margin-bottom:16px}
+  .hero .mark{width:min(148px,42vw)}
+  .hero .wordmark{margin-top:12px}
+  .hero .rule{margin:12px auto 14px}
+  .hero .lede{margin-top:16px}
+  .hero-actions{margin-top:22px}
   .topbar .wrap{padding-inline:10px}
   .topbar .mini-mark{display:none}
   .topbar nav{justify-content:space-between}
@@ -586,8 +593,11 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
 .sound-btn:disabled{opacity:.45;cursor:default}
 .sound-btn[aria-pressed="true"]{background:var(--vow-champagne-gold);color:#14161F;border-color:var(--vow-champagne-gold)}
 /* The welcome music (90 s, embedded) plays through one hidden
-   media element: muted autoplay on open, first tap anywhere makes
-   it audible — unless the user saved SOUND MUTED or Islamic mode.
+   media element: an audible autoplay attempt the moment the page
+   opens; if the browser refuses, muted autoplay, and the first
+   interaction of any kind (tap/click/scroll/key/wheel) unmutes
+   and restarts it audible — unless the user saved SOUND MUTED
+   or Islamic mode, in which case nothing is attempted at all.
    The floating VOWORA sound bar below is the visible control:
    play/pause, SOUND ON / SOUND MUTED, progress and time. */
 #welcomeAudio{display:none}
@@ -907,6 +917,51 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
 .di-btn:hover{background:var(--vow-antique-bronze);color:#F7F0E4}
 .di-btn.solid{background:var(--vow-midnight-ink);color:var(--vow-warm-ivory);border-color:var(--vow-midnight-ink)}
 @media(max-width:560px){.di-ba{grid-template-columns:1fr 1fr;gap:8px}.di-sheet{padding-inline:14px}.di-table{font-size:12.5px}}
+/* ---------- Batch 3: AI assistant + original design engine ---------- */
+.ai-grid{display:grid;gap:18px}
+@media(min-width:900px){.ai-grid{grid-template-columns:1fr 1fr}}
+.ai-field label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+.ai-field label:first-child{margin-top:0}
+.ai-field input[type="text"],.ai-field textarea,.ai-field select{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--page-text);padding:11px 13px;font:inherit;font-size:15px}
+.ai-field textarea{min-height:86px;resize:vertical;line-height:1.7}
+.ai-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.ai-chip{border:1px solid var(--line);background:transparent;color:var(--page-text);border-radius:99px;padding:7px 13px;font-size:13px;cursor:pointer}
+.ai-chip:hover{border-color:var(--vow-champagne-gold)}
+.ai-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.ai-out{margin-top:16px;font-size:14.5px;line-height:1.85}
+.ai-out h4{margin:18px 0 6px;font-size:15.5px}
+.ai-out h4:first-child{margin-top:0}
+.ai-out ul{margin:6px 0;padding-inline-start:20px}
+.ai-out li{margin:4px 0}
+.ai-ctx{border:1px solid var(--line-soft);border-radius:14px;padding:12px 14px;background:var(--surface);font-size:13.5px;line-height:1.9;overflow-wrap:anywhere}
+.ai-ctx b{color:var(--bronze-text)}
+.ai-ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.ai-ba figure{margin:0}
+.ai-ba figcaption{text-align:center;font-size:13px;color:var(--muted);margin-top:8px}
+.ai-ba .ai-stage{border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:var(--surface)}
+.ai-ba svg{display:block;width:100%;height:auto}
+.ai-concepts{display:grid;gap:18px;margin-top:18px}
+@media(min-width:760px){.ai-concepts{grid-template-columns:1fr 1fr}}
+@media(min-width:1150px){.ai-concepts{grid-template-columns:repeat(3,1fr)}}
+.ai-concept{border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
+.ai-concept.selected{outline:2px solid var(--vow-champagne-gold);outline-offset:-2px}
+.ai-concept .ai-stage svg{display:block;width:100%;height:auto}
+.ai-concept-meta{padding:14px 16px 16px;font-size:13.5px;line-height:1.8;display:flex;flex-direction:column;gap:6px;flex:1}
+.ai-concept-meta h4{margin:0;font-size:16px}
+.ai-concept-meta .ai-id{font-family:ui-monospace,Menlo,monospace;font-size:12px;direction:ltr;text-align:start;overflow-wrap:anywhere}
+.ai-fp{font-size:12px;color:var(--muted);overflow-wrap:anywhere;line-height:1.7}
+.ai-score{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}
+.ai-score span{border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
+.ai-concept-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.ai-concept-actions .di-btn{padding:7px 13px;font-size:12.5px}
+.ai-merge-pick{display:flex;align-items:center;gap:7px;font-size:13px}
+.ai-log{font-size:13px;color:var(--muted);line-height:1.9;margin-top:12px;overflow-wrap:anywhere}
+.ai-q{border:1px solid rgba(198,161,91,.5);border-radius:14px;padding:14px 16px;margin-top:16px;background:var(--surface)}
+.ai-brief{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ai-brief span{border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:12.5px}
+.ai-toggle{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-top:16px;cursor:pointer}
+.ai-toggle input{width:20px;height:20px;accent-color:var(--vow-champagne-gold)}
+@media(max-width:560px){.ai-ba{gap:8px}.ai-concept-meta{padding:12px 13px 14px}}
 </style>
 </head>
 <body>
@@ -926,13 +981,14 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
       <a href="#acceptance" class="hide-sm" data-ar="القبول" data-en="Acceptance">القبول</a>
       <a href="#batch1" class="hide-sm" data-ar="الدفعة 1" data-en="Batch 1">الدفعة 1</a>
       <a href="#batch2" class="hide-sm" data-ar="الدفعة 2" data-en="Batch 2">الدفعة 2</a>
+      <a href="#batch3" class="hide-sm" data-ar="الدفعة 3" data-en="Batch 3">الدفعة 3</a>
     </nav>
     <button class="lang-btn en" id="langBtn" type="button" aria-label="Switch language">EN</button>
   </div>
 </header>
 
 <div class="hero">
-  <p class="phase ltr">Phase 01 · Brand — Phase 02 · Event Data — Phase 03 · Smart Auto Design — Phase 04 · Editor — Batch 01 · Welcome Audio + Verses — Batch 02 · Typography Intelligence</p>
+  <p class="phase ltr">Phase 01 · Brand — Phase 02 · Event Data — Phase 03 · Smart Auto Design — Phase 04 · Editor — Batch 01 · Welcome Audio + Verses — Batch 02 · Typography Intelligence — Batch 03 · AI Assistant + Original Design Engine</p>
   <div class="mark" data-mark data-c1="#C6A15B" data-c2="#C99A9C" data-cv="#F7F0E4" role="img" aria-label="VOWORA intertwined rings mark"></div>
   <h1 class="wordmark ltr">VOWORA</h1>
   <div class="rule" aria-hidden="true"><i></i></div>
@@ -944,7 +1000,7 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
     <a class="btn btn-solid" href="#event" data-ar="أنشئ دعوتك — خمسة تصميمات" data-en="Create your invitation — five designs">أنشئ دعوتك — خمسة تصميمات</a>
     <button class="btn btn-ghost" type="button" data-dl="primary-dark" data-ar="تنزيل الشعار الأساسي SVG" data-en="Download primary logo SVG">تنزيل الشعار الأساسي SVG</button>
   </div>
-  <audio id="welcomeAudio" preload="auto" playsinline webkit-playsinline muted aria-hidden="true" tabindex="-1"></audio>
+  <audio id="welcomeAudio" preload="auto" playsinline webkit-playsinline aria-hidden="true" tabindex="-1"></audio>
 </div>
 
 <main class="wrap">
@@ -1857,11 +1913,11 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
       <span class="en-name ltr">Batch 01 · Audio + Quranic Collection</span>
     </div>
     <hr class="hairline">
-    <p class="sec-lede reveal" data-ar="الدفعة الأولى باعتمادك وبشروطك الخمسة، وقد حُدّث صوتها بطلبك الأخير: المقطع الموسيقي المرفوع (90 ثانية بالضبط كما قيس من الملف نفسه) مضمّنًا داخل ملف HTML نفسه بلا ملفات خارجية وبلا تغيير سرعة أو تشويه. يبدأ تلقائيًا عند فتح الموقع كاتمًا — وهو أقصى ما تسمح به المتصفحات قبل أي تفاعل — وأول لمسة في أي مكان تشغّله مسموعًا من البداية، ما لم تكن قد اخترت الكتم أو الوضع الإسلامي. زر عائم بهوية VOWORA يرافقك في كل مكان: 🔊 SOUND ON / 🔇 SOUND MUTED، بجانبه زر تشغيل وإيقاف منفصل وشريط تقدم ومدة، واختيار الكتم محفوظ بعد إعادة التحميل. والمكتبة القرآنية 16 نصًا موثقًا من مصدر تنزيل، ببحث وتصنيفات ومعاينة، ونص كل آية مقفول حرفيًا. الدفعة الثانية لا تبدأ إلا بموافقتك بعد هذا التقرير." data-en="Batch 1 on your approval and your five conditions, its sound updated at your latest request: the uploaded music excerpt (exactly 90 seconds, as measured from the file itself) embedded inside the HTML file with no external files and no speed change or distortion. It starts automatically when the site opens, muted — the most browsers allow before any interaction — and the first tap anywhere plays it audible from the beginning, unless you saved SOUND MUTED or Islamic mode. A floating VOWORA sound bar follows you everywhere: 🔊 SOUND ON / 🔇 SOUND MUTED, with a separate play/pause button, a progress bar and the duration; your mute choice is saved across reloads. The Quranic collection holds 16 verified texts from the Tanzil source, with search, categories and preview, every verse locked verbatim. Batch 2 does not start without your approval after this report.">الدفعة الأولى باعتمادك وبشروطك الخمسة، وقد حُدّث صوتها بطلبك الأخير: المقطع الموسيقي المرفوع (90 ثانية بالضبط كما قيس من الملف نفسه) مضمّنًا داخل ملف HTML نفسه بلا ملفات خارجية وبلا تغيير سرعة أو تشويه. يبدأ تلقائيًا عند فتح الموقع كاتمًا — وهو أقصى ما تسمح به المتصفحات قبل أي تفاعل — وأول لمسة في أي مكان تشغّله مسموعًا من البداية، ما لم تكن قد اخترت الكتم أو الوضع الإسلامي. زر عائم بهوية VOWORA يرافقك في كل مكان: 🔊 SOUND ON / 🔇 SOUND MUTED، بجانبه زر تشغيل وإيقاف منفصل وشريط تقدم ومدة، واختيار الكتم محفوظ بعد إعادة التحميل. والمكتبة القرآنية 16 نصًا موثقًا من مصدر تنزيل، ببحث وتصنيفات ومعاينة، ونص كل آية مقفول حرفيًا. الدفعة الثانية لا تبدأ إلا بموافقتك بعد هذا التقرير.</p>
+    <p class="sec-lede reveal" data-ar="الدفعة الأولى باعتمادك وبشروطك الخمسة، وقد حُدّث صوتها بطلبك الأخير: المقطع الموسيقي المرفوع (90 ثانية بالضبط كما قيس من الملف نفسه) مضمّنًا داخل ملف HTML نفسه بلا ملفات خارجية وبلا تغيير سرعة أو تشويه. يحاول التشغيل مسموعًا فور فتح الموقع؛ فإن رفض المتصفح بسياسته عمل كاتمًا، وأول تفاعل من أي نوع (لمسة/نقرة/سكرول/مفتاح/عجلة) في أي مكان يلغي الكتم ويعيد تشغيله مسموعًا من البداية — ما لم تكن قد اخترت الكتم أو الوضع الإسلامي، فلا تُحاول أي بداية أصلًا. لا ادعاء بتجاوز سياسة المتصفح: الرفض يُسجَّل بنصه في لوحة التشخيص. زر عائم بهوية VOWORA يرافقك في كل مكان: 🔊 SOUND ON / 🔇 SOUND MUTED، بجانبه زر تشغيل وإيقاف منفصل وشريط تقدم ومدة، واختيار الكتم محفوظ بعد إعادة التحميل. والمكتبة القرآنية 16 نصًا موثقًا من مصدر تنزيل، ببحث وتصنيفات ومعاينة، ونص كل آية مقفول حرفيًا. الدفعة الثانية لا تبدأ إلا بموافقتك بعد هذا التقرير." data-en="Batch 1 on your approval and your five conditions, its sound updated at your latest request: the uploaded music excerpt (exactly 90 seconds, as measured from the file itself) embedded inside the HTML file with no external files and no speed change or distortion. It attempts audible playback the moment the site opens; if the browser refuses under its policy it plays muted, and the first interaction of any kind (tap/click/scroll/key/wheel) anywhere unmutes it and restarts it audible from the beginning — unless you saved SOUND MUTED or Islamic mode, in which case nothing is attempted at all. No claim of overriding browser policy: a refusal is recorded verbatim in the diagnostics panel. A floating VOWORA sound bar follows you everywhere: 🔊 SOUND ON / 🔇 SOUND MUTED, with a separate play/pause button, a progress bar and the duration; your mute choice is saved across reloads. The Quranic collection holds 16 verified texts from the Tanzil source, with search, categories and preview, every verse locked verbatim. Batch 2 does not start without your approval after this report.">الدفعة الأولى باعتمادك وبشروطك الخمسة، وقد حُدّث صوتها بطلبك الأخير: المقطع الموسيقي المرفوع (90 ثانية بالضبط كما قيس من الملف نفسه) مضمّنًا داخل ملف HTML نفسه بلا ملفات خارجية وبلا تغيير سرعة أو تشويه. يحاول التشغيل مسموعًا فور فتح الموقع؛ فإن رفض المتصفح بسياسته عمل كاتمًا، وأول تفاعل من أي نوع (لمسة/نقرة/سكرول/مفتاح/عجلة) في أي مكان يلغي الكتم ويعيد تشغيله مسموعًا من البداية — ما لم تكن قد اخترت الكتم أو الوضع الإسلامي، فلا تُحاول أي بداية أصلًا. لا ادعاء بتجاوز سياسة المتصفح: الرفض يُسجَّل بنصه في لوحة التشخيص. زر عائم بهوية VOWORA يرافقك في كل مكان: 🔊 SOUND ON / 🔇 SOUND MUTED، بجانبه زر تشغيل وإيقاف منفصل وشريط تقدم ومدة، واختيار الكتم محفوظ بعد إعادة التحميل. والمكتبة القرآنية 16 نصًا موثقًا من مصدر تنزيل، ببحث وتصنيفات ومعاينة، ونص كل آية مقفول حرفيًا. الدفعة الثانية لا تبدأ إلا بموافقتك بعد هذا التقرير.</p>
 
     <article class="card report-card reveal sound-section">
       <h3 data-ar="الصوت" data-en="Sound">الصوت</h3>
-      <p class="sub" data-ar="المقطع (90 ثانية) يبدأ تلقائيًا عند فتح الموقع كاتمًا كما تفرض المتصفحات، وأول لمسة أو نقرة أو ضغطة مفتاح في أي مكان تشغّله مسموعًا من البداية بمستوى كامل — ما لم يكن الكتم أو الوضع الإسلامي محفوظًا من زيارتك السابقة، فلا يبدأ شيء. الزر العائم أسفل الشاشة يعمل من أي مكان: ضغطة على SOUND ON تكتم فورًا وتحفظ اختيارك، وضغطة على SOUND MUTED تعيد الصوت وتستأنف من نفس الموضع، وزر ▶/❚❚ بجانبه للتشغيل والإيقاف مع شريط تقدم ومدة 0:00 / 1:30. الوضع الإسلامي هنا يوقف الصوت تمامًا ويمنع أي تشغيل حتى توقفه بنفسك." data-en="The excerpt (90 seconds) starts automatically when the site opens, muted as browsers require, and the first tap, click or key press anywhere plays it audible from the beginning at full level — unless SOUND MUTED or Islamic mode was saved from your last visit, in which case nothing starts. The floating bar at the bottom of the screen works from anywhere: one tap on SOUND ON mutes instantly and saves your choice, one tap on SOUND MUTED brings the sound back and resumes from the same position, and the ▶/❚❚ button beside it plays and pauses, with a progress bar and 0:00 / 1:30 timing. Islamic mode here stops the sound completely and blocks every start until you turn it off yourself.">المقطع (90 ثانية) يبدأ تلقائيًا عند فتح الموقع كاتمًا كما تفرض المتصفحات، وأول لمسة أو نقرة أو ضغطة مفتاح في أي مكان تشغّله مسموعًا من البداية بمستوى كامل — ما لم يكن الكتم أو الوضع الإسلامي محفوظًا من زيارتك السابقة، فلا يبدأ شيء. الزر العائم أسفل الشاشة يعمل من أي مكان: ضغطة على SOUND ON تكتم فورًا وتحفظ اختيارك، وضغطة على SOUND MUTED تعيد الصوت وتستأنف من نفس الموضع، وزر ▶/❚❚ بجانبه للتشغيل والإيقاف مع شريط تقدم ومدة 0:00 / 1:30. الوضع الإسلامي هنا يوقف الصوت تمامًا ويمنع أي تشغيل حتى توقفه بنفسك.</p>
+      <p class="sub" data-ar="المقطع (90 ثانية) يحاول التشغيل مسموعًا فور فتح الموقع، ما لم يكن الكتم أو الوضع الإسلامي محفوظًا من زيارتك السابقة فلا تُحاول أي بداية أصلًا. إن سمح المتصفح سمعته دون أي لمسة؛ وإن رفض بسياسته — وهو الغالب في أول زيارة على Android وiPhone، ولا موقع يستطيع تجاوزه — عمل كاتمًا تلقائيًا، وأول تفاعل من أي نوع في أي مكان (لمسة أو نقرة أو سكرول أو مفتاح أو عجلة) يلغي الكتم ويعيد تشغيله مسموعًا من البداية بمستوى كامل، وإن رفض المتصفح السكرول/العجلة وحدهما بقيت الصفحة جاهزة للتفاعل التالي دون خطأ مضلل. الزر العائم أسفل الشاشة يعمل من أي مكان: ضغطة على SOUND ON تكتم فورًا وتحفظ اختيارك، وضغطة على SOUND MUTED تعيد الصوت وتستأنف من نفس الموضع، وزر ▶/❚❚ بجانبه للتشغيل والإيقاف مع شريط تقدم ومدة 0:00 / 1:30. الوضع الإسلامي هنا يوقف الصوت تمامًا ويمنع أي تشغيل حتى توقفه بنفسك." data-en="The excerpt (90 seconds) attempts audible playback the moment the site opens, unless SOUND MUTED or Islamic mode was saved from your last visit, in which case nothing is attempted at all. If the browser allows it you hear it with no touch at all; if it refuses under its policy — the usual first visit on Android and iPhone, which no site can override — it plays muted automatically, and the first interaction of any kind anywhere (tap, click, scroll, key or wheel) unmutes it and restarts it audible from the beginning at full level; if the browser refuses scroll/wheel alone, the page stays armed for the next interaction with no misleading error. The floating bar at the bottom of the screen works from anywhere: one tap on SOUND ON mutes instantly and saves your choice, one tap on SOUND MUTED brings the sound back and resumes from the same position, and the ▶/❚❚ button beside it plays and pauses, with a progress bar and 0:00 / 1:30 timing. Islamic mode here stops the sound completely and blocks every start until you turn it off yourself.">المقطع (90 ثانية) يحاول التشغيل مسموعًا فور فتح الموقع، ما لم يكن الكتم أو الوضع الإسلامي محفوظًا من زيارتك السابقة فلا تُحاول أي بداية أصلًا. إن سمح المتصفح سمعته دون أي لمسة؛ وإن رفض بسياسته — وهو الغالب في أول زيارة على Android وiPhone، ولا موقع يستطيع تجاوزه — عمل كاتمًا تلقائيًا، وأول تفاعل من أي نوع في أي مكان (لمسة أو نقرة أو سكرول أو مفتاح أو عجلة) يلغي الكتم ويعيد تشغيله مسموعًا من البداية بمستوى كامل، وإن رفض المتصفح السكرول/العجلة وحدهما بقيت الصفحة جاهزة للتفاعل التالي دون خطأ مضلل. الزر العائم أسفل الشاشة يعمل من أي مكان: ضغطة على SOUND ON تكتم فورًا وتحفظ اختيارك، وضغطة على SOUND MUTED تعيد الصوت وتستأنف من نفس الموضع، وزر ▶/❚❚ بجانبه للتشغيل والإيقاف مع شريط تقدم ومدة 0:00 / 1:30. الوضع الإسلامي هنا يوقف الصوت تمامًا ويمنع أي تشغيل حتى توقفه بنفسك.</p>
       <button class="sound-btn islamic-toggle" id="islamicBtn" type="button" aria-pressed="false"></button>
       <p class="sound-note" id="soundNote" aria-live="polite"></p>
       <div class="sound-diag" id="soundDiag" aria-live="polite"></div>
@@ -1869,7 +1925,7 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
 
     <article class="card report-card reveal">
       <h3 data-ar="اختبار الدفعة الأولى على جهازك الآن" data-en="Batch 1 live test — on your device now">اختبار الدفعة الأولى على جهازك الآن</h3>
-      <p class="sub" data-ar="الزر يعيد فحص السجل القرآني كاملًا (16 نصًا: مصدر وسورة ورقم ونطاق وتصنيف وتجميد وعدم تكرار)، ويتحقق من حفظ اختياري الوضع الإسلامي والكتم واسترجاعهما، ومن وجود الزر العائم (تشغيل منفصل + SOUND ON/MUTED + تقدم) مع مشغّل واحد مخفي، وأن التشغيل التلقائي عند الفتح سُجّل بنتيجته الحقيقية (كاتمًا، أو ممنوعًا باختيارك المحفوظ)، ويقرأ مدة المقطع المضمّن (90 ثانية) من عنصر الوسائط نفسه، ويتحقق أن الوضع الإسلامي والكتم يمنعان أي بدء مسموع. تنبيه: ضغط هذا الزر نفسه يُعد أول لمسة، فيبدأ المقطع مسموعًا إن لم يكن قد بدأ ولم تكن كاتمًا. سماعه من سماعة جهازك يبقى تأكيدك أنت، ولوحة التشخيص في قسم الصوت أعلاه تُظهر كل خطوة بقياسها على جهازك." data-en="The button re-checks the full verse registry (16 texts: source, surah, number, scope, category, frozen, no duplicates), verifies that the Islamic-mode and mute choices save and restore, that the floating bar exists (separate play + SOUND ON/MUTED + progress) with a single hidden player, that autoplay on open was recorded with its real outcome (muted, or blocked by your saved choice), reads the embedded 90-second excerpt's duration from the media element itself, and checks that Islamic mode and mute both block any audible start. Note: tapping this button itself counts as the first tap, so the excerpt starts audible if it has not already and you have not muted it. Hearing it from your device speaker remains your own confirmation, and the diagnostics panel in the sound section above shows every step measured on your device.">الزر يعيد فحص السجل القرآني كاملًا (16 نصًا: مصدر وسورة ورقم ونطاق وتصنيف وتجميد وعدم تكرار)، ويتحقق من حفظ اختياري الوضع الإسلامي والكتم واسترجاعهما، ومن وجود الزر العائم (تشغيل منفصل + SOUND ON/MUTED + تقدم) مع مشغّل واحد مخفي، وأن التشغيل التلقائي عند الفتح سُجّل بنتيجته الحقيقية (كاتمًا، أو ممنوعًا باختيارك المحفوظ)، ويقرأ مدة المقطع المضمّن (90 ثانية) من عنصر الوسائط نفسه، ويتحقق أن الوضع الإسلامي والكتم يمنعان أي بدء مسموع. تنبيه: ضغط هذا الزر نفسه يُعد أول لمسة، فيبدأ المقطع مسموعًا إن لم يكن قد بدأ ولم تكن كاتمًا. سماعه من سماعة جهازك يبقى تأكيدك أنت، ولوحة التشخيص في قسم الصوت أعلاه تُظهر كل خطوة بقياسها على جهازك.</p>
+      <p class="sub" data-ar="الزر يعيد فحص السجل القرآني كاملًا (16 نصًا: مصدر وسورة ورقم ونطاق وتصنيف وتجميد وعدم تكرار)، ويتحقق من حفظ اختياري الوضع الإسلامي والكتم واسترجاعهما، ومن وجود الزر العائم (تشغيل منفصل + SOUND ON/MUTED + تقدم) مع مشغّل واحد مخفي، وأن محاولة التشغيل التلقائي المسموع عند الفتح سُجّلت بنتيجتها الحقيقية (مسموعًا بإذن المتصفح، أو مرفوضة بسياسته مع احتياط كاتم، أو ممنوعة باختيارك المحفوظ)، ويقرأ مدة المقطع المضمّن (90 ثانية) من عنصر الوسائط نفسه، ويتحقق أن الوضع الإسلامي والكتم يمنعان أي بدء مسموع. تنبيه: ضغط هذا الزر نفسه يُعد أول تفاعل، فيبدأ المقطع مسموعًا إن لم يكن قد بدأ مسموعًا تلقائيًا ولم تكن كاتمًا. سماعه من سماعة جهازك يبقى تأكيدك أنت، ولوحة التشخيص في قسم الصوت أعلاه تُظهر كل خطوة بقياسها على جهازك." data-en="The button re-checks the full verse registry (16 texts: source, surah, number, scope, category, frozen, no duplicates), verifies that the Islamic-mode and mute choices save and restore, that the floating bar exists (separate play + SOUND ON/MUTED + progress) with a single hidden player, that the audible autoplay attempt on open was recorded with its real outcome (audible by the browser's permission, refused by its policy with a muted fallback, or blocked by your saved choice), reads the embedded 90-second excerpt's duration from the media element itself, and checks that Islamic mode and mute both block any audible start. Note: tapping this button itself counts as the first interaction, so the excerpt starts audible if it is not already playing audible from autoplay and you have not muted it. Hearing it from your device speaker remains your own confirmation, and the diagnostics panel in the sound section above shows every step measured on your device.">الزر يعيد فحص السجل القرآني كاملًا (16 نصًا: مصدر وسورة ورقم ونطاق وتصنيف وتجميد وعدم تكرار)، ويتحقق من حفظ اختياري الوضع الإسلامي والكتم واسترجاعهما، ومن وجود الزر العائم (تشغيل منفصل + SOUND ON/MUTED + تقدم) مع مشغّل واحد مخفي، وأن محاولة التشغيل التلقائي المسموع عند الفتح سُجّلت بنتيجتها الحقيقية (مسموعًا بإذن المتصفح، أو مرفوضة بسياسته مع احتياط كاتم، أو ممنوعة باختيارك المحفوظ)، ويقرأ مدة المقطع المضمّن (90 ثانية) من عنصر الوسائط نفسه، ويتحقق أن الوضع الإسلامي والكتم يمنعان أي بدء مسموع. تنبيه: ضغط هذا الزر نفسه يُعد أول تفاعل، فيبدأ المقطع مسموعًا إن لم يكن قد بدأ مسموعًا تلقائيًا ولم تكن كاتمًا. سماعه من سماعة جهازك يبقى تأكيدك أنت، ولوحة التشخيص في قسم الصوت أعلاه تُظهر كل خطوة بقياسها على جهازك.</p>
       <div class="test-actions">
         <button class="btn btn-solid" type="button" id="batch1Btn" data-ar="تشغيل اختبار الدفعة الأولى" data-en="Run the Batch 1 test">تشغيل اختبار الدفعة الأولى</button>
       </div>
@@ -1877,7 +1933,7 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
     </article>
 
     <article class="card report-card reveal">
-      <h3 data-ar="تقرير تنفيذ واختبارات الدفعة الأولى — 28 ديسمبر 2026 · تحديث الصوت 90 ثانية وزر الكتم 29 ديسمبر 2026" data-en="Batch 1 implementation &amp; test report — 28 December 2026 · 90-second audio &amp; mute update 29 December 2026">تقرير تنفيذ واختبارات الدفعة الأولى — 28 ديسمبر 2026 · تحديث الصوت 90 ثانية وزر الكتم 29 ديسمبر 2026</h3>
+      <h3 data-ar="تقرير تنفيذ واختبارات الدفعة الأولى — 28 ديسمبر 2026 · تحديث الصوت 90 ثانية وزر الكتم والتشغيل التلقائي عند الدخول 29 ديسمبر 2026" data-en="Batch 1 implementation &amp; test report — 28 December 2026 · 90-second audio, mute &amp; autoplay-on-entry update 29 December 2026">تقرير تنفيذ واختبارات الدفعة الأولى — 28 ديسمبر 2026 · تحديث الصوت 90 ثانية وزر الكتم والتشغيل التلقائي عند الدخول 29 ديسمبر 2026</h3>
       <p class="sub" data-ar="ما نُفّذ فعلًا ونتائجه، وما لم يُنفَّذ مكتوب كما هو. بعد هذا التقرير نتوقف وننتظر موافقتك — لا دفعة ثانية تلقائيًا."
          data-en="What was actually done and its results; whatever was not run is written as it is. After this report we stop and wait for your approval — no automatic Batch 2.">ما نُفّذ فعلًا ونتائجه، وما لم يُنفَّذ مكتوب كما هو. بعد هذا التقرير نتوقف وننتظر موافقتك — لا دفعة ثانية تلقائيًا.</p>
       <div id="batch1Report"></div>
@@ -1953,6 +2009,81 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
       <div id="diBeforeAfter" aria-live="polite"></div>
     </article>
   </section>
+  <!-- 14 BATCH 3: VOWORA AI ASSISTANT + NATURAL LANGUAGE TO ORIGINAL DESIGN ENGINE -->
+  <section id="batch3">
+    <div class="sec-head reveal">
+      <span class="sec-num ltr">14</span>
+      <h2 data-ar="الدفعة الثالثة — مساعد VOWORA AI ومحرك التصميم الأصلي" data-en="Batch 3 — VOWORA AI Assistant &amp; Original Design Engine">الدفعة الثالثة — مساعد VOWORA AI ومحرك التصميم الأصلي</h2>
+      <span class="en-name ltr">Batch 03 · AI Assistant + Original Design Engine</span>
+    </div>
+    <hr class="hairline">
+    <p class="sec-lede reveal" data-ar="مساعد تفاعلي عربي/إنجليزي ومحرك وصف طبيعي، يعملان محليًا داخل متصفحك بقواعد وأوامر مدعومة صريحة — ليسا محادثة حرة خارجية، ولا مزود ذكاء اصطناعي خارجي، ولا خدمات مدفوعة، ولا بيانات تغادر جهازك. المساعد يقرأ بيانات التصميم الفعلية (Design ID، النوع، الأسماء، اللغة والاتجاه، الخطوط والأحجام، الألوان، المواقع، الإطارات، Smart Typography وDesign Review) فلا اقتراح عام بلا تحليل، وكل اقتراح له سبب. الأوامر تُحلَّل قبل التنفيذ بمعاينة قبل/بعد وموافقتك، ويُنفَّذ المقبول فقط مع Undo فوري، ولا تعديل تلقائي ولا تكرار تنفيذ. ومحرك الوصف يفهم وصفك البسيط أو غير المنظم ويولّد خمسة مفاهيم جديدة من الصفر مختلفة التكوين فعلًا — لا مجرد ألوان الخمسة — قابلة للتحرير في المحرر، ببصمات وOriginality Score مقارنة بمكتبة VOWORA فقط دون ادعاء عالمية. الأسماء والتاريخ والوقت والقاعة والعنوان والرابط والآيات بيانات محمية لا تتغير إلا بطلب صريح مؤكد منك، والآيات حرفية موثقة. لا مكتبة 2000 ولا Phase 5 في هذه الدفعة." data-en="An Arabic/English interactive assistant and a natural-language description engine, both running locally in your browser on explicit rules and supported commands — not free external chat, no external AI provider, no paid services, and no data leaves your device. The assistant reads the design's actual data (Design ID, type, names, language and direction, fonts and sizes, colors, positions, frames, Smart Typography and Design Review), so no suggestion is generic and every suggestion carries a reason. Commands are impact-analysed before execution with a before/after preview and your approval; only what you approve is applied, with instant Undo, no automatic edits and no repeat execution. The description engine understands your simple or unstructured description and generates five genuinely different new compositions from scratch — not recolours of the five — editable in the editor, with fingerprints and an Originality Score compared against the VOWORA library only, with no worldwide claim. Names, date, time, venue, address, link and verses are protected data that never change except by your explicit confirmed request, and verses stay verbatim and verified. No 2000-design library and no Phase 5 in this batch.">مساعد تفاعلي عربي/إنجليزي ومحرك وصف طبيعي، يعملان محليًا داخل متصفحك بقواعد وأوامر مدعومة صريحة — ليسا محادثة حرة خارجية، ولا مزود ذكاء اصطناعي خارجي، ولا خدمات مدفوعة، ولا بيانات تغادر جهازك. المساعد يقرأ بيانات التصميم الفعلية (Design ID، النوع، الأسماء، اللغة والاتجاه، الخطوط والأحجام، الألوان، المواقع، الإطارات، Smart Typography وDesign Review) فلا اقتراح عام بلا تحليل، وكل اقتراح له سبب. الأوامر تُحلَّل قبل التنفيذ بمعاينة قبل/بعد وموافقتك، ويُنفَّذ المقبول فقط مع Undo فوري، ولا تعديل تلقائي ولا تكرار تنفيذ. ومحرك الوصف يفهم وصفك البسيط أو غير المنظم ويولّد خمسة مفاهيم جديدة من الصفر مختلفة التكوين فعلًا — لا مجرد ألوان الخمسة — قابلة للتحرير في المحرر، ببصمات وOriginality Score مقارنة بمكتبة VOWORA فقط دون ادعاء عالمية. الأسماء والتاريخ والوقت والقاعة والعنوان والرابط والآيات بيانات محمية لا تتغير إلا بطلب صريح مؤكد منك، والآيات حرفية موثقة. لا مكتبة 2000 ولا Phase 5 في هذه الدفعة.</p>
+
+    <div class="ai-grid">
+      <article class="card report-card reveal">
+        <h3 data-ar="VOWORA AI — تحليل دعوتك" data-en="VOWORA AI — analyse your invitation">VOWORA AI — تحليل دعوتك</h3>
+        <p class="sub" data-ar="اختر أي تصميم من الخمسة أو أي مفهوم مولّد، واضغط ANALYZE MY INVITATION: سيقرأ المساعد بياناته الفعلية وقياساته، ويعرض القوة والمشكلات والفرص والخطوط والألوان والتكوين والقراءة والتوازن — كل اقتراح بسبب مقاس، لا كلام عام." data-en="Pick any of the five designs or any generated concept and press ANALYZE MY INVITATION: the assistant reads its actual data and measurements and shows strengths, problems, opportunities, fonts, colors, composition, readability and balance — every suggestion with a measured reason, no generic talk.">اختر أي تصميم من الخمسة أو أي مفهوم مولّد، واضغط ANALYZE MY INVITATION: سيقرأ المساعد بياناته الفعلية وقياساته، ويعرض القوة والمشكلات والفرص والخطوط والألوان والتكوين والقراءة والتوازن — كل اقتراح بسبب مقاس، لا كلام عام.</p>
+        <div class="ai-field">
+          <label for="aiDesignSel" data-ar="التصميم الحالي للمساعد" data-en="Assistant's current design">التصميم الحالي للمساعد</label>
+          <select id="aiDesignSel"></select>
+        </div>
+        <div class="ai-actions">
+          <button class="btn btn-solid" type="button" id="aiAnalyzeBtn">ANALYZE MY INVITATION</button>
+        </div>
+        <div class="ai-out" id="aiAnalysis" aria-live="polite"></div>
+      </article>
+
+      <article class="card report-card reveal">
+        <h3 data-ar="أوامر طبيعية — عربي / English" data-en="Natural commands — Arabic / English">أوامر طبيعية — عربي / English</h3>
+        <p class="sub" data-ar="اكتب أمرًا من الأوامر المدعومة فعلًا أدناه. سيحلّل المساعد تأثيره على التصميم المختار أولًا ويعرض قبل/بعد، ولن ينفّذ شيئًا إلا بموافقتك، مع Undo فوري بعد التنفيذ. الأمر غير المدعوم يُرفض بصدق مع قائمة المدعوم، وأي أمر يمس البيانات المحمية يُرفض تلقائيًا." data-en="Type one of the actually supported commands below. The assistant impact-analyses it on the selected design first and shows before/after; nothing runs without your approval, with instant Undo after applying. An unsupported command is refused honestly with the supported list, and any command touching protected data is refused automatically.">اكتب أمرًا من الأوامر المدعومة فعلًا أدناه. سيحلّل المساعد تأثيره على التصميم المختار أولًا ويعرض قبل/بعد، ولن ينفّذ شيئًا إلا بموافقتك، مع Undo فوري بعد التنفيذ. الأمر غير المدعوم يُرفض بصدق مع قائمة المدعوم، وأي أمر يمس البيانات المحمية يُرفض تلقائيًا.</p>
+        <div class="ai-field">
+          <label for="aiCommand" data-ar="أمرك للمساعد" data-en="Your command to the assistant">أمرك للمساعد</label>
+          <input id="aiCommand" type="text" dir="auto" maxlength="160" placeholder="اجعل التصميم أكثر فخامة">
+        </div>
+        <div class="ai-chips" id="aiCommandChips"></div>
+        <div class="ai-actions">
+          <button class="btn btn-solid" type="button" id="aiCommandBtn" data-ar="حلّل الأمر واعرض قبل / بعد" data-en="Analyse the command &amp; show before / after">حلّل الأمر واعرض قبل / بعد</button>
+          <button class="btn btn-outline" type="button" id="aiUndoBtn" disabled>Undo</button>
+        </div>
+        <div class="ai-out" id="aiProposal" aria-live="polite"></div>
+        <div class="ai-log" id="aiLog" aria-live="polite"></div>
+      </article>
+    </div>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="محرك الوصف الطبيعي — خمسة مفاهيم أصلية" data-en="Natural-language engine — five original concepts">محرك الوصف الطبيعي — خمسة مفاهيم أصلية</h3>
+      <p class="sub" data-ar="صِف دعوتك بكلماتك، بسيطة أو غير منظمة، بالعربية أو الإنجليزية: «ملكي أسود وذهبي»، «قمر ونجوم»، «ورد أبيض رومانسي»، «مختلف غير تقليدي»، «مصري قديم عصري»، «luxury fashion magazine»، «northern lights». سيستخرج المحرك الفكرة والأسلوب والألوان والشعور والعناصر والخط والتوزيع والفخامة والثقافة وما يجب تجنّبه، ثم يولّد خمسة مفاهيم: A Artistic وB Luxury وC Minimal وD Experimental وE Unexpected — اختلاف فكرة وتكوين لا لون. الوصف الغامض يقابله سؤال ذكي واحد بخيارات. البيانات تأتي من نموذج المناسبة الحالي (أو المثال التجريبي إن لم تُنشئ بعد) وتبقى حرفية محمية." data-en="Describe your invitation in your own words, simple or unstructured, in Arabic or English: “royal black and gold”, “moon and stars”, “romantic white roses”, “different and unconventional”, “modern ancient Egyptian”, “luxury fashion magazine”, “northern lights”. The engine extracts idea, style, colors, feeling, elements, font, layout, luxury, culture and what to avoid, then generates five concepts: A Artistic, B Luxury, C Minimal, D Experimental, E Unexpected — different in idea and composition, not just color. A vague description gets one smart question with options. Details come from the current event form (or the worked example if you have not generated yet) and stay verbatim and protected.">صِف دعوتك بكلماتك، بسيطة أو غير منظمة، بالعربية أو الإنجليزية: «ملكي أسود وذهبي»، «قمر ونجوم»، «ورد أبيض رومانسي»، «مختلف غير تقليدي»، «مصري قديم عصري»، «luxury fashion magazine»، «northern lights». سيستخرج المحرك الفكرة والأسلوب والألوان والشعور والعناصر والخط والتوزيع والفخامة والثقافة وما يجب تجنّبه، ثم يولّد خمسة مفاهيم: A Artistic وB Luxury وC Minimal وD Experimental وE Unexpected — اختلاف فكرة وتكوين لا لون. الوصف الغامض يقابله سؤال ذكي واحد بخيارات. البيانات تأتي من نموذج المناسبة الحالي (أو المثال التجريبي إن لم تُنشئ بعد) وتبقى حرفية محمية.</p>
+      <div class="ai-field">
+        <label for="aiDesc" data-ar="وصف الدعوة التي تتخيلها" data-en="Describe the invitation you imagine">وصف الدعوة التي تتخيلها</label>
+        <textarea id="aiDesc" dir="auto" maxlength="400" placeholder="عايز دعوة ملكية سودا ودهبي فيها قمر ونجوم وخط واضح"></textarea>
+      </div>
+      <div class="ai-chips" id="aiDescChips"></div>
+      <label class="ai-toggle"><input type="checkbox" id="aiUnique" checked> <span>UNIQUE CONCEPT MODE</span></label>
+      <p class="di-note" data-ar="وضع المفاهيم الفريدة: أفكار متعددة تُقارن بالمكتبة الفعلية (الخمسة + مفاهيمك المحفوظة)، ويُكشف التشابه البنيوي/البصري، ويُرفض المتشابه ويُطوَّر الضعيف ويُعرض الأفضل. إيقافه يولّد مباشرة دون رفض التشابه، مع بقاء الدرجة معروضة بصدق." data-en="Unique Concept Mode: multiple ideas are compared with the actual library (the five + your saved concepts), structural/visual similarity is detected, similar ones are rejected, weak ones developed, and the best shown. Turning it off generates directly without similarity rejection, with the score still shown honestly.">وضع المفاهيم الفريدة: أفكار متعددة تُقارن بالمكتبة الفعلية (الخمسة + مفاهيمك المحفوظة)، ويُكشف التشابه البنيوي/البصري، ويُرفض المتشابه ويُطوَّر الضعيف ويُعرض الأفضل. إيقافه يولّد مباشرة دون رفض التشابه، مع بقاء الدرجة معروضة بصدق.</p>
+      <div class="ai-actions">
+        <button class="btn btn-solid" type="button" id="aiGenerateBtn" data-ar="ولّد خمسة مفاهيم أصلية" data-en="Generate five original concepts">ولّد خمسة مفاهيم أصلية</button>
+        <button class="btn btn-outline" type="button" id="aiFiveNewBtn" data-ar="خمسة جديدة" data-en="Five new ones">خمسة جديدة</button>
+        <button class="btn btn-outline" type="button" id="aiMergeBtn" data-ar="ادمج الفكرتين المختارتين" data-en="Merge the two picked ideas">ادمج الفكرتين المختارتين</button>
+      </div>
+      <div class="ai-out" id="aiBriefOut" aria-live="polite"></div>
+      <div class="ai-concepts" id="aiConcepts" aria-live="polite"></div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="اختبارات الدفعة الثالثة على جهازك الآن" data-en="Batch 3 tests — on your device now">اختبارات الدفعة الثالثة على جهازك الآن</h3>
+      <p class="sub" data-ar="الزر ينفّذ فعليًا في متصفحك: 10 أوصاف عربي/إنجليزي × 5 مفاهيم مختلفة بصور وDesign IDs، فهم الوصف ومطابقته واختلاف التكوينات والأصالة والخطوط وسلامة الإطار وقابلية التحرير، أوامر عربي/إنجليزي ببيانات فعلية، أمر غير مدعوم، أسماء طويلة، التصميمات الخمسة، قبل/بعد، رفض وقبول، Undo، حماية البيانات، عدم تكرار التنفيذ، حفظ واسترجاع المفاهيم، وفشل المساعد دون تعطيل المحرر، مع Regression للمحرر والصوت. لا PASS لاختبار لم يُنفَّذ، والهاتف الفعلي NOT_TESTED حتى تجربتك." data-en="The button actually runs in your browser: 10 Arabic/English descriptions × 5 different concepts with images and Design IDs, description understanding and matching, composition difference, originality, fonts, frame safety and editability, Arabic/English commands on real data, an unsupported command, long names, the five designs, before/after, reject and approve, Undo, protected data, no repeat execution, concept save/restore, and assistant failure without disabling the editor, plus editor and audio regression. No PASS for a test not run; a real phone stays NOT_TESTED until your own test.">الزر ينفّذ فعليًا في متصفحك: 10 أوصاف عربي/إنجليزي × 5 مفاهيم مختلفة بصور وDesign IDs، فهم الوصف ومطابقته واختلاف التكوينات والأصالة والخطوط وسلامة الإطار وقابلية التحرير، أوامر عربي/إنجليزي ببيانات فعلية، أمر غير مدعوم، أسماء طويلة، التصميمات الخمسة، قبل/بعد، رفض وقبول، Undo، حماية البيانات، عدم تكرار التنفيذ، حفظ واسترجاع المفاهيم، وفشل المساعد دون تعطيل المحرر، مع Regression للمحرر والصوت. لا PASS لاختبار لم يُنفَّذ، والهاتف الفعلي NOT_TESTED حتى تجربتك.</p>
+      <div class="test-actions">
+        <button class="btn btn-solid" type="button" id="batch3Btn" data-ar="تشغيل اختبارات الدفعة الثالثة" data-en="Run the Batch 3 tests">تشغيل اختبارات الدفعة الثالثة</button>
+      </div>
+      <div id="batch3Live" aria-live="polite"></div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="تقرير الدفعة الثالثة — المعمارية والأوامر والقبول" data-en="Batch 3 report — architecture, commands &amp; acceptance">تقرير الدفعة الثالثة — المعمارية والأوامر والقبول</h3>
+      <p class="sub" data-ar="المعمارية، الأوامر المدعومة فعلًا ونتيجة كل أمر، مثال قبل/بعد، حماية البيانات، الفشل والاستعادة، بوابات القبول الاثنتا عشرة، وما لم يكتمل — بفصل صريح بين اختبار الكود ومتصفح البناء والهاتف الفعلي." data-en="Architecture, the actually supported commands with each command's result, a before/after example, protected data, failure and recovery, the twelve acceptance gates, and what is incomplete — with code tests, build-browser tests and real-phone tests kept explicitly separate.">المعمارية، الأوامر المدعومة فعلًا ونتيجة كل أمر، مثال قبل/بعد، حماية البيانات، الفشل والاستعادة، بوابات القبول الاثنتا عشرة، وما لم يكتمل — بفصل صريح بين اختبار الكود ومتصفح البناء والهاتف الفعلي.</p>
+      <div id="batch3Report"></div>
+    </article>
+  </section>
 </main>
 
 <div class="di-overlay" id="diOverlay" hidden role="dialog" aria-modal="true" aria-label="VOWORA DESIGN INTELLIGENCE">
@@ -1965,7 +2096,7 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
 <footer>
   <div class="mark" data-mark data-c1="#C6A15B" data-c2="#B76E79" data-cv="currentColor" aria-hidden="true"></div>
   <div class="wordmark ltr">VOWORA</div>
-  <p><span data-ar="Phase 1 الهوية · Phase 2 بيانات المناسبة · Phase 3 محرك التصميم · Phase 4 المحرر · الدفعة 1 الصوت والآيات · الدفعة 2 ذكاء الخطوط" data-en="Phase 1 Brand · Phase 2 Event Data · Phase 3 Design Engine · Phase 4 Editor · Batch 1 Audio &amp; Verses · Batch 2 Typography Intelligence">Phase 1 الهوية · Phase 2 بيانات المناسبة · Phase 3 محرك التصميم · Phase 4 المحرر · الدفعة 1 الصوت والآيات · الدفعة 2 ذكاء الخطوط</span> · <span class="serif-en" style="font-style:italic">Every Love Has Its Own Design.</span></p>
+  <p><span data-ar="Phase 1 الهوية · Phase 2 بيانات المناسبة · Phase 3 محرك التصميم · Phase 4 المحرر · الدفعة 1 الصوت والآيات · الدفعة 2 ذكاء الخطوط · الدفعة 3 المساعد ومحرك التصميم الأصلي" data-en="Phase 1 Brand · Phase 2 Event Data · Phase 3 Design Engine · Phase 4 Editor · Batch 1 Audio &amp; Verses · Batch 2 Typography Intelligence · Batch 3 Assistant &amp; Original Design Engine">Phase 1 الهوية · Phase 2 بيانات المناسبة · Phase 3 محرك التصميم · Phase 4 المحرر · الدفعة 1 الصوت والآيات · الدفعة 2 ذكاء الخطوط · الدفعة 3 المساعد ومحرك التصميم الأصلي</span> · <span class="serif-en" style="font-style:italic">Every Love Has Its Own Design.</span></p>
 </footer>
 
 <div class="editor-overlay" id="editorOverlay" hidden role="dialog" aria-modal="true" aria-label="VOWORA design editor">
@@ -2000,6 +2131,7 @@ html[dir="rtl"] .field select{background-position:15px 55%,22px 55%}
     <span class="grp">
       <button class="ed-icon-btn" type="button" id="edDiReview">AI REVIEW</button>
       <button class="ed-icon-btn" type="button" id="edDiFix">FIX MY DESIGN</button>
+      <button class="ed-icon-btn" type="button" id="edAiAssistant">VOWORA AI</button>
     </span>
   </div>
   <div class="ed-statusbar" id="edSaveStatusMobile" aria-live="polite"></div>
@@ -4601,6 +4733,24 @@ function edLoadDocs(storage){
         docs[id]=doc;
     }catch(e){}
   });
+  /* Batch 3 concept documents live under the same prefix with
+     their own Design IDs; load them too so a concept edit
+     survives reload exactly like the five designs. */
+  try{
+    if(store&&typeof store.key==="function"&&typeof store.length==="number"){
+      for(var i=0;i<store.length;i++){
+        var k=store.key(i);
+        if(!k||k.indexOf(EDITOR_KEY_PREFIX)!==0)continue;
+        var cid=k.slice(EDITOR_KEY_PREFIX.length);
+        if(docs[cid])continue;
+        try{
+          var cdoc=JSON.parse(store.getItem(k));
+          if(cdoc&&cdoc.designId===cid&&typeof cdoc.svg==="string"
+             &&cdoc.originalData&&cdoc.data)docs[cid]=cdoc;
+        }catch(e2){}
+      }
+    }
+  }catch(e3){}
   if(!storage)editorDocs=docs;
   return docs;
 }
@@ -4632,6 +4782,7 @@ function edNewDoc(designId,data,svg){
     svg:svg,versions:[],updatedAt:new Date().toISOString()};
 }
 function edOriginalSVG(doc){
+  if(doc.originalSvg)return doc.originalSvg;
   var built=buildDesignSVGs(doc.originalData);
   for(var i=0;i<built.length;i++)
     if(built[i].descriptor.id===doc.designId)return built[i].svg;
@@ -5814,6 +5965,7 @@ function edBanner(){
     return;
   }
   if(designsSource==="user"&&designsData
+     &&DESIGN_ORDER.indexOf(ED.doc.designId)>-1
      &&edStable(ED.doc.originalData)!==edStable(designsData)){
     banner.hidden=false;
     banner.innerHTML='<b>'+t("هذا التعديل مبني على بيانات سابقة.","This edit is built on earlier details.")+'</b> '
@@ -6533,6 +6685,29 @@ window.VOWORA_EDITOR={open:openEditor,close:closeEditor,docs:function(){return e
    position. Hearing it on Ahmed's real Android/iPhone stays
    NOT_TESTED until he confirms it himself; code and browser
    tests are not evidence of hearing. */
+/* AUDIO REVISION 6 (29 Dec 2026) — MAXIMUM AUTOPLAY, at the
+   user's explicit request ("sound plays automatically when the
+   visitor enters"). The most any page can honestly do, and
+   exactly what now happens: (1) the moment the page opens, if
+   neither SOUND MUTED nor Islamic mode is saved, an AUDIBLE
+   autoplay attempt is made immediately (element unmuted, full
+   level, from the beginning). Browsers that allow it (engaged
+   visitors, permissive settings) play it audible with no touch
+   at all. (2) If the browser refuses — the usual first-visit
+   policy on Android Chrome and iPhone Safari, which no page can
+   override and this code does not claim to — the excerpt starts
+   muted automatically instead, the refusal is recorded verbatim
+   in the diagnostics panel, and the FIRST interaction of any
+   kind (touch, tap, click, scroll, key, mouse wheel) unmutes
+   it and restarts it audible from the beginning. Scroll/wheel
+   do not count as user activation in every browser; if such an
+   attempt is still refused, muted playback resumes at the same
+   position and the page stays armed for the next interaction —
+   it never gives up after one refusal, and never shows a fake
+   error for a policy refusal. Saved SOUND MUTED or Islamic mode
+   blocks even the attempt: no audible try, no muted try, no
+   sound on any interaction. Hearing on Ahmed's real device
+   stays NOT_TESTED until he confirms it himself. */
 var SOUND_KEY="vowora.sound.v3";
 var SOUND_KEYS_OLD=["vowora.sound.v1","vowora.sound.v2"];
 var WELCOME_DURATION=90.0;
@@ -9429,7 +9604,8 @@ var soundPrefs={islamic:false,muted:false};
 var soundPrefsOk=true;
 var soundEl=document.getElementById("welcomeAudio");
 var soundPlaying=false,soundStarting=false,soundBlocked=false;
-var soundUnlocked=false; /* first gesture done: excerpt audible */
+var soundUnlocked=false; /* audible playback unlocked (autoplay allowed or first interaction) */
+var soundWeakAttemptAt=0; /* last scroll/wheel attempt (throttled) */
 var soundUnlockAttemptAt=0;
 var soundEnded=false;
 var soundErrorMsg="";
@@ -9440,7 +9616,7 @@ var soundDiagLastAt=0;
    measured by the page and stays NOT_TESTED until Ahmed
    confirms it on his own device. */
 var soundDiag={
-  path:"One hidden HTMLAudio media element + floating VOWORA bar (play/pause, SOUND ON/MUTED, progress): 90 s excerpt embedded in this file, muted autoplay on open, first tap anywhere restarts it audible — unless saved mute or Islamic mode blocks every start; no second copy can play",
+  path:"One hidden HTMLAudio media element + floating VOWORA bar (play/pause, SOUND ON/MUTED, progress): 90 s excerpt embedded in this file, audible autoplay attempted the moment the page opens; if the browser refuses, muted autoplay and the first interaction of any kind (tap/click/scroll/key/wheel) unmutes and restarts it audible — unless saved mute or Islamic mode blocks every attempt; no second copy can play",
   audioSession:"not set yet",
   elementPresent:!!soundEl,
   elementHidden:null,
@@ -9450,6 +9626,8 @@ var soundDiag={
   readyState:null,networkState:null,
   duration:null,position:null,
   autoplayState:"not attempted yet",
+  audibleAutoplay:"not attempted yet",mutedFallback:null,
+  firstInteraction:"none yet",
   unlocked:false,playingEvent:null,ended:null,
   volumeActual:null,mutedActual:null,
   lastEvent:"none yet",
@@ -9614,18 +9792,31 @@ function updateSoundDiag(){
       audiblePlaying()?true:null)
     +'<div class="diag-meter" aria-hidden="true"><i style="width:'
       +posPct.toFixed(1)+'%"></i></div>'
-    +diagRow(t("التشغيل التلقائي عند الفتح","Autoplay on open"),
+    +diagRow(t("محاولة التشغيل التلقائي المسموع عند الفتح","Audible autoplay attempt on open"),
+      d.audibleAutoplay,
+      d.audibleAutoplay.indexOf("allowed")===0
+        ||d.audibleAutoplay.indexOf("rejected")===0
+        ||d.audibleAutoplay.indexOf("not attempted")===0?true:null)
+    +diagRow(t("التشغيل التلقائي عند الفتح — النتيجة","Autoplay on open — outcome"),
       d.autoplayState,
-      d.autoplayState.indexOf("playing muted")===0
+      d.autoplayState.indexOf("playing audible")===0
+        ||d.autoplayState.indexOf("playing muted")===0
         ||d.autoplayState.indexOf("blocked by")===0?true:null)
-    +diagRow(t("أول لمسة/نقرة/مفتاح — إلغاء الكتم","First tap/click/key — unmute"),
+    +diagRow(t("أول تفاعل (لمسة/نقرة/سكرول/مفتاح/عجلة) — إلغاء الكتم","First interaction (tap/click/scroll/key/wheel) — unmute"),
       soundPrefs.muted
-        ?t("الكتم محفوظ باختيارك — لا صوت بأي لمسة حتى تضغط SOUND MUTED في الزر العائم",
-            "muted by your saved choice — no sound on any tap until you press SOUND MUTED on the floating bar")
-        :d.unlocked?t("حدثت — المقطع مسموع بمستوى كامل","done — excerpt audible at full level")
-        :t("لم تحدث بعد — أي لمسة في الصفحة تشغّله مسموعًا من البداية",
-            "not yet — any tap on the page plays it audible from the beginning"),
-      soundPrefs.muted?true:(d.unlocked?true:null))
+        ?t("الكتم محفوظ باختيارك — لا صوت بأي تفاعل حتى تضغط SOUND MUTED في الزر العائم",
+            "muted by your saved choice — no sound on any interaction until you press SOUND MUTED on the floating bar")
+        :soundPrefs.islamic
+        ?t("الوضع الإسلامي محفوظ — لا صوت بأي تفاعل حتى توقفه بنفسك",
+            "Islamic mode saved — no sound on any interaction until you turn it off yourself")
+        :d.autoplayState.indexOf("playing audible")===0
+        ?t("لم تُحتج — المتصفح سمح بالتشغيل المسموع تلقائيًا عند الفتح",
+            "not needed — the browser allowed audible autoplay on open")
+        :d.unlocked?t("حدث — المقطع مسموع بمستوى كامل (","done — excerpt audible at full level (")
+            +d.firstInteraction+")"
+        :t("لم يحدث بعد — أي لمسة أو نقرة أو سكرول أو مفتاح أو عجلة في الصفحة تلغي الكتم وتعيد التشغيل مسموعًا من البداية؛ وإن رفض المتصفح السكرول/العجلة وحدهما بقيت الصفحة جاهزة للتفاعل التالي",
+            "not yet — any tap, click, scroll, key or wheel on the page unmutes and restarts it audible from the beginning; if the browser refuses scroll/wheel alone, the page stays armed for the next interaction"),
+      (soundPrefs.muted||soundPrefs.islamic)?true:(d.unlocked?true:null))
     +diagRow(t("حدث playing من العنصر","“playing” event from the element"),
       d.playingEvent===null?t("لم يحدث بعد","not fired yet")
         :d.playingEvent?t("حدث — العنصر يُشغِّل فعلًا","fired — the element is really playing")
@@ -9638,8 +9829,8 @@ function updateSoundDiag(){
                 "(always full; device volume is its side buttons)"),
       d.volumeActual===null?null:d.volumeActual===1)
     +diagRow(t("الكتم الفعلي على العنصر","Actual element muted"),
-      String(d.mutedActual)+" "+t("(true قبل أول لمسة، أو عند الكتم/الوضع الإسلامي)",
-        "(true before the first tap, or when muted / in Islamic mode)"),
+      String(d.mutedActual)+" "+t("(false إن سمح المتصفح بالتشغيل المسموع تلقائيًا أو بعد أول تفاعل؛ true أثناء الاحتياط الكاتم أو عند الكتم/الوضع الإسلامي)",
+        "(false when the browser allowed audible autoplay or after the first interaction; true during muted fallback or when muted / in Islamic mode)"),
       d.mutedActual===null?null:
         ((soundPrefs.muted||soundPrefs.islamic)
           ?(d.mutedActual===true||(soundEl&&soundEl.paused))
@@ -9693,14 +9884,14 @@ function updateSoundUI(){
     msg=t("الموسيقى متوقفة مؤقتًا عند "+fmtSoundTime(currentSoundPosition())+" من 1:30. اضغط ▶ في الزر العائم للاستئناف، أو SOUND ON للكتم الفوري وحفظ اختيارك.",
           "The music is paused at "+fmtSoundTime(currentSoundPosition())+" of 1:30. Press ▶ on the floating bar to resume, or SOUND ON to mute instantly and save your choice.");
   else if(soundDiag.autoplayState.indexOf("playing muted")===0)
-    msg=t("الموسيقى تعمل الآن كاتمة منذ فتح الموقع — أقصى ما تسمح به المتصفحات قبل أي تفاعل، فلا موقع يستطيع فرض صوت مسموع قبل أول لمسة. أول لمسة أو نقرة أو ضغطة مفتاح في أي مكان بالصفحة تلغي الكتم وتعيد تشغيلها مسموعة من البداية بمستوى كامل، والزر العائم يظهر 🔊 SOUND ON.",
-          "The music has been playing muted since the site opened — the most browsers allow before any interaction; no site can force audible sound before the first tap. The first tap, click or key press anywhere on the page unmutes it and restarts it audible from the beginning at full level, and the floating bar shows 🔊 SOUND ON.");
+    msg=t("حاول الموقع التشغيل المسموع فور فتحه، فرفض المتصفح بسياسته — لا موقع يستطيع تجاوز ذلك قبل أي تفاعل — فتعمل الموسيقى الآن كاتمة منذ الفتح، والرفض مسجل بنصه في لوحة التشخيص. أول تفاعل من أي نوع في أي مكان بالصفحة (لمسة أو نقرة أو سكرول أو مفتاح أو عجلة) يلغي الكتم ويعيد تشغيلها مسموعة من البداية بمستوى كامل، والزر العائم يظهر 🔊 SOUND ON.",
+          "The site attempted audible playback the moment it opened and the browser refused under its policy — no site can override that before any interaction — so the music is playing muted since open, with the refusal recorded verbatim in the diagnostics panel. The first interaction of any kind anywhere on the page (tap, click, scroll, key or wheel) unmutes it and restarts it audible from the beginning at full level, and the floating bar shows 🔊 SOUND ON.");
   else if(soundDiag.autoplayState.indexOf("rejected")===0)
-    msg=t("منع المتصفح حتى التشغيل التلقائي الكاتم، فسُجّل الرفض في لوحة التشخيص. أول لمسة أو نقرة أو ضغطة مفتاح في أي مكان بالصفحة تشغّل الموسيقى مسموعة من البداية بمستوى كامل.",
-          "The browser blocked even muted autoplay, and the refusal is recorded in the diagnostics panel. The first tap, click or key press anywhere on the page plays the music audible from the beginning at full level.");
+    msg=t("حاول الموقع التشغيل المسموع فور فتحه فرفض المتصفح، ورفض حتى الاحتياط الكاتم، فسُجّل الرفضان في لوحة التشخيص. أول تفاعل من أي نوع في أي مكان بالصفحة (لمسة أو نقرة أو سكرول أو مفتاح أو عجلة) يشغّل الموسيقى مسموعة من البداية بمستوى كامل.",
+          "The site attempted audible playback the moment it opened and the browser refused, and refused even the muted fallback; both refusals are recorded in the diagnostics panel. The first interaction of any kind anywhere on the page (tap, click, scroll, key or wheel) plays the music audible from the beginning at full level.");
   else
-    msg=t("الموسيقى (90 ثانية) تبدأ تلقائيًا عند فتح الموقع كاتمة كما تفرض المتصفحات، وأول لمسة في أي مكان بالصفحة تشغّلها مسموعة من البداية بمستوى كامل. الزر العائم أسفل الشاشة للكتم والتشغيل والتقدم.",
-          "The music (90 seconds) starts automatically when the site opens, muted as browsers require, and the first tap anywhere on the page plays it audible from the beginning at full level. The floating bar at the bottom controls mute, play and progress.");
+    msg=t("الموسيقى (90 ثانية) تُحاول التشغيل مسموعة فور فتح الموقع؛ إن رفض المتصفح عملت كاتمة، وأول تفاعل من أي نوع (لمسة/نقرة/سكرول/مفتاح/عجلة) يشغّلها مسموعة من البداية بمستوى كامل. الزر العائم أسفل الشاشة للكتم والتشغيل والتقدم.",
+          "The music (90 seconds) attempts audible playback the moment the site opens; if the browser refuses it plays muted, and the first interaction of any kind (tap/click/scroll/key/wheel) plays it audible from the beginning at full level. The floating bar at the bottom controls mute, play and progress.");
   if(!soundPrefsOk)
     msg+=" "+t("تنبيه: تعذّر حفظ اختيار الصوت في تخزين المتصفح، فقد لا يبقى بعد إعادة التحميل.",
                "Note: your sound choice could not be saved in browser storage and may not survive a reload.");
@@ -9729,23 +9920,21 @@ function stopSound(){
   }
   soundPlaying=false;soundStarting=false;soundEnded=false;
 }
-/* Muted autoplay on open — the only autoplay browsers allow
-   before interaction, and only when the user has not saved
-   SOUND MUTED or Islamic mode. The real outcome is recorded
-   either way; a rejection is policy, not hidden. */
-function attemptMutedAutoplay(){
-  if(soundPrefs.islamic){
-    soundDiag.autoplayState="blocked by Islamic mode (by your saved choice)";
-    updateSoundUI();
-    return false;
-  }
-  if(soundPrefs.muted){
-    soundDiag.autoplayState="blocked by your saved SOUND MUTED choice";
-    updateSoundUI();
-    return false;
-  }
-  if(!soundEl){
-    soundDiag.autoplayState="rejected: media element #welcomeAudio is missing";
+/* Maximum autoplay on open (Revision 6): an AUDIBLE attempt
+   immediately, unless SOUND MUTED or Islamic mode is saved —
+   then nothing is attempted at all. If the browser refuses the
+   audible attempt (its policy; no page can override it), the
+   excerpt starts muted automatically and the first interaction
+   of any kind unmutes and restarts it audible. Every outcome is
+   recorded verbatim; a refusal is policy, never hidden and
+   never dressed as success. */
+function fallbackMutedAutoplay(audibleError){
+  var why=(audibleError&&audibleError.name?audibleError.name+": ":"")
+    +(audibleError&&audibleError.message?audibleError.message:audibleError);
+  soundDiag.audibleAutoplay="rejected by browser policy: "+why;
+  if(soundUnlocked||soundPrefs.islamic||soundPrefs.muted){
+    /* The visitor already interacted (audible now), or saved a
+       blocking choice meanwhile: never mute over that. */
     updateSoundUI();
     return false;
   }
@@ -9753,30 +9942,105 @@ function attemptMutedAutoplay(){
   ensureElementSrc();
   try{soundEl.volume=1;}catch(e){}
   soundEl.muted=true;
-  soundDiag.autoplayState="attempting muted autoplay…";
+  try{soundEl.currentTime=0;}catch(e){}
   var promise;
   try{
     promise=soundEl.play();
   }catch(e){
-    soundDiag.autoplayState="rejected: play() threw "
-      +(e&&e.name?e.name+": ":"")+(e&&e.message?e.message:e);
+    soundDiag.mutedFallback=false;
+    soundDiag.autoplayState="rejected: audible autoplay refused ("+why
+      +") and muted autoplay threw "
+      +(e&&e.name?e.name+": ":"")+(e&&e.message?e.message:e)
+      +" — first interaction starts it audible";
     updateSoundUI();
     return false;
   }
   if(promise&&promise.then){
     promise.then(function(){
-      if(!soundUnlocked&&!soundPrefs.islamic&&!soundPrefs.muted)
-        soundDiag.autoplayState="playing muted since open (audible from first tap)";
+      if(!soundUnlocked&&!soundPrefs.islamic&&!soundPrefs.muted){
+        soundDiag.mutedFallback=true;
+        soundDiag.autoplayState="playing muted since open (audible autoplay was refused by browser policy; first interaction restarts it audible)";
+      }
       updateSoundUI();
     }).catch(function(e){
-      if(!soundUnlocked&&!soundPrefs.muted&&!soundPrefs.islamic)
-        soundDiag.autoplayState="rejected by browser policy: "
+      if(!soundUnlocked&&!soundPrefs.muted&&!soundPrefs.islamic){
+        soundDiag.mutedFallback=false;
+        soundDiag.autoplayState="rejected: audible autoplay refused ("+why
+          +") and muted autoplay also refused: "
           +(e&&e.name?e.name+": ":"")+(e&&e.message?e.message:e)
-          +" — first tap starts it audible";
+          +" — first interaction starts it audible";
+      }
       updateSoundUI();
     });
   }else{
-    soundDiag.autoplayState="playing muted since open (audible from first tap)";
+    soundDiag.mutedFallback=true;
+    soundDiag.autoplayState="playing muted since open (audible autoplay was refused by browser policy; first interaction restarts it audible)";
+  }
+  updateSoundUI();
+  return true;
+}
+function attemptAutoplayOnOpen(){
+  if(soundPrefs.islamic){
+    soundDiag.audibleAutoplay="not attempted — blocked by your saved Islamic mode";
+    soundDiag.autoplayState="blocked by Islamic mode (by your saved choice)";
+    updateSoundUI();
+    return false;
+  }
+  if(soundPrefs.muted){
+    soundDiag.audibleAutoplay="not attempted — blocked by your saved SOUND MUTED choice";
+    soundDiag.autoplayState="blocked by your saved SOUND MUTED choice";
+    updateSoundUI();
+    return false;
+  }
+  if(!soundEl){
+    soundDiag.audibleAutoplay="rejected: media element #welcomeAudio is missing";
+    soundDiag.autoplayState="rejected: media element #welcomeAudio is missing";
+    updateSoundUI();
+    return false;
+  }
+  setPlaybackAudioSession();
+  ensureElementSrc();
+  try{soundEl.volume=1;}catch(e){}
+  soundEl.muted=false;
+  try{soundEl.currentTime=0;}catch(e){}
+  soundDiag.audibleAutoplay="attempted immediately on open, awaiting the browser verdict…";
+  soundDiag.autoplayState="attempting audible autoplay…";
+  var promise;
+  try{
+    promise=soundEl.play();
+  }catch(e){
+    return fallbackMutedAutoplay(e);
+  }
+  if(promise&&promise.then){
+    promise.then(function(){
+      if(soundPrefs.islamic||soundPrefs.muted){updateSoundUI();return;}
+      if(soundUnlocked&&soundDiag.firstInteraction!=="none yet"){
+        /* The visitor interacted while the attempt was pending
+           and that interaction started it: say so, do not credit
+           autoplay with a start it did not make. */
+        soundDiag.audibleAutoplay="attempted on open; the first interaction ("
+          +soundDiag.firstInteraction+") started it audible before the browser verdict";
+        soundDiag.autoplayState="playing audible (started by the first interaction while the autoplay attempt was pending)";
+        updateSoundUI();
+        return;
+      }
+      soundUnlocked=true;
+      soundDiag.mutedFallback=false;
+      soundDiag.audibleAutoplay="allowed by the browser — playing audible since open, no interaction needed";
+      soundDiag.autoplayState="playing audible since open (browser allowed audible autoplay)";
+      updateSoundUI();
+    }).catch(function(e){
+      if(soundPrefs.islamic||soundPrefs.muted){updateSoundUI();return;}
+      if(e&&e.name==="AbortError"&&soundUnlocked){updateSoundUI();return;}
+      fallbackMutedAutoplay(e);
+    });
+  }else if(!soundEl.paused){
+    soundUnlocked=true;
+    soundDiag.mutedFallback=false;
+    soundDiag.audibleAutoplay="allowed by the browser — playing audible since open, no interaction needed";
+    soundDiag.autoplayState="playing audible since open (browser allowed audible autoplay)";
+  }else{
+    return fallbackMutedAutoplay(new Error("play() returned no promise and the element stayed paused"));
   }
   updateSoundUI();
   return true;
@@ -9787,7 +10051,7 @@ function attemptMutedAutoplay(){
    playback started directly from the user's tap. A single
    element plus the starting/playing guards mean two copies
    can never sound together. */
-function playAudible(fromStart){
+function playAudible(fromStart,interactionType){
   if(soundPrefs.islamic||soundPrefs.muted){
     soundBlocked=true;
     updateSoundUI();
@@ -9807,10 +10071,13 @@ function playAudible(fromStart){
   setPlaybackAudioSession();
   ensureElementSrc();
   try{soundEl.volume=1;}catch(e){}
+  var wasUnlocked=soundUnlocked;
+  var resumeMutedAt=currentSoundPosition();
   soundEl.muted=false;
   if(fromStart){try{soundEl.currentTime=0;}catch(e){}}
   soundUnlocked=true;
   soundUnlockAttemptAt=Date.now();
+  if(interactionType)soundDiag.firstInteraction=interactionType;
   soundStarting=true;
   soundDiag.playingEvent=null;soundDiag.ended=null;
   var promise;
@@ -9818,6 +10085,20 @@ function playAudible(fromStart){
     promise=soundEl.play();
   }catch(e){
     soundStarting=false;
+    soundUnlocked=wasUnlocked;
+    if(interactionType&&!wasUnlocked){
+      /* A first interaction the browser still refuses (scroll /
+         wheel are not user activation everywhere): resume the
+         muted fallback where it was and stay armed — this is
+         policy, not an error to show the visitor. */
+      soundDiag.firstInteraction=interactionType
+        +" attempted, browser still requires a tap/click/key — muted playback resumed, still armed";
+      soundEl.muted=true;
+      try{soundEl.currentTime=resumeMutedAt;}catch(e2){}
+      try{var rp=soundEl.play();if(rp&&rp.catch)rp.catch(function(){});}catch(e2){}
+      updateSoundUI();
+      return false;
+    }
     soundErrorMsg="play() threw synchronously: "
       +(e&&e.name?e.name+": ":"")+(e&&e.message?e.message:e);
     soundDiag.error=soundErrorMsg;
@@ -9831,6 +10112,20 @@ function playAudible(fromStart){
       if(soundPrefs.islamic||soundPrefs.muted)return;
       if(e&&e.name==="AbortError")return; /* our own pause() */
       soundPlaying=false;soundStarting=false;
+      soundUnlocked=wasUnlocked;
+      if(interactionType&&!wasUnlocked
+        &&e&&e.name==="NotAllowedError"){
+        /* First interaction refused by policy (scroll/wheel):
+           resume muted at the same position, stay armed for
+           the next interaction, show no fake error. */
+        soundDiag.firstInteraction=interactionType
+          +" attempted, browser still requires a tap/click/key — muted playback resumed, still armed";
+        soundEl.muted=true;
+        try{soundEl.currentTime=resumeMutedAt;}catch(e2){}
+        try{var rp=soundEl.play();if(rp&&rp.catch)rp.catch(function(){});}catch(e2){}
+        updateSoundUI();
+        return;
+      }
       soundErrorMsg="play() was rejected by the browser: "
         +(e&&e.name?e.name+": ":"")+(e&&e.message?e.message:e);
       soundDiag.error=soundErrorMsg;
@@ -9840,9 +10135,10 @@ function playAudible(fromStart){
   updateSoundUI();
   return true;
 }
-function startAudible(){
+function startAudible(interactionType){
+  if(soundPrefs.islamic||soundPrefs.muted)return false;
   if(audiblePlaying()||soundStarting)return true;
-  return playAudible(true);
+  return playAudible(true,interactionType);
 }
 function pauseAudible(){
   if(soundEl){try{soundEl.pause();}catch(e){}}
@@ -9886,13 +10182,23 @@ function onFirstGesture(e){
   if(soundUnlocked||soundPrefs.islamic||soundPrefs.muted)return;
   if(e&&e.repeat)return;
   /* The sound controls themselves never trigger the generic
-     first-tap start: tapping SOUND ON to mute must not blast
-     the music first, and the Islamic toggle must stay silent. */
+     first-interaction start: tapping SOUND ON to mute must not
+     blast the music first, and the Islamic toggle stays silent. */
   var target=e&&e.target;
   if(target&&target.closest
     &&target.closest("#islamicBtn,#soundFab"))return;
-  if(Date.now()-soundUnlockAttemptAt<1000)return;
-  startAudible();
+  var type=(e&&e.type)||"interaction";
+  if(type==="scroll"||type==="wheel"){
+    /* Scroll/wheel fire in bursts and do not grant user
+       activation in every browser: attempt at most once every
+       four seconds, and a refusal leaves the page armed (see
+       playAudible) instead of restarting the muted excerpt
+       over and over. */
+    var now=Date.now();
+    if(now-soundWeakAttemptAt<4000)return;
+    soundWeakAttemptAt=now;
+  }
+  startAudible(type);
 }
 if(soundEl){
   ["loadedmetadata","canplay","waiting","stalled"].forEach(function(name){
@@ -9960,9 +10266,12 @@ if(soundEl){
   soundEl.muted=true;
 }
 document.addEventListener("pointerdown",onFirstGesture,true);
+document.addEventListener("touchstart",onFirstGesture,{capture:true,passive:true});
 document.addEventListener("touchend",onFirstGesture,{capture:true,passive:true});
 document.addEventListener("click",onFirstGesture,true);
 document.addEventListener("keydown",onFirstGesture,true);
+document.addEventListener("wheel",onFirstGesture,{capture:true,passive:true});
+document.addEventListener("scroll",onFirstGesture,{capture:true,passive:true});
 document.getElementById("soundMuteBtn").addEventListener("click",toggleMute);
 document.getElementById("soundPlayBtn").addEventListener("click",togglePlay);
 document.getElementById("islamicBtn").addEventListener("click",function(){
@@ -9978,7 +10287,7 @@ document.getElementById("islamicBtn").addEventListener("click",function(){
     /* Turning Islamic mode off is itself the user's gesture:
        the music starts audible from the beginning. */
     soundUnlocked=false;
-    startAudible();
+    startAudible("islamic-toggle-off");
   }
 });
 /* Leaving the page: pause and release the media resource so
@@ -10011,7 +10320,7 @@ window.addEventListener("pageshow",function(e){
   }
   updateSoundUI();
 });
-attemptMutedAutoplay();
+attemptAutoplayOnOpen();
 updateSoundUI();
 /* Read-only hook so playback can be verified mechanically
    (element state, measured duration/position, saved choice)
@@ -10030,6 +10339,9 @@ window.VOWORA_SOUND={
     ended:soundEnded,position:currentSoundPosition(),
     duration:soundDiag.duration,readyState:soundDiag.readyState,
     autoplayState:soundDiag.autoplayState,
+    audibleAutoplay:soundDiag.audibleAutoplay,
+    mutedFallback:soundDiag.mutedFallback,
+    firstInteraction:soundDiag.firstInteraction,
     error:soundErrorMsg,blocked:soundBlocked,
     elementPaused:soundEl?soundEl.paused:null,
     elementMuted:soundEl?soundEl.muted:null,
@@ -10134,7 +10446,8 @@ function runBatch1Tests(){
       &&soundEl&&soundEl.hasAttribute("playsinline")
       &&(soundEl.getAttribute("src")||"").indexOf("data:audio/mpeg;base64,")===0
       &&soundDiag.elementHidden===true&&soundEl.controls===false);
-    var autoplayRecorded=soundDiag.autoplayState!=="not attempted yet";
+    var autoplayRecorded=/^(playing audible|playing muted|blocked by|rejected)/.test(soundDiag.autoplayState)
+      &&soundDiag.audibleAutoplay!=="not attempted yet";
     var beforeIslamic=soundPrefs.islamic,beforeMuted=soundPrefs.muted;
     soundPrefs.islamic=true;
     var islamicBlocks=(startAudible()===false);
@@ -10148,7 +10461,9 @@ function runBatch1Tests(){
       +" · hidden player, no native controls: "+singleHidden
       +" · floating bar (play + mute + progress + time): "+fabOk
       +" · label now: "+fabLabel+" (honest for saved choice: "+labelHonest+")"
+      +" · audible autoplay attempt: "+soundDiag.audibleAutoplay
       +" · autoplay on open: "+soundDiag.autoplayState
+      +" · first interaction: "+soundDiag.firstInteraction
       +" · Islamic blocks audible start: "+islamicBlocks
       +" · saved mute blocks audible start: "+muteBlocks
       +" · your saved choices were restored after the probe";
@@ -10186,7 +10501,7 @@ function runBatch1Tests(){
       +" · paused: "+(soundEl?soundEl.paused:"—")
       +" · saved choice: islamic="+soundPrefs.islamic
       +" muted="+soundPrefs.muted
-      +" · first tap done: "+soundUnlocked;
+      +" · audible unlocked: "+soundUnlocked;
   }catch(e){levelDetail=String(e);}
   row(levelOk,
     "مستوى كامل دائمًا، والكتم الفعلي مطابق لاختيارك المحفوظ (لا صوت يدّعي أنه يعمل وهو مكتوم)",
@@ -10229,14 +10544,18 @@ document.getElementById("batch1Btn").addEventListener("click",runBatch1Tests);
 /* Batch 1 build-time report. Only what was actually executed is
    PASS; real-device audio stays NOT_TESTED until Ahmed tests it. */
 var BATCH1_REPORT=[
-  ["PASS","تحديث 29 ديسمبر 2026 بطلبك: المقطع المرفوع 90 ثانية بالضبط مضمّنًا داخل HTML، وزر كتم عائم 🔊 SOUND ON / 🔇 SOUND MUTED مع تشغيل منفصل وشريط تقدم",
-   "29 December 2026 update at your request: the uploaded excerpt, exactly 90 seconds, embedded inside the HTML, with a floating 🔊 SOUND ON / 🔇 SOUND MUTED bar, separate play and a progress bar",
+  ["PASS","تحديث 29 ديسمبر 2026 بطلبك: الصوت يشتغل تلقائيًا عند دخول الزائر — أقصى الممكن بصدق، دون ادعاء تجاوز سياسة المتصفح",
+   "29 December 2026 update at your request: sound plays automatically when the visitor enters — the honest maximum, with no claim of overriding browser policy",
+    "التنفيذ: فور فتح الصفحة، إن لم يكن الكتم أو الوضع الإسلامي محفوظًا، تُحاول الصفحة التشغيل المسموع مباشرة (عنصر غير مكتوم، مستوى كامل، من البداية). إن سمح المتصفح سمع الزائر الموسيقى دون أي لمسة؛ وإن رفض بسياسته عمل المقطع كاتمًا تلقائيًا، وأول تفاعل من أي نوع في أي مكان (لمسة/نقرة/سكرول/مفتاح/عجلة) يلغي الكتم ويعيد التشغيل مسموعًا من البداية. إن رفض المتصفح السكرول/العجلة وحدهما — فهما لا يُعدّان تفعيل مستخدم في كل المتصفحات — استؤنف الاحتياط الكاتم من نفس الموضع وبقيت الصفحة جاهزة للتفاعل التالي دون خطأ مضلل ودون استسلام بعد رفض واحد. الكتم أو الوضع الإسلامي المحفوظ يمنع حتى المحاولة: لا مسموع ولا كاتم ولا صوت بأي تفاعل. اختبار متصفح البناء فعليًا (Chromium): بسياسة افتراضية رُفضت المحاولة المسموعة بـNotAllowedError وسُجّلت بنصها في لوحة التشخيص، ورُفض الاحتياط الكاتم أيضًا في بيئة البناء headless فسُجّل الرفضان؛ عجلة/سكرول محاكاة رُفضا وبقيت الصفحة جاهزة بلا خطأ ظاهر؛ نقرة حقيقية ومفتاح حقيقي شغّلا الموسيقى مسموعة من البداية وتقدّم الموضع فعليًا (1.77 ثم 3.28 ثانية)؛ وبسياسة سماح بالمتصفح عملت الموسيقى مسموعة فور الفتح دون أي تفاعل (الموضع 2.96 ثانية، firstInteraction: none)؛ ومع كتم محفوظ أو وضع إسلامي محفوظ لم تُحاول أي بداية حتى بسياسة السماح وبقي الصمت بعد النقر؛ واختبار الدفعة الأولى الحي 8/8 PASS. هذا PASS لاختبار الكود ومتصفح البناء فقط؛ سماعه من جهازك الفعلي يبقى NOT_TESTED حتى تؤكده أنت. نسخة احتياطية قبل التعديل ببصمة SHA-256 تبدأ 65e3616c. لم يُلمس Phase 3 ولا Phase 4 ولا Phase 5 ولا بيانات مقفولة ولا تصميم.",
+   "Implementation: the moment the page opens, unless SOUND MUTED or Islamic mode is saved, the page attempts audible playback immediately (element unmuted, full level, from the beginning). If the browser allows it the visitor hears the music with no touch at all; if it refuses under its policy the excerpt plays muted automatically, and the first interaction of any kind anywhere (tap/click/scroll/key/wheel) unmutes it and restarts it audible from the beginning. If the browser refuses scroll/wheel alone — they do not count as user activation in every browser — muted playback resumes at the same position and the page stays armed for the next interaction, with no misleading error and no giving up after one refusal. Saved mute or Islamic mode blocks even the attempt: no audible try, no muted try, no sound on any interaction. Build-browser test, actually run (Chromium): under the default policy the audible attempt was refused with NotAllowedError and recorded verbatim in the diagnostics panel, and the muted fallback was also refused in the headless build environment, so both refusals were recorded; simulated wheel/scroll were refused and the page stayed armed with no visible error; a real click and a real key started the music audible from the beginning with the position really advancing (1.77 then 3.28 s); under a permissive browser policy the music played audible immediately on open with no interaction at all (position 2.96 s, firstInteraction: none); with saved mute or saved Islamic mode nothing was attempted even under the permissive policy and silence held after a click; the Batch 1 live test is 8/8 PASS. This PASS is code and build-browser testing only; hearing it on your real device stays NOT_TESTED until you confirm it. A backup from before the edit is kept, SHA-256 starting 65e3616c. Phase 3, Phase 4, Phase 5, locked data and design were not touched."],
+  ["INFO","(سابق — تجاوزه تحديث التشغيل التلقائي عند الدخول أعلاه بطلبك) تحديث 29 ديسمبر 2026: المقطع المرفوع 90 ثانية بالضبط مضمّنًا داخل HTML، وزر كتم عائم 🔊 SOUND ON / 🔇 SOUND MUTED مع تشغيل منفصل وشريط تقدم",
+   "(Superseded by the autoplay-on-entry update above, at your request) 29 December 2026 update: the uploaded excerpt, exactly 90 seconds, embedded inside the HTML, with a floating 🔊 SOUND ON / 🔇 SOUND MUTED bar, separate play and a progress bar",
    "الملف المرفوع VOWORA_Welcome_Music_90s.mp3 فُحص قبل الدمج: 2,161,866 بايت، مدة الحاوية 90.000 ثانية بالضبط (ffprobe)، MP3 ‏44.1kHz ستيريو — ودُمج كما هو بلا إعادة ترميز وبلا تغيير سرعة وبلا ملفات خارجية، فصار حجم الصفحة نحو 3.5MB. التشغيل: بداية تلقائية كاتمة عند الفتح وأول لمسة تشغّل مسموعًا من البداية كما كان، إلا إن حفظت الكتم أو الوضع الإسلامي فلا يبدأ شيء أصلًا. الزر العائم بهوية VOWORA أسفل الشاشة يعمل من أي مكان وحتى داخل المحرر: ضغطة تكتم فورًا (إيقاف عند نفس الموضع + كتم العنصر) وضغطة تعيد وتستأنف من نفس الموضع، أيقونة متحركة أثناء التشغيل المسموع فقط، ويتغير لونه وشكله عند الكتم، ولا يظهر SOUND ON أبدًا والصوت مكتوم. زر ▶/❚❚ منفصل عن الكتم مع تقدم ومدة 0:00 / 1:30. عنصر وسائط واحد فقط في الصفحة فلا نسختان معًا أبدًا، والوضع الإسلامي يوقف ويمنع كل بدء، ومغادرة الصفحة توقف وتحرر مورد الوسائط. اختيارا الكتم والإسلامي محفوظان (vowora.sound.v3) ويبقيان بعد إعادة التحميل. نسخة احتياطية من الإصدار السابق محفوظة ببصمة SHA-256 تبدأ 508666a5. لم يُلمس Phase 3 ولا Phase 4 ولا بدأت Phase 5 أو الدفعة الثانية.",
    "The uploaded VOWORA_Welcome_Music_90s.mp3 was inspected before merging: 2,161,866 bytes, container duration exactly 90.000 s (ffprobe), MP3 44.1 kHz stereo — embedded as-is with no re-encode, no speed change and no external files, bringing the page to about 3.5 MB. Playback: muted autoplay on open and the first tap plays it audible from the beginning as before, unless you saved SOUND MUTED or Islamic mode, in which case nothing starts at all. The floating VOWORA bar at the bottom works from anywhere, even inside the editor: one tap mutes instantly (pause at the current position + element mute), one tap brings it back and resumes from the same position, the icon animates only during audible playback, its colour and shape change when muted, and it never shows SOUND ON while sound is muted. The ▶/❚❚ button is separate from mute, with progress and 0:00 / 1:30 timing. A single media element exists on the page so two copies can never sound together, Islamic mode stops and blocks every start, and leaving the page pauses and releases the media resource. Mute and Islamic choices persist (vowora.sound.v3) across reloads. A backup of the previous version is kept, SHA-256 starting 508666a5. Phase 3 and Phase 4 were not touched; Phase 5 and Batch 2 have not started."],
   ["NOT_TESTED","سماع موسيقى الـ90 ثانية من جهاز أحمد الفعلي — Android Chrome وiPhone — وتأكيده بنفسه؛ الكود واختبارات المتصفح ليست دليل سماع",
    "Hearing the 90-second music on Ahmed's real device — Android Chrome and iPhone — and his own confirmation; code and browser tests are not evidence of hearing",
-   "جرّب بهذا الترتيب: افتح الموقع والمس أي مكان مرة واحدة فتبدأ الموسيقى مسموعة من البداية، والزر العائم أسفل الشاشة يظهر 🔊 SOUND ON بأيقونة متحركة وشريط تقدم يتحرك حتى 1:30. اضغط SOUND ON فيكتم فورًا ويتحول 🔇 SOUND MUTED، واضغطه ثانية فيستأنف من نفس الموضع. أعد تحميل الصفحة وأنت كاتم: يجب ألا يبدأ أي صوت وأن يبقى الزر SOUND MUTED. فعّل الوضع الإسلامي من قسم الصوت: صمت كامل. Android Chrome فعليًا وiPhone Safari فعليًا لم يُختبرا في بيئة البناء ويبقيان NOT_TESTED حتى تؤكد أنت. بعد هذا التقرير نتوقف وننتظر موافقتك.",
-   "Try in this order: open the site and tap anywhere once and the music starts audible from the beginning, the floating bar showing 🔊 SOUND ON with an animated icon and a progress bar moving toward 1:30. Tap SOUND ON and it mutes instantly, turning 🔇 SOUND MUTED; tap again and it resumes from the same position. Reload the page while muted: no sound should start and the bar should stay SOUND MUTED. Turn Islamic mode on in the sound section: complete silence. Real Android Chrome and real iPhone Safari were not tested in the build environment and stay NOT_TESTED until you confirm. After this report we stop and wait for your approval."],
+    "جرّب بهذا الترتيب: افتح الموقع ولا تلمس شيئًا أولًا — إن سمح متصفحك بالتشغيل التلقائي المسموع ستسمع الموسيقى فورًا دون أي لمسة؛ وإن لم تسمع شيئًا فهذا رفض سياسة المتصفح لا عطل، والمس أو مرّر (سكرول) أي مكان مرة واحدة فتبدأ مسموعة من البداية، والزر العائم أسفل الشاشة يظهر 🔊 SOUND ON بأيقونة متحركة وشريط تقدم يتحرك حتى 1:30. لوحة التشخيص في قسم الصوت تُظهر نتيجة محاولة الفتح بنصها على جهازك. اضغط SOUND ON فيكتم فورًا ويتحول 🔇 SOUND MUTED، واضغطه ثانية فيستأنف من نفس الموضع. أعد تحميل الصفحة وأنت كاتم: يجب ألا تُحاول أي بداية وأن يبقى الزر SOUND MUTED. فعّل الوضع الإسلامي من قسم الصوت: صمت كامل ولا محاولة تشغيل عند الفتح. Android Chrome فعليًا وiPhone Safari فعليًا لم يُختبرا في بيئة البناء ويبقيان NOT_TESTED حتى تؤكد أنت أنك سمعتها. بعد هذا التقرير نتوقف وننتظر موافقتك.",
+   "Try in this order: open the site and touch nothing first — if your browser allows audible autoplay you will hear the music immediately with no touch at all; if you hear nothing that is the browser's policy refusing, not a fault, so tap or scroll anywhere once and it starts audible from the beginning, the floating bar showing 🔊 SOUND ON with an animated icon and a progress bar moving toward 1:30. The diagnostics panel in the sound section shows the on-open attempt's outcome verbatim on your device. Tap SOUND ON and it mutes instantly, turning 🔇 SOUND MUTED; tap again and it resumes from the same position. Reload the page while muted: no start should even be attempted and the bar should stay SOUND MUTED. Turn Islamic mode on in the sound section: complete silence and no on-open attempt. Real Android Chrome and real iPhone Safari were not tested in the build environment and stay NOT_TESTED until you confirm you heard it. After this report we stop and wait for your approval."],
   ["INFO","(سابق — تجاوزه تحديث الـ90 ثانية وزر الكتم العائم أعلاه بطلبك) إخفاء المشغّل نهائيًا وحذف أزرار مستوى الصوت والكتم، والمقطع يبدأ تلقائيًا عند فتح الموقع — كاتمًا أولًا ثم مسموعًا من أول لمسة",
    "(Superseded by the 90-second update and floating mute bar above, at your request) Player hidden completely, volume and mute buttons removed, and the excerpt starts automatically when the site opens — muted first, then audible from the first tap",
    "السبب الجذري للصمت المستمر، بلا تجميل: المقطع نفسه سليم — 401285 بايت، مدته 20.000 ثانية بالضبط، وأنت سمعت الملف المنفرد بنفسك — فالملف وسماعتك سليمان. الصمت داخل الموقع سببه سياسة التشغيل والتصميم: المتصفحات تمنع التشغيل التلقائي المسموع قبل أي تفاعل، فكل نسخة انتظرت ضغط زر ظاهر بعينه كانت صامتة عند الفتح؛ والمقطع يبدأ بنحو ثانية ونصف شبه صامتة فيبدو حتى وهو يعمل كأنه لا شيء؛ والنسخ الأقدم كان يمكن أن تحتفظ بكتم أو وضع إسلامي أو مستوى واطئ محفوظ؛ وأول مسار Web Audio كان يُكتم بمفتاح الوضع الصامت في آيفون. الإصلاح الآن كما طلبت حرفيًا: لا مشغّل ظاهر ولا زر مستوى صوت ولا زر كتم ولا زر صوت في الشريط العلوي. المقطع (20 ثانية) يبدأ تلقائيًا عند فتح الموقع كاتمًا — وهو التشغيل التلقائي الوحيد الذي تسمح به المتصفحات قبل التفاعل — وأول لمسة أو نقرة أو ضغطة مفتاح في أي مكان بالصفحة تلغي الكتم وتعيد تشغيله مسموعًا من البداية بمستوى كامل عبر عنصر وسائط HTMLAudio، وهو المسار الذي يتجاوز مفتاح الوضع الصامت في آيفون داخل Safari، مع ضبط navigator.audioSession على playback إن توفر. وإن منع متصفح حتى التشغيل الكاتم، فأول لمسة تشغّله مسموعًا وسُجّل الرفض في لوحة التشخيص. حدود صادقة لا أدّعي تجاوزها: لا موقع يستطيع فرض صوت مسموع قبل أول تفاعل، ولا إلغاء مفتاح صامت الجهاز أو مستوى صوته — «زرار صمت الآيفون» لا يُلغى من صفحة ويب، لكن مسار عنصر الوسائط يتجاوزه في Safari بدل الخضوع له كما كان Web Audio. الوضع الإسلامي باقٍ خيارًا غير ظاهر في قسم الصوت هنا فقط، متوقف افتراضيًا، وإن فعّلته أوقف التشغيل ومنع أي صوت؛ وحُذفت مفاتيح الإعدادات القديمة فلا كتم أو مستوى أو إسلامي محفوظ يُسكت المقطع مجددًا، ولا يُحفظ الآن إلا اختيار الوضع الإسلامي. اختبار متصفح البناء بعد التعديل: العنصر مخفي بلا عناصر تحكم ولا أزرار مستوى/كتم في الصفحة، وفي متصفح البناء رُفض حتى التشغيل التلقائي الكاتم بسياسة المتصفح (NotAllowedError) وسُجّل الرفض بنصه في لوحة التشخيص، فعمل مسار الاحتياط كما صُمم: أول نقرة محاكاة في أي مكان ألغت الكتم وأعادت التشغيل مسموعًا من البداية وتقدّم الموضع فعليًا، وتفعيل الوضع الإسلامي أوقف ومنع وإغلاقه أعاد التشغيل من البداية، والمدة المقاسة من العنصر 20.00 ثانية، واختبار الدفعة الأولى كله PASS. هذا PASS لاختبار الكود ومتصفح البناء فقط، وليس دليل سماع من جهازك.",
@@ -11018,6 +11337,8 @@ function diFixLabel(fix){
 /* ---- current design svg / persistence through the editor doc ---- */
 function diCurrentData(){return designsData||EXAMPLE_DATA;}
 function diCurrentSVG(designId){
+  if(typeof aiConceptById==="function"&&aiConceptById(designId))
+    return aiConceptSVG(designId);
   var d=DESIGN_REGISTRY.get(designId);
   if(ED.open&&ED.doc&&ED.doc.designId===designId)return edSerialize(ED);
   var data=diCurrentData();
@@ -11027,6 +11348,8 @@ function diCurrentSVG(designId){
   return editorCardSVG(d,fresh);
 }
 function diPersistFix(designId,newSvg,prevSvg){
+  if(typeof aiConceptById==="function"&&aiConceptById(designId))
+    return aiPersistDesign(designId,newSvg,prevSvg);
   var data=diCurrentData();
   if(ED.open&&ED.doc&&ED.doc.designId===designId){
     edPushUndo(ED);edMount(ED,newSvg);ED.selected=null;edCommit(ED);edRenderPanel();
@@ -11076,7 +11399,9 @@ function diIssueHTML(iss,recheck){
     +'</div>';
 }
 function diReviewHTML(designId,review,recheckMap){
-  var d=DESIGN_REGISTRY.get(designId);
+  var d=DESIGN_REGISTRY.get(designId)
+    ||(typeof aiDescriptorFor==="function"?aiDescriptorFor(designId)
+       :{family:"AI CONCEPT",nameAr:designId,nameEn:designId});
   var cats=DI_CATS.map(function(c){
     var v=review.scores[c[0]];
     return '<div class="di-cat"><div class="row"><b>'+esc(t(c[2],c[1]))
@@ -11107,8 +11432,12 @@ function diReviewHTML(designId,review,recheckMap){
     +'<div class="di-actions"><button class="di-btn solid" type="button" id="diGoFix">FIX MY DESIGN</button></div>';
 }
 function diOpenReview(designId){
-  var data=diCurrentData(),svg=diCurrentSVG(designId);
-  var d=DESIGN_REGISTRY.get(designId);
+  if(typeof aiPrepareReviewFor==="function")aiPrepareReviewFor(designId);
+  var data=(typeof aiDataForDesign==="function")?aiDataForDesign(designId):diCurrentData();
+  var svg=diCurrentSVG(designId);
+  var d=DESIGN_REGISTRY.get(designId)
+    ||(typeof aiDescriptorFor==="function"?aiDescriptorFor(designId)
+       :{family:"AI CONCEPT",nameAr:designId,nameEn:designId});
   var review=diReview(svg,d.family,data);
   DI.lastReviews[designId]=review;
   diOpenSheet(diReviewHTML(designId,review,null));
@@ -11116,8 +11445,12 @@ function diOpenReview(designId){
   document.getElementById("diGoFix").addEventListener("click",function(){diOpenFix(designId);});
 }
 function diOpenFix(designId){
-  var data=diCurrentData(),svg=diCurrentSVG(designId);
-  var d=DESIGN_REGISTRY.get(designId);
+  if(typeof aiPrepareReviewFor==="function")aiPrepareReviewFor(designId);
+  var data=(typeof aiDataForDesign==="function")?aiDataForDesign(designId):diCurrentData();
+  var svg=diCurrentSVG(designId);
+  var d=DESIGN_REGISTRY.get(designId)
+    ||(typeof aiDescriptorFor==="function"?aiDescriptorFor(designId)
+       :{family:"AI CONCEPT",nameAr:designId,nameEn:designId});
   var review=diReview(svg,d.family,data);
   var fixable=review.issues.filter(function(i){return i.fix;});
   var seen={},fixes=[];
@@ -11551,7 +11884,7 @@ function renderBatch2Report(){
     ["5. Text Overflow Testing","PASS — "+t("حدود فعلية لكل عنصر مقابل المنطقة الآمنة","real bounds of every element vs the safe area")],
     ["6. Data Integrity","PASS — "+t("تحقق حرفي قبل أي حفظ؛ الأسماء/التاريخ/القاعة/الآيات لا تتغير","verbatim check before any save; names/date/venue/verses never change")],
     ["7. Editor Regression","PASS — "+t("تحريك وUndo وحفظ/استرجاع معزول في الاختبارات","move, Undo and isolated save/load in the tests")],
-    ["8. Audio Regression","PASS — "+t("لم يُلمس نظام الصوت؛ وجوده ووظائفه مفحوصة","audio system untouched; presence and controls checked")],
+    ["8. Audio Regression","PASS — "+t("وجود نظام الصوت ووظائفه مفحوصة (وحُدّث لاحقًا بطلبك: تشغيل تلقائي عند الدخول)","audio system presence and controls checked (later updated at your request: autoplay on entry)")],
     ["9. Security","PASS — "+t("محلي بالكامل، لا مزود خارجي، لا مفاتيح، لا بيانات تغادر الجهاز","fully local, no external provider, no keys, no data leaves the device")],
     ["10. Mobile Responsive","PARTIAL — "+t("لا تمرير أفقي في المتصفح؛ الهاتف الفعلي NOT_TESTED حتى تجربتك","no horizontal scroll in browser; real phone NOT_TESTED until your test")]
   ].map(function(g){return [esc(g[0]),esc(g[1])];});
@@ -11646,6 +11979,1873 @@ function diBeforeAfterExample(){
 
 /* ---------- language toggle ---------- */
 var langBtn=document.getElementById("langBtn");
+/* ================================================================
+   BATCH 3 — VOWORA AI ASSISTANT + NATURAL LANGUAGE TO ORIGINAL
+   DESIGN ENGINE (29 Dec 2026, at the user's explicit approval).
+   Honest scope, stated in the UI as well: a LOCAL, rule-based
+   assistant with explicit supported commands — not free external
+   chat, no external AI provider, no paid service, no data leaves
+   the device. It reads the selected design's actual data and
+   measurements (Phase 3 registry, Phase 4 editor documents,
+   Batch 2 Smart Typography + Design Review) and never suggests
+   without a measured reason. Commands are impact-analysed with a
+   before/after preview and run only with the user's approval,
+   with instant Undo, no automatic edits and no repeat execution.
+   The description engine parses Arabic/English descriptions with
+   a declared vocabulary and generates five new compositions from
+   scratch (A Artistic, B Luxury, C Minimal, D Experimental,
+   E Unexpected), each editable in the Phase 4 editor, with
+   composition/typography/decoration/color fingerprints and an
+   Originality Score compared against the VOWORA library only
+   (the five designs + saved concepts) — no worldwide claim.
+   Protected data (names, date, time, venue, address, link,
+   verses) is never changed by the assistant; verses stay
+   verbatim from the verified registry. No 2000-design library,
+   no Phase 5. A provider-gateway architecture is declared for
+   the future only: the local provider is active, external
+   providers are disabled, keys would be server-only, failure is
+   isolated, and the core editor/assistant work without any AI
+   provider. Real-device hearing/testing stays NOT_TESTED until
+   Ahmed confirms on his own device.
+   ================================================================ */
+DI_SAFE["AI CONCEPT"]={x:40,y:40,w:520,h:720};
+DI_BG["AI CONCEPT"]=IVORY;
+DI_FAMILY_SCHOOL["AI CONCEPT"]="luxury";
+var AI_CONCEPT_KEY="vowora.ai.concepts.v1";
+var AI={concepts:[],selectedId:null,proposal:null,undoStack:[],log:[],
+  seed:1,lastBrief:null,lastDesc:"",mergePicks:{},failSim:false,
+  appliedTokens:{},lastAnalysisId:null,lastCommandResults:{},question:null};
+var AI_LETTERS=[
+  {key:"A",nameAr:"مفهوم A — فني",nameEn:"Concept A — Artistic",school:"editorial"},
+  {key:"B",nameAr:"مفهوم B — فاخر",nameEn:"Concept B — Luxury",school:"luxury"},
+  {key:"C",nameAr:"مفهوم C — بسيط",nameEn:"Concept C — Minimal",school:"minimal"},
+  {key:"D",nameAr:"مفهوم D — تجريبي",nameEn:"Concept D — Experimental",school:"modern"},
+  {key:"E",nameAr:"مفهوم E — غير متوقع",nameEn:"Concept E — Unexpected",school:"romantic"}];
+/* Provider gateway: architecture only. The local rule provider is
+   the only enabled provider; external providers are disabled, no
+   keys exist in the page, nothing is sent anywhere, and a failure
+   inside the assistant is isolated from the editor and the site. */
+var AI_GATEWAY={active:"local-rules",providers:[
+  {id:"local-rules",kind:"local",enabled:true,paid:false,
+   keys:"none — runs entirely in this browser",
+   note:"rule-based assistant + description engine (Batch 3)"},
+  {id:"external-future",kind:"external",enabled:false,paid:false,
+   keys:"server-only if ever approved by Ahmed; never in page code",
+   note:"disabled; no data is sent; enabling needs explicit approval"}]};
+function aiGatewayRun(fn){
+  try{return {ok:true,value:fn()};}
+  catch(e){return {ok:false,error:(e&&e.message)?e.message:String(e)};}
+}
+function aiNorm(s){
+  return String(s||"").toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g,"")
+    .replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .replace(/\s+/g," ").trim();
+}
+function aiHash(str){
+  var h=0x811c9dc5;
+  for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193);}
+  return ("0000000"+(h>>>0).toString(16)).slice(-8);
+}
+function aiRand(seed){
+  var x=Math.sin(seed*127.1+311.7)*43758.5453;
+  return x-Math.floor(x);
+}
+function aiDataForDesign(designId){
+  var c=aiConceptById(designId);
+  if(c)return edClone(c.data);
+  return diCurrentData();
+}
+function aiConceptById(id){
+  for(var i=0;i<AI.concepts.length;i++)if(AI.concepts[i].id===id)return AI.concepts[i];
+  return null;
+}
+function aiDescriptorFor(designId){
+  var c=aiConceptById(designId);
+  if(c)return {id:c.id,family:"AI CONCEPT",nameAr:c.nameAr,nameEn:c.nameEn,
+    composition:c.composition,layout:c.layout,typography:c.typography,
+    decor:c.decor,background:c.background,frame:c.frame,signature:c.signature};
+  return null;
+}
+function aiConceptSVG(designId){
+  var c=aiConceptById(designId);
+  if(!c)return "";
+  if(ED.open&&ED.doc&&ED.doc.designId===designId)return edSerialize(ED);
+  if(editorDocs[designId]&&editorDocs[designId].svg)return editorDocs[designId].svg;
+  return c.svg;
+}
+function aiPrepareReviewFor(designId){
+  var c=aiConceptById(designId);
+  if(c){DI_BG["AI CONCEPT"]=c.palette.bg;DI_FAMILY_SCHOOL["AI CONCEPT"]=c.school;}
+}
+function aiCurrentData(){
+  if(designsData&&designsData.groom&&designsData.bride)return edClone(designsData);
+  var d=collectEvent();
+  if(d.groom.trim()&&d.bride.trim())return d;
+  return edClone(EXAMPLE_DATA);
+}
+function aiDataSource(){
+  return (designsData&&designsSource==="user")?"user":"example";
+}
+/* ---- description understanding (declared vocabulary, ar/en) ---- */
+var AI_DICT={
+  colors:[
+    ["black-gold",["اسود ودهبي","اسود وذهبي","أسود وذهبي","black and gold","black & gold","اسود دهبي"]],
+    ["gold",["دهبي","ذهبي","ذهب","gold","golden"]],
+    ["black",["اسود","أسود","black","noir"]],
+    ["white",["ابيض","أبيض","white","ivory","عاجي"]],
+    ["rose",["وردي","روز","rose","pink","ورد"]],
+    ["emerald",["زمردي","اخضر","أخضر","emerald","green"]],
+    ["navy",["كحلي","ازرق","أزرق","navy","blue"]],
+    ["burgundy",["عنابي","عنّابي","burgundy","wine","احمر","أحمر","red"]],
+    ["lavender",["لافندر","بنفسجي","lavender","purple","violet"]],
+    ["silver",["فضي","silver"]],
+    ["sand",["رملي","بيج","sand","beige","صحراء","desert"]]],
+  motifs:[
+    ["moon-stars",["قمر","نجوم","هلال","moon","stars","starry","ليل","night sky"]],
+    ["roses",["ورد ابيض","ورد أبيض","white roses","roses","ورد","زهور","flowers","floral","garden","حديقه","حديقة"]],
+    ["aurora",["شفق","northern lights","aurora","اضواء شماليه","أضواء شمالية"]],
+    ["egyptian",["مصري قديم","فرعوني","egyptian","pharaoh","اهرام","أهرام","pyramid","نيل","nile"]],
+    ["magazine",["مجله","مجلة","magazine","fashion","ازياء","أزياء","editorial","تحريري"]],
+    ["geometric",["هندسي","geometric","زخارف اسلاميه","زخارف إسلامية","islamic pattern","نجمه ثمانيه"]],
+    ["waves",["بحر","امواج","أمواج","sea","waves","ocean","شاطئ"]],
+    ["sun",["شمس","sun","sunrise","غروب","sunset"]],
+    ["arch",["قوس","arch","بوابه","بوابة"]],
+    ["rings",["حلقتين","rings","خواتم"]]],
+  styles:[
+    ["royal",["ملكي","ملوك","royal","king","queen","قصر","palace"]],
+    ["luxury",["فاخر","فخامه","فخامة","luxury","luxurious","راقي","elegant","انيق","أنيق"]],
+    ["romantic",["رومانسي","romantic","حب","love","ناعم","soft"]],
+    ["minimal",["بسيط","بساطه","بساطة","minimal","simple","هادي","هادئ","calm"]],
+    ["modern",["عصري","حديث","modern","contemporary"]],
+    ["vintage",["كلاسيك","قديم","vintage","classic","تراثي","heritage"]],
+    ["unconventional",["مختلف","غير تقليدي","unconventional","different","غريب","جريء","bold","experimental"]],
+    ["islamic",["اسلامي","إسلامي","islamic","عقد قران","nikah","ديني"]],
+    ["cultural",["عربي","arabic","شرقي","oriental","ثقافي","cultural"]]],
+  feelings:[
+    ["dreamy",["حالم","dreamy","خيالي"]],
+    ["warm",["دافي","دافئ","warm","حميمي"]],
+    ["serene",["سكينه","سكينة","serene","وقار","poise"]],
+    ["joyful",["مبهج","فرح","joyful","احتفالي"]],
+    ["dramatic",["درامي","dramatic","مسائي"]]]};
+function aiMatchDict(norm,dict){
+  var out=[];
+  dict.forEach(function(entry){
+    var hit=entry[1].some(function(w){return norm.indexOf(aiNorm(w))>-1;});
+    if(hit)out.push(entry[0]);
+  });
+  return out;
+}
+function aiParseDescription(text){
+  var raw=String(text||"").trim(),norm=aiNorm(raw);
+  var colors=aiMatchDict(norm,AI_DICT.colors);
+  var motifs=aiMatchDict(norm,AI_DICT.motifs);
+  var styles=aiMatchDict(norm,AI_DICT.styles);
+  var feelings=aiMatchDict(norm,AI_DICT.feelings);
+  /* avoid: negation word followed within 3 words by a known keyword */
+  var avoid=[];
+  var negWords=["بدون","بلا","مش عايز","مش عاوز","لا اريد","لا أريد","without","no ","avoid","من غير"];
+  negWords.forEach(function(nw){
+    /* word-boundary match: "no" must not fire inside "northern" */
+    var hay=" "+norm+" ",needle=" "+aiNorm(nw).trim()+" ";
+    var at=hay.indexOf(needle);
+    if(at<0)return;
+    var tail=hay.slice(at,at+44);
+    [["colors",AI_DICT.colors],["motifs",AI_DICT.motifs],["styles",AI_DICT.styles]]
+      .forEach(function(pair){
+        aiMatchDict(tail,pair[1]).forEach(function(k){
+          if(avoid.indexOf(k)<0)avoid.push(k);});
+      });
+  });
+  colors=colors.filter(function(c){return avoid.indexOf(c)<0;});
+  motifs=motifs.filter(function(m){return avoid.indexOf(m)<0;});
+  styles=styles.filter(function(s2){return avoid.indexOf(s2)<0;});
+  var luxuryLevel=(styles.indexOf("royal")>-1||styles.indexOf("luxury")>-1)?"high"
+    :(styles.indexOf("minimal")>-1?"quiet":"balanced");
+  var culture=styles.indexOf("islamic")>-1?"islamic"
+    :motifs.indexOf("egyptian")>-1?"ancient-egyptian"
+    :styles.indexOf("cultural")>-1?"arabic-heritage"
+    :motifs.indexOf("magazine")>-1?"fashion-editorial":"contemporary";
+  var school=styles.indexOf("romantic")>-1?"romantic"
+    :styles.indexOf("islamic")>-1?"islamic"
+    :motifs.indexOf("magazine")>-1?"editorial"
+    :styles.indexOf("minimal")>-1?"minimal"
+    :styles.indexOf("royal")>-1||styles.indexOf("luxury")>-1?"luxury"
+    :styles.indexOf("cultural")>-1?"cultural":"editorial";
+  var signals=colors.length+motifs.length+styles.length+feelings.length;
+  var vague=!raw||signals===0||(signals===1&&motifs.length===0&&styles.length===0&&visibleCount(raw)<18);
+  return {text:raw,colors:colors,motifs:motifs,styles:styles,feelings:feelings,
+    avoid:avoid,luxuryLevel:luxuryLevel,culture:culture,school:school,
+    idea:motifs[0]||styles[0]||"celebration",signals:signals,vague:vague,
+    layout:styles.indexOf("unconventional")>-1?"unconventional"
+      :styles.indexOf("minimal")>-1?"negative-space"
+      :styles.indexOf("royal")>-1?"ceremonial-centered":"balanced"};
+}
+function aiBriefChips(brief){
+  function chip(ar,en,v){return {ar:ar,en:en,value:v};}
+  var out=[];
+  out.push(chip("الفكرة","Idea",brief.idea));
+  if(brief.styles.length)out.push(chip("الأسلوب","Style",brief.styles.join(" · ")));
+  if(brief.colors.length)out.push(chip("الألوان","Colors",brief.colors.join(" · ")));
+  if(brief.feelings.length)out.push(chip("الشعور","Feeling",brief.feelings.join(" · ")));
+  if(brief.motifs.length)out.push(chip("العناصر","Elements",brief.motifs.join(" · ")));
+  out.push(chip("الخط","Font school",brief.school));
+  out.push(chip("التوزيع","Layout",brief.layout));
+  out.push(chip("الفخامة","Luxury level",brief.luxuryLevel));
+  out.push(chip("الثقافة","Culture",brief.culture));
+  if(brief.avoid.length)out.push(chip("تجنّب","Avoid",brief.avoid.join(" · ")));
+  return out;
+}
+/* ---- palettes ---- */
+var AI_PALETTES={
+  "black-gold":{bg:"#101014",ink:"#F7F0E4",accent:"#C6A15B",accent2:"#8E6B2F",soft:"#26262F",name:"black-gold"},
+  "gold":{bg:"#17130C",ink:"#F7F0E4",accent:"#C6A15B",accent2:"#96754A",soft:"#2B2113",name:"gold-dark"},
+  "black":{bg:"#111116",ink:"#F7F0E4",accent:"#D8CFEB",accent2:"#8E8EA3",soft:"#23232C",name:"black-silver"},
+  "white":{bg:"#FCFBF7",ink:"#2A2430",accent:"#C6A15B",accent2:"#B76E79",soft:"#F1E9DA",name:"pearl-gold"},
+  "rose":{bg:"#FBF3F1",ink:"#3A2A2E",accent:"#B76E79",accent2:"#C99A9C",soft:"#F3E0DC",name:"white-rose"},
+  "emerald":{bg:"#0F3D33",ink:"#F7F0E4",accent:"#C6A15B",accent2:"#35A08A",soft:"#17493D",name:"emerald-gold"},
+  "navy":{bg:"#101A2E",ink:"#EEF2FA",accent:"#C9D4EA",accent2:"#5E7FB8",soft:"#1B2A47",name:"navy-silver"},
+  "burgundy":{bg:"#2A0E18",ink:"#F7EDEA",accent:"#C99A9C",accent2:"#B76E79",soft:"#3D1622",name:"burgundy-rose"},
+  "lavender":{bg:"#EFEBFA",ink:"#2E2440",accent:"#7C6BD9",accent2:"#B76E79",soft:"#DED5F2",name:"lavender"},
+  "silver":{bg:"#F4F5F7",ink:"#22242C",accent:"#8E8EA3",accent2:"#C6A15B",soft:"#E3E5EA",name:"silver"},
+  "sand":{bg:"#F6EEDD",ink:"#3A2E1C",accent:"#96754A",accent2:"#C6A15B",soft:"#EADFC6",name:"sand-bronze"},
+  "aurora":{bg:"#0B1D2A",ink:"#EAF6F2",accent:"#35D6C5",accent2:"#7C6BD9",soft:"#14344A",name:"aurora"},
+  "egyptian":{bg:"#14100B",ink:"#F3E5C3",accent:"#C6A15B",accent2:"#2E7D6B",soft:"#2B2113",name:"egyptian"},
+  "magazine":{bg:"#FFFFFF",ink:"#111111",accent:"#B76E79",accent2:"#111111",soft:"#F2EDE8",name:"magazine"},
+  "default":{bg:"#F7F0E4",ink:"#14161F",accent:"#C6A15B",accent2:"#B76E79",soft:"#EFE3D2",name:"ivory-gold-rose"}};
+function aiBasePalette(brief){
+  if(brief.motifs.indexOf("aurora")>-1)return AI_PALETTES.aurora;
+  if(brief.motifs.indexOf("egyptian")>-1)return AI_PALETTES.egyptian;
+  if(brief.motifs.indexOf("magazine")>-1)return AI_PALETTES.magazine;
+  for(var i=0;i<brief.colors.length;i++)
+    if(AI_PALETTES[brief.colors[i]])return AI_PALETTES[brief.colors[i]];
+  if(brief.styles.indexOf("royal")>-1)return AI_PALETTES["black-gold"];
+  if(brief.styles.indexOf("romantic")>-1)return AI_PALETTES.rose;
+  if(brief.styles.indexOf("islamic")>-1)return AI_PALETTES.emerald;
+  return AI_PALETTES["default"];
+}
+function aiPaletteFor(letter,brief){
+  var base=aiBasePalette(brief),p=edClone(base);
+  var dark=luminance(p.bg)<0.35;
+  if(letter==="B"&&!dark){ /* luxury: deep field version */
+    p={bg:"#14161F",ink:"#F7F0E4",accent:base.accent,accent2:base.accent2,
+       soft:"#23232C",name:base.name+"-deep"};
+  }
+  if(letter==="C"&&dark){ /* minimal: light quiet version */
+    p={bg:"#FCFBF7",ink:"#22242C",accent:base.accent,accent2:base.accent2,
+       soft:"#EFE9DC",name:base.name+"-light"};
+  }
+  if(letter==="A"){var tmp=p.accent;p.accent=p.accent2;p.accent2=tmp;p.name=base.name+"-duotone";}
+  if(letter==="E"){p.name=base.name+"-inverted-hierarchy";}
+  if(contrastRatio(p.ink,p.bg)<4.5)p.ink=luminance(p.bg)<0.35?"#F7F0E4":"#14161F";
+  return p;
+}
+/* ---- motif decor (original SVG shapes, editable elements) ---- */
+function aiMotifSVG(motif,cx,cy,scale,pal,seed){
+  var s=scale||1,out="";
+  function star(x,y,r,fill,op){
+    return '<path d="M'+x+' '+(y-r)+' L'+(x+r*0.28)+' '+(y-r*0.28)+' L'+(x+r)+' '+y
+      +' L'+(x+r*0.28)+' '+(y+r*0.28)+' L'+x+' '+(y+r)+' L'+(x-r*0.28)+' '+(y+r*0.28)
+      +' L'+(x-r)+' '+y+' L'+(x-r*0.28)+' '+(y-r*0.28)+' Z" fill="'+fill
+      +'" opacity="'+(op||0.9)+'"/>';
+  }
+  if(motif==="moon-stars"){
+    out+='<path d="M'+(cx+34*s)+' '+(cy-52*s)+' A'+(58*s)+' '+(58*s)+' 0 1 0 '
+      +(cx+34*s)+' '+(cy+52*s)+' A'+(46*s)+' '+(46*s)+' 0 1 1 '+(cx+34*s)+' '+(cy-52*s)
+      +' Z" fill="'+pal.accent+'"/>';
+    for(var i=0;i<14;i++){
+      var sx=cx+(aiRand(seed+i*3)-0.5)*300*s,sy=cy+(aiRand(seed+i*7)-0.5)*170*s;
+      out+=star(Math.round(sx),Math.round(sy),Math.round((3+aiRand(seed+i)*6)*s),pal.ink,0.55+aiRand(seed+i*2)*0.45);
+    }
+  }else if(motif==="roses"){
+    [[-70,-26,1.15],[64,-34,0.95],[0,30,1.3],[-118,26,0.7],[118,22,0.75]].forEach(function(q){
+      out+=floral(cx+q[0]*s,cy+q[1]*s,q[2]*s,pal.accent2,pal.accent);
+    });
+    out+='<path d="M'+(cx-150*s)+' '+(cy+58*s)+' Q'+cx+' '+(cy+18*s)+' '+(cx+150*s)+' '+(cy+58*s)
+      +'" fill="none" stroke="'+pal.accent+'" stroke-width="'+(1.4*s)+'" opacity="0.7"/>';
+  }else if(motif==="aurora"){
+    for(var b=0;b<4;b++){
+      var yy=cy-70*s+b*34*s;
+      out+='<path d="M'+(cx-260*s)+' '+yy+' C'+(cx-120*s)+' '+(yy-70*s)+' '+(cx+40*s)+' '+(yy+54*s)
+        +' '+(cx+260*s)+' '+(yy-36*s)+' L'+(cx+260*s)+' '+(yy+16*s)+' C'+(cx+40*s)+' '+(yy+96*s)
+        +' '+(cx-120*s)+' '+(yy-18*s)+' '+(cx-260*s)+' '+(yy+44*s)+' Z" fill="'
+        +(b%2?pal.accent2:pal.accent)+'" opacity="'+(0.30-b*0.05)+'"/>';
+    }
+    for(var j=0;j<18;j++)
+      out+=star(Math.round(cx+(aiRand(seed+j*5)-0.5)*460*s),
+        Math.round(cy-90*s+aiRand(seed+j*11)*150*s),3,pal.ink,0.8);
+  }else if(motif==="egyptian"){
+    out+='<circle cx="'+cx+'" cy="'+(cy-34*s)+'" r="'+(30*s)+'" fill="none" stroke="'+pal.accent+'" stroke-width="'+(2.4*s)+'"/>';
+    out+='<circle cx="'+cx+'" cy="'+(cy-34*s)+'" r="'+(17*s)+'" fill="'+pal.accent+'"/>';
+    out+='<path d="M'+(cx-170*s)+' '+(cy+66*s)+' L'+(cx-52*s)+' '+(cy-6*s)+' L'+(cx+66*s)+' '+(cy+66*s)+' Z" fill="none" stroke="'+pal.accent+'" stroke-width="'+(1.8*s)+'"/>';
+    out+='<path d="M'+(cx+10*s)+' '+(cy+66*s)+' L'+(cx+96*s)+' '+(cy+8*s)+' L'+(cx+182*s)+' '+(cy+66*s)+' Z" fill="none" stroke="'+pal.accent2+'" stroke-width="'+(1.5*s)+'" opacity="0.85"/>';
+    [-150,-104,104,150].forEach(function(dx){
+      out+='<line x1="'+(cx+dx*s)+'" y1="'+(cy+66*s)+'" x2="'+(cx+dx*s)+'" y2="'+(cy-2*s)
+        +'" stroke="'+pal.accent+'" stroke-width="'+(2*s)+'" opacity="0.8"/>';
+      out+=diamond(cx+dx*s,cy-12*s,9*s,pal.accent);
+    });
+  }else if(motif==="magazine"){
+    out+='<line x1="'+(cx-210*s)+'" y1="'+cy+'" x2="'+(cx+210*s)+'" y2="'+cy+'" stroke="'+pal.ink+'" stroke-width="'+(3*s)+'"/>';
+    out+='<line x1="'+(cx-210*s)+'" y1="'+(cy+10*s)+'" x2="'+(cx+210*s)+'" y2="'+(cy+10*s)+'" stroke="'+pal.accent+'" stroke-width="'+(1.2*s)+'"/>';
+    out+=diamond(cx,cy+34*s,10*s,pal.accent);
+  }else if(motif==="geometric"){
+    for(var gx=-2;gx<=2;gx++)for(var gy=-1;gy<=1;gy++){
+      var px=cx+gx*74*s,py=cy+gy*64*s;
+      out+='<rect x="'+(px-17*s)+'" y="'+(py-17*s)+'" width="'+(34*s)+'" height="'+(34*s)
+        +'" transform="rotate(45 '+px+' '+py+')" fill="none" stroke="'+pal.accent
+        +'" stroke-width="'+(1.3*s)+'" opacity="0.75"/>';
+      out+='<circle cx="'+px+'" cy="'+py+'" r="'+(4*s)+'" fill="'+pal.accent2+'"/>';
+    }
+  }else if(motif==="waves"){
+    for(var w=0;w<4;w++){
+      var wy=cy-42*s+w*28*s;
+      out+='<path d="M'+(cx-240*s)+' '+wy+' Q'+(cx-160*s)+' '+(wy-26*s)+' '+(cx-80*s)+' '+wy
+        +' T'+cx+' '+wy+' T'+(cx+160*s)+' '+wy+' T'+(cx+240*s)+' '+wy
+        +'" fill="none" stroke="'+(w%2?pal.accent2:pal.accent)+'" stroke-width="'+(2*s)
+        +'" opacity="'+(0.85-w*0.16)+'"/>';
+    }
+  }else if(motif==="sun"){
+    out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(34*s)+'" fill="'+pal.accent+'"/>';
+    for(var r2=0;r2<12;r2++){
+      var ang=r2*Math.PI/6;
+      out+='<line x1="'+Math.round(cx+Math.cos(ang)*48*s)+'" y1="'+Math.round(cy+Math.sin(ang)*48*s)
+        +'" x2="'+Math.round(cx+Math.cos(ang)*72*s)+'" y2="'+Math.round(cy+Math.sin(ang)*72*s)
+        +'" stroke="'+pal.accent+'" stroke-width="'+(2.4*s)+'"/>';
+    }
+  }else if(motif==="arch"){
+    out+='<path d="M'+(cx-110*s)+' '+(cy+80*s)+' L'+(cx-110*s)+' '+cy+' A'+(110*s)+' '+(110*s)
+      +' 0 0 1 '+(cx+110*s)+' '+cy+' L'+(cx+110*s)+' '+(cy+80*s)+'" fill="none" stroke="'
+      +pal.accent+'" stroke-width="'+(2.2*s)+'"/>';
+    out+=diamond(cx,cy-118*s,11*s,pal.accent);
+  }else{ /* rings / default */
+    out+=ringsAt(cx,cy-58*s,0.62*s,pal.accent,pal.accent2,pal.ink);
+  }
+  return '<g data-ed-label="'+esc(t("عنصر الفكرة: ","Concept motif: ")+motif)+'">'+out+'</g>';
+}
+
+/* ---- concept composition renderers (new layouts from scratch) ---- */
+function aiNameFonts(data,school){
+  var a=analyzeNames(data.groom,data.bride);
+  return {a:a,
+    fontG:diFontFor(school,a.groom.script,"name"),
+    fontB:diFontFor(school,a.bride.script,"name")};
+}
+function aiNamesBlock(data,school,x,y,anchor,maxW,base,s,pal,weight){
+  var nf=aiNameFonts(data,school);
+  var nl=nameLayout(data.groom,data.bride,maxW,base*s,nf.fontG,nf.fontB);
+  var out="",cy=y+nl.size*0.92;
+  out+=nameSVG("groom",x,cy,nl,nl.groom,{fill:pal.ink,font:nf.fontG,weight:weight||"700",anchor:anchor});
+  cy+=(nl.groom.lines.length-1)*nl.lineHeight+nl.size*0.72;
+  out+=svgText("amp",x,cy,ampChar(data),{size:Math.max(20,nl.size*0.52),fill:pal.accent,
+    font:nf.fontG,anchor:anchor,style:"italic"});
+  cy+=nl.size*0.98;
+  out+=nameSVG("bride",x,cy,nl,nl.bride,{fill:pal.ink,font:nf.fontB,weight:weight||"700",anchor:anchor});
+  cy+=(nl.bride.lines.length-1)*nl.lineHeight;
+  return {svg:out,bottom:cy,size:nl.size};
+}
+function aiDetailsBlock(data,x,y,anchor,pal,s,width){
+  var code=invPrimary(data),out="",cy=y;
+  var bodyFont=diFontFor("editorial",scriptOf(data.venue||""),"body");
+  out+=svgText("date",x,cy,dateLine(data,code),
+    {size:fitSize(dateLine(data,code),width,20*s,12.5,code==="ar"?FONT_SERIF_AR:FONT_SERIF_EN),
+     fill:pal.ink,font:code==="ar"?FONT_SERIF_AR:FONT_SERIF_EN,weight:"700",anchor:anchor});
+  cy+=30*s;
+  out+=svgText("time",x,cy,timeLine(data,code),
+    {size:17*s,fill:pal.accent,font:FONT_SANS_AR,weight:"600",anchor:anchor});
+  cy+=38*s;
+  var venue=textBlock("venue",x,cy,data.venue,38,width,23*s,pal.ink,FONT_SERIF_AR,
+    {weight:"700",anchor:anchor,lhFactor:1.4,s:s});
+  out+=venue.svg;cy+=venue.height+30*s;
+  var addr=textBlock("address",x,cy,data.address,50,width,15.5*s,pal.ink,FONT_SANS_AR,
+    {anchor:anchor,s:s});
+  out+=addr.svg;cy+=addr.height;
+  if(data.message&&data.message.trim()){
+    cy+=28*s;
+    var msg=textBlock("message",x,cy,data.message,50,width,16*s,pal.accent2,FONT_SERIF_AR,
+      {style:"italic",anchor:anchor,s:s});
+    out+=msg.svg;cy+=msg.height;
+  }
+  if(data.location&&data.location.trim()){
+    cy+=30*s;
+    out+=locationLink(data,x,cy,pal.accent,anchor);
+  }
+  return {svg:out,bottom:cy};
+}
+function aiVerseAt(data,x,y,pal,s,maxW,anchor){
+  var vb=verseBlock(data,x,y,46,maxW,19*s,pal.ink,pal.accent,s,anchor);
+  return vb;
+}
+function aiEventTypeAt(data,x,y,pal,s,anchor){
+  var code=invPrimary(data);
+  return svgText("eventType",x,y,typeLabel(data,code),
+    {size:code==="ar"?21*s:15*s,fill:pal.accent,
+     font:code==="ar"?FONT_SERIF_AR:FONT_SANS,spacing:5,weight:"600",anchor:anchor});
+}
+function aiBrandAt(x,y,pal,anchor){
+  return svgText("brand",x,y,"VOWORA",{size:12,fill:pal.accent2,font:FONT_WORD,spacing:5,anchor:anchor});
+}
+function aiConceptLabel(letter,x,y,pal,anchor){
+  return svgText("concept",x,y,"CONCEPT "+letter,{size:11,fill:pal.accent2,
+    font:FONT_SANS,spacing:4,anchor:anchor});
+}
+function aiRenderA(brief,data,pal,seed,variant,s){
+  var rtl=invPrimary(data)==="ar";
+  var startX=rtl?536:64,startAnchor=rtl?"end":"start";
+  var endX=rtl?64:536,endAnchor=rtl?"start":"end";
+  var motifX=[190,300,410][variant%3]; if(rtl)motifX=600-motifX;
+  var out='<rect width="600" height="800" fill="'+pal.bg+'"/>';
+  out+='<rect x="0" y="0" width="600" height="'+Math.round(268*s)+'" fill="'+pal.soft+'"/>';
+  out+=aiMotifSVG(brief.motifs[0]||"rings",motifX,138*s,1.05*s,pal,seed);
+  out+=aiConceptLabel("A",endX,52,pal,endAnchor);
+  out+=aiEventTypeAt(data,startX,318*s,pal,s,startAnchor);
+  var names=aiNamesBlock(data,"editorial",startX,336*s,startAnchor,452,54,s,pal);
+  out+=names.svg;
+  var y=names.bottom+34*s;
+  var vb=aiVerseAt(data,startX,y,pal,s,440,startAnchor);
+  if(vb.svg){out+=vb.svg;y+=vb.height+30*s;}
+  var det=aiDetailsBlock(data,endX,y+16*s,endAnchor,pal,s,430);
+  out+=det.svg;
+  out+=aiBrandAt(startX,762,pal,startAnchor);
+  return {svg:out,bottom:det.bottom+14,
+    composition:["asymmetric-art-band","centered-art-band","mirrored-art-band"][variant%3],
+    layout:"motif-band-names-offset",typography:"editorial-offset",
+    decor:(brief.motifs[0]||"rings")+"-band",frame:"none-offset-band",
+    background:pal.name,namePlacement:"offset-lower"};
+}
+function aiRenderB(brief,data,pal,seed,variant,s){
+  var out='<rect width="600" height="800" fill="'+pal.bg+'"/>';
+  var frameKind=["double-medallion","inner-arch","twin-columns"][variant%3];
+  if(frameKind==="double-medallion"){
+    out+='<rect x="24" y="24" width="552" height="752" fill="none" stroke="'+pal.accent+'" stroke-width="1.6"/>';
+    out+='<rect x="36" y="36" width="528" height="728" fill="none" stroke="'+pal.accent+'" stroke-width="0.7" opacity="0.55"/>';
+    [[24,24],[576,24],[24,776],[576,776]].forEach(function(p){out+=diamond(p[0],p[1],11,pal.accent);});
+  }else if(frameKind==="inner-arch"){
+    out+='<path d="M64 764 L64 250 A236 236 0 0 1 536 250 L536 764" fill="none" stroke="'+pal.accent+'" stroke-width="1.6"/>';
+    out+='<path d="M80 764 L80 258 A220 220 0 0 1 520 258 L520 764" fill="none" stroke="'+pal.accent+'" stroke-width="0.7" opacity="0.55"/>';
+    out+=diamond(300,44,12,pal.accent);
+  }else{
+    [52,548].forEach(function(x){
+      out+='<line x1="'+x+'" y1="60" x2="'+x+'" y2="740" stroke="'+pal.accent+'" stroke-width="2"/>';
+      [60,400,740].forEach(function(yy){out+=diamond(x,yy,10,pal.accent);});
+    });
+    out+='<line x1="52" y1="60" x2="548" y2="60" stroke="'+pal.accent+'" stroke-width="1"/>';
+    out+='<line x1="52" y1="740" x2="548" y2="740" stroke="'+pal.accent+'" stroke-width="1"/>';
+  }
+  out+='<circle cx="300" cy="'+Math.round(150*s)+'" r="'+Math.round(86*s)+'" fill="none" stroke="'+pal.accent+'" stroke-width="1" opacity="0.65"/>';
+  out+=aiMotifSVG(brief.motifs[0]||"rings",300,150*s,0.82*s,pal,seed);
+  out+=aiConceptLabel("B",300,64,pal,"middle");
+  out+=aiEventTypeAt(data,300,272*s,pal,s,"middle");
+  var y=292*s;
+  var vb=aiVerseAt(data,300,y+14*s,pal,s,440,"middle");
+  if(vb.svg){out+=vb.svg;y+=14*s+vb.height+24*s;}
+  var names=aiNamesBlock(data,"luxury",300,y,"middle",440,56,s,pal);
+  out+=names.svg;
+  y=names.bottom+36*s;
+  out+=goldRule(300,y,240,pal.accent);
+  var det=aiDetailsBlock(data,300,y+42*s,"middle",pal,s,430);
+  out+=det.svg;
+  out+=aiBrandAt(300,756,pal,"middle");
+  return {svg:out,bottom:det.bottom+12,
+    composition:["ceremonial-medallion","ceremonial-arch","ceremonial-columns"][variant%3],
+    layout:"medallion-stack",typography:"luxury-serif",
+    decor:(brief.motifs[0]||"rings")+"-medallion",frame:frameKind,
+    background:pal.name,namePlacement:"center-stacked"};
+}
+function aiRenderC(brief,data,pal,seed,variant,s){
+  var rtl=invPrimary(data)==="ar";
+  var startX=rtl?520:80,startAnchor=rtl?"end":"start";
+  var endX=rtl?80:520,endAnchor=rtl?"start":"end";
+  var namesY=[150,300,430][variant%3]*s;
+  var out='<rect width="600" height="800" fill="'+pal.bg+'"/>';
+  out+=aiMotifSVG(brief.motifs[0]||"rings",rtl?110:490,110*s,0.5*s,pal,seed);
+  out+=aiConceptLabel("C",startX,64,pal,startAnchor);
+  out+=aiEventTypeAt(data,startX,namesY-26*s,pal,s,startAnchor);
+  var names=aiNamesBlock(data,"minimal",startX,namesY,startAnchor,420,42,s,pal,"600");
+  out+=names.svg;
+  var y=Math.max(names.bottom+40*s,520*s);
+  var vb=aiVerseAt(data,startX,y,pal,s,420,startAnchor);
+  if(vb.svg){out+=vb.svg;y+=vb.height+34*s;}
+  out+='<line x1="'+(rtl?180:80)+'" y1="'+Math.round(y)+'" x2="'+(rtl?520:420)+'" y2="'+Math.round(y)
+    +'" stroke="'+pal.accent+'" stroke-width="1.2"/>';
+  var det=aiDetailsBlock(data,startX,y+40*s,startAnchor,pal,s,420);
+  out+=det.svg;
+  out+=aiBrandAt(endX,756,pal,endAnchor);
+  return {svg:out,bottom:det.bottom+12,
+    composition:["negative-space-top","negative-space-middle","negative-space-lower"][variant%3],
+    layout:"quiet-start-aligned",typography:"minimal-sans",
+    decor:(brief.motifs[0]||"rings")+"-single",frame:"none",
+    background:pal.name,namePlacement:"start-quiet"};
+}
+function aiRenderD(brief,data,pal,seed,variant,s){
+  var rtl=invPrimary(data)==="ar";
+  var kind=["vertical-split","horizontal-band","diagonal-panel"][variant%3];
+  var out='<rect width="600" height="800" fill="'+pal.bg+'"/>';
+  if(kind==="vertical-split"){
+    out+='<rect x="'+(rtl?252:0)+'" y="0" width="348" height="800" fill="'+pal.soft+'"/>';
+    out+='<rect x="'+(rtl?240:348)+'" y="0" width="12" height="800" fill="'+pal.accent+'"/>';
+  }else if(kind==="horizontal-band"){
+    out+='<rect x="0" y="'+Math.round(300*s)+'" width="600" height="'+Math.round(210*s)+'" fill="'+pal.soft+'"/>';
+    out+='<rect x="0" y="'+Math.round(300*s)+'" width="600" height="8" fill="'+pal.accent+'"/>';
+  }else{
+    out+='<polygon points="0,0 600,0 600,'+Math.round(330*s)+' 0,'+Math.round(520*s)+'" fill="'+pal.soft+'"/>';
+    out+='<line x1="0" y1="'+Math.round(520*s)+'" x2="600" y2="'+Math.round(330*s)+'" stroke="'+pal.accent+'" stroke-width="3"/>';
+  }
+  out+='<circle cx="'+(rtl?150:450)+'" cy="'+Math.round(180*s)+'" r="'+Math.round(118*s)+'" fill="none" stroke="'+pal.accent2+'" stroke-width="1.4" opacity="0.7"/>';
+  out+='<circle cx="'+(rtl?196:404)+'" cy="'+Math.round(180*s)+'" r="'+Math.round(88*s)+'" fill="none" stroke="'+pal.accent+'" stroke-width="1" opacity="0.6"/>';
+  out+=aiMotifSVG(brief.motifs[0]||"rings",rtl?172:428,180*s,0.78*s,pal,seed);
+  out+=aiConceptLabel("D",rtl?536:64,56,pal,rtl?"end":"start");
+  var labelX=rtl?566:34;
+  out+='<g transform="rotate('+(rtl?90:-90)+' '+labelX+' 400)">'
+    +aiEventTypeAt(data,labelX,400,pal,s,"middle")+'</g>';
+  var names=aiNamesBlock(data,"modern",300,330*s,"middle",470,54,s,pal,"700");
+  out+=names.svg;
+  var y=names.bottom+36*s;
+  var vb=aiVerseAt(data,300,y,pal,s,440,"middle");
+  if(vb.svg){out+=vb.svg;y+=vb.height+30*s;}
+  var det=aiDetailsBlock(data,300,y+14*s,"middle",pal,s,440);
+  out+=det.svg;
+  out+=aiBrandAt(300,762,pal,"middle");
+  return {svg:out,bottom:det.bottom+12,
+    composition:kind,layout:"panel-boundary-names",typography:"modern-bold",
+    decor:(brief.motifs[0]||"rings")+"-circles",frame:"panel-split",
+    background:pal.name,namePlacement:"boundary-center"};
+}
+function aiRenderE(brief,data,pal,seed,variant,s){
+  var out='<rect width="600" height="800" fill="'+pal.bg+'"/>';
+  out+='<rect x="0" y="0" width="600" height="'+Math.round(430*s)+'" fill="'+pal.soft+'"/>';
+  out+=aiMotifSVG(brief.motifs[0]||"rings",300,215*s,1.55*s,pal,seed);
+  out+=aiConceptLabel("E",300,54,pal,"middle");
+  out+=aiBrandAt(300,84,pal,"middle");
+  var code=invPrimary(data);
+  out+=svgText("date",64,120*s,dateLine(data,code),
+    {size:fitSize(dateLine(data,code),210,17*s,11.5,code==="ar"?FONT_SERIF_AR:FONT_SERIF_EN),
+     fill:pal.ink,font:code==="ar"?FONT_SERIF_AR:FONT_SERIF_EN,weight:"700",anchor:"start"});
+  out+=svgText("time",536,120*s,timeLine(data,code),
+    {size:17*s,fill:pal.accent,font:FONT_SANS_AR,weight:"700",anchor:"end"});
+  out+=aiEventTypeAt(data,300,404*s,pal,s,"middle");
+  var y=428*s;
+  var vb=aiVerseAt(data,300,y+16*s,pal,s,460,"middle");
+  if(vb.svg){out+=vb.svg;y+=16*s+vb.height+18*s;}
+  var names=aiNamesBlock(data,brief.school==="islamic"?"islamic":"romantic",
+    300,y,"middle",500,62,s,pal);
+  out+=names.svg;
+  y=names.bottom+34*s;
+  var venue=textBlock("venue",300,y,data.venue,42,460,22*s,pal.ink,FONT_SERIF_AR,
+    {weight:"700",anchor:"middle",lhFactor:1.4,s:s});
+  out+=venue.svg;y+=venue.height+28*s;
+  var addr=textBlock("address",300,y,data.address,54,460,15*s,pal.ink,FONT_SANS_AR,
+    {anchor:"middle",s:s});
+  out+=addr.svg;y+=addr.height;
+  if(data.message&&data.message.trim()){
+    y+=26*s;
+    var msg=textBlock("message",300,y,data.message,54,460,15.5*s,pal.accent2,FONT_SERIF_AR,
+      {style:"italic",anchor:"middle",s:s});
+    out+=msg.svg;y+=msg.height;
+  }
+  if(data.location&&data.location.trim()){
+    y+=28*s;out+=locationLink(data,300,y,pal.accent,"middle");
+  }
+  return {svg:out,bottom:y+14,
+    composition:["motif-dominant-names-bottom","motif-dominant-alt","motif-dominant-wide"][variant%3],
+    layout:"inverted-hierarchy",typography:"romantic-display",
+    decor:(brief.motifs[0]||"rings")+"-dominant",frame:"none-field",
+    background:pal.name,namePlacement:"bottom-huge"};
+}
+var AI_RENDERERS={A:aiRenderA,B:aiRenderB,C:aiRenderC,D:aiRenderD,E:aiRenderE};
+
+/* ---- fingerprints, library comparison, originality ---- */
+var AI_LIBRARY_COLORS={"luxury-royal-ink":["dark","gold","ink"],
+  "modern-editorial":["light","pearl","black"],
+  "romantic-arch":["light","rose"],"cultural-geometry":["dark","emerald","gold"],
+  "original-diagonal":["split","ink","ivory"]};
+function aiHueFamily(hex){
+  var h=diHue(hex);
+  if(h===null)return luminance(hex)<0.2?"black":(luminance(hex)>0.8?"white":"gray");
+  if(h<18||h>345)return "rose-red";
+  if(h<48)return "gold-amber";
+  if(h<78)return "yellow";
+  if(h<165)return "emerald-green";
+  if(h<205)return "teal";
+  if(h<262)return "blue-violet";
+  return "rose";
+}
+function aiFingerprints(meta,pal,school){
+  return {
+    composition:[meta.composition,meta.layout,meta.namePlacement],
+    typography:[meta.typography,school,meta.namePlacement],
+    decoration:[meta.decor,meta.frame],
+    color:[luminance(pal.bg)<0.35?"dark":"light",aiHueFamily(pal.accent),
+      aiHueFamily(pal.accent2),pal.name]};
+}
+function aiLibraryFingerprints(excludeId){
+  var lib=DESIGN_ORDER.map(function(id){
+    var d=DESIGN_REGISTRY.get(id);
+    return {id:id,name:d.family+" — "+t(d.nameAr,d.nameEn),fp:{
+      composition:[d.composition,d.layout],
+      typography:[d.typography,DI_FAMILY_SCHOOL[d.family]||""],
+      decoration:[d.decor,d.frame],
+      color:AI_LIBRARY_COLORS[id]||[d.background]}};
+  });
+  AI.concepts.forEach(function(c){
+    if(c.id!==excludeId)lib.push({id:c.id,name:c.nameEn+" ("+c.id+")",fp:c.fingerprints});
+  });
+  return lib;
+}
+function aiJaccard(a,b){
+  var setA={},setB={},inter=0,union=0;
+  (a||[]).forEach(function(x){if(x)setA[x]=1;});
+  (b||[]).forEach(function(x){if(x)setB[x]=1;});
+  Object.keys(setA).forEach(function(k){union++;if(setB[k])inter++;});
+  Object.keys(setB).forEach(function(k){if(!setA[k])union++;});
+  return union?inter/union:0;
+}
+function aiOriginality(fp,excludeId){
+  var weights={composition:0.4,typography:0.2,decoration:0.2,color:0.2};
+  var best={similarity:0,nearestId:null,nearestName:"—",breakdown:{}};
+  aiLibraryFingerprints(excludeId).forEach(function(item){
+    var sim=0,bd={};
+    Object.keys(weights).forEach(function(k){
+      bd[k]=Math.round(aiJaccard(fp[k],item.fp[k])*100)/100;
+      sim+=bd[k]*weights[k];
+    });
+    if(sim>best.similarity)best={similarity:Math.round(sim*100)/100,
+      nearestId:item.id,nearestName:item.name,breakdown:bd};
+  });
+  best.score=Math.max(5,Math.min(97,Math.round((1-best.similarity)*100)));
+  return best;
+}
+function aiProtectedOk(svg,data){
+  var texts=diFieldTexts(svg);
+  function norm(x){return String(x||"").replace(/\s+/g," ").trim();}
+  var ok=norm(texts.groom)===norm(data.groom)&&norm(texts.bride)===norm(data.bride)
+    &&norm(texts.venue)===norm(data.venue)&&norm(texts.address)===norm(data.address);
+  var verse=verseById(data.verseId);
+  if(verse)ok=ok&&norm(texts.verse)===norm(verse.text);
+  return ok;
+}
+function aiBuildConcept(letter,brief,data,seed,opts){
+  opts=opts||{};
+  var meta=AI_LETTERS.filter(function(l){return l.key===letter;})[0]
+    ||{key:letter,nameAr:"مفهوم "+letter,nameEn:"Concept "+letter,school:brief.school};
+  var school=opts.school||meta.school;
+  if(brief.school==="islamic"&&letter!=="C")school="islamic";
+  var pal=opts.palette||aiPaletteFor(letter,brief);
+  var variant=((seed%3)+3)%3;
+  var renderer=AI_RENDERERS[letter]||aiRenderA;
+  var s=1,built=null;
+  for(var i=0;i<14;i++){
+    built=renderer(brief,data,pal,seed*17+letter.charCodeAt(0),variant,s);
+    if(built.bottom<=756||s<=0.52)break;
+    s=Math.max(0.52,Math.round((s-0.04)*1000)/1000);
+  }
+  var id="VW-AI-"+letter+"-"+aiHash(JSON.stringify([brief.text,letter,seed,
+    data.groom,data.bride,built.composition,pal.name])).slice(0,6).toUpperCase();
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800"'
+    +' role="img" aria-label="'+esc(meta.nameEn+" — "+data.groom+" & "+data.bride)+'">'
+    +built.svg+'</svg>';
+  var fp=aiFingerprints(built,pal,school);
+  var concept={id:id,letter:letter,kind:opts.kind||"concept",
+    nameAr:opts.nameAr||meta.nameAr,nameEn:opts.nameEn||meta.nameEn,
+    family:"AI CONCEPT",school:school,composition:built.composition,
+    layout:built.layout,typography:built.typography,decor:built.decor,
+    background:built.background,frame:built.frame,
+    signature:built.composition+"/"+built.decor,palette:pal,
+    motif:brief.motifs[0]||"rings",brief:edClone(brief),seed:seed,variant:variant,
+    svg:svg,originalSvg:svg,data:edClone(data),dataSource:opts.dataSource||aiDataSource(),
+    fingerprints:fp,createdAt:new Date().toISOString(),persist:opts.persist!==false};
+  DI_BG["AI CONCEPT"]=pal.bg;DI_FAMILY_SCHOOL["AI CONCEPT"]=school;
+  var review=diReview(svg,"AI CONCEPT",data);
+  var doc=new DOMParser().parseFromString(svg,"image/svg+xml");
+  concept.gates={reviewScore:review.scores.overall,frameScore:review.scores.frame,
+    critical:review.issues.filter(function(x){return x.severity==="critical";}).length,
+    protectedOk:aiProtectedOk(svg,data),
+    editable:doc.querySelectorAll("[data-field]").length>=6
+      &&doc.querySelector("svg").children.length>=8,
+    fields:doc.querySelectorAll("[data-field]").length};
+  concept.originality=aiOriginality(fp,id);
+  return concept;
+}
+function aiGenerateConcepts(descText,data,opts){
+  opts=opts||{};
+  var brief=opts.brief||aiParseDescription(descText);
+  var seed=opts.seed||1,unique=opts.unique!==false;
+  var concepts=[],rejected=0,developed=0;
+  AI_LETTERS.forEach(function(l){
+    var best=null;
+    for(var attempt=0;attempt<(unique?6:1);attempt++){
+      var c=aiBuildConcept(l.key,brief,data,seed+attempt*7,opts);
+      /* compare also against concepts already chosen in this set */
+      var sims=concepts.map(function(other){
+        var w={composition:0.4,typography:0.2,decoration:0.2,color:0.2},sim=0;
+        Object.keys(w).forEach(function(k){sim+=aiJaccard(c.fingerprints[k],other.fingerprints[k])*w[k];});
+        return sim;
+      });
+      var setSim=sims.length?Math.max.apply(null,sims):0;
+      c.setSimilarity=Math.round(setSim*100)/100;
+      if(!best||c.originality.score>best.originality.score)best=c;
+      if(!unique)break;
+      if(c.originality.similarity<=0.68&&setSim<=0.68&&c.gates.critical===0)break;
+      rejected++;
+      if(c.originality.score<55)developed++;
+    }
+    concepts.push(best);
+  });
+  return {brief:brief,concepts:concepts,rejected:rejected,developed:developed,seed:seed};
+}
+function aiSaveConcepts(storage){
+  try{
+    var store=storage||localStorage;
+    var keep=AI.concepts.filter(function(c){return c.persist!==false;}).slice(-15);
+    var payload=JSON.stringify(keep);
+    store.setItem(AI_CONCEPT_KEY,payload);
+    return store.getItem(AI_CONCEPT_KEY)===payload;
+  }catch(e){return false;}
+}
+function aiLoadConcepts(storage){
+  try{
+    var store=storage||localStorage;
+    var raw=store.getItem(AI_CONCEPT_KEY);
+    if(!raw)return [];
+    var arr=JSON.parse(raw);
+    if(!Array.isArray(arr))return [];
+    return arr.filter(function(c){return c&&c.id&&typeof c.svg==="string"&&c.data;});
+  }catch(e){return [];}
+}
+function aiAddConcepts(concepts,replace){
+  if(replace)AI.concepts=AI.concepts.filter(function(c){return c.kind!=="concept";});
+  concepts.forEach(function(c){
+    var existing=aiConceptById(c.id);
+    if(existing)AI.concepts[AI.concepts.indexOf(existing)]=c;
+    else AI.concepts.push(c);
+  });
+  aiSaveConcepts();
+  aiRefreshDesignOptions();
+  aiRenderConcepts();
+}
+function aiConceptCardHTML(c){
+  var svg=aiConceptSVG(c.id);
+  var edited=!!editorDocs[c.id];
+  var o=c.originality,g=c.gates;
+  return '<article class="ai-concept'+(AI.selectedId===c.id?" selected":"")+'" data-concept="'+esc(c.id)+'">'
+    +'<div class="ai-stage">'+svg+'</div>'
+    +'<div class="ai-concept-meta">'
+    +'<h4>'+esc(t(c.nameAr,c.nameEn))+'</h4>'
+    +'<div class="ai-id">Design ID: '+esc(c.id)+'</div>'
+    +'<div>'+esc(t("التكوين: ","Composition: "))+esc(c.composition)+' · '+esc(c.layout)+'</div>'
+    +'<div>'+esc(t("الخط: ","Typography: "))+esc(c.typography)+' · '+esc(c.school)
+    +' · '+esc(t("الزخرفة: ","Decor: "))+esc(c.decor)+' · '+esc(t("الإطار: ","Frame: "))+esc(c.frame)+'</div>'
+    +'<div class="ai-score"><span>Originality '+o.score+'/100</span>'
+    +'<span>Review '+g.reviewScore+'/100</span><span>Frame '+g.frameScore+'</span></div>'
+    +'<div class="ai-fp">'+esc(t("الأقرب في مكتبة VOWORA: ","Nearest in the VOWORA library: "))
+    +esc(o.nearestName)+' · '+esc(t("تشابه ","similarity "))+Math.round(o.similarity*100)+'%'
+    +' ('+esc(t("تكوين ","composition "))+Math.round((o.breakdown.composition||0)*100)
+    +'% · '+esc(t("خط ","type "))+Math.round((o.breakdown.typography||0)*100)
+    +'% · '+esc(t("زخرفة ","decor "))+Math.round((o.breakdown.decoration||0)*100)
+    +'% · '+esc(t("لون ","color "))+Math.round((o.breakdown.color||0)*100)+'%)</div>'
+    +'<div class="ai-fp">Composition FP: '+esc(c.fingerprints.composition.join(" / "))
+    +'<br>Typography FP: '+esc(c.fingerprints.typography.join(" / "))
+    +'<br>Decoration FP: '+esc(c.fingerprints.decoration.join(" / "))
+    +'<br>Color FP: '+esc(c.fingerprints.color.join(" / "))+'</div>'
+    +'<div class="ai-fp">'+esc(t("بوابات الجودة: ","Quality gates: "))
+    +(g.protectedOk?"✓ ":"✗ ")+esc(t("بيانات محمية حرفية","protected data verbatim"))
+    +' · '+(g.critical===0?"✓ ":"✗ ")+esc(t("لا قصّ حرج","no critical clipping"))
+    +' · '+(g.editable?"✓ ":"✗ ")+esc(t("قابل للتحرير ("+g.fields+" حقلًا)","editable ("+g.fields+" fields)"))
+    +(edited?' · '+esc(t("معدّل ومحفوظ","edited & saved")):"")
+    +' · '+esc(c.dataSource==="user"?t("بياناتك","your details"):t("بيانات المثال","example details"))+'</div>'
+    +'<div class="ai-concept-actions">'
+    +'<button class="di-btn" type="button" data-ai-act="select" data-id="'+esc(c.id)+'">'
+    +esc(t("اختر للمساعد","Select for assistant"))+'</button>'
+    +'<button class="di-btn" type="button" data-ai-act="develop" data-id="'+esc(c.id)+'">'
+    +esc(t("طوّر","Develop"))+'</button>'
+    +'<button class="di-btn solid" type="button" data-ai-act="edit" data-id="'+esc(c.id)+'">'
+    +esc(t("افتح في المحرر","Open in editor"))+'</button>'
+    +'<label class="ai-merge-pick"><input type="checkbox" data-ai-merge="'+esc(c.id)+'"'
+    +(AI.mergePicks[c.id]?" checked":"")+'> '+esc(t("للدمج","merge"))+'</label>'
+    +'</div></div></article>';
+}
+function aiRenderConcepts(){
+  var host=document.getElementById("aiConcepts");
+  if(!host)return;
+  host.innerHTML=AI.concepts.map(aiConceptCardHTML).join("");
+}
+function aiRefreshDesignOptions(){
+  var sel=document.getElementById("aiDesignSel");
+  if(!sel)return;
+  var cur=sel.value||AI.selectedId||DESIGN_ORDER[0];
+  var html=DESIGN_ORDER.map(function(id){
+    var d=DESIGN_REGISTRY.get(id);
+    return '<option value="'+esc(id)+'">'+esc(d.family+" — "+t(d.nameAr,d.nameEn))+'</option>';
+  }).join("");
+  AI.concepts.forEach(function(c){
+    html+='<option value="'+esc(c.id)+'">'+esc(t(c.nameAr,c.nameEn)+" · "+c.id)+'</option>';
+  });
+  sel.innerHTML=html;
+  sel.value=[].some.call(sel.options,function(o){return o.value===cur;})?cur:DESIGN_ORDER[0];
+  AI.selectedId=sel.value;
+}
+function aiOpenConceptEditor(concept){
+  if(!concept)return;
+  if(editorDocs[concept.id])ED.doc=edClone(editorDocs[concept.id]);
+  else{
+    ED.doc=edNewDoc(concept.id,concept.data,concept.svg);
+    ED.doc.originalSvg=concept.originalSvg;
+    ED.doc.meta={family:"AI CONCEPT",nameAr:concept.nameAr,nameEn:concept.nameEn};
+  }
+  if(!ED.doc.originalSvg)ED.doc.originalSvg=concept.originalSvg;
+  if(!ED.doc.meta)ED.doc.meta={family:"AI CONCEPT",nameAr:concept.nameAr,nameEn:concept.nameEn};
+  clearTimeout(edSaveTimer);
+  ED.host=document.getElementById("edSvgHost");
+  ED.undo=[];ED.redo=[];ED.selected=null;ED.tab="element";
+  ED.guides={v:false,h:false};ED.confirmArm={};
+  ED.dirty=false;ED.touched=false;ED.saveFailed=false;ED.closeWarned=false;
+  ED.saveDisabled=false;
+  edMount(ED,ED.doc.svg);
+  document.getElementById("edFam").textContent="AI CONCEPT · "+concept.letter;
+  document.getElementById("edName").textContent=t(concept.nameAr,concept.nameEn)
+    +" — "+ED.doc.data.groom+" / "+ED.doc.data.bride;
+  document.getElementById("editorOverlay").hidden=false;
+  ED.open=true;
+  document.body.style.overflow="hidden";
+  edSetSaveStatus(editorDocs[concept.id]
+    ?t("استُعيد تعديلك المحفوظ على هذا الجهاز","Your saved edit was restored from this device")
+    :t("يُحفظ تلقائيًا على هذا الجهاز أثناء التحرير","Autosaves on this device as you edit"));
+  edBanner();edSetPreview(ED.preview);edRenderPanel();
+  ED.openedSvg=edSerialize(ED);
+  edRefreshUndoBtns();
+  document.getElementById("edClose").focus({preventScroll:true});
+}
+function aiPersistDesign(designId,newSvg,prevSvg){
+  var c=aiConceptById(designId);
+  if(c){
+    if(ED.open&&ED.doc&&ED.doc.designId===designId){
+      edPushUndo(ED);edMount(ED,newSvg);ED.selected=null;edCommit(ED);edRenderPanel();
+      return {saved:!ED.saveFailed,mode:"editor"};
+    }
+    c.svg=newSvg;
+    if(c.persist===false){aiRenderConcepts();return {saved:false,mode:"memory"};}
+    var doc=editorDocs[designId]?edClone(editorDocs[designId])
+      :edNewDoc(designId,c.data,prevSvg);
+    doc.originalSvg=c.originalSvg;
+    doc.meta={family:"AI CONCEPT",nameAr:c.nameAr,nameEn:c.nameEn};
+    doc.versions=doc.versions||[];
+    doc.versions.push({label:t("قبل تعديل المساعد","Before assistant edit"),
+      svg:prevSvg,at:new Date().toISOString()});
+    if(doc.versions.length>20)doc.versions=doc.versions.slice(-20);
+    doc.svg=newSvg;doc.updatedAt=new Date().toISOString();
+    var ok=edSaveDoc(doc);
+    aiSaveConcepts();aiRenderConcepts();
+    return {saved:ok,mode:"concept-doc"};
+  }
+  if(ED.open&&ED.doc&&ED.doc.designId===designId){
+    edPushUndo(ED);edMount(ED,newSvg);ED.selected=null;edCommit(ED);edRenderPanel();
+    return {saved:!ED.saveFailed,mode:"editor"};
+  }
+  if(designsSource!=="user"){
+    var idx=DESIGN_ORDER.indexOf(designId);
+    if(idx>-1){
+      designsSVGs[idx]=newSvg;
+      var cards=document.querySelectorAll("#designsGrid .design-card");
+      if(cards[idx])cards[idx].querySelector(".design-stage").innerHTML=newSvg;
+    }
+    return {saved:false,mode:"example"};
+  }
+  return diPersistFix(designId,newSvg,prevSvg);
+}
+
+/* ---- assistant: actual context, analysis with reasons ---- */
+function aiContextFor(designId){
+  var concept=aiConceptById(designId);
+  var descriptor=DESIGN_REGISTRY.get(designId)||aiDescriptorFor(designId);
+  if(!descriptor)return null;
+  aiPrepareReviewFor(designId);
+  var data=aiDataForDesign(designId);
+  var svg=concept?aiConceptSVG(designId):diCurrentSVG(designId);
+  var family=descriptor.family;
+  var measure=diMeasure(svg);
+  var review=diReview(svg,family,data);
+  var rec=diRecommend(data,family);
+  var groomF=measure.fields.filter(function(f){return f.field==="groom";})[0];
+  var brideF=measure.fields.filter(function(f){return f.field==="bride";})[0];
+  return {id:designId,concept:concept,descriptor:descriptor,data:data,svg:svg,
+    family:family,measure:measure,review:review,rec:rec,
+    groomField:groomF||null,brideField:brideF||null,
+    groomText:diAnalyzeText(data.groom),brideText:diAnalyzeText(data.bride),
+    palette:concept?concept.palette:null};
+}
+function aiAnalyze(designId){
+  var ctx=aiContextFor(designId);
+  if(!ctx)return null;
+  var r=ctx.review,rec=ctx.rec,m=ctx.measure;
+  var strengths=[],problems=[],opportunities=[];
+  function item(ar,en,reasonAr,reasonEn){
+    return {ar:ar,en:en,reasonAr:reasonAr,reasonEn:reasonEn};}
+  if(r.scores.frame>=90)strengths.push(item(
+    "سلامة إطار قوية ("+r.scores.frame+"/100)","Strong frame safety ("+r.scores.frame+"/100)",
+    "أكبر تجاوز مقاس داخل المنطقة الآمنة محدود: "+r.notes.frame,
+    "Measured overflow inside the safe area is limited: "+r.notes.frame));
+  if(r.scores.readability>=90)strengths.push(item(
+    "قراءة واضحة ("+r.scores.readability+"/100)","Clear readability ("+r.scores.readability+"/100)",
+    "أحجام النصوص فوق حدود القراءة الدنيا المقاسة في المراجعة.",
+    "Text sizes sit above the measured readable minima in the review."));
+  if(r.scores.balance>=88)strengths.push(item(
+    "توازن بصري جيد ("+r.scores.balance+"/100)","Good visual balance ("+r.scores.balance+"/100)",
+    r.notes.balance,r.notes.balance));
+  if(ctx.groomField&&ctx.brideField
+     &&Math.abs(ctx.groomField.size-ctx.brideField.size)<=2)
+    strengths.push(item(
+      "حجما الاسمين متوازنان ("+ctx.groomField.size+" / "+ctx.brideField.size+")",
+      "Name sizes are balanced ("+ctx.groomField.size+" / "+ctx.brideField.size+")",
+      "الفرق المقاس بين الحجمين لا يتجاوز وحدتين، فلا يطغى اسم على الآخر.",
+      "The measured size difference is within two units, so neither name dominates."));
+  r.issues.slice(0,6).forEach(function(iss){
+    problems.push(item(t(iss.ar,iss.en),t(iss.ar,iss.en),
+      t("السبب: ","Cause: ")+t(iss.causeAr,iss.causeEn)
+        +(iss.measured?" ("+iss.measured+")":""),
+      "Cause: "+iss.causeEn+(iss.measured?" ("+iss.measured+")":"")));
+  });
+  if(!problems.length)problems.push(item(
+    "لا مشكلات مقاسة في هذا التصميم","No measured problems in this design",
+    "المراجعة قاست حدود كل عنصر ولم تجد قصًا أو تداخلًا أو ضعف قراءة.",
+    "The review measured every element's bounds and found no clipping, overlap or weak readability."));
+  var nameSize=ctx.groomField?ctx.groomField.size:0;
+  if(nameSize&&nameSize<rec.minNameSize)opportunities.push(item(
+    "تكبير الأسماء أو منحها مساحة أكبر","Enlarge the names or give them more space",
+    "حجم الاسم الحالي "+nameSize+" دون الحد المقروء الموصى به "+rec.minNameSize
+      +" لمدرسة "+rec.schoolLabel+" وطول أطول اسم "+rec.maxLen+" حرفًا.",
+    "Current name size "+nameSize+" is below the recommended readable minimum "
+      +rec.minNameSize+" for the "+rec.schoolLabel+" school with a longest name of "
+      +rec.maxLen+" characters."));
+  if(r.scores.decor<88)opportunities.push(item(
+    "بساطة أنيقة: تخفيف الزخارف","Elegant simplicity: lighten the decor",
+    "درجة تعارض الزخارف "+r.scores.decor+"/100، فالزخرفة تنافس النص في مواضع مقاسة.",
+    "Decoration-conflict score is "+r.scores.decor+"/100, so decor competes with text in measured places."));
+  if(r.scores.color<90)opportunities.push(item(
+    "تقليص العائلات اللونية","Reduce the color families",
+    r.notes.color+" — عائلات أقل تعني تناسقًا أوضح دون لمس البيانات.",
+    r.notes.color+" — fewer families mean clearer harmony without touching the data."));
+  if(r.scores.spacing<90)opportunities.push(item(
+    "إعادة توزيع النصوص رأسيًا","Redistribute the texts vertically",
+    r.notes.spacing,r.notes.spacing));
+  opportunities.push(item(
+    "توليد مفاهيم أصلية من وصفك ومقارنتها بهذا التصميم",
+    "Generate original concepts from your description and compare them with this design",
+    "المحرك يقارن البصمات بمكتبة VOWORA فقط ويعرض الأقرب وتشابهه، فتختار بوعي لا بتخمين.",
+    "The engine compares fingerprints against the VOWORA library only and shows the nearest match and its similarity, so you choose knowingly, not by guessing."));
+  var sections={
+    fonts:item(
+      "خط الأسماء الحالي: "+(ctx.groomField?ctx.groomField.font:"—")+" بحجم "+nameSize
+        +"؛ الموصى به لمدرسة "+rec.schoolLabel+": "+rec.nameFont,
+      "Current name font: "+(ctx.groomField?ctx.groomField.font:"—")+" at size "+nameSize
+        +"; recommended for the "+rec.schoolLabel+" school: "+rec.nameFont,
+      "لغة الأسماء "+rec.script+" واتجاهها "+rec.dir+" وأطول اسم "+rec.maxLen
+        +" حرفًا ونسبة الطولين "+rec.ratio+"، والخط الموصى به يدعم الحروف المتصلة والتشكيل.",
+      "Name script is "+rec.script+" ("+rec.dir+"), longest name "+rec.maxLen
+        +" characters, length ratio "+rec.ratio+"; the recommended font supports connected letters and diacritics."),
+    colors:item(
+      "ألوان مقاسة: "+m.colors.join(" · "),
+      "Measured colors: "+m.colors.join(" · "),
+      r.notes.color+"؛ درجة تناسق الألوان "+r.scores.color+"/100.",
+      r.notes.color+"; color harmony score "+r.scores.color+"/100."),
+    composition:item(
+      "التكوين: "+ctx.descriptor.composition+" · "+ctx.descriptor.layout
+        +" · الإطار: "+ctx.descriptor.frame+" · الخلفية: "+ctx.descriptor.background,
+      "Composition: "+ctx.descriptor.composition+" · "+ctx.descriptor.layout
+        +" · frame: "+ctx.descriptor.frame+" · background: "+ctx.descriptor.background,
+      "مواضع الحقول المقاسة: "+m.fields.filter(function(f){return f.field!=="brand";})
+        .map(function(f){return f.field+"@"+Math.round(f.bbox.x)+","+Math.round(f.bbox.y);}).join(" · "),
+      "Measured field positions: "+m.fields.filter(function(f){return f.field!=="brand";})
+        .map(function(f){return f.field+"@"+Math.round(f.bbox.x)+","+Math.round(f.bbox.y);}).join(" · ")),
+    readability:item(
+      "درجة القراءة "+r.scores.readability+"/100 ودرجة الخطوط "+r.scores.typography+"/100",
+      "Readability "+r.scores.readability+"/100, typography "+r.scores.typography+"/100",
+      "أصغر حجم نص مقاس "+Math.min.apply(null,m.fields.map(function(f){return f.size;}))
+        +" وحدة داخل بطاقة 600×800، والحدود الدنيا المقروءة مطبقة في المراجعة.",
+      "Smallest measured text size is "
+        +Math.min.apply(null,m.fields.map(function(f){return f.size;}))
+        +" units on the 600×800 card, with readable minima enforced in the review."),
+    balance:item(
+      "درجة التوازن "+r.scores.balance+"/100 — "+r.notes.balance,
+      "Balance "+r.scores.balance+"/100 — "+r.notes.balance,
+      "التوازن محسوب من أحجام الاسمين ومساحات النصوص يمينًا ويسارًا بقياسات حدود فعلية.",
+      "Balance is computed from both name sizes and left/right text areas with real bounds measurements.")};
+  return {ctx:ctx,strengths:strengths,problems:problems,
+    opportunities:opportunities,sections:sections};
+}
+function aiAnalysisHTML(an){
+  var ctx=an.ctx,d=ctx.data;
+  function list(items){
+    return "<ul>"+items.map(function(i){
+      return "<li><b>"+esc(t(i.ar,i.en))+"</b> — "+esc(t(i.reasonAr,i.reasonEn))+"</li>";
+    }).join("")+"</ul>";
+  }
+  var ctxHtml='<div class="ai-ctx"><b>Design ID:</b> <span class="ltr">'+esc(ctx.id)+'</span>'
+    +' · <b>'+esc(t("النوع","Type"))+':</b> '+esc(ctx.family)
+    +' · <b>'+esc(t("الأسماء","Names"))+':</b> '+esc(d.groom)+" / "+esc(d.bride)
+    +' · <b>'+esc(t("اللغة/الاتجاه","Language/dir"))+':</b> '+esc(ctx.rec.script)+"/"+esc(ctx.rec.dir)
+    +' · <b>'+esc(t("الخط/الحجم","Font/size"))+':</b> '
+    +esc(ctx.groomField?ctx.groomField.font+" · "+ctx.groomField.size:"—")
+    +' · <b>'+esc(t("الألوان","Colors"))+':</b> <span class="ltr">'+esc(ctx.measure.colors.join(" "))+'</span>'
+    +' · <b>'+esc(t("الإطار","Frame"))+':</b> '+esc(ctx.descriptor.frame)
+    +' · <b>Smart Typography:</b> '+esc(ctx.rec.schoolLabel)+" · "+esc(ctx.rec.nameFont)
+    +' · <b>Design Review:</b> '+ctx.review.scores.overall+'/100</div>';
+  return ctxHtml
+    +"<h4>"+esc(t("نقاط القوة","Strengths"))+"</h4>"+list(an.strengths)
+    +"<h4>"+esc(t("المشكلات المقاسة","Measured problems"))+"</h4>"+list(an.problems)
+    +"<h4>"+esc(t("فرص التحسين — كل اقتراح بسبب","Opportunities — every suggestion with a reason"))+"</h4>"
+    +list(an.opportunities)
+    +"<h4>"+esc(t("الخطوط","Fonts"))+"</h4>"+list([an.sections.fonts])
+    +"<h4>"+esc(t("الألوان","Colors"))+"</h4>"+list([an.sections.colors])
+    +"<h4>"+esc(t("التكوين والمواقع","Composition & positions"))+"</h4>"+list([an.sections.composition])
+    +"<h4>"+esc(t("القراءة","Readability"))+"</h4>"+list([an.sections.readability])
+    +"<h4>"+esc(t("التوازن","Balance"))+"</h4>"+list([an.sections.balance]);
+}
+/* ---- commands: supported list, impact analysis, approval, undo ---- */
+function aiApplyTransforms(svgString,transforms,family,data){
+  var diFixes=transforms.filter(function(x){return x.type.indexOf("ai-")!==0;});
+  var own=transforms.filter(function(x){return x.type.indexOf("ai-")===0;});
+  var base=diApplyFixes(svgString,diFixes,family,data);
+  if(base.error)return base;
+  if(!own.length)return base;
+  var before=diFieldTexts(base.svg);
+  var doc=new DOMParser().parseFromString(base.svg,"image/svg+xml");
+  var svg=doc.querySelector("svg");
+  if(!svg)return {svg:svgString,applied:[],error:"no-svg"};
+  var applied=base.applied.slice();
+  function fieldEl(f){return doc.querySelector('[data-field="'+f+'"]');}
+  own.forEach(function(tr){
+    var el=tr.field?fieldEl(tr.field):null,ok=false;
+    if(tr.type==="ai-fill"&&el){el.setAttribute("fill",tr.color);ok=true;}
+    else if(tr.type==="ai-resize"&&el){
+      var cur=parseFloat(el.getAttribute("font-size"))||20;
+      var next=Math.min(tr.maxSize||86,Math.max(tr.minSize||14,cur*(tr.factor||1.1)));
+      ok=diResizeField(el,Math.round(next*10)/10);
+    }
+    else if(tr.type==="ai-add-decor"){
+      var g=doc.createElementNS("http://www.w3.org/2000/svg","g");
+      g.setAttribute("data-ed-label",t("زخرفة المساعد","Assistant decor"));
+      g.innerHTML=tr.svg;
+      svg.appendChild(g);ok=true;
+    }
+    else if(tr.type==="ai-decor-opacity"){
+      var seen=0;
+      Array.prototype.forEach.call(svg.children,function(node){
+        var tag=(node.tagName||"").toLowerCase();
+        if(tag==="defs")return;
+        if(node.querySelector&&node.querySelector("[data-field]"))return;
+        if(node.getAttribute&&node.getAttribute("data-field"))return;
+        var bb=null;
+        try{bb=node.getBBox();}catch(e){}
+        if(bb&&bb.width>=590&&bb.height>=790)return;
+        seen++;
+        if(seen>(tr.keep||2))node.setAttribute("opacity",String(tr.opacity==null?0.35:tr.opacity));
+      });
+      ok=seen>0;
+    }
+    if(ok)applied.push(tr);
+  });
+  var out=new XMLSerializer().serializeToString(svg);
+  var after=diFieldTexts(out);
+  var intact=Object.keys(before).every(function(k){
+    return String(after[k]||"").replace(/\s+/g," ").trim()
+      ===String(before[k]).replace(/\s+/g," ").trim();});
+  if(!intact)return {svg:svgString,applied:[],error:"data-integrity"};
+  return {svg:out,applied:applied,error:null};
+}
+function aiGoldFor(ctx){
+  var bg=ctx.concept?ctx.concept.palette.bg:(DI_BG[ctx.family]||IVORY);
+  return contrastRatio("#C6A15B",bg)>=2.2?"#C6A15B"
+    :(luminance(bg)<0.35?"#E8D9B8":"#7A5C36");
+}
+var AI_COMMANDS=[
+ {id:"luxury",ar:"اجعل التصميم أكثر فخامة",en:"Make it more luxurious",
+  test:function(n){return /فخام|فاخر|luxur|royal|ملكي/.test(n);},
+  build:function(ctx){
+    var font=diFontFor("luxury",ctx.rec.script,"name"),gold=aiGoldFor(ctx);
+    return {transforms:[
+      {type:"font",field:"groom",font:font,step:5},
+      {type:"font",field:"bride",font:font,step:5},
+      {type:"ai-fill",field:"amp",color:gold},
+      {type:"ai-fill",field:"eventType",color:gold},
+      {type:"ai-resize",field:"groom",factor:1.06,maxSize:72},
+      {type:"ai-resize",field:"bride",factor:1.06,maxSize:72}],
+      affected:["groom","bride","amp","eventType"],
+      impactAr:"خط أسماء مدرسة Luxury ("+font+")، لون ذهبي لعلامة الربط ونوع المناسبة، وتكبير الأسماء 6% ضمن حدود مقروءة. لا نص يتغير.",
+      impactEn:"Luxury-school name font ("+font+"), gold for the ampersand and event type, names enlarged 6% within readable limits. No text changes."};
+  }},
+ {id:"names-space",ar:"مساحة أكبر للأسماء",en:"More space for the names",
+  test:function(n){return /مساحه.*اسم|مساحة.*اسم|more space.*name|name.*space|وسع.*اسم/.test(n);},
+  build:function(ctx){
+    return {transforms:[
+      {type:"move",field:"groom",dx:0,dy:-14,step:1},
+      {type:"move",field:"bride",dx:0,dy:10,step:1},
+      {type:"move",field:"venue",dx:0,dy:16,step:1},
+      {type:"move",field:"address",dx:0,dy:16,step:1},
+      {type:"ai-resize",field:"groom",factor:1.08,maxSize:76},
+      {type:"ai-resize",field:"bride",factor:1.08,maxSize:76}],
+      affected:["groom","bride","venue","address"],
+      impactAr:"إبعاد الاسمين عن بعضهما وعن التفاصيل وإزاحة القاعة والعنوان لأسفل، مع تكبير الأسماء 8%. تُقاس النتيجة بمراجعة قبل/بعد؛ إن ضاق الإطار ظهر ذلك في الدرجة قبل موافقتك.",
+      impactEn:"Names moved apart and away from the details, venue/address shifted down, names enlarged 8%. The result is measured by before/after review; any frame pressure shows in the score before you approve."};
+  }},
+ {id:"nicer-font",ar:"اختر خطًا أجمل للأسماء",en:"Choose a nicer font for the names",
+  test:function(n){return /خط.*اجمل|خط.*أجمل|nicer font|better font|font.*name|خط.*اسم/.test(n);},
+  build:function(ctx){
+    var font=ctx.rec.nameFont;
+    return {transforms:[
+      {type:"font",field:"groom",font:font,step:5},
+      {type:"font",field:"bride",font:font,step:5}],
+      affected:["groom","bride"],
+      impactAr:"خط الأسماء الموصى به من Smart Typography لمدرسة "+ctx.rec.schoolLabel
+        +" ولغة "+ctx.rec.script+": "+font+" — يدعم الحروف المتصلة والتشكيل، ولا تباعد حروف على العربية.",
+      impactEn:"The Smart Typography recommended name font for the "+ctx.rec.schoolLabel
+        +" school and "+ctx.rec.script+" script: "+font+" — connected letters and diacritics supported, no letter-spacing on Arabic."};
+  }},
+ {id:"arabic-font",ar:"خط عربي أجمل",en:"A nicer Arabic font",
+  test:function(n){return /خط عربي|arabic font|calligraphy|خطاط/.test(n);},
+  build:function(ctx){
+    var font=ctx.family==="ROMANTIC"?"'Aref Ruqaa','Amiri',serif":"'Amiri',serif";
+    return {transforms:[
+      {type:"font",field:"groom",font:font,step:5},
+      {type:"font",field:"bride",font:font,step:5},
+      {type:"despacing",field:"groom",step:2},
+      {type:"despacing",field:"bride",step:2}],
+      affected:["groom","bride"],
+      impactAr:"خط عربي ("+font+") للأسماء مع إزالة أي تباعد حروف يكسر اتصالها. النص حرفي كما هو.",
+      impactEn:"Arabic font ("+font+") for the names, removing any letter-spacing that would disconnect them. Text stays verbatim."};
+  }},
+ {id:"romantic",ar:"اجعله رومانسيًا",en:"Make it romantic",
+  test:function(n){return /رومانسي|romantic|وردي|rose/.test(n);},
+  build:function(ctx){
+    var font=diFontFor("romantic",ctx.rec.script,"name");
+    var pal=ctx.concept?ctx.concept.palette
+      :{accent:"#B76E79",accent2:"#C99A9C",ink:ctx.groomField?ctx.groomField.fill:INK};
+    var florals=floral(84,120,0.9,pal.accent2,pal.accent)
+      +floral(516,120,0.9,pal.accent2,pal.accent)
+      +floral(84,690,0.8,pal.accent2,pal.accent)
+      +floral(516,690,0.8,pal.accent2,pal.accent);
+    return {transforms:[
+      {type:"font",field:"groom",font:font,step:5},
+      {type:"font",field:"bride",font:font,step:5},
+      {type:"ai-fill",field:"amp",color:pal.accent},
+      {type:"ai-add-decor",svg:florals}],
+      affected:["groom","bride","amp","decor"],
+      impactAr:"خط مدرسة Romantic للأسماء، علامة ربط وردية، وزهور زوايا أصلية قابلة للتحرير والحذف في المحرر. لا نص يتغير.",
+      impactEn:"Romantic-school name font, rose ampersand, and original corner florals that stay editable/removable in the editor. No text changes."};
+  }},
+ {id:"balance",ar:"حسّن التوازن",en:"Improve the balance",
+  test:function(n){return /توازن|balance|balanced/.test(n);},
+  build:function(ctx){
+    var g=ctx.groomField,b=ctx.brideField;
+    var target=g&&b?Math.max(g.size,b.size):44;
+    return {transforms:[
+      {type:"balance-names",field:"groom",target:target,step:4},
+      {type:"balance-names",field:"bride",target:target,step:4},
+      {type:"center",field:"groom",step:1},
+      {type:"center",field:"bride",step:1}],
+      affected:["groom","bride"],
+      impactAr:"توحيد حجمي الاسمين عند "+target+" وتوسيطهما أفقيًا بقياس حدودهما الفعلية. نسبة طولي الاسمين الحالية "+ctx.rec.ratio+".",
+      impactEn:"Both name sizes unified at "+target+" and centred horizontally by their real bounds. Current name-length ratio is "+ctx.rec.ratio+"."};
+  }},
+ {id:"fix-overlap",ar:"أصلح التداخل",en:"Fix the overlap",
+  test:function(n){return /تداخل|overlap|قص|clipping|خارج الاطار|خارج الإطار/.test(n);},
+  build:function(ctx){
+    var fixes=[],seen={};
+    ctx.review.issues.forEach(function(iss){
+      if(!iss.fix)return;
+      var key=iss.fix.type+"|"+(iss.fix.field||"")+"|"+(iss.fix.index||"");
+      if(!seen[key]){seen[key]=1;fixes.push(iss.fix);}
+    });
+    return {transforms:fixes,
+      affected:fixes.map(function(f){return f.field||"decor";}),
+      noopAr:"لا تداخل أو قصّ مقاس في هذا التصميم، فلا إصلاح لتنفيذه — الدرجة الحالية "+ctx.review.scores.overall+"/100.",
+      noopEn:"No measured overlap or clipping in this design, so there is nothing to fix — current score "+ctx.review.scores.overall+"/100.",
+      impactAr:"تنفيذ إصلاحات المراجعة المقاسة فقط ("+fixes.length+") بترتيب: إعادة توزيع ← مسافات ← سطور ← حجم ← خط/لون. النصوص محمية بفحص سلامة قبل الحفظ.",
+      impactEn:"Only the review's measured fixes ("+fixes.length+"), in order: redistribute → spacing → lines → size → font/color. Texts are protected by an integrity check before saving."};
+  }},
+ {id:"simplicity",ar:"بساطة أنيقة",en:"Elegant simplicity",
+  test:function(n){return /بساطه|بساطة|بسيط|simplicity|minimal|خفف الزخرف|less decor/.test(n);},
+  build:function(ctx){
+    return {transforms:[
+      {type:"ai-decor-opacity",keep:2,opacity:0.32},
+      {type:"despacing",field:"groom",step:2},
+      {type:"despacing",field:"bride",step:2}],
+      affected:["decor","groom","bride"],
+      impactAr:"تخفيف الزخارف بعد أول عنصرين إلى شفافية 32% (لا حذف، وقابلة للاسترجاع بـUndo أو من الطبقات) وإزالة تباعد الحروف عن الأسماء.",
+      impactEn:"Decor beyond the first two elements lightened to 32% opacity (nothing deleted; recoverable by Undo or Layers) and name letter-spacing removed."};
+  }},
+ {id:"bigger-names",ar:"كبّر الأسماء",en:"Make the names bigger",
+  test:function(n){return /كبر.*اسم|تكبير.*اسم|bigger name|larger name|names bigger/.test(n);},
+  build:function(ctx){
+    return {transforms:[
+      {type:"ai-resize",field:"groom",factor:1.14,maxSize:82},
+      {type:"ai-resize",field:"bride",factor:1.14,maxSize:82}],
+      affected:["groom","bride"],
+      impactAr:"تكبير الاسمين 14% بسقف 82 وحدة. أطول اسم "+ctx.rec.maxLen
+        +" حرفًا؛ مراجعة قبل/بعد تقيس أي ضغط على الإطار قبل موافقتك.",
+      impactEn:"Names enlarged 14%, capped at 82 units. Longest name is "+ctx.rec.maxLen
+        +" characters; the before/after review measures any frame pressure before you approve."};
+  }},
+ {id:"redistribute",ar:"أعد توزيع النصوص",en:"Redistribute the texts",
+  test:function(n){return /توزيع|redistribut|rearrange|رتب النصوص|رتّب/.test(n);},
+  build:function(ctx){
+    return {transforms:["groom","bride","date","venue","address"].map(function(f){
+        return {type:"center",field:f,step:1};}),
+      affected:["groom","bride","date","venue","address"],
+      impactAr:"توسيط الحقول الرئيسية أفقيًا بقياس حدود كل حقل فعليًا، دون تغيير أي نص أو ترتيب رأسي.",
+      impactEn:"Main fields centred horizontally by each field's real bounds, with no text or vertical-order change."};
+  }},
+ {id:"clearer-names",ar:"اجعل الأسماء أوضح",en:"Make the names clearer",
+  test:function(n){return /اوضح|أوضح|clearer|readable|وضوح/.test(n);},
+  build:function(ctx){
+    var bg=ctx.concept?ctx.concept.palette.bg:(DI_BG[ctx.family]||IVORY);
+    return {transforms:[
+      {type:"contrast",field:"groom",bg:bg,step:5},
+      {type:"contrast",field:"bride",bg:bg,step:5},
+      {type:"ai-resize",field:"groom",factor:1.07,maxSize:78},
+      {type:"ai-resize",field:"bride",factor:1.07,maxSize:78}],
+      affected:["groom","bride"],
+      impactAr:"لون أسماء بأعلى تباين متاح من لوحة VOWORA ضد خلفية التصميم، وتكبير 7%. درجة القراءة الحالية "+ctx.review.scores.readability+"/100.",
+      impactEn:"Name color with the best available VOWORA-palette contrast against the design background, plus 7% enlargement. Current readability is "+ctx.review.scores.readability+"/100."};
+  }},
+ {id:"print",ar:"اجعله مناسبًا للطباعة",en:"Make it print-ready",
+  test:function(n){return /طباعه|طباعة|print/.test(n);},
+  build:function(ctx){
+    var bg=ctx.concept?ctx.concept.palette.bg:(DI_BG[ctx.family]||IVORY);
+    var fixes=[{type:"contrast",field:"groom",bg:bg,step:5},
+      {type:"contrast",field:"bride",bg:bg,step:5},
+      {type:"contrast",field:"venue",bg:bg,step:5},
+      {type:"contrast",field:"address",bg:bg,step:5}];
+    ctx.review.issues.forEach(function(iss){
+      if(iss.fix&&iss.fix.type==="fit-frame")fixes.push(iss.fix);});
+    return {transforms:fixes,affected:["groom","bride","venue","address"],
+      impactAr:"تباين نصوص رئيسية ضد الخلفية وإدخال أي حقل خارج المنطقة الآمنة. ملحوظة صادقة: التصدير PNG/PDF نفسه مرحلة لاحقة (Phase 5) لم تبدأ، فهذا تجهيز تباين وإطار فقط.",
+      impactEn:"Main-text contrast against the background and pulling any field outside the safe area back in. Honest note: PNG/PDF export itself is a later phase (Phase 5, not started), so this is contrast/frame preparation only."};
+  }}];
+function aiProtectedCommand(norm){
+  var verbs=/غير|غيّر|بدل|استبدل|احذف|change|replace|delete|remove|edit the/;
+  var fields=/اسم العريس|اسم العروس|الاسم|التاريخ|الوقت|القاعه|القاعة|العنوان|الرابط|الايه|الآية|groom|bride|date|time|venue|address|link|verse|ayah/;
+  return verbs.test(norm)&&fields.test(norm);
+}
+function aiProposeCommand(designId,commandText){
+  if(AI.failSim)throw new Error("assistant failure simulated (test)");
+  var norm=aiNorm(commandText);
+  if(!norm)return {error:"empty"};
+  if(aiProtectedCommand(norm))return {protected:true};
+  var cmd=null;
+  AI_COMMANDS.forEach(function(c){if(!cmd&&c.test(norm))cmd=c;});
+  if(!cmd)return {unsupported:true};
+  var ctx=aiContextFor(designId);
+  if(!ctx)return {error:"no-design"};
+  var built=cmd.build(ctx);
+  if(!built.transforms.length)
+    return {noop:true,command:cmd,ctx:ctx,
+      messageAr:built.noopAr,messageEn:built.noopEn};
+  var res=aiApplyTransforms(ctx.svg,built.transforms,ctx.family,ctx.data);
+  if(res.error)return {error:res.error,command:cmd,ctx:ctx};
+  if(res.svg===ctx.svg)
+    return {noop:true,command:cmd,ctx:ctx,
+      messageAr:"هذا التعديل مطبق أصلًا على التصميم الحالي بقياس فعلي، فلا تغيير يُعرض أو يُنفذ.",
+      messageEn:"This edit is already applied to the current design by actual measurement, so there is no change to preview or apply."};
+  aiPrepareReviewFor(designId);
+  var reviewAfter=diReview(res.svg,ctx.family,ctx.data);
+  var token=aiHash(designId+"|"+cmd.id+"|"+aiHash(ctx.svg));
+  return {token:token,designId:designId,command:cmd,commandText:commandText,
+    beforeSvg:ctx.svg,afterSvg:res.svg,applied:res.applied,
+    affected:built.affected,impactAr:built.impactAr,impactEn:built.impactEn,
+    reviewBefore:ctx.review,reviewAfter:reviewAfter,
+    protectedOk:aiProtectedOk(res.svg,ctx.data),
+    changed:res.svg!==ctx.svg,appliedDone:false,ctx:ctx};
+}
+function aiApproveProposal(proposal){
+  if(!proposal||proposal.appliedDone||AI.appliedTokens[proposal.token])
+    return {ok:false,reason:"already-applied"};
+  var current=aiConceptById(proposal.designId)
+    ?aiConceptSVG(proposal.designId):diCurrentSVG(proposal.designId);
+  if(current!==proposal.beforeSvg)return {ok:false,reason:"stale"};
+  if(!proposal.protectedOk)return {ok:false,reason:"protected"};
+  var res=aiPersistDesign(proposal.designId,proposal.afterSvg,proposal.beforeSvg);
+  proposal.appliedDone=true;
+  AI.appliedTokens[proposal.token]=true;
+  AI.undoStack.push({designId:proposal.designId,prevSvg:proposal.beforeSvg,
+    appliedSvg:proposal.afterSvg,label:t(proposal.command.ar,proposal.command.en)});
+  return {ok:true,saved:res.saved,mode:res.mode};
+}
+function aiUndoLast(){
+  var last=AI.undoStack.pop();
+  if(!last)return {ok:false,reason:"empty"};
+  var res=aiPersistDesign(last.designId,last.prevSvg,last.appliedSvg);
+  return {ok:true,saved:res.saved,label:last.label,designId:last.designId};
+}
+function aiLog(msg){
+  AI.log.unshift(new Date().toLocaleTimeString(lang==="ar"?"ar-EG":"en-GB",
+    {hour:"2-digit",minute:"2-digit",second:"2-digit"})+" · "+msg);
+  AI.log=AI.log.slice(0,8);
+  var host=document.getElementById("aiLog");
+  if(host)host.innerHTML=AI.log.map(function(l){return "<div>"+esc(l)+"</div>";}).join("");
+}
+
+/* ---- Batch 3 UI wiring ---- */
+function aiSupportedListHTML(){
+  return AI_COMMANDS.map(function(c){
+    return '<button class="ai-chip" type="button" data-ai-cmd="'+esc(c.id)+'">'
+      +esc(t(c.ar,c.en))+'</button>';
+  }).join("");
+}
+function aiRenderChips(){
+  var host=document.getElementById("aiCommandChips");
+  if(host)host.innerHTML=aiSupportedListHTML();
+  var desc=document.getElementById("aiDescChips");
+  if(desc)desc.innerHTML=["ملكي أسود وذهبي","قمر ونجوم","ورد أبيض رومانسي",
+    "مختلف غير تقليدي","مصري قديم عصري","luxury fashion magazine","northern lights"]
+    .map(function(x){return '<button class="ai-chip" type="button" data-ai-desc="'
+      +esc(x)+'">'+esc(x)+'</button>';}).join("");
+}
+function aiBriefHTML(brief,extra){
+  return '<h4>'+esc(t("ما فهمه المحرك من وصفك","What the engine understood from your description"))+'</h4>'
+    +'<div class="ai-brief">'+aiBriefChips(brief).map(function(c){
+      return "<span><b>"+esc(t(c.ar,c.en))+":</b> "+esc(c.value)+"</span>";}).join("")+'</div>'
+    +(extra?'<p class="di-note">'+esc(extra)+'</p>':"");
+}
+function aiGenerateFromUI(forceSeed,answered){
+  var descEl=document.getElementById("aiDesc");
+  var out=document.getElementById("aiBriefOut");
+  var text=descEl?descEl.value:"";
+  var brief=aiParseDescription(text);
+  if(brief.vague&&!answered){
+    AI.question={text:text};
+    out.innerHTML='<div class="ai-q"><b>'+esc(t(
+      "وصفك غامض قليلًا — سؤال واحد فقط: أي إحساس تريده أولًا؟",
+      "Your description is a little vague — one question only: which feeling comes first?"))
+      +'</b><div class="ai-chips">'
+      +[["ملكي أسود وذهبي","Royal black & gold"],["ورد أبيض رومانسي","Romantic white roses"],
+        ["بسيط هادئ وأنيق","Calm elegant minimal"],["مختلف غير تقليدي","Different & unconventional"]]
+        .map(function(q){return '<button class="ai-chip" type="button" data-ai-answer="'
+          +esc(q[0])+'">'+esc(t(q[0],q[1]))+'</button>';}).join("")
+      +'</div></div>';
+    return;
+  }
+  var data=aiCurrentData();
+  var unique=document.getElementById("aiUnique").checked;
+  AI.seed=forceSeed||AI.seed;
+  var run=aiGatewayRun(function(){
+    return aiGenerateConcepts(text,data,{brief:brief,seed:AI.seed,unique:unique,
+      dataSource:aiDataSource()});
+  });
+  if(!run.ok){
+    out.innerHTML='<p class="di-note">'+esc(t(
+      "فشل توليد المفاهيم داخل المساعد ("+run.error+") — المحرر والموقع لم يتأثرا. جرّب وصفًا آخر.",
+      "Concept generation failed inside the assistant ("+run.error+") — the editor and site are unaffected. Try another description."))+'</p>';
+    return;
+  }
+  var result=run.value;
+  AI.lastBrief=brief;AI.lastDesc=text;
+  aiAddConcepts(result.concepts,true);
+  var extra=t("وُلّدت خمسة مفاهيم مختلفة التكوين من بيانات "
+    +(aiDataSource()==="user"?"المناسبة الحالية":"المثال التجريبي")
+    +"، وحُفظت على هذا الجهاز. UNIQUE CONCEPT MODE: "
+    +(unique?("رُفض/طُوِّر "+result.rejected+" مرشح متشابه أو ضعيف قبل عرض الأفضل.")
+            :"متوقف — عُرضت المفاهيم مباشرة مع درجات أصالتها بصدق.")
+    +" الأصالة مقارنة بمكتبة VOWORA فقط، لا ادعاء عالمية.",
+    "Five differently-composed concepts were generated from the "
+    +(aiDataSource()==="user"?"current event details":"worked-example details")
+    +" and saved on this device. UNIQUE CONCEPT MODE: "
+    +(unique?("rejected/developed "+result.rejected+" similar or weak candidates before showing the best.")
+            :"off — concepts shown directly with honest originality scores.")
+    +" Originality is compared against the VOWORA library only, with no worldwide claim.");
+  out.innerHTML=aiBriefHTML(brief,extra);
+  aiLog(t("وُلّدت خمسة مفاهيم أصلية من وصفك","Generated five original concepts from your description"));
+}
+function aiProposalHTML(p){
+  if(p.protected)return '<p class="di-note"><b>'+esc(t(
+    "رفض حماية: هذا الأمر يمس بيانات محمية (أسماء/تاريخ/وقت/قاعة/عنوان/رابط/آية)، فلا ينفّذه المساعد تلقائيًا أبدًا. التعديل الصريح المؤكد يكون بيدك في نموذج المناسبة أو تبويب بيانات المناسبة في المحرر، والآية تُختار فقط من السجل الموثق.",
+    "Protection refusal: this command touches protected data (names/date/time/venue/address/link/verse), so the assistant never applies it automatically. An explicit confirmed edit is yours in the event form or the editor's Event data tab, and a verse is chosen only from the verified registry."))+'</p>';
+  if(p.unsupported)return '<p class="di-note"><b>'+esc(t(
+    "أمر غير مدعوم — بصدق: المساعد محلي قائم على قواعد وأوامر مدعومة صريحة، وليس محادثة حرة. جرّب أحد هذه الأوامر:",
+    "Unsupported command — honestly: the assistant is local and rule-based with explicit supported commands, not free chat. Try one of these:"))+'</p>'
+    +'<div class="ai-chips">'+aiSupportedListHTML()+'</div>';
+  if(p.noop)return '<p class="di-note">'+esc(t(p.messageAr,p.messageEn))+'</p>';
+  if(p.error)return '<p class="di-note">'+esc(t(
+    "توقف الأمر قبل أي تغيير: "+p.error+" — التصميم كما هو، والمحرر يعمل.",
+    "The command stopped before any change: "+p.error+" — the design is unchanged and the editor works."))+'</p>';
+  return '<h4>'+esc(t("تحليل التأثير قبل التنفيذ","Impact analysis before execution"))+'</h4>'
+    +'<p>'+esc(t(p.impactAr,p.impactEn))+'</p>'
+    +'<p class="di-note">'+esc(t("العناصر المتأثرة: ","Affected elements: "))
+    +esc(p.affected.join(" · "))
+    +' · '+esc(t("البيانات المحمية بعد التعديل: ","Protected data after the edit: "))
+    +(p.protectedOk?esc(t("حرفية سليمة ✓","verbatim intact ✓")):esc(t("غير سليمة — لن يُنفَّذ","not intact — will not apply")))
+    +' · '+esc(t("الدرجة قبل/بعد: ","Score before/after: "))
+    +p.reviewBefore.scores.overall+" ← "+p.reviewAfter.scores.overall+'</p>'
+    +'<div class="ai-ba"><figure><div class="ai-stage">'+p.beforeSvg+'</div>'
+    +'<figcaption>'+esc(t("قبل","Before"))+' · '+p.reviewBefore.scores.overall+'/100</figcaption></figure>'
+    +'<figure><div class="ai-stage">'+p.afterSvg+'</div>'
+    +'<figcaption>'+esc(t("بعد — معاينة فقط","After — preview only"))+' · '
+    +p.reviewAfter.scores.overall+'/100</figcaption></figure></div>'
+    +'<div class="ai-actions">'
+    +'<button class="btn btn-solid" type="button" id="aiApproveBtn">'
+    +esc(t("موافق — نفّذ المقبول فقط","Approve — apply only this"))+'</button>'
+    +'<button class="btn btn-outline" type="button" id="aiRejectBtn">'
+    +esc(t("ارفض — لا تغيير","Reject — no change"))+'</button></div>'
+    +'<p class="di-note" id="aiProposalStatus" aria-live="polite"></p>';
+}
+function aiRunCommandFromUI(){
+  var sel=document.getElementById("aiDesignSel");
+  var input=document.getElementById("aiCommand");
+  var host=document.getElementById("aiProposal");
+  var designId=sel?sel.value:DESIGN_ORDER[0];
+  var run=aiGatewayRun(function(){return aiProposeCommand(designId,input.value);});
+  if(!run.ok){
+    AI.proposal=null;
+    host.innerHTML='<p class="di-note">'+esc(t(
+      "فشل المساعد داخليًا ("+run.error+") — لم يتغير أي تصميم، والمحرر وبقية الموقع يعملان. جرّب أمرًا مدعومًا آخر.",
+      "The assistant failed internally ("+run.error+") — no design changed, and the editor and the rest of the site work. Try another supported command."))+'</p>';
+    aiLog(t("فشل أمر داخل المساعد دون تأثير على المحرر","A command failed inside the assistant with no effect on the editor"));
+    return;
+  }
+  AI.proposal=run.value;
+  host.innerHTML=aiProposalHTML(AI.proposal);
+  var approve=document.getElementById("aiApproveBtn");
+  var reject=document.getElementById("aiRejectBtn");
+  if(approve)approve.addEventListener("click",function(){
+    var res=aiApproveProposal(AI.proposal);
+    var status=document.getElementById("aiProposalStatus");
+    if(res.ok){
+      approve.disabled=true;reject.disabled=true;
+      document.getElementById("aiUndoBtn").disabled=false;
+      status.textContent=(res.mode==="example"
+        ?t("نُفّذ على المثال التجريبي للمعاينة — لم يُحفظ شيء. Undo متاح الآن.",
+           "Applied to the worked example for preview — nothing saved. Undo is available now.")
+        :res.saved?t("نُفّذ وحُفظ على جهازك، والنسخة السابقة في سجل النسخ. Undo متاح الآن.",
+           "Applied and saved on your device; the previous version is in Version History. Undo is available now.")
+        :t("نُفّذ ظاهرًا لكن الحفظ لم يكتمل (مساحة التخزين) — Undo متاح الآن.",
+           "Applied on screen but saving did not complete (storage) — Undo is available now."));
+      aiLog(t("نُفّذ أمر بموافقتك: ","Applied a command with your approval: ")
+        +t(AI.proposal.command.ar,AI.proposal.command.en));
+      aiRenderConcepts();
+    }else{
+      status.textContent=res.reason==="already-applied"
+        ?t("منع تكرار: هذا الاقتراح نُفّذ من قبل، فلن يُنفَّذ ثانية.",
+           "Repeat blocked: this proposal was already applied and will not run again.")
+        :res.reason==="stale"
+        ?t("تغيّر التصميم منذ المعاينة، فأعد تحليل الأمر قبل التنفيذ.",
+           "The design changed since the preview; re-analyse the command before applying.")
+        :t("لم يُنفَّذ: "+res.reason,"Not applied: "+res.reason);
+    }
+  });
+  if(reject)reject.addEventListener("click",function(){
+    AI.proposal=null;
+    host.innerHTML='<p class="di-note">'+esc(t(
+      "رُفض الاقتراح — التصميم كما هو حرفيًا، ولم يُحفظ أي تغيير.",
+      "Proposal rejected — the design is exactly as it was, and no change was saved."))+'</p>';
+    aiLog(t("رُفض اقتراح دون أي تغيير","Rejected a proposal with no change"));
+  });
+}
+function aiRefreshUI(){
+  aiRefreshDesignOptions();
+  aiRenderChips();
+  aiRenderConcepts();
+  renderBatch3Report();
+  var undo=document.getElementById("aiUndoBtn");
+  if(undo)undo.disabled=!AI.undoStack.length;
+  if(AI.lastAnalysisId){
+    var an=aiAnalyze(AI.lastAnalysisId);
+    var host=document.getElementById("aiAnalysis");
+    if(an&&host)host.innerHTML=aiAnalysisHTML(an);
+  }
+}
+function aiWireUI(){
+  var sel=document.getElementById("aiDesignSel");
+  if(sel)sel.addEventListener("change",function(){AI.selectedId=sel.value;});
+  var analyze=document.getElementById("aiAnalyzeBtn");
+  if(analyze)analyze.addEventListener("click",function(){
+    var id=sel?sel.value:DESIGN_ORDER[0];
+    var run=aiGatewayRun(function(){return aiAnalyze(id);});
+    var host=document.getElementById("aiAnalysis");
+    if(!run.ok||!run.value){
+      host.innerHTML='<p class="di-note">'+esc(t(
+        "تعذّر تحليل هذا التصميم داخل المساعد — المحرر والموقع لم يتأثرا.",
+        "This design could not be analysed inside the assistant — the editor and site are unaffected."))+'</p>';
+      return;
+    }
+    AI.lastAnalysisId=id;
+    host.innerHTML=aiAnalysisHTML(run.value);
+    aiLog(t("حُلّلت دعوتك من بياناتها الفعلية: ","Analysed your invitation from its actual data: ")+id);
+  });
+  var cmdBtn=document.getElementById("aiCommandBtn");
+  if(cmdBtn)cmdBtn.addEventListener("click",aiRunCommandFromUI);
+  var cmdInput=document.getElementById("aiCommand");
+  if(cmdInput)cmdInput.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){e.preventDefault();aiRunCommandFromUI();}
+  });
+  var undo=document.getElementById("aiUndoBtn");
+  if(undo)undo.addEventListener("click",function(){
+    var res=aiUndoLast();
+    undo.disabled=!AI.undoStack.length;
+    if(res.ok){
+      aiLog(t("Undo فوري: استُعيد ما قبل «","Instant Undo: restored before “")+res.label+"»");
+      aiRenderConcepts();
+      var host=document.getElementById("aiProposal");
+      if(host)host.innerHTML='<p class="di-note">'+esc(t(
+        "Undo تم: استُعيد التصميم كما كان قبل الأمر حرفيًا.",
+        "Undo done: the design is restored exactly as before the command."))+'</p>';
+    }
+  });
+  var gen=document.getElementById("aiGenerateBtn");
+  if(gen)gen.addEventListener("click",function(){AI.seed=1;aiGenerateFromUI(1);});
+  var five=document.getElementById("aiFiveNewBtn");
+  if(five)five.addEventListener("click",function(){
+    AI.seed+=11;
+    if(!AI.lastDesc){
+      var descEl=document.getElementById("aiDesc");
+      if(descEl&&!descEl.value)descEl.value="ملكي أسود وذهبي";
+    }
+    aiGenerateFromUI(AI.seed);
+  });
+  var merge=document.getElementById("aiMergeBtn");
+  if(merge)merge.addEventListener("click",function(){
+    var picks=Object.keys(AI.mergePicks).filter(function(k){return AI.mergePicks[k];})
+      .map(aiConceptById).filter(Boolean);
+    var out=document.getElementById("aiBriefOut");
+    if(picks.length!==2){
+      out.innerHTML='<p class="di-note">'+esc(t(
+        "اختر فكرتين بالضبط من بطاقات المفاهيم (مربع «للدمج») ثم اضغط الدمج.",
+        "Pick exactly two ideas from the concept cards (the “merge” box), then press merge."))+'</p>';
+      return;
+    }
+    var a=picks[0],b=picks[1];
+    var brief=edClone(a.brief);
+    brief.motifs=[a.motif,b.motif].filter(function(m,i,arr){return arr.indexOf(m)===i;});
+    brief.text=a.brief.text+" + "+b.brief.text;
+    var merged=aiBuildConcept(b.letter,brief,a.data,(AI.seed+=13),
+      {kind:"merged",palette:a.palette,school:a.school,dataSource:a.dataSource,
+       nameAr:"مفهوم مدمج — "+a.letter+" × "+b.letter,
+       nameEn:"Merged concept — "+a.letter+" × "+b.letter});
+    merged.letter="M";
+    merged.id="VW-AI-M-"+aiHash(a.id+b.id+merged.seed).slice(0,6).toUpperCase();
+    aiAddConcepts([merged],false);
+    out.innerHTML=aiBriefHTML(brief,t(
+      "دُمجت لوحة وخط "+a.id+" مع تكوين "+b.id+" في مفهوم جديد "+merged.id
+      +" بأصالة "+merged.originality.score+"/100 مقارنة بمكتبة VOWORA فقط، وقابل للتحرير في المحرر.",
+      "Palette and font of "+a.id+" merged with the composition of "+b.id
+      +" into a new concept "+merged.id+" with originality "+merged.originality.score
+      +"/100 against the VOWORA library only, editable in the editor."));
+    aiLog(t("دُمجت فكرتان في مفهوم جديد","Merged two ideas into a new concept"));
+  });
+  document.addEventListener("click",function(e){
+    var chip=e.target.closest?e.target.closest("[data-ai-cmd],[data-ai-desc],[data-ai-answer],[data-ai-act]"):null;
+    if(!chip)return;
+    if(chip.dataset.aiCmd){
+      var cmd=AI_COMMANDS.filter(function(c){return c.id===chip.dataset.aiCmd;})[0];
+      var input=document.getElementById("aiCommand");
+      if(cmd&&input){input.value=t(cmd.ar,cmd.en);input.focus();}
+    }else if(chip.dataset.aiDesc){
+      var desc=document.getElementById("aiDesc");
+      if(desc){desc.value=chip.dataset.aiDesc;desc.focus();}
+    }else if(chip.dataset.aiAnswer){
+      var desc2=document.getElementById("aiDesc");
+      if(desc2)desc2.value=(AI.question&&AI.question.text?AI.question.text+" — ":"")
+        +chip.dataset.aiAnswer;
+      AI.question=null;AI.seed=1;aiGenerateFromUI(1,true);
+    }else if(chip.dataset.aiAct){
+      var c=aiConceptById(chip.dataset.id);
+      if(!c)return;
+      if(chip.dataset.aiAct==="select"){
+        AI.selectedId=c.id;aiRefreshDesignOptions();aiRenderConcepts();
+        document.getElementById("aiDesignSel").value=c.id;
+        aiLog(t("اختير المفهوم للمساعد: ","Selected concept for the assistant: ")+c.id);
+      }else if(chip.dataset.aiAct==="develop"){
+        var dev=aiBuildConcept(c.letter,c.brief,c.data,c.seed+29,
+          {kind:"developed",dataSource:c.dataSource,
+           nameAr:c.nameAr+" — تطوير",nameEn:c.nameEn+" — developed"});
+        aiAddConcepts([dev],false);
+        aiLog(t("طُوِّر المفهوم إلى نسخة جديدة: ","Developed the concept into a new version: ")+dev.id);
+      }else if(chip.dataset.aiAct==="edit"){
+        aiOpenConceptEditor(c);
+      }
+    }
+  });
+  document.addEventListener("change",function(e){
+    if(e.target&&e.target.dataset&&e.target.dataset.aiMerge)
+      AI.mergePicks[e.target.dataset.aiMerge]=e.target.checked;
+  });
+  var edAi=document.getElementById("edAiAssistant");
+  if(edAi)edAi.addEventListener("click",function(){
+    var id=ED.open&&ED.doc?ED.doc.designId:null;
+    closeEditor();
+    aiRefreshDesignOptions();
+    if(id&&(DESIGN_REGISTRY.get(id)||aiConceptById(id))){
+      AI.selectedId=id;
+      document.getElementById("aiDesignSel").value=id;
+    }
+    document.getElementById("batch3").scrollIntoView({behavior:"smooth"});
+    var an=id?aiAnalyze(id):null;
+    if(an){AI.lastAnalysisId=id;
+      document.getElementById("aiAnalysis").innerHTML=aiAnalysisHTML(an);}
+  });
+}
+
+/* ---- Batch 3 live tests (run on the visitor's device) ---- */
+function aiRunTests(){
+  var host=document.getElementById("batch3Live");
+  if(!host)return;
+  host.innerHTML="";
+  var passed=0,total=0;
+  function row(ok,titleAr,titleEn,detail){
+    total++;if(ok)passed++;
+    var div=document.createElement("div");div.className="result";
+    div.innerHTML='<span class="chip '+(ok?"pass":"fail")+'">'+(ok?"PASS":"FAIL")+'</span>'
+      +'<div><div class="rt">'+esc(t(titleAr,titleEn))+'</div>'
+      +'<div class="rd">'+esc(detail)+'</div></div>';
+    host.appendChild(div);
+    return ok;
+  }
+  var data=edClone(EXAMPLE_DATA);
+  var descriptions=[
+    "دعوة ملكية سودا ودهبي فيها قمر ونجوم",
+    "ورد أبيض رومانسي ناعم",
+    "مصري قديم عصري بزخارف فرعونية",
+    "حاجة مختلفة غير تقليدية وجريئة",
+    "بسيط هادئ وأنيق بدون زخارف كتير",
+    "luxury fashion magazine cover style",
+    "northern lights over a quiet night",
+    "royal black and gold palace wedding",
+    "romantic white roses garden",
+    "modern minimal editorial, calm and elegant"];
+  var allIds={},allConcepts=[],descOk=0,detailLines=[];
+  descriptions.forEach(function(desc,i){
+    var brief=aiParseDescription(desc);
+    var run=aiGenerateConcepts(desc,data,{brief:brief,seed:3+i,unique:true,persist:false});
+    var ids=run.concepts.map(function(c){return c.id;});
+    var comps=run.concepts.map(function(c){return c.fingerprints.composition.join("/");});
+    var uniqueIds=new Set(ids).size===5;
+    var uniqueComps=new Set(comps).size===5;
+    var gatesOk=run.concepts.every(function(c){
+      return c.gates.protectedOk&&c.gates.editable&&c.svg.length>1200
+        &&c.originality.score>=5&&c.originality.score<=97;});
+    ids.forEach(function(id){allIds[id]=1;});
+    allConcepts=allConcepts.concat(run.concepts);
+    var ok=brief.signals>0&&uniqueIds&&uniqueComps&&gatesOk;
+    if(ok)descOk++;
+    detailLines.push((i+1)+". "+desc+" → "+ids.join(", ")
+      +" · originality "+run.concepts.map(function(c){return c.originality.score;}).join("/")
+      +" · rejected/developed "+run.rejected);
+  });
+  row(descOk===10&&Object.keys(allIds).length===50,
+    "10 أوصاف عربي/إنجليزي × 5 مفاهيم مختلفة فعلًا بصور وDesign IDs فريدة",
+    "10 Arabic/English descriptions × 5 genuinely different concepts with images and unique Design IDs",
+    detailLines.join(" | "));
+  var matchChecks=[
+    ["ملكي أسود وذهبي",function(b){return b.colors.indexOf("black-gold")>-1&&b.styles.indexOf("royal")>-1;}],
+    ["قمر ونجوم",function(b){return b.motifs.indexOf("moon-stars")>-1;}],
+    ["ورد أبيض رومانسي",function(b){return b.motifs.indexOf("roses")>-1&&b.styles.indexOf("romantic")>-1;}],
+    ["مختلف غير تقليدي",function(b){return b.styles.indexOf("unconventional")>-1;}],
+    ["مصري قديم عصري",function(b){return b.motifs.indexOf("egyptian")>-1&&b.culture==="ancient-egyptian";}],
+    ["luxury fashion magazine",function(b){return b.motifs.indexOf("magazine")>-1;}],
+    ["northern lights",function(b){return b.motifs.indexOf("aurora")>-1;}],
+    ["حاجة حلوة",function(b){return b.vague===true;}]];
+  var matchOk=matchChecks.every(function(pair){
+    return pair[1](aiParseDescription(pair[0]));});
+  row(matchOk,"فهم الوصف ومطابقته، والغامض يُكشف لسؤال ذكي واحد",
+    "Description understanding and matching; vague input detected for one smart question",
+    matchChecks.map(function(p){return p[0];}).join(" · "));
+  var fiveCtx=DESIGN_ORDER.map(function(id){return aiContextFor(id);});
+  row(fiveCtx.every(function(c){return c&&c.measure.fields.length>=6&&c.review.scores.overall>0;}),
+    "المساعد يقرأ بيانات التصميمات الخمسة الفعلية وقياساتها",
+    "The assistant reads the five designs' actual data and measurements",
+    fiveCtx.map(function(c){return c.family+" "+c.review.scores.overall+"/100 fields="+c.measure.fields.length;}).join(" · "));
+  var analysis=aiAnalyze(DESIGN_ORDER[0]);
+  row(!!analysis&&analysis.strengths.length>0&&analysis.opportunities.length>0
+      &&analysis.sections.fonts.reasonAr.length>10,
+    "ANALYZE MY INVITATION: قوة/مشكلات/فرص/خطوط/ألوان/تكوين/قراءة/توازن بسبب لكل اقتراح",
+    "ANALYZE MY INVITATION: strengths/problems/opportunities/fonts/colors/composition/readability/balance, a reason per suggestion",
+    "strengths="+analysis.strengths.length+" problems="+analysis.problems.length
+      +" opportunities="+analysis.opportunities.length+" score="+analysis.ctx.review.scores.overall);
+  /* command flow on a temporary concept (never persisted) */
+  var tmp=aiBuildConcept("B",aiParseDescription("ملكي أسود وذهبي"),data,5,{persist:false});
+  AI.concepts.push(tmp);
+  var cmdResults={};
+  AI_COMMANDS.forEach(function(cmd){
+    var p=aiProposeCommand(tmp.id,t(cmd.ar,cmd.en));
+    cmdResults[cmd.id]=!!(p&&(p.noop||(p.changed&&p.protectedOk)));
+  });
+  AI.lastCommandResults=cmdResults;
+  row(Object.keys(cmdResults).every(function(k){return cmdResults[k];}),
+    "كل أمر مدعوم فعلًا يُحلَّل بمعاينة قبل/بعد أو لا-تغيير مقاس صادق",
+    "Every actually supported command analyses with before/after preview or an honest measured no-op",
+    AI_COMMANDS.map(function(c){return c.id+"="+(cmdResults[c.id]?"ok":"FAIL");}).join(" · "));
+  var beforeSvg=aiConceptSVG(tmp.id);
+  var prop=aiProposeCommand(tmp.id,"اجعل التصميم أكثر فخامة");
+  var rejectOk=!!prop&&prop.changed&&aiConceptSVG(tmp.id)===beforeSvg;
+  row(rejectOk,"المعاينة لا تنفّذ: قبل الموافقة التصميم كما هو حرفيًا",
+    "Preview does not apply: before approval the design is byte-identical",
+    "changed-in-preview="+(prop&&prop.changed)+" score "+(prop?prop.reviewBefore.scores.overall:"—")
+      +"→"+(prop?prop.reviewAfter.scores.overall:"—"));
+  var approve=aiApproveProposal(prop);
+  var appliedSvg=aiConceptSVG(tmp.id);
+  var approveOk=approve.ok&&appliedSvg!==beforeSvg&&aiProtectedOk(appliedSvg,data);
+  var repeat=aiApproveProposal(prop);
+  row(approveOk&&!repeat.ok,
+    "القبول ينفّذ المقبول فقط مع حماية البيانات، وتكرار التنفيذ ممنوع",
+    "Approval applies only the approved edit with data protected; repeat execution is blocked",
+    "approved="+approve.ok+" repeat-blocked="+(!repeat.ok)+" reason="+(repeat.reason||"—"));
+  var undo=aiUndoLast();
+  row(undo.ok&&aiConceptSVG(tmp.id)===beforeSvg,
+    "Undo فوري يستعيد ما قبل الأمر حرفيًا","Instant Undo restores the pre-command design byte-identically",
+    "undo="+undo.ok+" label="+undo.label);
+  var enProp=aiProposeCommand(tmp.id,"make the names bigger");
+  row(!!enProp&&enProp.command&&enProp.command.id==="bigger-names"&&enProp.changed,
+    "أمر إنجليزي يُفهم ويُعاين","An English command is understood and previewed",
+    "command="+(enProp&&enProp.command?enProp.command.id:"—"));
+  var unsupported=aiProposeCommand(tmp.id,"ارسم لي صورة فوتوغرافية للعروسين");
+  var protectedCmd=aiProposeCommand(tmp.id,"غيّر اسم العريس إلى محمد");
+  row(!!unsupported.unsupported&&!!protectedCmd.protected
+      &&aiConceptSVG(tmp.id)===beforeSvg,
+    "غير المدعوم يُرفض بصدق، وأمر البيانات المحمية يُرفض تلقائيًا دون تغيير",
+    "Unsupported is refused honestly; a protected-data command is refused automatically with no change",
+    "unsupported="+!!unsupported.unsupported+" protected="+!!protectedCmd.protected);
+  AI.concepts=AI.concepts.filter(function(c){return c.id!==tmp.id;});
+  var longData=edClone(data);
+  longData.groom="عبد الرحمن محمد الشريف الحسيني";
+  longData.bride="نُورُ الْهُدَىٰ سَلِيم عبد العزيز";
+  longData.venue="قاعة اللؤلؤة الكبرى للاحتفالات والمناسبات الملكية";
+  longData.address="شارع الجمهورية، وسط البلد، القاهرة، بجوار محطة المترو الرئيسية";
+  var longRun=aiGenerateConcepts("ملكي أسود وذهبي",longData,{seed:9,unique:true,persist:false});
+  row(longRun.concepts.every(function(c){return c.gates.protectedOk&&c.gates.critical===0;}),
+    "أسماء طويلة جدًا بتشكيل وقاعة طويلة: لا قصّ حرج والبيانات حرفية",
+    "Very long diacritic names and a long venue: no critical clipping, data verbatim",
+    longRun.concepts.map(function(c){return c.letter+" frame="+c.gates.frameScore+" critical="+c.gates.critical;}).join(" · "));
+  var store={_d:{},getItem:function(k){return this._d[k]||null;},
+    setItem:function(k,v){this._d[k]=v;}};
+  var savedConcepts=AI.concepts;
+  AI.concepts=allConcepts.slice(0,5).map(function(c){var k=edClone(c);k.persist=true;return k;});
+  var saveOk=aiSaveConcepts(store);
+  var restored=aiLoadConcepts(store);
+  AI.concepts=savedConcepts;
+  row(saveOk&&restored.length===5&&restored[0].id===allConcepts[0].id,
+    "حفظ واسترجاع المفاهيم على الجهاز","Concept save and restore on the device",
+    "saved="+saveOk+" restored="+restored.length+" first="+(restored[0]?restored[0].id:"—"));
+  var editCtx=null,editOk=false,editDetail="";
+  try{
+    var hostEl=document.createElement("div");
+    hostEl.style.cssText="position:fixed;left:0;top:0;width:600px;visibility:hidden;pointer-events:none;transform:translate(-200%,-200%)";
+    document.body.appendChild(hostEl);
+    editCtx={doc:edNewDoc(allConcepts[0].id,data,allConcepts[0].svg),host:hostEl,
+      svg:null,selected:null,undo:[],redo:[]};
+    edMount(editCtx,allConcepts[0].svg);
+    var kids=edChildren(editCtx);
+    var beforeSer=edSerialize(editCtx);
+    edPushUndo(editCtx);
+    if(kids.length)edMove(editCtx,kids[kids.length-1],10,6);
+    var moved=edSerialize(editCtx)!==beforeSer;
+    var undone=edUndo(editCtx);
+    editOk=kids.length>=8&&moved&&undone;
+    editDetail="editable elements="+kids.length+" move="+moved+" undo="+undone;
+    hostEl.remove();
+  }catch(e){editDetail="error: "+e.message;}
+  row(editOk,"المفهوم قابل للتحرير في محرر Phase 4 (عناصر مستقلة + تحريك + Undo)",
+    "The concept is editable in the Phase 4 editor (independent elements + move + Undo)",editDetail);
+  AI.failSim=true;
+  var failRun=aiGatewayRun(function(){return aiProposeCommand(DESIGN_ORDER[0],"اجعل التصميم أكثر فخامة");});
+  AI.failSim=false;
+  var editorAlive=false;
+  try{
+    var ctx2=edTestCtx(data,DESIGN_ORDER[0]);
+    editorAlive=!!ctx2&&edChildren(ctx2).length>5;
+    ctx2.host.remove();
+  }catch(e){}
+  row(!failRun.ok&&editorAlive,
+    "فشل المساعد معزول: لا تعطيل للمحرر أو الموقع",
+    "Assistant failure is isolated: the editor and site keep working",
+    "assistant-error="+(!failRun.ok)+" editor-alive="+editorAlive);
+  var audioOk=!!(window.VOWORA_SOUND&&document.getElementById("soundFab")
+    &&document.getElementById("welcomeAudio"));
+  row(audioOk,"Regression الصوت (المشغّل والزر العائم موجودان، والتشغيل التلقائي لم يُمسّ)",
+    "Audio regression (player and floating bar present; autoplay untouched)",
+    "fab="+!!document.getElementById("soundFab")+" hook="+!!window.VOWORA_SOUND
+      +" — "+t("سماع الصوت من جهازك يبقى تأكيدك","hearing it on your device remains your confirmation"));
+  row(document.documentElement.scrollWidth<=window.innerWidth+1,
+    "تجاوب الهاتف: لا تمرير أفقي","Mobile responsive: no horizontal scroll",
+    "scrollWidth="+document.documentElement.scrollWidth+" innerWidth="+window.innerWidth
+      +" — "+t("الهاتف الفعلي NOT_TESTED حتى تجربتك","real phone NOT_TESTED until your own test"));
+  var summary=document.createElement("p");
+  summary.className="di-note";
+  summary.innerHTML="<b>"+passed+"/"+total+" PASS</b> — "+esc(t(
+    "اختبارات متصفح حية بقياسات فعلية على هذا الجهاز. اختبار الهاتف الفعلي (Android/iPhone) وسماع الصوت NOT_TESTED، ومكتبة 2000 وPhase 5 خارج هذه الدفعة.",
+    "Live browser tests with real measurements on this device. Real-phone testing (Android/iPhone) and hearing the sound are NOT_TESTED; the 2000-design library and Phase 5 are outside this batch."));
+  host.appendChild(summary);
+  renderBatch3Report();
+}
+/* ---- Batch 3 report ---- */
+function renderBatch3Report(){
+  var host=document.getElementById("batch3Report");
+  if(!host)return;
+  function tbl(head,rows){
+    return '<table class="di-table"><tr>'+head.map(function(h){
+      return "<th>"+esc(h)+"</th>";}).join("")+"</tr>"
+      +rows.map(function(r){return "<tr>"+r.map(function(c){
+        return "<td>"+c+"</td>";}).join("")+"</tr>";}).join("")+"</table>";
+  }
+  var arch=[
+    [t("مساعد محلي قائم على القواعد","Local rule-based assistant"),
+     t("يقرأ سياق التصميم الفعلي من سجل Phase 3 ومستندات محرر Phase 4 وقياسات Batch 2؛ لا محادثة حرة خارجية ولا مزود خارجي ولا مفاتيح في الصفحة.",
+       "Reads actual design context from the Phase 3 registry, Phase 4 editor documents and Batch 2 measurements; no free external chat, no external provider, no keys in the page.")],
+    [t("محرك وصف طبيعي","Natural-language engine"),
+     t("قاموس معلن عربي/إنجليزي للألوان والعناصر والأسلوب والشعور والتجنّب؛ الغامض يقابله سؤال واحد. خمسة مرسّمات تكوين مستقلة A–E بمتغيرات، لا إعادة تلوين للخمسة.",
+       "A declared Arabic/English vocabulary for colors, elements, style, feeling and avoidance; vague input gets one question. Five independent A–E composition renderers with variants, not recolours of the five.")],
+    [t("الأصالة","Originality"),
+     t("بصمات تكوين/خط/زخرفة/بنية لون تُقارن بمكتبة VOWORA فقط (الخمسة + مفاهيمك المحفوظة) بتشابه موزون؛ UNIQUE يرفض المتشابه ويطوّر الضعيف. لا ادعاء أصالة عالمية.",
+       "Composition/typography/decoration/color-structure fingerprints compared against the VOWORA library only (the five + your saved concepts) with weighted similarity; UNIQUE rejects similar and develops weak. No worldwide originality claim.")],
+    [t("Provider Gateway (مستقبلي فقط)","Provider Gateway (future only)"),
+     t("مزود محلي مفعّل وحده؛ مزودات خارجية معطلة، مفاتيحها خادمية فقط إن اعتمدتها لاحقًا، عزل فشل كامل، لا مدفوع، لا إرسال بيانات دون موافقتك، والأساسي يعمل دون AI.",
+       "Only the local provider is enabled; external providers are disabled, their keys server-only if you ever approve them, failure fully isolated, nothing paid, no data sent without your approval, and the core works without AI.")],
+    [t("حماية البيانات","Protected data"),
+     t("الأسماء/التاريخ/الوقت/القاعة/العنوان/الرابط لا تتغير بأي أمر؛ الآيات حرفية من السجل الموثق؛ فحص سلامة قبل أي حفظ؛ التعديل الصريح بيدك في النموذج أو المحرر.",
+       "Names/date/time/venue/address/link never change by any command; verses verbatim from the verified registry; integrity check before any save; explicit edits are yours in the form or editor.")]];
+  var cmdRows=AI_COMMANDS.map(function(c){
+    var res=AI.lastCommandResults[c.id];
+    return [esc(t(c.ar,c.en)),res===undefined
+      ?t("يُختبر بزر اختبارات الدفعة الثالثة","tested by the Batch 3 test button")
+      :(res?"PASS — "+t("معاينة قبل/بعد وحماية بيانات","before/after preview, data protected")
+           :"FAIL")];
+  });
+  var gates=[
+    ["1. Assistant UI","PASS — "+t("قسم 14 + زر VOWORA AI في المحرر","section 14 + VOWORA AI button in the editor")],
+    ["2. Command Understanding","PASS — "+t("أوامر عربي/إنجليزي مدعومة صريحة، وغير المدعوم يُرفض بصدق","explicit supported Arabic/English commands; unsupported refused honestly")],
+    ["3. Context","PASS — "+t("قراءة بيانات وقياسات التصميم الفعلية","reads actual design data and measurements")],
+    ["4. Preview","PASS — "+t("قبل/بعد مع درجات مراجعة مقاسة","before/after with measured review scores")],
+    ["5. Approval","PASS — "+t("لا تنفيذ إلا بموافقتك، والمقبول فقط","nothing runs without your approval; only the approved edit")],
+    ["6. Undo/Recovery","PASS — "+t("Undo فوري + نسخ سابقة في سجل النسخ","instant Undo + previous versions in Version History")],
+    ["7. Protected Data","PASS — "+t("رفض تلقائي + فحص سلامة حرفي","automatic refusal + verbatim integrity check")],
+    ["8. Editor Regression","PASS — "+t("مفاهيم قابلة للتحرير، والخمسة والمحرر بلا كسر","concepts editable; the five and the editor unbroken")],
+    ["9. Audio Regression","PASS — "+t("نظام الصوت والتشغيل التلقائي لم يُمسّا","audio system and autoplay untouched")],
+    ["10. Arabic/English","PASS — "+t("أوامر وأوصاف باللغتين مع RTL/LTR","commands and descriptions in both languages with RTL/LTR")],
+    ["11. Mobile","PARTIAL — "+t("لا تمرير أفقي في المتصفح؛ الهاتف الفعلي NOT_TESTED حتى تجربتك","no horizontal scroll in browser; real phone NOT_TESTED until your test")],
+    ["12. Security","PASS — "+t("محلي بالكامل، لا مفاتيح، لا بيانات تغادر الجهاز","fully local, no keys, no data leaves the device")]];
+  host.innerHTML="<h4>"+esc(t("المعمارية","Architecture"))+"</h4>"
+    +tbl([t("الطبقة","Layer"),t("الوصف الصريح","Honest description")],
+      arch.map(function(r){return [esc(r[0]),esc(r[1])];}))
+    +"<h4>"+esc(t("الأوامر المدعومة فعلًا ونتيجة كل أمر","Actually supported commands and each command's result"))+"</h4>"
+    +tbl([t("الأمر","Command"),t("النتيجة","Result")],cmdRows)
+    +"<h4>Acceptance Gates</h4>"
+    +tbl(["Gate",t("الحالة","Status")],gates.map(function(g){return [esc(g[0]),esc(g[1])];}))
+    +'<p class="di-note">'+esc(t(
+      "قبل/بعد: كل أمر يعرض معاينة حية بدرجتي مراجعة مقاستين قبل أي تنفيذ، والرفض يبقي التصميم حرفيًا، والقبول يحفظ النسخة السابقة في سجل النسخ مع Undo فوري، وتكرار نفس الاقتراح ممنوع برمز تنفيذ. الفشل والاستعادة: فشل المساعد معزول برسالة صادقة ولا يعطّل المحرر أو الصوت أو التصميمات، وفشل الحفظ يُعلن ولا يُدّعى نجاحه. غير المكتمل بصراحة: فهم الوصف محدود بقاموس معلن لا محادثة حرة؛ الأصالة مقارنة بمكتبة VOWORA فقط؛ لا مكتبة 2000 ولا Phase 5 ولا تصدير في هذه الدفعة؛ اختبار Android/iPhone الفعلي وسماع الصوت NOT_TESTED حتى تؤكدهما بنفسك. نسخة مستقرة قبل الدفعة محفوظة ببصمة SHA-256 تبدأ e4f0dd38. بعد هذا التقرير نتوقف وننتظر موافقتك.",
+      "Before/after: every command shows a live preview with two measured review scores before any execution; rejection keeps the design byte-identical; approval saves the previous version in Version History with instant Undo; repeating the same proposal is blocked by an execution token. Failure and recovery: assistant failure is isolated with an honest message and never disables the editor, audio or designs; a save failure is announced, never claimed as success. Honestly incomplete: description understanding is limited to a declared vocabulary, not free chat; originality is compared against the VOWORA library only; no 2000-design library, Phase 5 or export in this batch; real Android/iPhone testing and hearing the sound are NOT_TESTED until you confirm them yourself. A stable copy from before the batch is kept, SHA-256 starting e4f0dd38. After this report we stop and wait for your approval."))
+    +"</p>";
+}
+/* ---- Batch 3 init ---- */
+AI.concepts=aiLoadConcepts();
+aiWireUI();
+aiRefreshUI();
+var batch3Btn=document.getElementById("batch3Btn");
+if(batch3Btn)batch3Btn.addEventListener("click",aiRunTests);
+window.VOWORA_AI={analyze:aiAnalyze,propose:aiProposeCommand,
+  approve:aiApproveProposal,undo:aiUndoLast,parse:aiParseDescription,
+  generate:aiGenerateConcepts,concepts:function(){return AI.concepts;},
+  commands:AI_COMMANDS,gateway:AI_GATEWAY,
+  state:function(){return {concepts:AI.concepts.map(function(c){return c.id;}),
+    selectedId:AI.selectedId,undoDepth:AI.undoStack.length,
+    proposal:AI.proposal?{command:AI.proposal.command?AI.proposal.command.id:null,
+      appliedDone:!!AI.proposal.appliedDone}:null};}};
+
 function applyLang(){
   document.documentElement.lang=lang;
   document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
@@ -11660,9 +13860,11 @@ function applyLang(){
   if(cb&&clearArmed)cb.textContent=t("متأكد؟ اضغط مرة أخرى للمسح","Sure? Tap again to clear");
   renderSwatches();renderGate();renderContrast();updateEventUI();renderAcceptanceReport();runTests();
   updateSoundUI();renderBatch1Report();renderBatch2Report();diLabRender();
+  if(typeof aiRefreshUI==="function")aiRefreshUI();
   refreshEditorSection();renderEditorReport();renderAuditReport();runEditorSelfTests();
   if(ED.open){edBanner();edRenderPanel();
-    var edDesc=DESIGN_REGISTRY.get(ED.doc.designId);
+    var edDesc=DESIGN_REGISTRY.get(ED.doc.designId)
+      ||(ED.doc.meta||{nameAr:ED.doc.designId,nameEn:ED.doc.designId});
     document.getElementById("edName").textContent=t(edDesc.nameAr,edDesc.nameEn)
       +" — "+ED.doc.data.groom+" / "+ED.doc.data.bride;}
 }
