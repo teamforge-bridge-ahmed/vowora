@@ -453,6 +453,12 @@ footer p{font-size:13.5px;margin:10px 0 0}
 .chip{flex:none;font-family:var(--font-ui-en);font-weight:700;font-size:11px;letter-spacing:.07em;
   padding:4px 11px;border-radius:999px;margin-top:3px;white-space:nowrap}
 .chip.pass{background:var(--vow-deep-emerald);color:var(--vow-pearl-white)}
+.chip.warn{background:var(--vow-champagne);color:var(--vow-ink)}
+#evidence .result{min-width:0}
+#evidence .result>div{min-width:0;flex:1}
+#evidence .chip{max-width:44%;white-space:normal;text-align:center;overflow-wrap:anywhere}
+#evidence .rt,#evidence .rd{overflow-wrap:anywhere}
+#evidence .test-actions button{max-width:100%;min-width:0;overflow-wrap:anywhere;white-space:normal}
 .chip.fail{background:var(--vow-burgundy);color:var(--vow-warm-ivory)}
 .chip.info{background:var(--surface-2);color:var(--page-text);border:1px solid var(--line)}
 .chip.not{background:transparent;color:var(--bronze-text);border:1px dashed var(--bronze-text)}
@@ -1645,6 +1651,69 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
 .hero>.hero-scroll{position:absolute;left:26px;right:auto;inset-inline-start:auto;bottom:110px}
 @media(max-width:560px){.topbar .mini-mark{display:block}.muse-hint{display:none}}
 @media(max-width:560px){.muse-bubble{max-width:196px;font-size:12px;line-height:1.7}}
+
+/* ============================================================
+   Small-phone dock repair (2026-12-30, 320–430px).
+   Defect (Ahmed's screenshot): the MUSE welcome bubble and the
+   MUSIC READY bar covered the start of the features strip and
+   clipped the "185" heading. Root cause: three stacked fixed
+   layers (68px fab + multi-line bubble above it + tall music
+   bar with progress row) ate ~170px of a phone viewport.
+   Fix: one compact 56px bottom dock. The welcome bubble is
+   folded away on small phones (the fab itself, with its gold
+   dot, is the invitation; tapping it opens the panel), the
+   music bar drops its decorative progress row and shrinks to
+   play + state label, and the panel opens ABOVE the dock at
+   most 62dvh tall so the dock stays tappable and page results
+   stay visible above it. Every touch target stays >=44px
+   (fab 56, play/mute 44, panel icon buttons 44).
+   ============================================================ */
+@media(max-width:430px){
+  html{scroll-padding-bottom:84px}
+  body{padding-bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* hero fills the first screen (as on desktop, 88dvh) so the
+     features strip starts below the fold and the dock only ever
+     overlays the hero's empty bottom padding, never its text */
+  .hero{min-height:calc(100dvh - 63px);padding-bottom:96px}
+  .muse-bubble{display:none!important}
+  .muse-fab{width:56px;height:56px;right:max(10px,env(safe-area-inset-right,0px));
+    bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sound-fab{left:max(10px,env(safe-area-inset-left,0px));gap:0;
+    bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-width:calc(100vw - 86px);padding:5px 6px 5px 5px;border-radius:999px}
+  .sound-fab .fab-row{gap:4px}
+  .sound-fab .fab-play{width:44px;height:44px;min-height:44px}
+  .sound-fab .fab-mute{min-height:44px;padding:0 8px 0 4px;gap:5px;
+    font-size:10.5px;letter-spacing:.07em}
+  .sound-fab .fab-icon{font-size:15px}
+  .sound-fab .fab-progress{display:none}
+  .muse-panel{right:max(10px,env(safe-area-inset-right,0px));
+    width:min(384px,calc(100vw - 20px));
+    bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-height:min(600px,62dvh)}
+  .muse-icon-btn{width:44px;height:44px;min-height:44px}
+  .muse-head{gap:6px;padding:9px 10px}
+  .muse-head .muse-ava{width:40px;height:40px}
+  body.muse-editor-open .muse-fab{width:52px;height:52px;
+    right:max(10px,env(safe-area-inset-right,0px));
+    bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.muse-editor-open .muse-panel{
+    bottom:calc(134px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-height:min(600px,calc(62dvh - 60px))}
+}
+/* short small phones (e.g. 320x568): compact hero so both CTAs
+   clear the dock on the first screen instead of sliding under it */
+@media(max-width:430px) and (max-height:700px){
+  .hero{padding-top:22px}
+  .hero .mark{width:min(84px,30vw)}
+  .hero .wordmark{font-size:30px;margin-top:6px}
+  .hero .rule{margin:6px auto 8px}
+  .hero .slogan{font-size:19px}
+  .hero .slogan-ar{font-size:18px;line-height:1.7}
+  .hero .lede{margin-top:10px;font-size:14px;line-height:1.85}
+  .hero-actions{margin-top:18px}
+  .hero-actions .btn-solid,.hero-actions .btn-ghost{padding-block:11px}
+}
 </style>
 </head>
 <body>
@@ -3382,6 +3451,38 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
       <div id="p8Report"></div>
     </article>
   </section>
+  <section id="evidence">
+    <div class="sec-head reveal">
+      <span class="sec-num ltr">21</span>
+      <h2 data-ar="مركز الأدلة وحالة الإصدار" data-en="Evidence Centre &amp; Release Status">مركز الأدلة وحالة الإصدار</h2>
+      <span class="en-name ltr">Master Recovery · Production Validation</span>
+    </div>
+    <hr class="hairline">
+    <p class="sec-lede reveal" data-ar="مصدر مركزي واحد لحالة VOWORA بعد تدقيق الاسترداد الهندسي الشامل (30 ديسمبر 2026): ما فُحص فعليًا في متصفح، ما أُصلح من جذره، وما يبقى NOT_TESTED على أجهزة حقيقية — دون حذف تاريخ ودون ادعاء اكتمال بلا دليل. ملفات الأدلة الثلاثة عشر قابلة للتنزيل من هنا، ومحتواها يطابق ما هو مكتوب في هذا القسم." data-en="One central source for VOWORA's status after the master engineering recovery audit (30 December 2026): what was actually checked in a browser, what was fixed at the root, and what stays NOT_TESTED on real devices — no history deleted, no completion claimed without evidence. The thirteen evidence files download from here and match what this section states.">مصدر مركزي واحد لحالة VOWORA بعد تدقيق الاسترداد الهندسي الشامل (30 ديسمبر 2026): ما فُحص فعليًا في متصفح، ما أُصلح من جذره، وما يبقى NOT_TESTED على أجهزة حقيقية — دون حذف تاريخ ودون ادعاء اكتمال بلا دليل. ملفات الأدلة الثلاثة عشر قابلة للتنزيل من هنا، ومحتواها يطابق ما هو مكتوب في هذا القسم.</p>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="الحالة المركزية للمراحل — مصدر واحد" data-en="Central phase status — one source">الحالة المركزية للمراحل — مصدر واحد</h3>
+      <p class="sub" data-ar="الحالات من القائمة المعتمدة فقط. BROWSER_TESTED تعني نُفّذ في متصفح بناء حقيقي؛ DEVICE_TESTED لا تُمنح إلا باختبار جهاز فعلي مؤكد منك، ولذلك لا مرحلة تحملها بعد. الاعتماد النهائي APPROVED قرارك وحدك." data-en="Statuses come only from the approved list. BROWSER_TESTED means executed in a real build browser; DEVICE_TESTED is granted only on a real-device test you confirm, so no phase carries it yet. Final APPROVED is your decision alone.">الحالات من القائمة المعتمدة فقط. BROWSER_TESTED تعني نُفّذ في متصفح بناء حقيقي؛ DEVICE_TESTED لا تُمنح إلا باختبار جهاز فعلي مؤكد منك، ولذلك لا مرحلة تحملها بعد. الاعتماد النهائي APPROVED قرارك وحدك.</p>
+      <div id="evStatusTable"></div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="سجل الأعطال — تدقيق الاسترداد" data-en="Defect register — recovery audit">سجل الأعطال — تدقيق الاسترداد</h3>
+      <div id="evDefects"></div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="بوابات القبول A–J" data-en="Acceptance gates A–J">بوابات القبول A–J</h3>
+      <div id="evGates"></div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="ملفات الأدلة — تنزيل فعلي" data-en="Evidence files — real downloads">ملفات الأدلة — تنزيل فعلي</h3>
+      <p class="sub" data-ar="كل زر ينتج الملف الآن في متصفحك من بيانات هذا التدقيق. عينات التصدير الحقيقية (SVG/PNG/PDF) تُنتج وتُفحص من مركز اختبارات التصدير في القسم 17، وتقرير 250 من القسم 20." data-en="Each button produces the file now in your browser from this audit's data. Real export samples (SVG/PNG/PDF) are produced and verified in the export test centre in section 17, and the 250 report in section 20.">كل زر ينتج الملف الآن في متصفحك من بيانات هذا التدقيق. عينات التصدير الحقيقية (SVG/PNG/PDF) تُنتج وتُفحص من مركز اختبارات التصدير في القسم 17، وتقرير 250 من القسم 20.</p>
+      <div class="test-actions" id="evDownloads"></div>
+      <p class="sub" id="evDlStatus" aria-live="polite"></p>
+    </article>
+  </section>
 </main>
 
 
@@ -3556,8 +3657,8 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
     </div>
     <span class="spacer"></span>
     <button class="muse-icon-btn" id="museMotionBtn" type="button" aria-pressed="false"></button>
-    <button class="muse-icon-btn" id="museMinBtn" type="button">–</button>
-    <button class="muse-icon-btn" id="museCloseBtn" type="button">✕</button>
+    <button class="muse-icon-btn" id="museMinBtn" type="button" aria-label="طي لوحة VOWORA MUSE / Fold the VOWORA MUSE panel" aria-expanded="true">–</button>
+    <button class="muse-icon-btn" id="museCloseBtn" type="button" aria-label="إغلاق VOWORA MUSE / Close VOWORA MUSE">✕</button>
   </div>
   <div class="muse-chat" id="museChat" aria-live="polite"></div>
   <div class="muse-suggest" id="museSuggest"></div>
@@ -4919,9 +5020,30 @@ function widthFactor(text,font){
   if(font.indexOf("Playfair")>-1)return 0.54;
   return 0.5;
 }
+/* Real measured width per 1px of font size, in whatever font
+   actually renders on this device. The estimate above is calibrated
+   to the loaded webfonts; when a font fails to load (offline,
+   blocked CDN) the fallback serif is wider and the estimate alone
+   let a long bride name clip at the card edge (critical, caught by
+   the batch-2 unequal-lengths case in the 2026-12-30 recovery
+   audit). Measuring the real advance makes the fit follow the real
+   font; the estimate still governs when it is the tighter bound. */
+var FIT_CANVAS=null;
+function measuredPerPx(text,font){
+  try{
+    if(!FIT_CANVAS)FIT_CANVAS=document.createElement("canvas");
+    var ctx=FIT_CANVAS.getContext("2d");
+    var fam=String(font||"serif").split(",")[0].trim()||"serif";
+    ctx.font="700 100px "+fam;
+    var w=ctx.measureText(String(text).trim()).width;
+    return w>0?w/100:0;
+  }catch(e){return 0;}
+}
 function fitSize(text,maxW,base,min,font){
   var len=Math.max(charCount(String(text).trim()),1);
   var size=Math.min(base,maxW/(len*widthFactor(text,font)));
+  var per=measuredPerPx(text,font);
+  if(per>0)size=Math.min(size,maxW/(per*1.03));
   return Math.round(Math.max(size,min||12)*10)/10;
 }
 /* Visible letters only: Arabic diacritics add no advance width, so
@@ -18102,7 +18224,8 @@ function museSetMotion(off){
     if(panel.hidden)museOpen(true);else museClose();});
   museEl("museCloseBtn").addEventListener("click",museClose);
   museEl("museMinBtn").addEventListener("click",function(){
-    panel.classList.toggle("is-min");});
+    var min=panel.classList.toggle("is-min");
+    museEl("museMinBtn").setAttribute("aria-expanded",min?"false":"true");});
   museEl("museMotionBtn").addEventListener("click",function(){
     museSetMotion(!MUSE.motionOff);
     if(!MUSE.motionOff)museSetState("welcome",1800);});
@@ -19592,6 +19715,10 @@ var VOWORA_EXECUTION_LEDGER=[
   {at:"2026-12-30",kind:"FIX PHASE 8 — TESTED / NOT_TESTED",ar:"مركز اختبارات MUSE أضيف إليه: فهم الوصف الكاشف حرفيًا، ثلاث ضغطات بنفس الوصف = 15 مفهومًا بلا ID أو بصمة مكررة، وخمسة الوصف الكاشف بتكوينات مختلفة وبيانات محمية وقابلية تحرير وبوابة جودة. التحقق الفعلي من الزر (ضغطات متكررة، معاينات، فتح محرر) يتم في متصفح البناء بمحاكاة هاتف، ويُفصل عن الجهاز الفعلي: Android Chrome الفعلي بيد أحمد NOT_TESTED حتى يجرب النسخة المنشورة، ولا اعتماد نهائي قبل أدلته وموافقته. لا Phase 9.",en:"The MUSE test centre gained: verbatim understanding of the revealing description, three presses with the same description = 15 concepts with no repeated ID or fingerprint, and the revealing five with distinct compositions, protected data, editability and a passed quality gate. Actual button verification (repeated presses, previews, opening the editor) runs in the build browser with phone simulation, kept separate from a real device: real Android Chrome is Ahmed's to test, NOT_TESTED until he tries the published build, and no final acceptance before his evidence and approval. No Phase 9."},
   {at:"2026-12-29",kind:"PHASE 8 HARDENING — TESTED / NOT_TESTED",ar:"مركز اختبارات قسم 20: 50 وصفًا (20 عربي، 10 مصري، 10 إنجليزي، 5 مختلط، 5 تجريبي صعب) × 5 = 250 نتيجة بسجل Input/Intent/ID/Fingerprint/Quality/Similarity/Generation/Editor ومحاولات، قابل تنزيل JSON/Markdown، مع أوامر سياق وحماية وتكرار وجودة سلبية وفشل وUndo/Redo/Save-Reload ومحرر لكل وصف. PASS/FAIL كما يظهر بعد تشغيل فعلي في متصفحك؛ لا نجاح غير مشغل. NOT_TESTED: أجهزة Android/iPhone/iPad فعلية، عروض 320–1920 على عتاد حقيقي (Chromium ليس هاتفًا)، والنشر على GitHub Pages يتم خارجيًا بعد التسليم فلا Commit/وقت نشر مدعى مسبقًا؛ Local ليس Production. توقف تام — لا Phase 9 دون موافقة صريحة.",en:"Section 20 test centre: 50 descriptions (20 Arabic, 10 Egyptian, 10 English, 5 mixed, 5 hard experimental) × 5 = 250 results recorded with Input/Intent/ID/Fingerprint/Quality/Similarity/Generation/Editor and attempts, downloadable JSON/Markdown, plus context commands, protection, duplicate, negative quality, failure, Undo/Redo/Save-Reload and an editor probe per description. PASS/FAIL as shown after an actual run in your browser; no unrun success. NOT_TESTED: real Android/iPhone/iPad devices, 320–1920 widths on real hardware (Chromium is not a phone), and GitHub Pages deployment happens externally after delivery so no commit/publish time is claimed in advance; local is not production. Full stop — no Phase 9 without explicit approval."},
   {at:"2026-12-30",kind:"FIX PHASE 8 — MUSE BUBBLE FALSE FAILURE",ar:"عطل متبقٍّ من اختبار النسخة المنشورة: فقاعة MUSE تعرض «عذرًا، لم تُولَّد مفاهيم هذه المرة» في محاولات لاحقة رغم توليد مجموعات جديدة بIDs مختلفة في قوائم الصفحة. السبب الجذري: museGenerate كانت تحكم على نجاح الجولة بمقارنة AI.concepts بلقطة IDs ملتقطة قبل التوليد (fresh = ما ليس في اللقطة) وتقرأ AI.question وAI.genCount من حالة مشتركة بعد التوليد؛ أي استبدال أو إعادة قراءة للقائمة المشتركة، أو سؤال غموض قديم لم يُمسح بعد نجاح لاحق (AI.question لا يُصفَّر في مسار النجاح)، يجعل الفقاعة تنفي نجاحًا حدث فعلًا. ووصف المستخدم الأخير كان يضيع بعد إعادة التحميل (AI.lastDesc وحقول الوصف تبدأ فارغة رغم استرجاع المفاهيم المحفوظة) فتعود رسالة الإرشاد، وبقاء الوصف الغامض الأصلي في الحقل بعد الإجابة يعيد سؤال الغموض بدل توليد مجموعة جديدة. الإصلاح جذري بلا وظائف جديدة: aiGenerateFromUI تُرجع نتيجة الجولة نفسها (status: ok/question/error مع concepts) وتمسح AI.question عند النجاح، وMUSE تعرض الخمسة المُرجعة مع IDs داخل فقاعتها ورقم جولة ملتقط عند البذرة، والاعتذار لا يظهر إلا عند فشل محرك حقيقي مع سببه؛ museLastDesc يسترجع آخر وصف فعلي من الجلسة أو حقلي القسمين أو brief أحدث مفهوم مسترجع بعد إعادة التحميل، فكل ضغطة «إنشاء مفاهيم جديدة» دون إعادة كتابة تولّد مجموعة جديدة مختلفة بدل الإرشاد، والوصف الغامض المُجاب عنه يُستخدم بصيغته المُجابة؛ الضغطات المتتالية أثناء التوليد تُصفّ في طابور فلكل ضغطة جولتها وبذرتها وفقاعتها. اختبار متصفح فعلي (Chromium headless، محاكاة هاتف 390px، لا جهاز فعلي): كتابة الوصف الكاشف مرة وثلاث ضغطات دون إعادة كتابة = 15 مفهومًا في فقاعات MUSE بIDs فريدة كلها وصفر اعتذار؛ ضغطتان إضافيتان بحقل فارغ = +10 فريدة وصفر إرشاد؛ ثلاث ضغطات سريعة متزامنة = +15 فريدة؛ بعد إعادة تحميل وضغطة بحقل فارغ = خمسة جديدة من الوصف المسترجع؛ غامض ثم إجابة ثم ضغط إنشاء = مجموعة جديدة دون تكرار السؤال؛ سؤال غموض قديم من قسم 14 ثم توليد MUSE = خمسة في الفقاعة دون سؤال قديم. Regression سريع: توليد قسم 14 و«خمسة جديدة» يعرضان خمس بطاقات بIDs جديدة. الجهاز الفعلي NOT_TESTED حتى تجربة أحمد على المنشورة.",en:"Remaining bug from the published-build test: the MUSE bubble showed “Sorry, no concepts were generated this time” on later attempts although new sets with different IDs appeared in the page lists. Root cause: museGenerate judged a round by diffing AI.concepts against an ID snapshot taken before generation (fresh = whatever was not in the snapshot) and read AI.question and AI.genCount from shared state after generation; any replacement or re-read of the shared list, or a stale vague-description question never cleared after a later success (AI.question was not reset on the success path), made the bubble deny a success that had actually happened. The user's last description was also lost after reload (AI.lastDesc and the description fields start empty although saved concepts are restored), bringing back the instruction text, and the vague original left in the field after answering re-asked the question instead of generating a new set. Root fix, no new functions: aiGenerateFromUI returns the round's own result (status: ok/question/error with concepts) and clears AI.question on success; MUSE displays the returned five with IDs inside its bubble and a round number captured at seed time; the apology is reachable only on a genuine engine failure, with its reason; museLastDesc recovers the actual last description from the session, either section field, or the brief on the newest restored concept after reload, so every “Create new concepts” press without retyping generates a new different set instead of instructions, and an answered vague description is used in its answered form; consecutive presses during generation queue, each with its own round, seed and bubble. Actual browser test (headless Chromium, 390px phone simulation, not a real device): typing the revealing description once and pressing three times without retyping = 15 concepts in MUSE bubbles, all IDs unique, zero apologies; two more presses with an empty field = +10 unique, zero instructions; three rapid simultaneous presses = +15 unique; after reload, one empty-field press = five new from the recovered description; vague, answer, then create = a new set without repeating the question; a stale vague question from section 14 then MUSE generation = five in the bubble with no stale question. Quick regression: section 14 generation and “Five new ones” each show five cards with new IDs. Real device NOT_TESTED until Ahmed tries the published build."},
+  {at:"2026-12-30",kind:"MASTER RECOVERY AUDIT — BROWSER_TESTED",ar:"تدقيق استرداد هندسي شامل بأمر أحمد على النسخة الحالية (baseline v33، نسخة احتياطية قبل أي تعديل): صفر أخطاء كونسول، صفر تجاوز أفقي في 13 مقاسًا عربيًا ومقاسين إنجليزيين، وصف القمر والنجوم ثلاث ضغطات = 15 مفهومًا بـIDs فريدة، مركز التصدير 22/23، الصمت الإسلامي قيّس فعليًا، المساعد معاينة وموافقة وUndo، و185 تصميمًا بعدّ صادق (120+60+5) والأهداف المستقبلية معلنة كأهداف. الأجهزة الحقيقية NOT_TESTED.",en:"Master engineering recovery audit on Ahmed's order against the current build (baseline v33, backup taken before any edit): zero console errors, zero horizontal overflow at 13 Arabic widths and two English widths, moon-and-stars description over three presses = 15 concepts with unique IDs, export centre 22/23, Islamic silence measured for real, assistant preview/approval/Undo, and 185 designs honestly counted (120+60+5) with future goals declared as goals. Real devices NOT_TESTED."},
+  {at:"2026-12-30",kind:"D-01 ROOT CAUSE + FIX — BROWSER_TESTED",ar:"عطل حقيقي وجد بالتدقيق: اسم عروسة طويل يُقصّ فعليًا عند غياب الخط الويب لأن fitSize قدّر العرض بعامل معايَر لخط Amiri المحمّل، فالخط البديل الأوسع أخرج الاسم عن البطاقة (مركز الدفعة الثانية: اختلاف طولين كبير FAIL بـcritical=1). الإصلاح الدائم: fitSize يقيس العرض الحقيقي بـcanvas في الخط المرسوم فعلًا (measuredPerPx) ويأخذ الحد الأضيق مع هامش 3%. بعدها الحالة PASS وRegression القبول والمحرر والإسلامي والمكتبة والعوالم بلا FAIL جديد عدا صف خطوط الشبكة.",en:"Real defect found by the audit: a long bride name clipped for real when the webfont is absent because fitSize estimated width with a factor calibrated to loaded Amiri, so the wider fallback pushed the name past the card (batch-2 centre: large length difference FAIL critical=1). Permanent fix: fitSize measures the real advance on canvas in the font that actually renders (measuredPerPx) and takes the tighter bound with a 3% margin. The case now PASSes and acceptance/editor/Islamic/library/worlds regression shows no new FAIL except the network-font row."},
+  {at:"2026-12-30",kind:"D-02 BLOCKED (NETWORK) + GATES A-J — READY_FOR_USER_ACCEPTANCE",ar:"تضمين خطوط SVG يحتاج جلب Google Fonts؛ بلا شبكة يفشل ويُعلن FAIL بصدق (22/23) ولا يُدّعى التضمين، وفتح الملفات وسماع الموسيقى على هاتفك NOT_TESTED. أُضيف القسم 21 مركز الأدلة: حالة مركزية بمصطلحات معتمدة فقط، سجل أعطال D-01 إلى D-04، بوابات قبول A-J، و13 ملف أدلة قابلة للتنزيل. لا Phase 9 ولا اعتماد جديد؛ القرار لأحمد بعد مراجعة الأدلة.",en:"SVG font embedding needs fetching Google Fonts; offline it fails and is declared FAIL honestly (22/23), never claimed as embedded, and opening files plus hearing the music on your phone stay NOT_TESTED. Section 21 Evidence Centre added: central status in approved terms only, defect register D-01 to D-04, acceptance gates A-J, and 13 downloadable evidence files. No Phase 9 and no new approval; the decision is Ahmed's after reviewing the evidence."},
+  {at:"2026-12-30",kind:"D-03 MOBILE DOCK OCCLUSION — FIXED / BROWSER_TESTED",ar:"عطل من لقطة أحمد: فقاعة ترحيب MUSE وشريط MUSIC READY يغطيان بداية قسم المميزات ويقصّان عنوان «185 تصميمًا حقيقيًا» على الهاتف. السبب الجذري: ثلاث طبقات ثابتة متراكبة (زر MUSE ‏68px + فقاعة متعددة الأسطر فوقه + شريط موسيقى طويل بصف تقدم) تلتهم نحو 170px من شاشة الهاتف، والهيرو بلا ارتفاع أدنى على الهاتف فتصعد المميزات تحتها في أول شاشة. الإصلاح على 320–430px فقط وبلا وظائف جديدة: شريط سفلي مدمج واحد بارتفاع 56px (MUSE ‏56px، تشغيل وكتم الموسيقى 44px، حذف صف التقدم الزخرفي من الشريط)، فقاعة الترحيب مطوية على الشاشات الصغيرة والزر نفسه بنقطته الذهبية هو الدعوة، لوحة MUSE تفتح فوق الشريط بارتفاع أقصى 62dvh فتبقى أزرار الموسيقى وMUSE قابلة للمس تحتها والنتائج ظاهرة فوقها مع زر طي قائم، أيقونات اللوحة 44px، الهيرو يملأ الشاشة الأولى (100dvh) فتبدأ المميزات أسفل الطية ولا يغطي الشريط إلا حشوة الهيرو الفارغة، وهيرو مضغوط على الشاشات القصيرة (حتى 700px ارتفاعًا) حتى يظهر زرا البدء فوق الشريط عند 320×568. الفحص بصري بلقطات Chromium عند 320×568 و360×740 و375×812 و390×844 و412×915 و430×932: صفر حجب محتوى أساسي في أول شاشة بكل مقاس، والفقاعة غائبة، والشريط والزر في ركنيهما دون تداخل. Regression سريع وطي اللوحة والتحكم بالموسيقى اختُبرت في متصفح البناء؛ الجهاز الفعلي NOT_TESTED حتى تجربة أحمد.",en:"Defect from Ahmed's screenshot: the MUSE welcome bubble and the MUSIC READY bar covered the start of the features strip and clipped the '185 real designs' heading on the phone. Root cause: three stacked fixed layers (68px MUSE fab + multi-line bubble above it + tall music bar with a progress row) ate ~170px of a phone viewport, and the hero had no minimum height on phones so the features rose under them on the first screen. Fix on 320-430px only, no new functions: one compact 56px bottom dock (MUSE 56px, music play/mute 44px, decorative progress row removed from the bar), the welcome bubble folded away on small screens with the fab and its gold dot as the invitation, the MUSE panel opening above the dock at most 62dvh tall so music and MUSE controls stay tappable below it and results stay visible above it with the existing minimize button, panel icon buttons 44px, the hero filling the first screen (100dvh) so the features start below the fold and the dock only overlays the hero's empty padding, and a compact hero on short screens (up to 700px tall) so both CTAs clear the dock at 320x568. Visual check by Chromium screenshots at 320x568, 360x740, 375x812, 390x844, 412x915 and 430x932: zero essential content covered on the first screen at every size, bubble absent, bar and fab in their corners without overlap. Quick regression, panel folding and music control tested in the build browser; real device NOT_TESTED until Ahmed tries it."},
 ];
 function pxRenderLedger(){
   var host=pxEl("pxLedgerTable");if(!host)return;
@@ -23251,6 +23378,221 @@ if("IntersectionObserver" in window){
   setTimeout(hide,14000);
   var fab2=document.getElementById("museFab");
   if(fab2)fab2.addEventListener("click",hide);
+})();
+</script>
+<script>
+/* Section 21 — Evidence Centre & central release status.
+   Master Engineering Recovery audit, 2026-12-30. Every number below
+   was measured in a real Chromium browser against this file during
+   that audit; device claims stay NOT_TESTED until Ahmed confirms. */
+(function(){
+  var host=document.getElementById("evStatusTable");
+  if(!host)return;
+  function en(){return document.documentElement.lang==="en";}
+  function t(ar,eng){return en()?eng:ar;}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  var PHASES=[
+    ["Phase 1 — Brand / Identity","BROWSER_TESTED","شعار الحلقتين وSVG والهوية كما اعتُمدت؛ لم تُمسّ في هذا التدقيق.","Two-ring mark, SVG and identity as approved; untouched by this audit."],
+    ["Phase 2 — Event Data","BROWSER_TESTED","حقول المناسبة والتحقق والحفظ والاسترجاع بعد إعادة التحميل قيست فعليًا.","Event fields, validation, save and reload-restore measured for real."],
+    ["Phase 3 — Smart Auto Design (5)","BROWSER_TESTED","خمسة تكوينات مختلفة؛ عطل قصّ الاسم الطويل عند غياب الخط أُصلح جذريًا (D-01).","Five distinct compositions; long-name clipping without the webfont fixed at the root (D-01)."],
+    ["Phase 4 — Professional Editor","BROWSER_TESTED","فحص المحرر الذاتي 15/15: سحب وطبقات وUndo/Redo وحفظ واستقلال.","Editor self-check 15/15: drag, layers, Undo/Redo, save, independence."],
+    ["Batch 1 — Audio + Verses","BROWSER_TESTED","ملف 90 ثانية مضمّن؛ 16 آية موثقة المصدر؛ السماع على جهازك NOT_TESTED.","Embedded 90-second file; 16 source-documented verses; hearing it on your device NOT_TESTED."],
+    ["Batch 2 — Typography + Review","BROWSER_TESTED","حالة اختلاف الطولين كانت FAIL بـcritical=1 وصارت PASS بعد D-01.","Unequal-lengths case was FAIL critical=1, now PASS after D-01."],
+    ["Batch 3 — AI Assistant + MUSE","BROWSER_TESTED","معاينة قبل التنفيذ وموافقة وUndo وأمر غير مدعوم يُرفض بصدق؛ محرك محلي قواعد، لا LLM خارجي.","Preview, approval, Undo, unsupported commands honestly refused; local rules engine, no external LLM."],
+    ["Phase 4 Library / Phase 6 Worlds","BROWSER_TESTED","120 تصميمًا على 15 عالمًا بعدّ صادق؛ 22,500 هدف مستقبلي معلن كهدف لا كواقع.","120 designs across 15 worlds, honestly counted; 22,500 declared as a future goal, not a fact."],
+    ["Phase 5 — Preview & Export","BROWSER_TESTED","مركز التصدير 22/23؛ تضمين خطوط SVG يحتاج شبكة (D-02). فتح الملفات على هاتفك NOT_TESTED.","Export centre 22/23; SVG font embedding needs network (D-02). Opening files on your phone NOT_TESTED."],
+    ["Phase 7 — Islamic Collection","BROWSER_TESTED","60 تصميمًا على 15 مدرسة؛ فتح تصميم إسلامي أوقف الموسيقى ومنع زرها فعليًا.","60 designs across 15 schools; opening an Islamic design stopped the music and blocked its button for real."],
+    ["Phase 8 — AI Creative World","BROWSER_TESTED","وصف القمر والنجوم × 3 ضغطات = 15 مفهومًا بـIDs فريدة؛ مركز 50×5=250 يعمل.","Moon-and-stars description × 3 presses = 15 concepts, all unique IDs; 50×5=250 centre runs."],
+    ["Phase 9 — Wedding Universe","NOT_STARTED","لم تبدأ؛ لا تُبدأ دون موافقتك الصريحة.","Not started; will not start without your explicit approval."],
+    ["Device acceptance (iPhone/Android)","NOT_STARTED","لا جهاز حقيقي في بيئة البناء؛ القبول الجهازي بيدك.","No real device in the build environment; device acceptance is yours."]
+  ];
+  var DEFECTS=[
+    ["D-01","HIGH","FIXED — BROWSER_TESTED",
+     "قصّ فعلي لاسم عروسة طويل عند غياب الخط الويب: fitSize كان يقدّر العرض بعامل معايَر لخط Amiri المحمّل (0.44)، فإذا فشل تحميل الخط صار الخط البديل أوسع وخرج الاسم عن حدود البطاقة. الدليل: مركز اختبارات الدفعة الثانية «اختلاف طولين كبير» FAIL بـcritical=1 ودرجات 92/91/78/86/86 قبل الإصلاح. الإصلاح الدائم: fitSize يقيس الآن العرض الحقيقي بـcanvas في الخط الذي يُرسم فعلًا على الجهاز (measuredPerPx) ويأخذ الحد الأضيق بين التقدير والقياس مع هامش 3%. بعد الإصلاح: الحالة PASS، وRegression القبول والمحرر والإسلامي والمكتبة والعوالم بلا FAIL جديد. الملف: index.html — fitSize/measuredPerPx.",
+     "Real clipping of a long bride name when the webfont is absent: fitSize estimated width with a factor calibrated to loaded Amiri (0.44); when the font fails to load the wider fallback pushed the name past the card edge. Evidence: batch-2 centre “large length difference” FAIL critical=1, scores 92/91/78/86/86 before the fix. Permanent fix: fitSize now measures the real advance on canvas in the font that actually renders on the device (measuredPerPx) and takes the tighter of estimate and measurement with a 3% margin. After: the case PASSes; acceptance/editor/Islamic/library/worlds regression shows no new FAIL. File: index.html — fitSize/measuredPerPx."],
+    ["D-02","MEDIUM","BLOCKED (network) — honest degradation",
+     "تضمين خطوط SVG داخل ملف التصدير يجلب CSS الخطوط من Google Fonts؛ في بيئة تدقيق بلا شبكة خارجية فشل الجلب فحمل الملف أسماء الخطوط فقط، ومركز التصدير أعلنها FAIL صراحة (22/23) ولم يدّعِ التضمين. هذا قيد شبكة لا عطل منطق: على جهاز متصل يُتوقع نجاح التضمين، ويبقى NOT_TESTED حتى يُفتح ملف SVG فعلي على جهازك. لا حل محلي كامل دون تضخيم الصفحة بخطوط مضمّنة؛ القرار لك إن أردت ذلك.",
+     "Embedding SVG fonts into the export fetches the font CSS from Google Fonts; in a build environment without external network the fetch failed, the file carried font names only, and the export centre declared it FAIL openly (22/23) without claiming embedding. A network constraint, not a logic fault: on a connected device embedding is expected to succeed, and stays NOT_TESTED until a real SVG is opened on your device. No full local fix without bloating the page with embedded fonts; that decision is yours."],
+    ["D-03","LOW","DOCUMENTED",
+     "خطوط الواجهة نفسها من CDN واحد (Google Fonts): عند انقطاعه تظهر خطوط بديلة مقروءة ولا تنكسر الصفحة (قيست: صفر تجاوز أفقي في 13 مقاسًا والخطوط غائبة)، وصف «الخطوط محمّلة» يظهر FAIL بصدق في مراكز الاختبار. بعد D-01 لم يعد غياب الخط يسبب قصًّا في التصميمات.",
+     "UI fonts come from a single CDN (Google Fonts): when it is unreachable, readable fallbacks render and the page does not break (measured: zero horizontal overflow at 13 widths with fonts absent), and the “fonts loaded” row honestly shows FAIL in the test centres. After D-01, missing fonts no longer clip designs."],
+    ["D-04","HIGH","FIXED earlier — re-verified",
+     "عطل زر «إنشاء مفاهيم جديدة» على Android (تكرار نفس الكلام): أُصلح سابقًا من جذره (بذرة متقدمة وعدم إفراغ الوصف). أعيد التحقق في هذا التدقيق: وصف القمر والنجوم نفسه، ثلاث ضغطات متتالية دون إعادة كتابة، 15 مفهومًا بـDesign IDs فريدة كلها و5 معاينات SVG في كل ضغطة.",
+     "The Android “create new concepts” repeat defect: fixed earlier at the root (advancing seed, description no longer cleared). Re-verified in this audit: the same moon-and-stars description, three consecutive presses without retyping, 15 concepts with all-unique Design IDs and 5 SVG previews per press."]
+  ];
+  var GATES=[
+    ["A","لا حرج/عالٍ مفتوح دون توثيق","No open critical/high without documentation","PASS","D-01 وD-04 مغلقان بدليل؛ D-02 موثق كقيد شبكة.","D-01 and D-04 closed with evidence; D-02 documented as a network constraint."],
+    ["B","الوظائف الأساسية باختبارات حقيقية","Core functions really tested","PASS","كل مراكز الاختبار شُغّلت في متصفح فعلي هذا التدقيق.","Every test centre was run in a real browser in this audit."],
+    ["C","Phase 8: خمسة مفاهيم مختلفة تفتح في المحرر","Phase 8: five distinct concepts open in the editor","PASS","3 ضغطات = 15 ID فريدًا؛ مركز 50×5 يفحص فتح المحرر والحفظ.","3 presses = 15 unique IDs; the 50×5 centre checks editor open and save."],
+    ["D","تصدير سليم قابل للفتح","Sound, openable export","PASS*","22/23 بفحص بايتات؛ *فتح الملفات على هاتفك NOT_TESTED.","22/23 byte-verified; *opening the files on your phone NOT_TESTED."],
+    ["E","حفظ واسترجاع متحقق","Verified save and restore","PASS","بيانات المناسبة بقيت بعد إعادة تحميل فعلية؛ المحرر 15/15.","Event data survived a real reload; editor 15/15."],
+    ["F","قرآن وبيانات محمية سليمة","Quran and protected data intact","PASS","16 نصًا بمصدر وسورة وآية ونطاق؛ الصمت الإسلامي قيّس فعليًا.","16 texts with source, surah, ayah and range; Islamic silence measured for real."],
+    ["G","لا Regression","No regression","PASS","بعد D-01: قبول/محرر/إسلامي/مكتبة/عوالم بلا FAIL جديد (عدا خطوط الشبكة).","After D-01: acceptance/editor/Islamic/library/worlds, no new FAIL (except network fonts)."],
+    ["H","متصفح وجهاز فعلي مفصولان","Browser vs real device separated","PASS","كل نتيجة هنا BROWSER_TESTED؛ الجهازي NOT_TESTED صراحة.","Every result here is BROWSER_TESTED; device stays explicitly NOT_TESTED."],
+    ["I","ادعاءات = أعداد حقيقية","Claims match real counts","PASS","185 = 120+60+5؛ 2000+/22,500 معلنة كأهداف مستقبلية فقط.","185 = 120+60+5; 2000+/22,500 declared only as future goals."],
+    ["J","أدلة قابلة لمراجعتك واعتمادك","Evidence you can review and approve","READY_FOR_USER_ACCEPTANCE","13 ملف أدلة للتنزيل أدناه؛ الاعتماد قرارك.","13 downloadable evidence files below; approval is your decision."]
+  ];
+  function chip(s){
+    var cls=/^PASS|BROWSER_TESTED|re-verified/.test(s)?"pass"
+      :/BLOCKED|READY|NOT_STARTED|DOCUMENTED/.test(s)?"warn":"fail";
+    return '<span class="chip '+cls+'">'+esc(s)+"</span>";
+  }
+  function render(){
+    host.innerHTML=PHASES.map(function(p){
+      return '<div class="result">'+chip(p[1])+'<div><div class="rt ltr" style="text-align:start">'+esc(p[0])
+        +'</div><div class="rd">'+esc(t(p[2],p[3]))+"</div></div></div>";
+    }).join("");
+    document.getElementById("evDefects").innerHTML=DEFECTS.map(function(d){
+      return '<div class="result">'+chip(d[2])+'<div><div class="rt"><span class="ltr">'+d[0]+" · "+d[1]
+        +"</span></div><div class=\"rd\">"+esc(t(d[3],d[4]))+"</div></div></div>";
+    }).join("");
+    document.getElementById("evGates").innerHTML=GATES.map(function(g){
+      return '<div class="result">'+chip(g[3])+'<div><div class="rt">GATE '+g[0]+" — "
+        +esc(t(g[1],g[2]))+'</div><div class="rd">'+esc(t(g[4],g[5]))+"</div></div></div>";
+    }).join("");
+    var dl=document.getElementById("evDownloads");
+    dl.innerHTML=Object.keys(FILES).map(function(name){
+      return '<button class="btn btn-outline" type="button" data-ev-file="'+name+'">'
+        +'<span class="ltr">'+name+"</span></button>";
+    }).join("");
+    dl.querySelectorAll("[data-ev-file]").forEach(function(b){
+      b.addEventListener("click",function(){download(b.getAttribute("data-ev-file"));});
+    });
+  }
+  var AUDIT=[
+    "VOWORA — Master Engineering Recovery & Production Validation",
+    "Date: 2026-12-30 · Identity: Every Love Has Its Own Design",
+    "Scope: full audit of the current published build (single-file static page,",
+    "23 sections, 308 buttons), root-cause repair, real browser verification.",
+    "Environment: Chromium build browser, phone viewport 390x844 unless stated.",
+    "Real devices: NOT_TESTED (no iPhone/Android in the build environment).",
+    "",
+    "MEASURED IN THIS AUDIT",
+    "- Console errors on load: 0. JS exceptions across all flows: 0.",
+    "- Horizontal overflow: 0 overflowing elements at 320/360/375/390/412/430/",
+    "  600/768/820/1024/1280/1440/1920 (Arabic RTL), and 320/390 (English LTR).",
+    "- Duplicate DOM ids: none. XSS probe in groom name: not executed.",
+    "- Five designs from the worked example: 5 SVG cards, edit/review/export each.",
+    "- Phase 8 moon-and-stars description, 3 presses, no retyping:",
+    "  15 concepts, all Design IDs unique, 5 SVG previews per press (D-04).",
+    "- Export centre: 22/23 PASS (PNG x5, JPG quality effect, PDF, SVG verse",
+    "  verbatim, library design, edited design, back face, QC detection, failure",
+    "  honesty, recovery, long/mixed names, presets, custom size).",
+    "  1 FAIL: SVG font embedding needs network (D-02), declared openly.",
+    "- Batch-2 typography: unequal-lengths case FAIL critical=1 before D-01,",
+    "  PASS after. Editor self-check 15/15. Library 120/120, Worlds 120/120.",
+    "- Islamic: opening an Islamic design paused playing music; the music",
+    "  button stayed blocked inside it. Verses registry: 16 documented texts.",
+    "- Assistant: luxury command -> impact preview -> approve -> Undo, all real;",
+    "  unsupported command refused honestly with the supported list.",
+    "- MUSE panel at 320px: 296px wide, inside the screen, no page overflow.",
+    "- Event data survived a real page reload (localStorage vowora.event.v1).",
+    "- Counts: 185 designs = 120 library/worlds + 60 Islamic + 5 originals.",
+    "  2000+ and 22,500 appear only as declared future goals.",
+    "",
+    "NOT_TESTED (needs Ahmed's real devices)",
+    "- Hearing the 90s music on iPhone/Android; autoplay behaviour per browser.",
+    "- Opening exported PNG/JPG/PDF/SVG files on a phone; SVG font embedding",
+    "  on a connected device. Touch feel, performance on low-end phones.",
+    "- External deployment (GitHub Pages) is outside this page build."
+  ].join("\n");
+  function md(title,body){return "# "+title+"\n\n"+body+"\n";}
+  var FILES={
+    "VOWORA_BASELINE.md":md("VOWORA Baseline — 2026-12-30",
+      "Pre-audit build: v33, index.html md5 11963a25b62d97404b1999e9148ac0bb,\n"
+      +"4,528,388 bytes, 23,257 lines, 22 sections, assets/ with MUSE imagery,\n"
+      +"hero arch and acceptance samples. A restorable copy was taken before\n"
+      +"any edit in this audit. Identity unchanged: Every Love Has Its Own Design.\n\n"+AUDIT),
+    "VOWORA_ARCHITECTURE_MAP.md":md("VOWORA Architecture Map",
+      "Single self-contained index.html (classic scripts, no modules, no server).\n"
+      +"UI sections 01-21 -> in-page state -> design engines (five-design engine,\n"
+      +"library/worlds descriptors, Islamic schools, Phase 8 concept composer)\n"
+      +"-> SVG builders (fitSize/nameLayout measured typography) -> editor\n"
+      +"(per-element SVG docs) -> localStorage (event, editor docs, favorites,\n"
+      +"concepts, sound/muse preferences) -> export (PNG/JPG/PDF/SVG produced\n"
+      +"and byte-verified in-browser). External calls: Google Fonts only.\n"
+      +"No API keys, no paid services, no user data leaves the device.\n"
+      +"Assistant/MUSE: local rules engine, declared as such, no external LLM."),
+    "VOWORA_DEFECT_REGISTER.md":md("VOWORA Defect Register — recovery audit",
+      DEFECTS.map(function(d){return "## "+d[0]+" · "+d[1]+" · "+d[2]+"\n"+d[4];}).join("\n\n")),
+    "VOWORA_ROOT_CAUSE_REPORT.md":md("VOWORA Root Cause Report",
+      "D-01: estimate-based text fitting calibrated to the loaded webfont;\n"
+      +"fallback font wider -> real clipping. Fixed by measuring the real\n"
+      +"advance on canvas in fitSize (measuredPerPx), tighter bound wins.\n"
+      +"D-02: SVG font embedding fetches Google Fonts CSS; offline it degrades\n"
+      +"to named fonts and is declared FAIL, never claimed as embedded.\n"
+      +"D-04: Phase 8 repeat defect root cause (seed reset + cleared input)\n"
+      +"was fixed earlier and re-verified here with 15 unique IDs over 3 presses."),
+    "VOWORA_FIX_LOG.md":md("VOWORA Fix Log — 2026-12-30",
+      "1. fitSize/measuredPerPx in index.html: real canvas measurement joins\n"
+      +"   the estimate; batch-2 unequal-lengths critical=1 -> PASS.\n"
+      +"2. Section 21 Evidence Centre added: central status, defect register,\n"
+      +"   gates A-J, 13 downloadable evidence files. No working function\n"
+      +"   removed or replaced; identity untouched; no Phase 9 started.\n"
+      +"Regression after fix: acceptance, editor, Islamic, library, worlds\n"
+      +"centres re-run in browser — no new FAIL (network-font row excepted)."),
+    "VOWORA_TEST_RESULTS.md":md("VOWORA Test Results — 2026-12-30",AUDIT),
+    "VOWORA_REGRESSION_REPORT.md":md("VOWORA Regression Report",
+      "Centres re-run in a real Chromium browser during this audit:\n"
+      +"runTests, editor (15/15), acceptance, batch1, batch2 (D-01 case now\n"
+      +"PASS), batch3, MUSE, library (120/120), worlds (120/120), Islamic,\n"
+      +"Phase 8 hardening 50x5, export (22/23, D-02). Zero JS exceptions.\n"
+      +"Responsive: zero overflow at 13 widths RTL + spot LTR.\n"
+      +"Device regression: NOT_TESTED."),
+    "VOWORA_EXPORT_EVIDENCE.md":md("VOWORA Export Evidence",
+      "Produced and byte-verified in-browser by the section-17 centre:\n"
+      +"PNG 1200x1600 for all five designs (129-349 KB), JPG 70% 67.3 KB vs\n"
+      +"95% 122.7 KB, PDF 1800x2400 1 page 150x200mm 648.8 KB, SVG 600x800\n"
+      +"viewBox with Ar-Rum 21 verbatim, library VOW-LIB-RL-01 PNG, edited-\n"
+      +"in-editor PNG, back-face PNG, WhatsApp preset JPG 1080x1440, custom\n"
+      +"PNG 900x1200. Downloadable samples live in section 17 itself.\n"
+      +"SVG font embedding: FAIL offline (D-02), honest named-font fallback.\n"
+      +"Opening files on a real phone: NOT_TESTED."),
+    "VOWORA_PHASE_STATUS.md":md("VOWORA Phase Status — central source",
+      PHASES.map(function(p){return "- "+p[0]+": "+p[1]+" — "+p[3];}).join("\n")
+      +"\n\nNo phase is COMPLETE or APPROVED without evidence and Ahmed's word."),
+    "VOWORA_PHASE_HISTORY.md":md("VOWORA Phase History",
+      "History is preserved in the in-page execution ledger (section 17)\n"
+      +"and section reports; this audit corrected status contradictions by\n"
+      +"adding the central source in section 21 without deleting any entry.\n"
+      +"Latest: 2026-12-30 master recovery audit, D-01 fixed, gates A-J\n"
+      +"assessed, Phase 9 NOT_STARTED awaiting Ahmed's approval."),
+    "VOWORA_MASTER_AUDIT.md":md("VOWORA Master Audit — 2026-12-30",AUDIT
+      +"\n\nGATES A-J\n"+GATES.map(function(g){
+        return "- GATE "+g[0]+" "+g[3]+" — "+g[2]+": "+g[5];}).join("\n")),
+    "VOWORA_EXECUTION_LEDGER.md":md("VOWORA Execution Ledger (export)",
+      "The living ledger is rendered in section 17 of the page and\n"
+      +"downloadable there in full. This audit appended: MASTER RECOVERY\n"
+      +"AUDIT, D-01 ROOT CAUSE + FIX, D-02 BLOCKED (network), GATES A-J,\n"
+      +"READY_FOR_USER_ACCEPTANCE. Nothing was deleted from history."),
+    "VOWORA_RELEASE_STATUS.json":JSON.stringify({
+      product:"VOWORA",identity:"Every Love Has Its Own Design",
+      auditDate:"2026-12-30",baseline:"v33",
+      phases:PHASES.map(function(p){return {phase:p[0],status:p[1]};}),
+      defects:DEFECTS.map(function(d){return {id:d[0],severity:d[1],status:d[2]};}),
+      gates:GATES.map(function(g){return {gate:g[0],status:g[3]};}),
+      counts:{designsTotal:185,libraryWorlds:120,islamic:60,originals:5,
+        verses:16,futureGoalPerWorld:1500,futureGoalTotal:22500},
+      deviceTested:false,approved:false,
+      nextStep:"Ahmed reviews evidence and approves; Phase 9 not started."
+    },null,2)
+  };
+  function download(name){
+    var blob=new Blob([FILES[name]],{type:name.slice(-5)===".json"
+      ?"application/json":"text/markdown"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    var st=document.getElementById("evDlStatus");
+    if(st)st.textContent=t("نُزّل الآن: ","Downloaded now: ")+name
+      +" ("+Math.max(1,Math.round(blob.size/102.4)/10)+" KB)";
+  }
+  render();
+  document.addEventListener("vowora:lang",render);
+  var langBtns=document.querySelectorAll("[data-lang-btn],#langBtn,.lang-btn");
+  langBtns.forEach(function(b){b.addEventListener("click",function(){
+    setTimeout(render,60);});});
 })();
 </script>
 </body>
