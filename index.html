@@ -1757,6 +1757,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
     <a href="#acceptance" data-ar="اختبارات القبول" data-en="Acceptance tests">اختبارات القبول</a>
     <a href="#tests" data-ar="الاختبارات" data-en="Tests">الاختبارات</a>
     <a href="#responsive" data-ar="توافق الشاشات" data-en="Display compatibility">توافق الشاشات</a>
+    <a href="#evidence" data-ar="مركز الأدلة وحالة الإصدار" data-en="Evidence Centre &amp; Release Status">مركز الأدلة وحالة الإصدار</a>
   </nav>
 </header>
 
@@ -2879,7 +2880,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
       <h3 data-ar="محرك الوصف الطبيعي — خمسة مفاهيم أصلية" data-en="Natural-language engine — five original concepts">محرك الوصف الطبيعي — خمسة مفاهيم أصلية</h3>
       <p class="sub" data-ar="صِف دعوتك بكلماتك، بسيطة أو غير منظمة، بالعربية أو الإنجليزية: «ملكي أسود وذهبي»، «قمر ونجوم»، «ورد أبيض رومانسي»، «مختلف غير تقليدي»، «مصري قديم عصري»، «luxury fashion magazine»، «northern lights». سيستخرج المحرك الفكرة والأسلوب والألوان والشعور والعناصر والخط والتوزيع والفخامة والثقافة وما يجب تجنّبه، ثم يولّد خمسة مفاهيم: A Artistic وB Luxury وC Minimal وD Experimental وE Unexpected — اختلاف فكرة وتكوين لا لون. الوصف الغامض يقابله سؤال ذكي واحد بخيارات. البيانات تأتي من نموذج المناسبة الحالي (أو المثال التجريبي إن لم تُنشئ بعد) وتبقى حرفية محمية." data-en="Describe your invitation in your own words, simple or unstructured, in Arabic or English: “royal black and gold”, “moon and stars”, “romantic white roses”, “different and unconventional”, “modern ancient Egyptian”, “luxury fashion magazine”, “northern lights”. The engine extracts idea, style, colors, feeling, elements, font, layout, luxury, culture and what to avoid, then generates five concepts: A Artistic, B Luxury, C Minimal, D Experimental, E Unexpected — different in idea and composition, not just color. A vague description gets one smart question with options. Details come from the current event form (or the worked example if you have not generated yet) and stay verbatim and protected.">صِف دعوتك بكلماتك، بسيطة أو غير منظمة، بالعربية أو الإنجليزية: «ملكي أسود وذهبي»، «قمر ونجوم»، «ورد أبيض رومانسي»، «مختلف غير تقليدي»، «مصري قديم عصري»، «luxury fashion magazine»، «northern lights». سيستخرج المحرك الفكرة والأسلوب والألوان والشعور والعناصر والخط والتوزيع والفخامة والثقافة وما يجب تجنّبه، ثم يولّد خمسة مفاهيم: A Artistic وB Luxury وC Minimal وD Experimental وE Unexpected — اختلاف فكرة وتكوين لا لون. الوصف الغامض يقابله سؤال ذكي واحد بخيارات. البيانات تأتي من نموذج المناسبة الحالي (أو المثال التجريبي إن لم تُنشئ بعد) وتبقى حرفية محمية.</p>
       <div class="ai-field">
-        <label for="aiDesc" data-ar="وصف الدعوة التي تتخيلها" data-en="Describe the invitation you imagine">وصف الدعوة التي تتخيلها</label>
+        <label for="aiDesc" data-ar="وصف الدعوة التي تتخيلها — المساعد" data-en="Describe the invitation you imagine — assistant">وصف الدعوة التي تتخيلها — المساعد</label>
         <textarea id="aiDesc" dir="auto" maxlength="400" placeholder="عايز دعوة ملكية سودا ودهبي فيها قمر ونجوم وخط واضح"></textarea>
       </div>
       <div class="ai-chips" id="aiDescChips"></div>
@@ -2887,7 +2888,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
       <p class="di-note" data-ar="وضع المفاهيم الفريدة: أفكار متعددة تُقارن بالمكتبة الفعلية (الخمسة + مفاهيمك المحفوظة)، ويُكشف التشابه البنيوي/البصري، ويُرفض المتشابه ويُطوَّر الضعيف ويُعرض الأفضل. إيقافه يولّد مباشرة دون رفض التشابه، مع بقاء الدرجة معروضة بصدق." data-en="Unique Concept Mode: multiple ideas are compared with the actual library (the five + your saved concepts), structural/visual similarity is detected, similar ones are rejected, weak ones developed, and the best shown. Turning it off generates directly without similarity rejection, with the score still shown honestly.">وضع المفاهيم الفريدة: أفكار متعددة تُقارن بالمكتبة الفعلية (الخمسة + مفاهيمك المحفوظة)، ويُكشف التشابه البنيوي/البصري، ويُرفض المتشابه ويُطوَّر الضعيف ويُعرض الأفضل. إيقافه يولّد مباشرة دون رفض التشابه، مع بقاء الدرجة معروضة بصدق.</p>
       <div class="ai-actions">
         <button class="btn btn-solid" type="button" id="aiGenerateBtn" data-ar="ولّد خمسة مفاهيم أصلية" data-en="Generate five original concepts">ولّد خمسة مفاهيم أصلية</button>
-        <button class="btn btn-outline" type="button" id="aiFiveNewBtn" data-ar="خمسة جديدة" data-en="Five new ones">خمسة جديدة</button>
+        <button class="btn btn-outline" type="button" id="aiFiveNewBtn" data-ar="خمسة مفاهيم جديدة" data-en="Five new concepts">خمسة مفاهيم جديدة</button>
         <button class="btn btn-outline" type="button" id="aiMergeBtn" data-ar="ادمج الفكرتين المختارتين" data-en="Merge the two picked ideas">ادمج الفكرتين المختارتين</button>
       </div>
       <div class="ai-out" id="aiBriefOut" aria-live="polite"></div>
@@ -3399,13 +3400,13 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
       <p class="sub" data-ar="مثال: «عايز دعوة فرح فخمة جدًا، مستوحاة من القصور الملكية، لكن بتصميم مستقبلي، فيها لمسة ذهبية وخلفية سوداء، والأسماء تكون في المنتصف بطريقة غير تقليدية». الوصف الغامض يقابله سؤال ذكي واحد فقط. المعاينات كبيرة قبل المحرر، ويمكنك المقارنة بين فكرتين، أو توليد خمسة جديدة، أو اختيار أي اتجاه فيفتح في المحرر الحقيقي بعناصر قابلة للتحرير وDesign ID مستقل وحفظ واسترجاع وUndo/Redo — لا صورة مسطحة."
          data-en="Example: “a very luxurious wedding invitation inspired by royal palaces but futuristic, with a golden touch, a black background, and the names in the centre in an unconventional way.” A vague description gets exactly one smart question. Previews are large before the editor; compare two ideas, generate five new ones, or choose a direction to open it in the real editor with editable elements, its own Design ID, save/restore and Undo/Redo — never a flat image.">مثال: «عايز دعوة فرح فخمة جدًا، مستوحاة من القصور الملكية، لكن بتصميم مستقبلي، فيها لمسة ذهبية وخلفية سوداء، والأسماء تكون في المنتصف بطريقة غير تقليدية». المعاينات كبيرة قبل المحرر، وقارن أو ولّد جديدًا أو اختر فيفتح في المحرر الحقيقي قابلًا للتحرير.</p>
       <div class="ai-field">
-        <label for="p8Desc" data-ar="وصف الدعوة التي تتخيلها" data-en="Describe the invitation you imagine">وصف الدعوة التي تتخيلها</label>
+        <label for="p8Desc" data-ar="وصف الدعوة التي تتخيلها — العالم الإبداعي Phase 8" data-en="Describe the invitation you imagine — Phase 8 Creative World">وصف الدعوة التي تتخيلها — العالم الإبداعي Phase 8</label>
         <textarea id="p8Desc" dir="auto" maxlength="600" placeholder="عايز دعوة فرح فخمة جدًا، مستوحاة من القصور الملكية، لكن بتصميم مستقبلي، فيها لمسة ذهبية وخلفية سوداء، والأسماء تكون في المنتصف بطريقة غير تقليدية"></textarea>
       </div>
       <div class="ai-chips" id="p8DescChips"></div>
       <div class="ai-actions">
         <button class="btn btn-solid" type="button" id="p8GenerateBtn" data-ar="ولّد خمسة اتجاهات" data-en="Generate five directions">ولّد خمسة اتجاهات</button>
-        <button class="btn btn-outline" type="button" id="p8FiveNewBtn" data-ar="خمسة جديدة" data-en="Five new ones">خمسة جديدة</button>
+        <button class="btn btn-outline" type="button" id="p8FiveNewBtn" data-ar="خمسة اتجاهات جديدة" data-en="Five new directions">خمسة اتجاهات جديدة</button>
         <button class="btn btn-outline" type="button" id="p8CompareBtn" data-ar="قارن المختارين" data-en="Compare the two picked">قارن المختارين</button>
       </div>
       <div class="ai-out" id="p8BriefOut" aria-live="polite"></div>
@@ -3458,7 +3459,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
       <span class="en-name ltr">Master Recovery · Production Validation</span>
     </div>
     <hr class="hairline">
-    <p class="sec-lede reveal" data-ar="مصدر مركزي واحد لحالة VOWORA بعد تدقيق الاسترداد الهندسي الشامل (30 ديسمبر 2026): ما فُحص فعليًا في متصفح، ما أُصلح من جذره، وما يبقى NOT_TESTED على أجهزة حقيقية — دون حذف تاريخ ودون ادعاء اكتمال بلا دليل. ملفات الأدلة الثلاثة عشر قابلة للتنزيل من هنا، ومحتواها يطابق ما هو مكتوب في هذا القسم." data-en="One central source for VOWORA's status after the master engineering recovery audit (30 December 2026): what was actually checked in a browser, what was fixed at the root, and what stays NOT_TESTED on real devices — no history deleted, no completion claimed without evidence. The thirteen evidence files download from here and match what this section states.">مصدر مركزي واحد لحالة VOWORA بعد تدقيق الاسترداد الهندسي الشامل (30 ديسمبر 2026): ما فُحص فعليًا في متصفح، ما أُصلح من جذره، وما يبقى NOT_TESTED على أجهزة حقيقية — دون حذف تاريخ ودون ادعاء اكتمال بلا دليل. ملفات الأدلة الثلاثة عشر قابلة للتنزيل من هنا، ومحتواها يطابق ما هو مكتوب في هذا القسم.</p>
+    <p class="sec-lede reveal" data-ar="مصدر مركزي واحد لحالة VOWORA بعد تدقيق الاسترداد الهندسي الشامل (30 ديسمبر 2026): ما فُحص فعليًا في متصفح، ما أُصلح من جذره، وما يبقى NOT_TESTED على أجهزة حقيقية — دون حذف تاريخ ودون ادعاء اكتمال بلا دليل. ملفات الأدلة الأربعة عشر قابلة للتنزيل من هنا، ومحتواها يطابق ما هو مكتوب في هذا القسم." data-en="One central source for VOWORA's status after the master engineering recovery audit (30 December 2026): what was actually checked in a browser, what was fixed at the root, and what stays NOT_TESTED on real devices — no history deleted, no completion claimed without evidence. The fourteen evidence files download from here and match what this section states.">مصدر مركزي واحد لحالة VOWORA بعد تدقيق الاسترداد الهندسي الشامل (30 ديسمبر 2026): ما فُحص فعليًا في متصفح، ما أُصلح من جذره، وما يبقى NOT_TESTED على أجهزة حقيقية — دون حذف تاريخ ودون ادعاء اكتمال بلا دليل. ملفات الأدلة الأربعة عشر قابلة للتنزيل من هنا، ومحتواها يطابق ما هو مكتوب في هذا القسم.</p>
 
     <article class="card report-card reveal">
       <h3 data-ar="الحالة المركزية للمراحل — مصدر واحد" data-en="Central phase status — one source">الحالة المركزية للمراحل — مصدر واحد</h3>
@@ -3477,7 +3478,19 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
     </article>
 
     <article class="card report-card reveal">
-      <h3 data-ar="ملفات الأدلة — تنزيل فعلي" data-en="Evidence files — real downloads">ملفات الأدلة — تنزيل فعلي</h3>
+            <h3 data-ar="جولة الإغلاق — تشغيل شامل فعلي بضغطة واحدة" data-en="Closure run — one-press full verification">جولة الإغلاق — تشغيل شامل فعلي بضغطة واحدة</h3>
+<p class="sub" data-ar="الضغطة الواحدة تنفّذ الآن في متصفحك: وصف القمر والنجوم ثلاث مرات بلا إعادة كتابة (15 مفهومًا يجب أن تكون IDs وبصماتها فريدة)، مركز 50 وصفًا × 5 = 250، فتح عينة في المحرر وتعديلها وUndo/Redo وحفظها واسترجاعها، إنتاج ملفات PNG وJPG وPDF وSVG فعلية وفحص بايتاتها مع روابط تنزيلها، عدّ المكتبة 120 + الإسلامية 60 + الخمسة = 185 وفصل هدف 22,500 المستقبلي، حماية الآيات الست عشرة والصمت الإسلامي، وقياس التجاوز الأفقي وحجم MUSE على هذا العرض. النتائج تُحفظ JSON وMarkdown قابلين للتنزيل من هنا؛ ما لا يُنفَّذ يُكتب NOT_TESTED ولا يُدّعى PASS. الأجهزة الفعلية والنشر الخارجي خارج هذه الصفحة ويبقيان بلا ادعاء."
+data-en="One press runs now in your browser: the moon-and-stars description three times without retyping (15 concepts whose IDs and fingerprints must all be unique), the 50 descriptions × 5 = 250 centre, opening a sample in the editor, editing it, Undo/Redo, save and restore, producing real PNG, JPG, PDF and SVG files, verifying their bytes and offering their downloads, counting 120 library + 60 Islamic + the five = 185 with the 22,500 future goal kept separate, the sixteen protected verses and Islamic silence, and measuring horizontal overflow and MUSE size at this width. Results save as downloadable JSON and Markdown here; anything not run is written NOT_TESTED, never claimed PASS. Real devices and external deployment are outside this page and stay unclaimed.">ضغطة واحدة: تكرار ×3، 50×5، محرر وحفظ، ملفات PNG/JPG/PDF/SVG فعلية، أعداد 185، آيات وصمت إسلامي، عرض وMUSE — ونتائج JSON/Markdown للتنزيل.</p>
+<div class="test-actions">
+<button class="btn btn-solid" type="button" id="evClosureBtn" data-ar="شغّل جولة الإغلاق الشاملة" data-en="Run the full closure verification">شغّل جولة الإغلاق الشاملة</button>
+<button class="btn btn-outline" type="button" id="evClosureJsonBtn" data-ar="تنزيل نتائج الإغلاق (JSON)" data-en="Download closure results (JSON)">تنزيل نتائج الإغلاق (JSON)</button>
+<button class="btn btn-outline" type="button" id="evClosureMdBtn" data-ar="تنزيل نتائج الإغلاق (Markdown)" data-en="Download closure results (Markdown)">تنزيل نتائج الإغلاق (Markdown)</button>
+</div>
+<div id="evClosureLive" aria-live="polite"></div>
+</article>
+
+<article class="card report-card reveal">
+<h3 data-ar="ملفات الأدلة — تنزيل فعلي" data-en="Evidence files — real downloads">ملفات الأدلة — تنزيل فعلي</h3>
       <p class="sub" data-ar="كل زر ينتج الملف الآن في متصفحك من بيانات هذا التدقيق. عينات التصدير الحقيقية (SVG/PNG/PDF) تُنتج وتُفحص من مركز اختبارات التصدير في القسم 17، وتقرير 250 من القسم 20." data-en="Each button produces the file now in your browser from this audit's data. Real export samples (SVG/PNG/PDF) are produced and verified in the export test centre in section 17, and the 250 report in section 20.">كل زر ينتج الملف الآن في متصفحك من بيانات هذا التدقيق. عينات التصدير الحقيقية (SVG/PNG/PDF) تُنتج وتُفحص من مركز اختبارات التصدير في القسم 17، وتقرير 250 من القسم 20.</p>
       <div class="test-actions" id="evDownloads"></div>
       <p class="sub" id="evDlStatus" aria-live="polite"></p>
@@ -15474,6 +15487,14 @@ function aiGenerateFromUI(forceSeed,answered){
   var descEl=document.getElementById("aiDesc");
   var out=document.getElementById("aiBriefOut");
   var text=descEl?descEl.value:"";
+  /* Closure fix D-05: the assistant and Phase 8 share one description.
+     If this field is empty but the Phase 8 field holds the user's words,
+     use those words (and show them here) instead of answering with the
+     vague-description question as if nothing was typed. */
+  if(!text.trim()){
+    var p8src=document.getElementById("p8Desc");
+    if(p8src&&p8src.value.trim()){text=p8src.value;if(descEl)descEl.value=text;}
+  }
   var brief=aiParseDescription(text);
   if(brief.vague&&!answered){
     AI.question={text:text};
@@ -22047,7 +22068,12 @@ async function islRunTests(){
     schools:ISL_SCHOOLS,byId:islById,designsOf:islDesignsOf,
     suggest:islSuggest,analyze:islAnalyzeHTML,preview:islPreview,
     makeYours:islMakeYours,useVerse:islUseVerse,tests:islRunTests,
-    ensureSilent:islEnsureSilent};
+    ensureSilent:islEnsureSilent,
+    silentState:function(){return !!soundPrefs.islamic;},
+    restoreSilent:function(prev){soundPrefs.islamic=!!prev;
+      if(typeof saveSoundPrefs==="function")saveSoundPrefs();
+      if(typeof updateSoundUI==="function")updateSoundUI();
+      islSyncSilentUI();}};
 })();
 
 
@@ -22485,6 +22511,12 @@ function p8SyncUndoBtns(){
 function p8Generate(forceSeed,answered){
   var descEl=p8El("p8Desc"),out=p8El("p8BriefOut");
   var text=descEl?descEl.value:"";
+  /* Closure fix D-05 (mirror): never ignore words the user typed in the
+     assistant field when generating from Phase 8. */
+  if(!text.trim()){
+    var aiSrc=p8El("aiDesc");
+    if(aiSrc&&aiSrc.value.trim()){text=aiSrc.value;if(descEl)descEl.value=text;}
+  }
   var brief=aiParseDescription(text);
   if(brief.vague&&!answered){
     P8.question={text:text};
@@ -22684,6 +22716,13 @@ function p8RenderChips(){
       +esc(x)+'">'+esc(x)+'</button>';}).join("");
 }
 function p8Wire(){
+  /* D-05: keep both description fields identical as the user types, so
+     either generate button always sees the same actual description. */
+  var syncA=p8El("aiDesc"),syncB=p8El("p8Desc");
+  if(syncA&&syncB){
+    syncA.addEventListener("input",function(){syncB.value=syncA.value;});
+    syncB.addEventListener("input",function(){syncA.value=syncB.value;});
+  }
   var gen=p8El("p8GenerateBtn");
   if(gen)gen.addEventListener("click",function(){p8Generate(aiNextSeed());});
   var five=p8El("p8FiveNewBtn");
@@ -22731,20 +22770,22 @@ function p8Wire(){
       P8.question=null;p8Generate(aiNextSeed(),true);
     }
   });
+  /* Closure fix D-06: a download press runs the real 50x5 centre first
+     when no report exists yet, then downloads the actual results.
+     The user is never sent away to do a technical step first, and no
+     report is ever produced without the run behind it. */
   var dlJ=p8El("p8DlJsonBtn");
   if(dlJ)dlJ.addEventListener("click",function(){
-    if(P8.report50)p8Download("vowora-phase8-250-report.json",
-      JSON.stringify(P8.report50,null,2),"application/json");
-    else p8El("p8Live").innerHTML='<p class="di-note">'+esc(t(
-      "شغّل مركز الاختبارات أولًا — لا تقرير قبل تنفيذ فعلي.",
-      "Run the test centre first — no report before an actual run."))+'</p>';});
+    var save=function(){p8Download("vowora-phase8-250-report.json",
+      JSON.stringify(P8.report50,null,2),"application/json");};
+    if(P8.report50)save();
+    else if(!P8.running)p8RunTests(save);});
   var dlM=p8El("p8DlMdBtn");
   if(dlM)dlM.addEventListener("click",function(){
-    if(P8.report50)p8Download("vowora-phase8-250-report.md",
-      p8Report50Markdown(),"text/markdown;charset=utf-8");
-    else p8El("p8Live").innerHTML='<p class="di-note">'+esc(t(
-      "شغّل مركز الاختبارات أولًا — لا تقرير قبل تنفيذ فعلي.",
-      "Run the test centre first — no report before an actual run."))+'</p>';});
+    var save=function(){p8Download("vowora-phase8-250-report.md",
+      p8Report50Markdown(),"text/markdown;charset=utf-8");};
+    if(P8.report50)save();
+    else if(!P8.running)p8RunTests(save);});
   var bk=p8El("p8BackupBtn");
   if(bk)bk.addEventListener("click",p8BackupState);
   var lg=p8El("p8LedgerBtn");
@@ -22900,7 +22941,7 @@ var P8_50=[
  {cat:"تجريبي صعب",catEn:"Hard experimental",text:"عايز دعوة فاخمه رومنسي فيها ورد",expect:function(b){return b.corrections.length>=1&&p8Has(b,"styles","romantic");}},
  {cat:"تجريبي صعب",catEn:"Hard experimental",text:"luxry romntic wedding with moon and stars",expect:function(b){return b.corrections.length>=1&&p8Has(b,"styles","luxury")&&p8Has(b,"styles","romantic");}},
  {cat:"تجريبي صعب",catEn:"Hard experimental",text:"واحة في صحراء، رمال ذهبية وهمس هادئ",expect:function(b){return b.metaphors.length>=2&&p8Has(b,"colors","sand");}}];
-function p8RunTests(){
+function p8RunTests(onDone){
   var host=p8El("p8Live");
   if(!host||P8.running)return;
   P8.running=true;
@@ -23084,6 +23125,7 @@ function p8RunTests(){
         "320-1920px on real hardware","production deployment (external)"]};
     P8.running=false;
     p8RenderReport();
+    if(typeof onDone==="function")onDone(P8.report50);
   }
   step();
 }
@@ -23235,6 +23277,7 @@ p8Wire();
 var p8TestBtn=p8El("p8TestBtn");
 if(p8TestBtn)p8TestBtn.addEventListener("click",p8RunTests);
 window.VOWORA_P8={generate:p8Generate,compare:p8Compare,tests:p8RunTests,
+  nextSeed:aiNextSeed,editorProbe:p8EditorProbe,
   descriptions:P8_DESCRIPTIONS,engine:P8_ENGINE,
   attempts:function(){return P8.lastAttempts||[];},
   report50:function(){return P8.report50||null;},
@@ -23418,7 +23461,16 @@ if("IntersectionObserver" in window){
      "UI fonts come from a single CDN (Google Fonts): when it is unreachable, readable fallbacks render and the page does not break (measured: zero horizontal overflow at 13 widths with fonts absent), and the “fonts loaded” row honestly shows FAIL in the test centres. After D-01, missing fonts no longer clip designs."],
     ["D-04","HIGH","FIXED earlier — re-verified",
      "عطل زر «إنشاء مفاهيم جديدة» على Android (تكرار نفس الكلام): أُصلح سابقًا من جذره (بذرة متقدمة وعدم إفراغ الوصف). أعيد التحقق في هذا التدقيق: وصف القمر والنجوم نفسه، ثلاث ضغطات متتالية دون إعادة كتابة، 15 مفهومًا بـDesign IDs فريدة كلها و5 معاينات SVG في كل ضغطة.",
-     "The Android “create new concepts” repeat defect: fixed earlier at the root (advancing seed, description no longer cleared). Re-verified in this audit: the same moon-and-stars description, three consecutive presses without retyping, 15 concepts with all-unique Design IDs and 5 SVG previews per press."]
+     "The Android “create new concepts” repeat defect: fixed earlier at the root (advancing seed, description no longer cleared). Re-verified in this audit: the same moon-and-stars description, three consecutive presses without retyping, 15 concepts with all-unique Design IDs and 5 SVG previews per press."],
+    ["D-05","MEDIUM","FIXED — closure round",
+     "حقلا الوصف (المساعد قسم 14 وPhase 8 قسم 20) حملا نفس التسمية المرئية والقابلة للوصول «وصف الدعوة التي تتخيلها»، وزرا «خمسة جديدة» نفس الاسم في القسمين؛ والوصف المكتوب في حقل لا يصل للآخر إلا بعد توليد ناجح، فالضغط في القسم الآخر بحقل فارغ يعيد سؤال الغموض نفسه كأن شيئًا لم يُكتب — إعادة إنتاج فعلية في متصفح البناء. الإصلاح: تسميات مميزة لكل حقل وزر، مزامنة حية أثناء الكتابة، وكل مسار توليد يستخدم وصف الحقل الآخر عند فراغ حقله ويعرضه فيه.",
+     "The two description fields (assistant section 14, Phase 8 section 20) shared the same visible and accessible label, both five-new buttons shared one name, and words typed in one field reached the other only after a successful generation — pressing generate in the other section with an empty field repeated the vague-description question as if nothing was typed (reproduced in the build browser). Fix: distinct labels for every field and button, live sync while typing, and each generation path falls back to the other field's words and shows them."],
+    ["D-06","MEDIUM","FIXED — closure round",
+     "زرا تنزيل تقرير 250 (JSON/Markdown) كانا يرفضان قبل تشغيل مركز الاختبارات يدويًا، فيُطلب من المستخدم خطوة تقنية قبل الحصول على النتائج. الإصلاح: ضغطة التنزيل تشغّل مركز 50×5 فعليًا أولًا عند غياب تقرير، ثم تنزّل نتائجه الحقيقية — لا تقرير بلا تشغيل، ولا خطوة على المستخدم.",
+     "The 250-report download buttons (JSON/Markdown) refused until the test centre was run manually, asking the user for a technical step before getting results. Fix: a download press runs the real 50x5 centre first when no report exists, then downloads its actual results — no report without a run, no step for the user."],
+    ["D-07","LOW","FIXED — closure round",
+     "قائمة التنقل لم تحتوِ رابطًا لقسم 21 مركز الأدلة، فكان الوصول إليه بالتمرير فقط. أُضيف الرابط. كما أزيل رقم أزرار غير مقاس من نص التدقيق التاريخي حتى لا يبقى ادعاء بلا قياس.",
+     "The navigation menu had no link to section 21, the Evidence Centre, so it was reachable by scrolling only. The link was added, and an unmeasured button count was removed from the historical audit text so no unmeasured claim remains."]
   ];
   var GATES=[
     ["A","لا حرج/عالٍ مفتوح دون توثيق","No open critical/high without documentation","PASS","D-01 وD-04 مغلقان بدليل؛ D-02 موثق كقيد شبكة.","D-01 and D-04 closed with evidence; D-02 documented as a network constraint."],
@@ -23430,7 +23482,7 @@ if("IntersectionObserver" in window){
     ["G","لا Regression","No regression","PASS","بعد D-01: قبول/محرر/إسلامي/مكتبة/عوالم بلا FAIL جديد (عدا خطوط الشبكة).","After D-01: acceptance/editor/Islamic/library/worlds, no new FAIL (except network fonts)."],
     ["H","متصفح وجهاز فعلي مفصولان","Browser vs real device separated","PASS","كل نتيجة هنا BROWSER_TESTED؛ الجهازي NOT_TESTED صراحة.","Every result here is BROWSER_TESTED; device stays explicitly NOT_TESTED."],
     ["I","ادعاءات = أعداد حقيقية","Claims match real counts","PASS","185 = 120+60+5؛ 2000+/22,500 معلنة كأهداف مستقبلية فقط.","185 = 120+60+5; 2000+/22,500 declared only as future goals."],
-    ["J","أدلة قابلة لمراجعتك واعتمادك","Evidence you can review and approve","READY_FOR_USER_ACCEPTANCE","13 ملف أدلة للتنزيل أدناه؛ الاعتماد قرارك.","13 downloadable evidence files below; approval is your decision."]
+    ["J","أدلة قابلة لمراجعتك واعتمادك","Evidence you can review and approve","READY_FOR_USER_ACCEPTANCE","14 ملف أدلة للتنزيل أدناه؛ الاعتماد قرارك.","14 downloadable evidence files below; approval is your decision."]
   ];
   function chip(s){
     var cls=/^PASS|BROWSER_TESTED|re-verified/.test(s)?"pass"
@@ -23463,7 +23515,7 @@ if("IntersectionObserver" in window){
     "VOWORA — Master Engineering Recovery & Production Validation",
     "Date: 2026-12-30 · Identity: Every Love Has Its Own Design",
     "Scope: full audit of the current published build (single-file static page,",
-    "23 sections, 308 buttons), root-cause repair, real browser verification.",
+    "23 sections), root-cause repair, real browser verification.",
     "Environment: Chromium build browser, phone viewport 390x844 unless stated.",
     "Real devices: NOT_TESTED (no iPhone/Android in the build environment).",
     "",
@@ -23565,9 +23617,31 @@ if("IntersectionObserver" in window){
       +"downloadable there in full. This audit appended: MASTER RECOVERY\n"
       +"AUDIT, D-01 ROOT CAUSE + FIX, D-02 BLOCKED (network), GATES A-J,\n"
       +"READY_FOR_USER_ACCEPTANCE. Nothing was deleted from history."),
+    "VOWORA_CLOSURE_2026-12-30.md":md("VOWORA Closure Round — 2026-12-30",
+      "Baseline before this round: v35, index.html md5 "
+      +"3e9b9be01e402048c8d1321ae2dc9eb5, 4,567,181 bytes, 23,600 lines.\n"
+      +"Reproduced first: words typed in the assistant description field "
+      +"were ignored by Phase 8 generate (empty field -> same vague "
+      +"question), because both fields shared one label and synced only "
+      +"after success (D-05). Fixed with distinct labels, live sync and "
+      +"cross-field fallback in both generation paths.\n"
+      +"D-06: 250-report JSON/Markdown downloads now run the real 50x5 "
+      +"centre first when no report exists, then download actual results.\n"
+      +"D-07: Evidence Centre added to navigation; unmeasured claim removed.\n"
+      +"Section 21 gained a one-press closure run: repeat x3 (15 unique "
+      +"IDs/fingerprints), 50x5=250, editor edit/Undo/Redo/save/restore "
+      +"sample, real PNG/JPG/PDF/SVG files byte-verified with downloads, "
+      +"counts 120+60+5=185 vs 22,500 future goal, 16 protected verses + "
+      +"Islamic silence, overflow and MUSE size at the current width. "
+      +"Results download as JSON/Markdown from the same card.\n"
+      +"NOT_TESTED: real iPhone/Android/iPad, hearing music, opening "
+      +"exported files on a phone, external GitHub Pages deployment and "
+      +"rollback (outside this page; previous published commit bd54e2b "
+      +"remains the rollback point until a new publish is verified).\n"
+      +"Phase 9: NOT_STARTED. Approval: Ahmed's alone."),
     "VOWORA_RELEASE_STATUS.json":JSON.stringify({
       product:"VOWORA",identity:"Every Love Has Its Own Design",
-      auditDate:"2026-12-30",baseline:"v33",
+      auditDate:"2026-12-30",baseline:"v33",closureRound:{date:"2026-12-30",baseline:"v35",baselineMd5:"3e9b9be01e402048c8d1321ae2dc9eb5",defectsFixed:["D-05","D-06","D-07"],externalPublish:"NOT_TESTED in-page; previous published commit bd54e2b is the rollback point"},
       phases:PHASES.map(function(p){return {phase:p[0],status:p[1]};}),
       defects:DEFECTS.map(function(d){return {id:d[0],severity:d[1],status:d[2]};}),
       gates:GATES.map(function(g){return {gate:g[0],status:g[3]};}),
@@ -23588,6 +23662,268 @@ if("IntersectionObserver" in window){
     if(st)st.textContent=t("نُزّل الآن: ","Downloaded now: ")+name
       +" ("+Math.max(1,Math.round(blob.size/102.4)/10)+" KB)";
   }
+  /* ---- Closure run (2026-12-30): one press, real execution only.
+     Every row below is measured in this browser at press time; the
+     JSON/Markdown downloads carry exactly these measured results.
+     Anything outside this page (real devices, external publish)
+     is recorded NOT_TESTED, never PASS. ---- */
+  var closureReport=null,closureRunning=false,closureUrls=[];
+  function closureRow(rows,ok,titleAr,titleEn,detail){
+    rows.push({status:ok?"PASS":"FAIL",title:t(titleAr,titleEn),detail:detail});
+    return ok;
+  }
+  function closureRender(rows,summary){
+    var host=document.getElementById("evClosureLive");
+    if(!host)return;
+    host.innerHTML=rows.map(function(r){
+      return '<div class="result">'+chip(r.status)+'<div><div class="rt">'
+        +esc(r.title)+'</div><div class="rd">'+esc(r.detail)+'</div></div></div>';
+    }).join("")+(summary?'<p class="di-note">'+esc(summary)+'</p>':"")
+      +'<div class="test-actions" id="evClosureFiles"></div>';
+  }
+  function closureMarkdown(r){
+    var md="# VOWORA Closure Run — "+r.at+"\n\n"
+      +"- Engine: local rules in this browser (no paid API, no external AI)\n"
+      +"- Passed: "+r.passed+"/"+r.total+"\n"
+      +"- Counts: "+r.counts.library+" library + "+r.counts.islamic
+      +" Islamic + "+r.counts.originals+" originals = "+r.counts.total
+      +" (future goal "+r.counts.futureGoalTotal+" kept separate)\n"
+      +"- NOT_TESTED: "+r.notTested.join("; ")+"\n\n";
+    r.rows.forEach(function(row){
+      md+="## "+row.status+" — "+row.title+"\n\n"+row.detail+"\n\n";});
+    if(r.phase8)md+="## Phase 8 50x5\n\n- Passed: "+r.phase8.passed+"/"
+      +r.phase8.total+" · concepts: "+r.phase8.concepts
+      +" · average five-direction generation: "+r.phase8.avgMs+"ms\n"
+      +"- Full 250 records: download from section 20 (JSON/Markdown).\n\n";
+    if(r.exports&&r.exports.length){
+      md+="## Export samples produced in this run\n\n"
+        +"| Format | File | Bytes | Type | Verified |\n|---|---|---|---|---|\n";
+      r.exports.forEach(function(f){
+        md+="| "+f.format.toUpperCase()+" | "+f.name+" | "+f.bytes
+          +" | "+f.type+" | "+f.verify+" |\n";});
+      md+="\n";
+    }
+    return md;
+  }
+  function closureDownload(kind){
+    var save=function(){
+      if(!closureReport)return;
+      var isJson=kind==="json";
+      var blob=new Blob([isJson?JSON.stringify(closureReport,null,2)
+        :closureMarkdown(closureReport)],
+        {type:isJson?"application/json":"text/markdown;charset=utf-8"});
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download="vowora-closure-2026-12-30."+(isJson?"json":"md");
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    };
+    if(closureReport)save();
+    else if(!closureRunning)runClosure(save);
+  }
+  function runClosure(onDone){
+    if(closureRunning)return;
+    closureRunning=true;
+    var btn=document.getElementById("evClosureBtn");
+    if(btn)btn.disabled=true;
+    closureUrls.forEach(function(u){URL.revokeObjectURL(u);});
+    closureUrls=[];
+    var rows=[],exports=[],t0=performance.now();
+    var data=window.VOWORA_DESIGNS?JSON.parse(JSON.stringify(window.VOWORA_DESIGNS.example)):null;
+    var sampleConcept=null;
+    closureRender(rows,t("جارٍ تنفيذ جولة الإغلاق فعليًا…",
+      "Running the closure verification for real…"));
+    function finish(phase8){
+      var passed=rows.filter(function(r){return r.status==="PASS";}).length;
+      closureReport={at:new Date().toISOString(),passed:passed,
+        total:rows.length,rows:rows,exports:exports,
+        counts:{library:(window.VOWORA_LIBRARY?window.VOWORA_LIBRARY.designs.length:0),
+          islamic:(window.VOWORA_ISLAMIC?window.VOWORA_ISLAMIC.designs.length:0),
+          originals:(window.VOWORA_DESIGNS?window.VOWORA_DESIGNS.order.length:0),
+          total:0,futureGoalPerWorld:1500,futureGoalTotal:22500},
+        phase8:phase8?{passed:phase8.passed,total:phase8.total,
+          concepts:phase8.concepts,avgMs:phase8.avgMs}:null,
+        elapsedMs:Math.round(performance.now()-t0),
+        notTested:["real iPhone/Android/iPad devices",
+          "hearing the music and autoplay on a real device",
+          "opening exported files from phone storage",
+          "external GitHub Pages publish and rollback (outside this page)",
+          "Phase 9 (NOT_STARTED, needs Ahmed's approval)"]};
+      closureReport.counts.total=closureReport.counts.library
+        +closureReport.counts.islamic+closureReport.counts.originals;
+      closureRunning=false;
+      if(btn)btn.disabled=false;
+      closureRender(rows,t(
+        "اكتملت جولة الإغلاق: "+passed+"/"+rows.length+" PASS في "
+        +closureReport.elapsedMs+"ms. النتائج قابلة للتنزيل JSON وMarkdown من الأزرار أعلاه، وملفات التصدير الفعلية أسفل. الجهازي والنشر الخارجي NOT_TESTED، والاعتماد النهائي قرارك، ولا Phase 9 قبل موافقتك.",
+        "Closure run complete: "+passed+"/"+rows.length+" PASS in "
+        +closureReport.elapsedMs+"ms. Results download as JSON and Markdown above; the real export files are below. Device and external publish stay NOT_TESTED, final approval is yours, and no Phase 9 before your approval."));
+      var filesHost=document.getElementById("evClosureFiles");
+      if(filesHost&&exports.length){
+        filesHost.innerHTML=exports.map(function(f,i){
+          return '<a class="btn btn-outline" href="'+f.url+'" download="'
+            +esc(f.name)+'"><span class="ltr">'+esc(f.name)+"</span> · "
+            +Math.round(f.bytes/102.4)/10+" KB</a>";}).join("");
+      }
+      if(typeof onDone==="function")onDone(closureReport);
+    }
+    try{
+      /* 1) Repeat defect: same moon-and-stars description, 3 rounds,
+         no retyping; IDs and structural fingerprints must be unique. */
+      var desc="عايز دعوة زفاف سودا وذهبي مستوحاة من القمر والنجوم، بتكوين فني غير تقليدي، والأسماء تكون جزء من التصميم نفسه، مش مجرد كتابة في المنتصف";
+      var brief=window.VOWORA_AI.parse(desc);
+      var avoidH={},avoidI={},allIds=[],allHashes=[],compOk=true;
+      for(var round=0;round<3;round++){
+        var run=window.VOWORA_AI.generate(desc,data,{brief:brief,
+          seed:window.VOWORA_P8.nextSeed(),unique:true,persist:false,
+          avoidHashes:avoidH,avoidIds:avoidI});
+        if(!sampleConcept)sampleConcept=run.concepts[1]||run.concepts[0];
+        var comps={};
+        run.concepts.forEach(function(c){
+          allIds.push(c.id);
+          if(c.structural&&c.structural.hash){
+            allHashes.push(c.structural.hash);avoidH[c.structural.hash]=1;}
+          avoidI[c.id]=1;
+          comps[c.composition+"/"+c.layout]=1;
+        });
+        if(Object.keys(comps).length!==5)compOk=false;
+      }
+      closureRow(rows,
+        allIds.length===15&&new Set(allIds).size===15
+          &&new Set(allHashes).size===15&&compOk,
+        "Phase 8 — نفس الوصف ×3 بلا إعادة كتابة: 15 مفهومًا فريدًا",
+        "Phase 8 — same description x3, no retyping: 15 unique concepts",
+        "IDs "+new Set(allIds).size+"/15 unique · structural fingerprints "
+        +new Set(allHashes).size+"/15 unique · five distinct compositions "
+        +"per round="+compOk+" · "+allIds.join(", "));
+      /* 2) Editor sample: open, edit, Undo/Redo, save, restore. */
+      var probe=window.VOWORA_P8.editorProbe(sampleConcept,data);
+      closureRow(rows,probe.ok,
+        "عينة محرر وحفظ واسترجاع من مفهوم Phase 8",
+        "Editor, save and restore sample from a Phase 8 concept",
+        sampleConcept.id+" · "+probe.detail);
+      /* 3) Honest counts, future goal separate. */
+      var libIds=(window.VOWORA_LIBRARY?window.VOWORA_LIBRARY.designs:[])
+        .map(function(d){return d.id;});
+      var islIds=(window.VOWORA_ISLAMIC?window.VOWORA_ISLAMIC.designs:[])
+        .map(function(d){return d.id;});
+      var origIds=(window.VOWORA_DESIGNS?window.VOWORA_DESIGNS.order:[]).slice();
+      var totalIds=libIds.concat(islIds,origIds);
+      closureRow(rows,
+        libIds.length===120&&islIds.length===60&&origIds.length===5
+          &&new Set(totalIds).size===185,
+        "أعداد المكتبة الصادقة وفصل الهدف المستقبلي",
+        "Honest library counts, future goal kept separate",
+        "120 library/worlds + 60 Islamic + 5 originals = 185, "
+        +new Set(totalIds).size+" unique IDs · 1,500/world and 22,500 "
+        +"are future goals only, not existing designs");
+      /* 4) Islamic: 16 protected verses + silence, state restored. */
+      var verses=(window.VOWORA_EVENT?window.VOWORA_EVENT.registry:[]);
+      var verseOk=verses.length===16&&verses.every(function(v){
+        return v.text&&v.surahAr&&v.ayah&&v.scopeAr&&v.sourceAr;});
+      var prevIslamic=window.VOWORA_ISLAMIC
+        ?window.VOWORA_ISLAMIC.silentState():null,silenceOk=false;
+      if(window.VOWORA_ISLAMIC&&window.VOWORA_SOUND){
+        window.VOWORA_ISLAMIC.ensureSilent();
+        var snd=window.VOWORA_SOUND.state();
+        silenceOk=window.VOWORA_ISLAMIC.silentState()===true
+          &&(snd.elementPaused||snd.elementMuted);
+        window.VOWORA_ISLAMIC.restoreSilent(prevIslamic);
+      }
+      closureRow(rows,verseOk&&silenceOk,
+        "المجموعة الإسلامية: 16 آية محمية والصمت الإسلامي",
+        "Islamic collection: 16 protected verses and Islamic silence",
+        "verses="+verses.length+" with text/surah/ayah/scope/source="
+        +verseOk+" · silence engaged="+silenceOk
+        +" · previous sound preference restored="+prevIslamic);
+      /* 5) Responsive / MUSE / duplicate ids at this width. */
+      var de=document.documentElement;
+      var idSeen={},dupIds=0;
+      document.querySelectorAll("[id]").forEach(function(el){
+        if(idSeen[el.id])dupIds++;idSeen[el.id]=1;});
+      var fab=document.querySelector(".muse-fab");
+      var fabW=fab?Math.round(fab.getBoundingClientRect().width):0;
+      closureRow(rows,
+        de.scrollWidth<=window.innerWidth+1&&dupIds===0
+          &&(window.innerWidth>430||fabW<=62),
+        "Responsive وMUSE صغير على هذا العرض، بلا IDs مكررة",
+        "Responsive and small MUSE at this width, no duplicate ids",
+        "innerWidth="+window.innerWidth+" scrollWidth="+de.scrollWidth
+        +" dir="+de.dir+" lang="+de.lang+" duplicateIds="+dupIds
+        +" museFab="+fabW+"px · real-device widths NOT_TESTED");
+    }catch(e){
+      closureRow(rows,false,"جولة الإغلاق — خطأ أثناء التنفيذ",
+        "Closure run — error during execution",String(e&&e.message||e));
+    }
+    /* 6) Real export files, byte-verified, then 7) 50x5 centre. */
+    var built=(window.VOWORA_DESIGNS&&data)
+      ?window.VOWORA_DESIGNS.buildDesignSVGs(data):[];
+    var first=built[0];
+    var chain=Promise.resolve();
+    ["png","jpg","pdf","svg"].forEach(function(fmt){
+      chain=chain.then(function(){
+        if(!first||!window.VOWORA_EXPORT){
+          closureRow(rows,false,"تصدير "+fmt.toUpperCase(),
+            "Export "+fmt.toUpperCase(),"export engine unavailable");
+          return;
+        }
+        return window.VOWORA_EXPORT.produce({designId:first.descriptor.id,format:fmt,
+          w:1200,h:1600,quality:92,svgOverride:first.svg,
+          dataOverride:data}).then(function(f){
+          return f.blob.arrayBuffer().then(function(buf){
+            var b=new Uint8Array(buf.slice(0,8));
+            var magic=fmt==="png"?(b[0]===0x89&&b[1]===0x50)
+              :fmt==="jpg"?(b[0]===0xFF&&b[1]===0xD8)
+              :fmt==="pdf"?(b[0]===0x25&&b[1]===0x50&&b[2]===0x44)
+              :(new TextDecoder().decode(buf.slice(0,200))
+                  .indexOf("<svg")>-1);
+            var url=URL.createObjectURL(f.blob);closureUrls.push(url);
+            exports.push({format:fmt,name:f.name,bytes:f.blob.size,
+              type:f.blob.type,verify:f.verify.detail,url:url});
+            closureRow(rows,!!magic&&f.blob.size>1000&&f.verify.ok,
+              "ملف "+fmt.toUpperCase()+" فعلي منتج ومفحوص من بايتاته",
+              "Real "+fmt.toUpperCase()+" file produced and byte-verified",
+              f.name+" · "+f.blob.size+" bytes · "+f.blob.type
+              +" · magic="+!!magic+" · "+f.verify.detail);
+          });
+        }).catch(function(e){
+          closureRow(rows,false,"تصدير "+fmt.toUpperCase(),
+            "Export "+fmt.toUpperCase(),String(e&&e.message||e));
+        });
+      });
+    });
+    chain.then(function(){
+      closureRender(rows,t("جارٍ مركز 50 وصفًا × 5…",
+        "Running the 50 descriptions x 5 centre…"));
+      var done=function(report){
+        closureRow(rows,!!report&&report.concepts===250
+          &&report.passed===report.total,
+          "Phase 8 — 50 وصفًا × 5 اتجاهات = 250 نتيجة",
+          "Phase 8 — 50 descriptions x 5 directions = 250 results",
+          report?("passed "+report.passed+"/"+report.total
+            +" · concepts "+report.concepts+" · average "
+            +report.avgMs+"ms per five · full JSON/Markdown in section 20")
+            :"no report produced");
+        finish(report);
+      };
+      if(window.VOWORA_P8&&window.VOWORA_P8.report50()){
+        done(window.VOWORA_P8.report50());
+      }else if(window.VOWORA_P8){
+        window.VOWORA_P8.tests(done);
+      }else{
+        closureRow(rows,false,"مركز 50×5","50x5 centre","engine unavailable");
+        finish(null);
+      }
+    });
+  }
+  var closureBtn=document.getElementById("evClosureBtn");
+  if(closureBtn)closureBtn.addEventListener("click",function(){runClosure();});
+  var closureJson=document.getElementById("evClosureJsonBtn");
+  if(closureJson)closureJson.addEventListener("click",function(){
+    closureDownload("json");});
+  var closureMd=document.getElementById("evClosureMdBtn");
+  if(closureMd)closureMd.addEventListener("click",function(){
+    closureDownload("md");});
   render();
   document.addEventListener("vowora:lang",render);
   var langBtns=document.querySelectorAll("[data-lang-btn],#langBtn,.lang-btn");
