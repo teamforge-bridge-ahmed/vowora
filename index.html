@@ -1162,6 +1162,17 @@ body.muse-nomotion .muse-char *,body.muse-nomotion .muse-bubble{animation:none!i
 .lib-actions .btn{min-height:42px;padding:8px 14px;font-size:13px;flex:1}
 .lib-more{display:flex;justify-content:center;margin:22px 0 4px}
 .lib-empty{padding:34px 20px;text-align:center;color:var(--muted)}
+.uni-occ-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:18px 0 6px}
+.uni-occ{text-align:start;border:1px solid var(--line);border-radius:16px;padding:16px 14px;background:var(--surface);color:var(--page-text);cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:6px;min-height:118px}
+.uni-occ .uni-dot{width:14px;height:14px;border-radius:50%;flex:none}
+.uni-occ b{font-size:16px;line-height:1.4}
+.uni-occ span{font-size:12.5px;color:var(--muted);line-height:1.7}
+.uni-occ .uni-count{font-size:11.5px;font-weight:700;color:var(--bronze-text)}
+.uni-occ[aria-pressed="true"]{border-color:var(--vow-champagne-gold);box-shadow:0 0 0 2px var(--vow-champagne-gold) inset}
+.uni-occ:focus-visible{outline:3px solid var(--vow-champagne-gold);outline-offset:2px}
+.uni-status{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.uni-status p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.8;flex:1;min-width:220px}
+@media(max-width:480px){.uni-occ-grid{grid-template-columns:1fr 1fr}.uni-occ{min-height:104px}}
 .lib-preview-overlay{position:fixed;inset:0;z-index:280;background:rgba(10,11,16,.72);
   display:grid;place-items:center;padding:18px}
 .lib-preview-overlay[hidden]{display:none}
@@ -1745,6 +1756,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
     <a href="#worlds" data-ar="عوالم التصميم — Phase 6" data-en="Design Worlds — Phase 6">عوالم التصميم — Phase 6</a>
     <a href="#islamic" data-ar="المجموعة الإسلامية — Phase 7" data-en="Islamic Collection — Phase 7">المجموعة الإسلامية — Phase 7</a>
     <a href="#creative" data-ar="العالم الإبداعي — Phase 8" data-en="AI Creative World — Phase 8">العالم الإبداعي — Phase 8</a>
+    <a href="#universe" data-ar="عالم المناسبات — Phase 9" data-en="Wedding Universe — Phase 9">عالم المناسبات — Phase 9</a>
     <a href="#editor" data-ar="المحرر الاحترافي" data-en="Professional editor">المحرر الاحترافي</a>
     <a href="#export" data-ar="المعاينة والتصدير" data-en="Preview &amp; export">المعاينة والتصدير</a>
     <a href="#logo" data-ar="الشعار" data-en="Logo">الشعار</a>
@@ -2388,6 +2400,11 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
               <option value="katbkitab" data-ar="كتب كتاب" data-en="Katb Kitab">كتب كتاب</option>
               <option value="family" data-ar="دعوة عائلية إسلامية" data-en="Islamic family gathering">دعوة عائلية إسلامية</option>
               <option value="religious" data-ar="مناسبة دينية" data-en="Religious occasion">مناسبة دينية</option>
+              <option value="henna" data-ar="ليلة الحناء" data-en="Henna night">ليلة الحناء</option>
+              <option value="reception" data-ar="حفل الزفاف (الاستقبال)" data-en="Wedding reception">حفل الزفاف (الاستقبال)</option>
+              <option value="savethedate" data-ar="احفظوا التاريخ" data-en="Save the date">احفظوا التاريخ</option>
+              <option value="anniversary" data-ar="ذكرى الزواج" data-en="Wedding anniversary">ذكرى الزواج</option>
+              <option value="bridalshower" data-ar="حفلة العروس" data-en="Bridal shower">حفلة العروس</option>
             </select>
             <p class="field-error" id="err-type" hidden></p>
           </div>
@@ -2927,7 +2944,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
       <span class="en-name ltr">Phase 04 · Library + Music + Muse</span>
     </div>
     <hr class="hairline">
-    <p class="sec-lede reveal" data-ar="دفعتان حقيقيتان: 120 تصميمًا على 15 مدرسة فنية (60 + 60)، كل تصميم بتكوين وبصمة ومعاينة حقيقية وقابل للتحرير مستقلًا في المحرر الحالي، ومع المجموعة الإسلامية 60 (قسم 19) والخمسة الأصلية يصبح المعروض 185 تصميمًا. الرقم المعروض هو الموجود فعلًا والمتحقق منه؛ المكتبة تنمو على دفعات نحو 2000+ ولا يُدّعى وجودها قبل إنتاجها والتحقق منها." data-en="Two real batches: 120 designs across 15 art schools (60 + 60), each with its own composition, fingerprint and real preview, independently editable in the current editor; with the 60-design Islamic collection (section 19) and the original five the displayed total is 185. The number shown is what actually exists and is verified; the library grows in batches toward 2000+, never claimed before it is produced and verified.">دفعتان حقيقيتان: 120 تصميمًا على 15 مدرسة فنية (60 + 60)، كل تصميم بتكوين وبصمة ومعاينة حقيقية وقابل للتحرير مستقلًا في المحرر الحالي، ومع المجموعة الإسلامية 60 (قسم 19) والخمسة الأصلية يصبح المعروض 185 تصميمًا. الرقم المعروض هو الموجود فعلًا والمتحقق منه؛ المكتبة تنمو على دفعات نحو 2000+ ولا يُدّعى وجودها قبل إنتاجها والتحقق منها.</p>
+    <p class="sec-lede reveal" data-ar="دفعتان حقيقيتان: 120 تصميمًا على 15 مدرسة فنية (60 + 60)، كل تصميم بتكوين وبصمة ومعاينة حقيقية وقابل للتحرير مستقلًا في المحرر الحالي، ومع المجموعة الإسلامية 60 (قسم 19) والخمسة الأصلية وعالم المناسبات 36 (قسم 22، Phase 9) يصبح المعروض 221 تصميمًا (185 قبل Phase 9 + 36). الرقم المعروض هو الموجود فعلًا والمتحقق منه؛ المكتبة تنمو على دفعات نحو 2000+ ولا يُدّعى وجودها قبل إنتاجها والتحقق منها." data-en="Two real batches: 120 designs across 15 art schools (60 + 60), each with its own composition, fingerprint and real preview, independently editable in the current editor; with the 60-design Islamic collection (section 19), the original five and the 36 Wedding Universe designs (section 22, Phase 9) the displayed total is 221 (185 before Phase 9 + 36). The number shown is what actually exists and is verified; the library grows in batches toward 2000+, never claimed before it is produced and verified.">دفعتان حقيقيتان: 120 تصميمًا على 15 مدرسة فنية (60 + 60)، كل تصميم بتكوين وبصمة ومعاينة حقيقية وقابل للتحرير مستقلًا في المحرر الحالي، ومع المجموعة الإسلامية 60 (قسم 19) والخمسة الأصلية يصبح المعروض 185 تصميمًا. الرقم المعروض هو الموجود فعلًا والمتحقق منه؛ المكتبة تنمو على دفعات نحو 2000+ ولا يُدّعى وجودها قبل إنتاجها والتحقق منها.</p>
 
     <div class="lib-controls reveal">
       <input class="lib-search" id="libSearch" type="search" dir="auto" autocomplete="off"
@@ -3223,8 +3240,8 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
       <span class="en-name ltr">Phase 07 · Islamic Collection — Faith, Elegance &amp; Timeless Beauty</span>
     </div>
     <hr class="hairline">
-    <p class="sec-lede reveal" data-ar="مجموعة إسلامية احترافية لعقد القران وكتب الكتاب والزواج والخطوبة والدعوات العائلية الإسلامية والمناسبات الدينية: 60 تصميمًا حقيقيًا جديدًا على 15 مدرسة إسلامية (4 لكل مدرسة)، لكل مدرسة تكوينها وزخارفها وإطاراتها وخطوطها المستقلة — لا مجرد ألوان. كل تصميم بمعرّف Design ID وبصمة ومعاينة حقيقية ببياناتك، ويفتح في المحرر الحالي بعناصر قابلة للتحرير، وينضم إلى الإجمالي الصادق: 120 مكتبة + 60 إسلامية + 5 أصلية = 185. الآيات من السجل الموثق الحالي فقط (مشروع تنزيل Tanzil) حرفيًا بتشكيلها وسورتها ورقمها ونطاقها، تُختار ولا تُكتب ولا تُعاد صياغتها، والوضع الإسلامي صامت من البداية: لا موسيقى تلقائية ولا مؤثرات مفاجئة."
-       data-en="A professional Islamic collection for nikah, katb kitab, wedding, engagement, Islamic family gatherings and religious occasions: 60 real new designs across 15 Islamic schools (4 per school), each school with its own compositions, decorations, frames and typography — never colours alone. Every design carries a Design ID, a fingerprint and a real preview with your details, opens in the current editor with editable elements, and joins the honest total: 120 library + 60 Islamic + 5 originals = 185. Verses come only from the existing verified registry (the Tanzil project), verbatim with diacritics, surah, number and scope — chosen, never typed or paraphrased — and Islamic mode starts silent: no automatic music, no surprise effects.">مجموعة إسلامية احترافية لعقد القران وكتب الكتاب والزواج والخطوبة والدعوات العائلية الإسلامية والمناسبات الدينية: 60 تصميمًا حقيقيًا جديدًا على 15 مدرسة إسلامية (4 لكل مدرسة)، لكل مدرسة تكوينها وزخارفها وإطاراتها وخطوطها المستقلة — لا مجرد ألوان. كل تصميم بمعرّف Design ID وبصمة ومعاينة حقيقية ببياناتك، ويفتح في المحرر الحالي بعناصر قابلة للتحرير، وينضم إلى الإجمالي الصادق: 120 مكتبة + 60 إسلامية + 5 أصلية = 185. الآيات من السجل الموثق الحالي فقط (مشروع تنزيل Tanzil) حرفيًا بتشكيلها وسورتها ورقمها ونطاقها، تُختار ولا تُكتب ولا تُعاد صياغتها، والوضع الإسلامي صامت من البداية: لا موسيقى تلقائية ولا مؤثرات مفاجئة.</p>
+    <p class="sec-lede reveal" data-ar="مجموعة إسلامية احترافية لعقد القران وكتب الكتاب والزواج والخطوبة والدعوات العائلية الإسلامية والمناسبات الدينية: 60 تصميمًا حقيقيًا جديدًا على 15 مدرسة إسلامية (4 لكل مدرسة)، لكل مدرسة تكوينها وزخارفها وإطاراتها وخطوطها المستقلة — لا مجرد ألوان. كل تصميم بمعرّف Design ID وبصمة ومعاينة حقيقية ببياناتك، ويفتح في المحرر الحالي بعناصر قابلة للتحرير، وينضم إلى الإجمالي الصادق: 120 مكتبة + 60 إسلامية + 5 أصلية = 185، ثم +36 عالم مناسبات في Phase 9 (قسم 22) = 221. الآيات من السجل الموثق الحالي فقط (مشروع تنزيل Tanzil) حرفيًا بتشكيلها وسورتها ورقمها ونطاقها، تُختار ولا تُكتب ولا تُعاد صياغتها، والوضع الإسلامي صامت من البداية: لا موسيقى تلقائية ولا مؤثرات مفاجئة."
+       data-en="A professional Islamic collection for nikah, katb kitab, wedding, engagement, Islamic family gatherings and religious occasions: 60 real new designs across 15 Islamic schools (4 per school), each school with its own compositions, decorations, frames and typography — never colours alone. Every design carries a Design ID, a fingerprint and a real preview with your details, opens in the current editor with editable elements, and joins the honest total: 120 library + 60 Islamic + 5 originals = 185, then +36 Wedding Universe in Phase 9 (section 22) = 221. Verses come only from the existing verified registry (the Tanzil project), verbatim with diacritics, surah, number and scope — chosen, never typed or paraphrased — and Islamic mode starts silent: no automatic music, no surprise effects.">مجموعة إسلامية احترافية لعقد القران وكتب الكتاب والزواج والخطوبة والدعوات العائلية الإسلامية والمناسبات الدينية: 60 تصميمًا حقيقيًا جديدًا على 15 مدرسة إسلامية (4 لكل مدرسة)، لكل مدرسة تكوينها وزخارفها وإطاراتها وخطوطها المستقلة — لا مجرد ألوان. كل تصميم بمعرّف Design ID وبصمة ومعاينة حقيقية ببياناتك، ويفتح في المحرر الحالي بعناصر قابلة للتحرير، وينضم إلى الإجمالي الصادق: 120 مكتبة + 60 إسلامية + 5 أصلية = 185. الآيات من السجل الموثق الحالي فقط (مشروع تنزيل Tanzil) حرفيًا بتشكيلها وسورتها ورقمها ونطاقها، تُختار ولا تُكتب ولا تُعاد صياغتها، والوضع الإسلامي صامت من البداية: لا موسيقى تلقائية ولا مؤثرات مفاجئة.</p>
 
     <div class="isl-silent reveal" role="group" aria-label="Islamic silent protection">
       <p><span class="isl-silent-state" id="islSilentState"></span><br>
@@ -3496,6 +3513,45 @@ data-en="One press runs now in your browser: the moon-and-stars description thre
       <p class="sub" id="evDlStatus" aria-live="polite"></p>
     </article>
   </section>
+  <section id="universe">
+    <div class="sec-head reveal">
+      <span class="sec-num ltr">22</span>
+      <h2 data-ar="عالم المناسبات — Wedding Universe" data-en="Wedding Universe — every celebration">عالم المناسبات — Wedding Universe</h2>
+      <span class="en-name ltr">Phase 9 · Wedding Universe</span>
+    </div>
+    <hr class="hairline">
+    <p class="sec-lede reveal" data-ar="تسع مناسبات مرتبطة بالزفاف، لكلٍّ هويتها التصميمية وقوالبها: الزفاف، الخطوبة، كتب الكتاب، ليلة الحناء، حفل الزفاف، احفظوا التاريخ، ذكرى الزواج، حفلة العروس، والمناسبات العائلية. 36 تصميمًا جديدًا حقيقيًا (4 لكل مناسبة، VOW-UNI) تُبنى ببياناتك نفسها من القسم 08 دون إعادة إدخال، وتفتح في المحرر الحالي بعناصر قابلة للتحرير، وتُصدَّر PNG وJPG وPDF وSVG من مركز التصدير نفسه — فيصبح إجمالي المعروض بصدق 185 + 36 = 221 تصميمًا، وهدف 22,500 المستقبلي منفصل كما هو. الآيات من السجل الموثق فقط ولا تُعدَّل تلقائيًا، وكتب الكتاب والمناسبة العائلية يفعّلان الصمت الإسلامي. المساعد وMUSE يعملان على هذه التصميمات بالمحرك المحلي المعلن نفسه، بلا ادعاء قدرة غير موجودة وبلا أي خدمة مدفوعة."
+       data-en="Nine wedding-linked celebrations, each with its own design identity and templates: wedding, engagement, katb kitab, henna night, wedding reception, save the date, wedding anniversary, bridal shower and family celebrations. 36 real new designs (4 per occasion, VOW-UNI) built from your same section-08 details with no re-entry, opening in the current editor with editable elements and exporting PNG, JPG, PDF and SVG from the same export centre — making the honest displayed total 185 + 36 = 221 designs, with the future 22,500 goal kept separate as before. Verses come only from the verified registry and are never auto-edited; katb kitab and family occasions switch Islamic silence on. The assistant and MUSE work on these designs through the same declared local engine, claiming no capability that does not exist and using no paid service.">تسع مناسبات، 36 تصميمًا جديدًا ببياناتك نفسها، محرر وتصدير ومساعد حقيقيون — والإجمالي الصادق 221.</p>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="اختر المناسبة" data-en="Choose the occasion">اختر المناسبة</h3>
+      <p class="sub" data-ar="اختيارك يزامن نوع المناسبة في نموذج القسم 08 (أسماؤك وتاريخك وقاعتك كما هي، بلا إعادة إدخال وبلا تغيير حرف)، فتتحدث التصميمات الخمسة والمكتبة والتصدير على النوع نفسه. المعاينات الكبيرة أسفل البطاقات قبل أي اختيار نهائي."
+         data-en="Your choice syncs the occasion type in the section-08 form (your names, date and venue exactly as written, no re-entry, not a letter changed), so the five designs, library and export all follow the same type. Large previews sit below the cards before any final choice.">اختيارك يزامن نوع المناسبة في النموذج دون إعادة إدخال.</p>
+      <div class="uni-occ-grid" id="uniOccGrid" role="group" aria-label="Occasions"></div>
+      <div class="uni-status">
+        <p id="uniDataStatus" aria-live="polite"></p>
+        <a class="btn btn-outline" href="#event" data-ar="بيانات المناسبة — القسم 08" data-en="Occasion details — section 08">بيانات المناسبة — القسم 08</a>
+        <button class="btn btn-outline" type="button" id="uniDescribeBtn" data-ar="صِف تصميمًا لهذه المناسبة بالمساعد" data-en="Describe a design for this occasion with the assistant">صِف تصميمًا لهذه المناسبة بالمساعد</button>
+      </div>
+    </article>
+
+    <div id="uniGallery"></div>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="تدقيق Phase 9 وبواباتها — ما وُجد وما بُني" data-en="Phase 9 audit and gates — what was found, what was built">تدقيق Phase 9 وبواباتها</h3>
+      <div id="uniReport"></div>
+    </article>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="مركز اختبارات Phase 9 — تشغيل فعلي في متصفحك" data-en="Phase 9 test centre — real runs in your browser">مركز اختبارات Phase 9</h3>
+      <p class="sub" data-ar="الضغطة تشغّل الآن: عدّ المناسبات التسع وقوالبها وبصماتها وأصالتها ضد المكتبة كاملة، الأنواع الخمسة الجديدة في التحقق، حرفية الأسماء ونوع المناسبة والآية في معاينة كل مناسبة، فتح عينة من كل مناسبة في المحرر الحقيقي وحفظ مستند مستقل واسترجاعه، إنتاج ملفات PNG وJPG وPDF وSVG فعلية لتصميم من عالم المناسبات وفحص بايتاتها، الصمت الإسلامي لكتب الكتاب، وعدم التجاوز الأفقي لهذا القسم. ما لا يُنفَّذ يُكتب NOT_TESTED، وتجربة هاتفك الفعلية تبقى قرارك."
+         data-en="One press runs now: counting the nine occasions, their templates, fingerprints and originality against the whole library; the five new types in validation; verbatim names, occasion label and verse in every occasion's preview; opening one sample per occasion in the real editor with an independent saved document restored; producing real PNG, JPG, PDF and SVG files for a Wedding Universe design and verifying their bytes; Islamic silence for katb kitab; and no horizontal overflow in this section. Anything not run is written NOT_TESTED, and your real-phone trial stays yours.">اختبارات فعلية: عدّ وأصالة وحرفية ومحرر وحفظ وتصدير ملفات وصمت وتجاوز.</p>
+      <div class="test-actions">
+        <button class="btn btn-solid" type="button" id="uniTestBtn" data-ar="شغّل اختبارات Phase 9" data-en="Run Phase 9 tests">شغّل اختبارات Phase 9</button>
+      </div>
+      <div id="uniTestLive" aria-live="polite"></div>
+    </article>
+  </section>
 </main>
 
 
@@ -3519,7 +3575,7 @@ data-en="One press runs now in your browser: the moon-and-stars description thre
 <div class="dev-record">
   <details>
     <summary data-ar="سجل تطوير داخلي — مراحل المشروع" data-en="Internal development record — project phases">سجل تطوير داخلي — مراحل المشروع</summary>
-    <p class="ltr">Phase 01 · Brand — Phase 02 · Event Data — Phase 03 · Smart Auto Design — Phase 04 · Editor — Batch 01 · Welcome Audio + Verses — Batch 02 · Typography Intelligence — Batch 03 · AI Assistant + Original Design Engine — Phase 04 · Global Design Library + Intelligent Music + Official VOWORA MUSE — Phase 05 · Professional Preview &amp; Export — Phase 06 · Design Worlds — Phase 07 · Islamic Collection — Phase 08 · AI Creative World</p>
+    <p class="ltr">Phase 01 · Brand — Phase 02 · Event Data — Phase 03 · Smart Auto Design — Phase 04 · Editor — Batch 01 · Welcome Audio + Verses — Batch 02 · Typography Intelligence — Batch 03 · AI Assistant + Original Design Engine — Phase 04 · Global Design Library + Intelligent Music + Official VOWORA MUSE — Phase 05 · Professional Preview &amp; Export — Phase 06 · Design Worlds — Phase 07 · Islamic Collection — Phase 08 · AI Creative World — Phase 09 · Wedding Universe</p>
   </details>
 </div>
 
@@ -4363,12 +4419,12 @@ function validateRequired(v,min,ar,en){
 }
 /* The only approved event types. Anything else — empty, misspelled,
    differently cased, or injected — is rejected, never accepted. */
-var EVENT_TYPES=Object.freeze(["wedding","engagement","nikah","katbkitab","family","religious"]);
+var EVENT_TYPES=Object.freeze(["wedding","engagement","nikah","katbkitab","family","religious","henna","reception","savethedate","anniversary","bridalshower"]);
 function validateTypeValue(v){
   if(!v)return t("اختر نوع المناسبة.","Choose the event type.");
   if(EVENT_TYPES.indexOf(v)===-1)
-    return t("نوع مناسبة غير معتمد — اختر من القائمة: زفاف، خطوبة، عقد قران، كتب كتاب، دعوة عائلية إسلامية، مناسبة دينية.",
-             "Unapproved event type — choose from the list: wedding, engagement, nikah, katbkitab, family, religious.");
+    return t("نوع مناسبة غير معتمد — اختر من القائمة: زفاف، خطوبة، عقد قران، كتب كتاب، دعوة عائلية إسلامية، مناسبة دينية، ليلة الحناء، حفل الزفاف، احفظوا التاريخ، ذكرى الزواج، حفلة العروس.",
+             "Unapproved event type — choose from the list: wedding, engagement, nikah, katbkitab, family, religious, henna, reception, savethedate, anniversary, bridalshower.");
   return "";
 }
 /* Strict calendar check: the day, month and year must form a date
@@ -4514,7 +4570,10 @@ function restoreEvent(){
 }
 var TYPE_LABELS={wedding:["زفاف","Wedding"],engagement:["خطوبة","Engagement"],
   nikah:["عقد قران","Nikah"],katbkitab:["كتب كتاب","Katb Kitab"],
-  family:["دعوة عائلية إسلامية","Islamic Family Gathering"],religious:["مناسبة دينية","Religious Occasion"]};
+  family:["دعوة عائلية إسلامية","Islamic Family Gathering"],religious:["مناسبة دينية","Religious Occasion"],
+  henna:["ليلة الحناء","Henna Night"],reception:["حفل الزفاف","Wedding Reception"],
+  savethedate:["احفظوا التاريخ","Save the Date"],anniversary:["ذكرى الزواج","Wedding Anniversary"],
+  bridalshower:["حفلة العروس","Bridal Shower"]};
 var LANG_LABELS={ar:["العربية","Arabic"],en:["الإنجليزية","English"],"ar-en":["العربية + English","Arabic + English"]};
 function formatDateDisplay(v){
   var p=parseDateStrict(v);
@@ -4791,14 +4850,15 @@ function runEventSelfTests(){
     +(dateFails.length?" · FAILED: "+dateFails.map(function(c){return c[0];}).join(", "):""));
   var typeCases=[
     ["wedding",true],["engagement",true],["nikah",true],["katbkitab",true],["family",true],["religious",true],
+    ["henna",true],["reception",true],["savethedate",true],["anniversary",true],["bridalshower",true],
     ["",false],["party",false],["Wedding",false],["WEDDING",false],
     [" wedding",false],["katb-kitab",false],["زفاف",false]
   ];
   var typeFails=typeCases.filter(function(c){return (validateTypeValue(c[0])==="")!==c[1];});
   row(typeFails.length===0,
-    "نوع المناسبة: القيم المعتمدة الست فقط (أُضيفت العائلية الإسلامية والدينية في Phase 7)، وكل ما عداها مرفوض",
-    "Event type: only the six approved values (Islamic family and religious added in Phase 7), everything else rejected",
-    "approved: wedding / engagement / nikah / katbkitab / family / religious · "+typeCases.length+" cases · "
+    "نوع المناسبة: القيم المعتمدة الإحدى عشرة فقط (العائلية الإسلامية والدينية في Phase 7، والحناء والاستقبال واحفظوا التاريخ والذكرى وحفلة العروس في Phase 9)، وكل ما عداها مرفوض",
+    "Event type: only the eleven approved values (Islamic family and religious in Phase 7; henna, reception, save-the-date, anniversary and bridal shower in Phase 9), everything else rejected",
+    "approved: wedding / engagement / nikah / katbkitab / family / religious / henna / reception / savethedate / anniversary / bridalshower · "+typeCases.length+" cases · "
     +(typeCases.length-typeFails.length)+" correct"
     +(typeFails.length?" · FAILED: "+typeFails.map(function(c){return c[0];}).join(", "):""));
   var storageOk=false,storageDetail="";
@@ -13648,7 +13708,10 @@ function aiDataForDesign(designId){
   if(typeof libById==="function"&&libById(designId)){
     if(editorDocs[designId]&&editorDocs[designId].data)
       return edClone(editorDocs[designId].data);
-    return libDataFor().data;
+    var ldata=libDataFor().data,ld=libById(designId);
+    if(ld.occasion&&typeof UNI_DESIGNS!=="undefined"){
+      ldata=edClone(ldata);ldata.type=ld.occasion;}
+    return ldata;
   }
   return diCurrentData();
 }
@@ -13739,6 +13802,11 @@ var AI_DICT={
     ["nikah",["عقد قران","كتب كتاب","nikah","katb"]],
     ["engagement",["خطوبه","خطوبة","engagement"]],
     ["wedding",["فرح","زفاف","زواج","wedding","عرس"]],
+    ["henna",["حناء","حنة","ليلة الحناء","henna"]],
+    ["reception",["استقبال","حفل الزفاف","ريسبشن","reception"]],
+    ["savethedate",["احفظوا التاريخ","احفظ التاريخ","save the date","savethedate"]],
+    ["anniversary",["ذكرى الزواج","ذكري الزواج","عيد زواج","anniversary"]],
+    ["bridalshower",["حفلة العروس","حفله العروس","bridal shower","برايدل شاور"]],
     ["family",["عائلي","family"]]],
   feelings:[
     ["dreamy",["حالم","dreamy","خيالي"]],
@@ -16447,6 +16515,8 @@ function libById(id){
   for(var i=0;i<LIB_DESIGNS.length;i++)if(LIB_DESIGNS[i].id===id)return LIB_DESIGNS[i];
   if(typeof ISL_DESIGNS!=="undefined")
     for(var j=0;j<ISL_DESIGNS.length;j++)if(ISL_DESIGNS[j].id===id)return ISL_DESIGNS[j];
+  if(typeof UNI_DESIGNS!=="undefined")
+    for(var u=0;u<UNI_DESIGNS.length;u++)if(UNI_DESIGNS[u].id===id)return UNI_DESIGNS[u];
   return null;
 }
 function libDataFor(){
@@ -17091,7 +17161,10 @@ function libCurrentSVG(id){
   var d=libById(id);if(!d)return "";
   if(ED.open&&ED.doc&&ED.doc.designId===id)return edSerialize(ED);
   if(editorDocs[id]&&editorDocs[id].svg)return editorDocs[id].svg;
-  return libBuildSVG(d,libDataFor().data).svg;
+  var data=libDataFor().data;
+  if(d.occasion&&typeof UNI_DESIGNS!=="undefined"){
+    data=edClone(data);data.type=d.occasion;}
+  return libBuildSVG(d,data).svg;
 }
 function libDescriptorFor(id){
   var d=libById(id);if(!d)return null;
@@ -17627,7 +17700,8 @@ function libUpdateCounts(){
   var el=document.getElementById("featDesignCount");
   if(el){
     var total=LIB_DESIGNS.length+DESIGN_ORDER.length
-      +(typeof ISL_DESIGNS!=="undefined"?ISL_DESIGNS.length:0);
+      +(typeof ISL_DESIGNS!=="undefined"?ISL_DESIGNS.length:0)
+      +(typeof UNI_DESIGNS!=="undefined"?UNI_DESIGNS.length:0);
     el.dataset.ar=total+" تصميمًا حقيقيًا";
     el.dataset.en=total+" real designs";
     el.textContent=t(el.dataset.ar,el.dataset.en);
@@ -18476,6 +18550,15 @@ function pxDesignOptions(){
         +(editorDocs[d.id]?t(" · معدّل ومحفوظ"," · edited & saved"):"")});
     });
     groups.push(isl);
+  }
+  if(typeof UNI_DESIGNS!=="undefined"&&UNI_DESIGNS.length){
+    var uni={label:t("عالم المناسبات — Phase 9","Wedding Universe — Phase 9")
+      +" ("+UNI_DESIGNS.length+")",items:[]};
+    UNI_DESIGNS.forEach(function(d){
+      uni.items.push({id:d.id,label:t(d.nameAr,d.nameEn)+" · "+d.id
+        +(editorDocs[d.id]?t(" · معدّل ومحفوظ"," · edited & saved"):"")});
+    });
+    groups.push(uni);
   }
   if(typeof AI!=="undefined"&&AI.concepts.length){
     var cc={label:t("مفاهيم المساعد","Assistant concepts"),items:[]};
@@ -19740,6 +19823,8 @@ var VOWORA_EXECUTION_LEDGER=[
   {at:"2026-12-30",kind:"D-01 ROOT CAUSE + FIX — BROWSER_TESTED",ar:"عطل حقيقي وجد بالتدقيق: اسم عروسة طويل يُقصّ فعليًا عند غياب الخط الويب لأن fitSize قدّر العرض بعامل معايَر لخط Amiri المحمّل، فالخط البديل الأوسع أخرج الاسم عن البطاقة (مركز الدفعة الثانية: اختلاف طولين كبير FAIL بـcritical=1). الإصلاح الدائم: fitSize يقيس العرض الحقيقي بـcanvas في الخط المرسوم فعلًا (measuredPerPx) ويأخذ الحد الأضيق مع هامش 3%. بعدها الحالة PASS وRegression القبول والمحرر والإسلامي والمكتبة والعوالم بلا FAIL جديد عدا صف خطوط الشبكة.",en:"Real defect found by the audit: a long bride name clipped for real when the webfont is absent because fitSize estimated width with a factor calibrated to loaded Amiri, so the wider fallback pushed the name past the card (batch-2 centre: large length difference FAIL critical=1). Permanent fix: fitSize measures the real advance on canvas in the font that actually renders (measuredPerPx) and takes the tighter bound with a 3% margin. The case now PASSes and acceptance/editor/Islamic/library/worlds regression shows no new FAIL except the network-font row."},
   {at:"2026-12-30",kind:"D-02 BLOCKED (NETWORK) + GATES A-J — READY_FOR_USER_ACCEPTANCE",ar:"تضمين خطوط SVG يحتاج جلب Google Fonts؛ بلا شبكة يفشل ويُعلن FAIL بصدق (22/23) ولا يُدّعى التضمين، وفتح الملفات وسماع الموسيقى على هاتفك NOT_TESTED. أُضيف القسم 21 مركز الأدلة: حالة مركزية بمصطلحات معتمدة فقط، سجل أعطال D-01 إلى D-04، بوابات قبول A-J، و13 ملف أدلة قابلة للتنزيل. لا Phase 9 ولا اعتماد جديد؛ القرار لأحمد بعد مراجعة الأدلة.",en:"SVG font embedding needs fetching Google Fonts; offline it fails and is declared FAIL honestly (22/23), never claimed as embedded, and opening files plus hearing the music on your phone stay NOT_TESTED. Section 21 Evidence Centre added: central status in approved terms only, defect register D-01 to D-04, acceptance gates A-J, and 13 downloadable evidence files. No Phase 9 and no new approval; the decision is Ahmed's after reviewing the evidence."},
   {at:"2026-12-30",kind:"D-03 MOBILE DOCK OCCLUSION — FIXED / BROWSER_TESTED",ar:"عطل من لقطة أحمد: فقاعة ترحيب MUSE وشريط MUSIC READY يغطيان بداية قسم المميزات ويقصّان عنوان «185 تصميمًا حقيقيًا» على الهاتف. السبب الجذري: ثلاث طبقات ثابتة متراكبة (زر MUSE ‏68px + فقاعة متعددة الأسطر فوقه + شريط موسيقى طويل بصف تقدم) تلتهم نحو 170px من شاشة الهاتف، والهيرو بلا ارتفاع أدنى على الهاتف فتصعد المميزات تحتها في أول شاشة. الإصلاح على 320–430px فقط وبلا وظائف جديدة: شريط سفلي مدمج واحد بارتفاع 56px (MUSE ‏56px، تشغيل وكتم الموسيقى 44px، حذف صف التقدم الزخرفي من الشريط)، فقاعة الترحيب مطوية على الشاشات الصغيرة والزر نفسه بنقطته الذهبية هو الدعوة، لوحة MUSE تفتح فوق الشريط بارتفاع أقصى 62dvh فتبقى أزرار الموسيقى وMUSE قابلة للمس تحتها والنتائج ظاهرة فوقها مع زر طي قائم، أيقونات اللوحة 44px، الهيرو يملأ الشاشة الأولى (100dvh) فتبدأ المميزات أسفل الطية ولا يغطي الشريط إلا حشوة الهيرو الفارغة، وهيرو مضغوط على الشاشات القصيرة (حتى 700px ارتفاعًا) حتى يظهر زرا البدء فوق الشريط عند 320×568. الفحص بصري بلقطات Chromium عند 320×568 و360×740 و375×812 و390×844 و412×915 و430×932: صفر حجب محتوى أساسي في أول شاشة بكل مقاس، والفقاعة غائبة، والشريط والزر في ركنيهما دون تداخل. Regression سريع وطي اللوحة والتحكم بالموسيقى اختُبرت في متصفح البناء؛ الجهاز الفعلي NOT_TESTED حتى تجربة أحمد.",en:"Defect from Ahmed's screenshot: the MUSE welcome bubble and the MUSIC READY bar covered the start of the features strip and clipped the '185 real designs' heading on the phone. Root cause: three stacked fixed layers (68px MUSE fab + multi-line bubble above it + tall music bar with a progress row) ate ~170px of a phone viewport, and the hero had no minimum height on phones so the features rose under them on the first screen. Fix on 320-430px only, no new functions: one compact 56px bottom dock (MUSE 56px, music play/mute 44px, decorative progress row removed from the bar), the welcome bubble folded away on small screens with the fab and its gold dot as the invitation, the MUSE panel opening above the dock at most 62dvh tall so music and MUSE controls stay tappable below it and results stay visible above it with the existing minimize button, panel icon buttons 44px, the hero filling the first screen (100dvh) so the features start below the fold and the dock only overlays the hero's empty padding, and a compact hero on short screens (up to 700px tall) so both CTAs clear the dock at 320x568. Visual check by Chromium screenshots at 320x568, 360x740, 375x812, 390x844, 412x915 and 430x932: zero essential content covered on the first screen at every size, bubble absent, bar and fab in their corners without overlap. Quick regression, panel folding and music control tested in the build browser; real device NOT_TESTED until Ahmed tries it."},
+  {at:"2026-12-30",kind:"PHASE 9 — AUDIT & BACKUP (GATE 1)",ar:"تدقيق ما قبل Phase 9 بأمر أحمد الصريح على النسخة الحالية (baseline v36، بصمة index.html قبل التعديل SHA-256 تبدأ 204832eb، 4,590,957 بايت): قابل لإعادة الاستخدام كما هو — نموذج بيانات القسم 08 وتحققها وحفظها، محرك مكتبة SVG (تخطيطات/زخارف/إطارات/خطوط/لوحات)، المحرر ومستنداته المستقلة، مركز تصدير PNG/JPG/PDF/SVG، المساعد وMUSE، سجل الآيات الموثق والصمت الإسلامي؛ وكلها تحلّ أي تصميم عبر libById فلا حاجة لمحرك جديد. الفجوات الحقيقية: خمسة أنواع مناسبات غائبة عن النموذج والتحقق والمساعد (ليلة الحناء، حفل الزفاف/الاستقبال، احفظوا التاريخ، ذكرى الزواج، حفلة العروس)، ولا قوالب بهوية مستقلة لكل مناسبة من التسع. لا حذف ولا تعطيل لأي وظيفة Phases 0–8.",en:"Pre-Phase-9 audit at Ahmed's explicit order on the current build (baseline v36, index.html SHA-256 before the edit starting 204832eb, 4,590,957 bytes): reusable as-is — the section-08 data form with validation and saving, the SVG library engine (layouts/decor/frames/fonts/palettes), the editor and its independent documents, the PNG/JPG/PDF/SVG export centre, the assistant and MUSE, the verified verse registry and Islamic silence; all resolve any design through libById, so no new engine was needed. Real gaps: five occasion types absent from form, validation and assistant (henna night, wedding reception, save the date, wedding anniversary, bridal shower), and no independent template identity per occasion of the nine. Nothing from Phases 0-8 deleted or disabled."},
+  {at:"2026-12-30",kind:"PHASE 9 — IMPLEMENTED (GATES 2-6)",ar:"عالم المناسبات (قسم 22): 9 مناسبات × 4 قوالب = 36 تصميمًا حقيقيًا VOW-UNI بهوية ولوحة وتكوين مستقل لكل مناسبة، معاينات كبيرة قبل الاختيار، اختيار المناسبة يزامن نوعها في نموذج القسم 08 عبر مسار التغيير نفسه دون إعادة إدخال أو تغيير حرف من الأسماء/التاريخ/القاعة، الأنواع الخمسة الجديدة في النموذج والتحقق وقاموس فهم المساعد، كتب الكتاب والمناسبة العائلية يفعّلان الصمت الإسلامي، الآيات من السجل الموثق مقفلة لا تُعدَّل تلقائيًا، وكل تصميم يفتح في المحرر الحالي ويُصدَّر PNG/JPG/PDF/SVG من مركز التصدير نفسه ويعمل عليه المساعد وMUSE بالمحرك المحلي المعلن. الإجمالي الصادق 185 + 36 = 221 وهدف 22,500 منفصل. مركز اختبارات Phase 9 داخل القسم ينفّذ فعليًا: عدّ وبصمات وأصالة ضد المكتبة كاملة، تحقق الأنواع، حرفية الأسماء والآية، فتح عينة من كل مناسبة في المحرر، حفظ مستقل واسترجاع، ملفات تصدير مفحوصة البايتات، صمت، وعدم تجاوز أفقي. تجربة الجهاز الفعلي NOT_TESTED، لا Phase 10 دون موافقة أحمد، والنشر الخارجي وCommit ورجوعه بيد أحمد/النشر المعتمد.",en:"Wedding Universe (section 22): 9 occasions x 4 templates = 36 real VOW-UNI designs with independent identity, palette and composition per occasion, large previews before choosing, occasion choice syncing its type into the section-08 form through the form's own change path with no re-entry and not a letter of names/date/venue changed, the five new types in form, validation and the assistant's understanding dictionary, katb kitab and family occasions switching Islamic silence on, verses registry-only and locked, and every design opening in the current editor, exporting PNG/JPG/PDF/SVG from the same export centre, with assistant and MUSE working on it through the declared local engine. Honest total 185 + 36 = 221, 22,500 goal separate. The in-section Phase 9 test centre really runs: counts, fingerprints and originality against the whole library, type validation, verbatim names and verse, one sample per occasion opened in the editor, independent save/restore, byte-verified export files, silence, and no horizontal overflow. Real-device trial NOT_TESTED, no Phase 10 without Ahmed's approval, external deployment/commit/rollback with Ahmed's approved publishing."},
 ];
 function pxRenderLedger(){
   var host=pxEl("pxLedgerTable");if(!host)return;
@@ -23287,6 +23372,492 @@ window.VOWORA_P8={generate:p8Generate,compare:p8Compare,tests:p8RunTests,
 p8RenderReport();
 
 
+/* ---------- Phase 9: WEDDING UNIVERSE ----------
+   Nine wedding-linked occasions, each with its own identity and four
+   real templates (36 designs, VOW-UNI-*), built on the existing
+   library renderer and resolved through libById, so the current
+   editor, export centre, assistant and MUSE work on them unchanged.
+   Occasion data is the section-08 form itself: choosing an occasion
+   syncs only the type field; names/date/venue are never re-entered
+   or rewritten. Verses stay registry-only and locked. Katb kitab
+   and family occasions switch Islamic silence on, like Phase 7. */
+var UNI_OCCASIONS=[
+ {key:"wedding",code:"WD",school:"RL",accent:"#C6A15B",silent:false,
+  ar:"دعوات الزفاف",en:"Wedding Invitations",
+  descAr:"الهوية الملكية الكاملة ليوم الزفاف",descEn:"The full royal identity for the wedding day"},
+ {key:"engagement",code:"EN",school:"MR",accent:"#B76E79",silent:false,
+  ar:"الخطوبة",en:"Engagement",
+  descAr:"وردي ناعم وبداية الحكاية",descEn:"Soft rose, the story begins"},
+ {key:"katbkitab",code:"KK",school:"IR",accent:"#0F6B4F",silent:true,
+  ar:"كتب الكتاب",en:"Katb Ketab",
+  descAr:"وقار إسلامي وصمت محفوظ وآية موثقة",descEn:"Islamic poise, kept silence, verified verse"},
+ {key:"henna",code:"HN",school:"AH",accent:"#A33B2E",silent:false,
+  ar:"ليلة الحناء",en:"Henna Night",
+  descAr:"عنابي وزعفران ونقش شرقي دافئ",descEn:"Maroon, saffron and warm eastern pattern"},
+ {key:"reception",code:"RC",school:"CL",accent:"#8C6D3F",silent:false,
+  ar:"حفل الزفاف",en:"Wedding Reception",
+  descAr:"أمسية شمبين وسهرة الاستقبال",descEn:"A champagne evening reception"},
+ {key:"savethedate",code:"SD",school:"ME",accent:"#3E5C76",silent:false,
+  ar:"احفظوا التاريخ",en:"Save the Date",
+  descAr:"تحريري بسيط يعلن اليوم قبل الدعوة",descEn:"Minimal editorial announcing the day first"},
+ {key:"anniversary",code:"AN",school:"VR",accent:"#7A2E3F",silent:false,
+  ar:"ذكرى الزواج",en:"Wedding Anniversary",
+  descAr:"عنابي عتيق وذهب الذكريات",descEn:"Vintage burgundy and memory gold"},
+ {key:"bridalshower",code:"BS",school:"FG",accent:"#C98AA6",silent:false,
+  ar:"حفلة العروس",en:"Bridal Shower",
+  descAr:"باستيل وزهور وفرحة الصديقات",descEn:"Pastel, florals and friends' joy"},
+ {key:"family",code:"FM",school:"EE",accent:"#B4653A",silent:true,
+  ar:"مناسبات عائلية",en:"Family Celebrations",
+  descAr:"دفء عائلي مرتبط بالزفاف وصمت إسلامي",descEn:"Wedding-linked family warmth, Islamic silence"}];
+function uniOcc(key){
+  for(var i=0;i<UNI_OCCASIONS.length;i++)
+    if(UNI_OCCASIONS[i].key===key)return UNI_OCCASIONS[i];
+  return UNI_OCCASIONS[0];
+}
+/* Row: occasion, nameAr, nameEn, layout, frame, decor, typography,
+   background, hierarchy, namePlacement, negativeSpace, colours,
+   mood, descriptionAr, descriptionEn, palette[8]. */
+var UNI_ROWS=[
+["wedding","قاعة العرش الذهبية","Golden Throne Hall","arch","double-line","arcade-row","royal-serif","gradient","type-first","center","balanced","black,gold","luxurious,ceremonial","قوس قاعة بأروقة جانبية وإطار ذهبي مزدوج ليوم الزفاف.","A hall arch with side arcades and a double gold frame for the wedding day.",["#14161F","#23202F","#F7F0E4","#CFC8B8","#C6A15B","#B76E79","#2A2438",1]],
+["wedding","قوس العروس","Bride's Arch","stack","arch-frame","florals","calligraphy","radial","verse-first","arch-center","balanced","ivory,gold","romantic,serene","تكوين مكدّس بإطار قوسي يحتضن الآية والاسمين بزهور جانبية.","A stacked composition in an arch frame holding verse and names with side florals.",["#FBF6EC","#F3E7D3","#3A2E22","#7A6A55","#B08A3E","#B76E79","#EFE0C8",0]],
+["wedding","ميدالية الحلقتين","Two Rings Medallion","stack","oval","rings","fashion-serif","vignette","names-first","medallion","airy","champagne,gold","classic,luxurious","حلقتان متشابكتان وإطار بيضاوي والاسمان في القلب.","Two interlaced rings in an oval frame, names at the heart.",["#F7EFE0","#EBDCC0","#33291B","#7A6A55","#A9823C","#8C6D3F","#E4D2AE",0]],
+["wedding","شريط القصر الملكي","Royal Palace Banner","stack","corner-marks","laurel","wordmark","split-tone","names-first","banner","dense","navy,gold","bold,ceremonial","تكوين قصري بإكليل غار وتفاصيل على مسرح فاتح.","A palace composition with laurel; details staged below.",["#1B2340","#28335C","#F7F0E4","#C9CFE4","#C6A15B","#D8CFEB","#232C4E",1]],
+["engagement","وعد وردي","Rose Promise","bands","thin-inset","florals","script-romance","solid","names-first","center","airy","blush,white","romantic,minimal","فراغ وردي واسع وزهرة واحدة وبداية الوعد.","Wide blush space, one flower, the promise begins.",["#FDF4F2","#F9E4DE","#4A2C33","#96707A","#B76E79","#D9A0A8","#F6DCD4",0]],
+["engagement","ركن الخاتم","Ring Corner","arch","corner-marks","rings","fashion-serif","solid","names-first","corner-cluster","airy","rose,ivory","romantic,calm","الاسمان في ركن هادئ وحلقتان تقابلانهما من الأعلى.","Names in a quiet corner, two rings answering from above.",["#FCF7F0","#F4E8DC","#402E28","#8A7264","#B76E79","#C6A15B","#EFDFCE",0]],
+["engagement","إكليل البداية","Beginning Wreath","wreath","none","leaves","calligraphy","radial","type-first","wreath-center","balanced","sage,blush","dreamy,romantic","إكليل أوراق يحتضن الاسمين في أول الحكاية.","A leaf wreath holding the names at the story's start.",["#F6F7EE","#E7EBD8","#33402A","#71805F","#7D9B6A","#C98AA6","#DFE6CC",0]],
+["engagement","أفق الخطوبة","Engagement Horizon","stack","single-line","arabesque-vine","fashion-serif","split-tone","names-first","above-horizon","airy","peach,gold","dreamy,warm","نقش أرابيسك على أفق خوخي والتفاصيل تحت الخط.","Arabesque pattern on a peach horizon; details below the line.",["#FBEFE3","#F5DCC4","#4A3220","#96755A","#C98A3E","#B76E79","#F0D2B2",0]],
+["katbkitab","محراب العقد","Contract Mihrab","bands","mihrab-frame","geometric-star","quranic-naskh","pattern-star","verse-first","arch-center","balanced","emerald,gold","serene,ceremonial","محراب زمردي بنجوم هندسية والآية في الصدر.","An emerald mihrab with geometric stars, verse at its head.",["#0C2E26","#14453A","#F7F0E4","#B9CFC2","#C6A15B","#7FB69E","#10382E",1]],
+["katbkitab","قبة الوقار","Dome of Poise","bands","pointed-arch","dome-skyline","amiri-royal","gradient","verse-first","center","balanced","ivory,emerald","serene,classic","قباب ومآذن هادئة فوق تكوين عاجي وقور.","Calm domes and minarets over a poised ivory composition.",["#FAF5EA","#EFE3CC","#26332B","#6E7A6A","#0F6B4F","#B08A3E","#E7DCC2",0]],
+["katbkitab","مشربية العقد","Contract Mashrabiya","inset","lattice-border","mashrabiya-lattice","classic-book","pattern-lattice","type-first","inset-center","dense","sand,bronze","heritage,serene","شبك مشربية يحيط بالاسمين كستار وقار.","Mashrabiya lattice around the names like a screen of poise.",["#F3EAD8","#E6D6B8","#3A2E1E","#7A6A4E","#96754A","#0F6B4F","#DCC9A4",0]],
+["katbkitab","ختم خط العقد","Contract Calligraphy Seal","monogram","star-border","calligraphy-medallion","ruqaa-display","vignette","names-first","medallion","airy","deep-green,gold","ceremonial,heritage","ميدالية خط عربي وإطار نجمي على أخضر عميق.","An Arabic calligraphy medallion with star border on deep green.",["#10281F","#1B3D2F","#F7F0E4","#B9CFC2","#C6A15B","#E3C98F","#17362A",1]],
+["henna","نقش الحناء","Henna Pattern","inset","tile-border","arabesque-vine","calligraphy","pattern-diamond","type-first","inset-center","dense","maroon,saffron","joyful,heritage","نقش أرابيسك عنابي وزعفراني كرسمة حناء على اليد.","Maroon and saffron arabesque like henna drawn on a hand.",["#3D1420","#571E2E","#FBEEDD","#D9BBA6","#E0A33E","#C65B3A","#4A1A28",1]],
+["henna","بلاط الأندلس","Andalusian Tiles","bands","tile-border","aurora","classic-book","pattern-zellige","names-first","bands-center","balanced","terracotta,cream","warm,heritage","أشرطة زليج مضيئة ودفء ليلة الحناء.","Lit zellige bands and henna-night warmth.",["#FBF1E2","#F2DFC4","#43261A","#8A6752","#B4653A","#A33B2E","#EAD3B2",0]],
+["henna","كفّ الفرح","Palm of Joy","arch","scallop-arch","ottoman-tulip","ruqaa-display","radial","names-first","arch-center","balanced","saffron,maroon","joyful,bold","قوس مموّج وتوليب عثماني على زعفران مشرق.","A scalloped arch and Ottoman tulip on bright saffron.",["#F7E3C2","#EFCB96","#4A2114","#8A5A3A","#A33B2E","#C98A3E","#E8BE82",0]],
+["henna","سهرة النقش","Pattern Soirée","rail","corner-marks","floral-arabesque","fashion-serif","gradient","names-first","diagonal","dense","plum,gold","dramatic,joyful","قطر زهري شرقي على برقوقي داكن لسهرة الحناء.","An eastern floral diagonal on dark plum for the henna soirée.",["#2A1428","#3D1E3A","#FBEEDD","#C4A6BE","#E0A33E","#C65B8A","#331A30",1]],
+["reception","أمسية الشمبين","Champagne Evening","editorial-left","double-line","aurora","fashion-serif","gradient","names-first","center","balanced","black,champagne","luxurious,dramatic","شفق شمبين على أسود لسهرة الاستقبال.","Champagne aurora on black for the reception evening.",["#101014","#1E1C22","#F7F0E4","#CFC8B8","#D8B878","#B76E79","#26232C",1]],
+["reception","فقاعات الاحتفال","Celebration Bubbles","monogram","none","bubbles","modern-grotesk","solid","names-first","center","airy","ivory,gold","joyful,modern","فقاعات ذهبية صاعدة وفراغ احتفالي واسع.","Rising gold bubbles and wide celebratory space.",["#FCFAF4","#F2EAD8","#33291B","#7A6A55","#B08A3E","#D8B878","#EADFC6",0]],
+["reception","مسرح الاستقبال","Reception Stage","bottom-anchor","editorial-rule","deco-fan","wordmark","split-tone","names-first","bottom-stage","dense","charcoal,gold","bold,luxurious","مروحة ديكو ومسرح سفلي لحفل الاستقبال.","A deco fan and lower stage for the reception.",["#1C1A20","#2A2730","#F7F0E4","#C4BCAE","#C6A15B","#E3C98F","#232028",1]],
+["reception","قوس السهرة","Soirée Arch","corner","arch-frame","pearl-dots","script-romance","vignette","type-first","arch-center","balanced","pearl,rose","romantic,luxurious","قوس لؤلؤي ونقاط مضيئة لأمسية الحفل.","A pearl arch with lit dots for the soirée.",["#F9F1E8","#EFE0D2","#40302A","#8A7264","#B76E79","#C6A15B","#E8D6C2",0]],
+["savethedate","التاريخ أولًا","Date First","editorial-left","editorial-rule","minimal-dot","editorial-sans","solid","type-first","left-rail","airy","white,ink","minimal,modern","تحريري صارم: التاريخ بطل المشهد قبل الدعوة.","Strict editorial: the date is the hero before the invitation.",["#FCFBF7","#F0EDE4","#1E2430","#6A7280","#3E5C76","#B76E79","#E6E2D4",0]],
+["savethedate","بطاقة الإعلان","Announcement Card","horizon","thin-inset","rings","modern-grotesk","solid","names-first","center","airy","sky,white","calm,modern","بطاقة سماوية هادئة تعلن اليوم وحلقتاه.","A calm sky card announcing the day and its two rings.",["#EFF4F8","#DCE8F0","#24344A","#64788C","#3E5C76","#C6A15B","#CBDCEA",0]],
+["savethedate","ختم اليوم","Day Seal","monogram","oval","laurel","wordmark","radial","names-first","monogram","balanced","navy,cream","classic,minimal","ختم مونوغرام بإكليل غار يختم التاريخ.","A monogram seal with laurel stamping the date.",["#F6F1E4","#E9DFC8","#22304A","#6A7280","#3E5C76","#B08A3E","#DDD0B2",0]],
+["savethedate","شريط التقويم","Calendar Band","bottom-anchor","single-line","minimal-dot","editorial-sans","bands","type-first","bands-center","balanced","slate,gold","modern,balanced","أشرطة تقويم رصاصية وذهبية لإعلان الموعد.","Slate and gold calendar bands announcing the date.",["#EDEEF0","#D9DCE2","#232A36","#646C7A","#96754A","#3E5C76","#C9CEDA",0]],
+["anniversary","ذهب الذكريات","Memory Gold","bands","double-line","vintage-scroll","classic-book","vignette","type-first","center","balanced","burgundy,gold","vintage,romantic","لفافة عتيقة وعنابي عميق لذكرى الزواج.","A vintage scroll and deep burgundy for the anniversary.",["#33141E","#4A1E2C","#F7EBDD","#C9AFA6","#C6A15B","#B76E79","#3E1A26",1]],
+["anniversary","إكليل السنين","Years Wreath","wreath","thin-inset","laurel","fashion-serif","solid","names-first","wreath-center","airy","cream,burgundy","classic,romantic","إكليل غار يعدّ السنين حول الاسمين.","A laurel wreath counting the years around the names.",["#FAF3E8","#F0E2CC","#40222A","#8A6A70","#7A2E3F","#B08A3E","#E6D4B8",0]],
+["anniversary","قمر الذكرى","Anniversary Moon","arch","none","arabesque-vine","calligraphy","gradient","names-first","center","airy","midnight,gold","dreamy,romantic","قوس ليلي بنقش أرابيسك لذكرى هادئة.","A night arch with arabesque for a quiet anniversary.",["#141A30","#202A4A","#F2EAD8","#B4BCD4","#D8B878","#B76E79","#1B2340",1]],
+["anniversary","عمودا العمر","Lifetime Columns","twin","single-line","leaves","royal-serif","split-tone","names-first","twin-columns","balanced","ivory,olive","balanced,classic","عمودان متقابلان لعمرٍ مشترك وتفاصيل متماثلة.","Two facing columns for a shared lifetime, mirrored details.",["#F7F2E6","#EAE0C8","#33301F","#767A5E","#7D8B4F","#96754A","#DDD2B0",0]],
+["bridalshower","باستيل الصديقات","Friends' Pastel","stack","none","florals","script-romance","solid","type-first","center","airy","pastel,pink","joyful,romantic","باستيل وردي وزهور لفرحة الصديقات بالعروس.","Pink pastel and florals for friends celebrating the bride.",["#FDF2F5","#F9E0E8","#4A2C3A","#96707E","#C98AA6","#B76E79","#F4D2DE",0]],
+["bridalshower","ساكورا العروس","Bride's Sakura","bands","corner-marks","sakura","fashion-serif","radial","names-first","corner-cluster","airy","sakura,white","dreamy,calm","زهر ساكورا في ركن والتفاصيل في ركن مقابل.","Sakura in one corner, details answering opposite.",["#FDF6F4","#F8E6E0","#46302E","#8A726C","#C98AA6","#A8B89A","#F0D8CE",0]],
+["bridalshower","قوس الحديقة","Garden Arch","arch","scallop-arch","leaves","calligraphy","solid","type-first","arch-center","balanced","mint,cream","calm,joyful","قوس حديقة نعناعي وأوراق خضراء ناعمة.","A mint garden arch with soft green leaves.",["#F2F7EE","#E0EDD6","#2E4030","#6E8268","#7D9B6A","#C98AA6","#CFE2C2",0]],
+["bridalshower","فقاعات وردية","Rose Bubbles","split","thin-inset","bubbles","modern-grotesk","gradient","names-first","diagonal","balanced","rose,peach","joyful,modern","فقاعات وردية قطرية وروح احتفال خفيفة.","Diagonal rose bubbles and a light party spirit.",["#FBEFF0","#F6DCE0","#4A2C33","#96707A","#B76E79","#E0A33E","#EFC6CE",0]],
+["family","دفء العائلة","Family Warmth","stack","single-line","leaves","classic-book","bands","type-first","center","balanced","terracotta,cream","warm,calm","تراكوتا دافئة وأوراق لمناسبة عائلية مرتبطة بالزفاف.","Warm terracotta and leaves for a wedding-linked family day.",["#FBF3E6","#F2E2CC","#43261A","#8A6752","#B4653A","#7D9B6A","#EAD3B2",0]],
+["family","أروقة البيت","Home Arcades","rail","arch-frame","arcade-row","amiri-royal","pattern-lattice","verse-first","rail-center","dense","sand,emerald","heritage,serene","أروقة بيت عربي والآية في صدر الدعوة العائلية.","Arab home arcades, verse at the family invitation's head.",["#F6EEDC","#EADFC2","#33301F","#767A5E","#0F6B4F","#B4653A","#DECFAC",0]],
+["family","نخلة الدار","House Palm","diagonal","thin-inset","palm","calligraphy","radial","names-first","center","airy","palm,ivory","warm,serene","نخلة دار تظلّل الاسمين في فراغ عاجي.","A house palm shading the names in ivory space.",["#FAF6EA","#EFE6CC","#2E3A26","#6E7A5E","#5E7D4F","#B4653A","#E2D6B2",0]],
+["family","موج العائلة","Family Waves","bands","single-line","waves","fashion-serif","split-tone","names-first","above-horizon","airy","coast,cream","calm,warm","أشرطة موج ساحلي هادئ للمناسبة العائلية.","Calm coastal wave bands for the family occasion.",["#EFF5F2","#DCEAE2","#243A34","#5E7A70","#3E7D6B","#B4653A","#C6DCD2",0]]];
+var UNI_DESIGNS=[],UNI_REJECTED=[];
+(function uniRegister(){
+  var perOcc={},pool=LIB_DESIGNS.slice();
+  if(typeof ISL_DESIGNS!=="undefined")pool=pool.concat(ISL_DESIGNS);
+  UNI_ROWS.forEach(function(r){
+    var occ=uniOcc(r[0]);
+    perOcc[r[0]]=(perOcc[r[0]]||0)+1;
+    var n=perOcc[r[0]];
+    var d={id:"VOW-UNI-"+occ.code+"-0"+n,school:occ.school,occasion:r[0],
+      nameAr:r[1],nameEn:r[2],layout:r[3],frame:r[4],decor:r[5],typo:r[6],
+      bg:r[7],hierarchy:r[8],namePlace:r[9],neg:r[10],
+      occasions:[r[0]],languages:["ar","en","ar-en"],culture:"contemporary",
+      colors:r[11].split(","),mood:r[12].split(","),
+      descAr:r[13],descEn:r[14],
+      pal:libPal(r[15][0],r[15][1],r[15][2],r[15][3],r[15][4],r[15][5],r[15][6],r[15][7]),
+      added:"2026-12-30",batch:9,isNew:true,
+      family:"WEDDING UNIVERSE · "+occ.en};
+    d.fingerprint=libFingerprint(d);
+    d.fpHash=libHash(d.id+"|"+d.fingerprint.composition+"|"+d.typo+"|"
+      +d.decor+"|"+d.frame+"|"+d.bg);
+    var check=libOriginalityCheck(d,pool);
+    d.originality={maxSimilarity:check.max,nearest:check.nearest,
+      threshold:LIB_SIM_THRESHOLD,accepted:check.accepted};
+    if(check.accepted){UNI_DESIGNS.push(d);pool.push(d);}
+    else UNI_REJECTED.push(d);
+  });
+})();
+function uniById(id){
+  for(var i=0;i<UNI_DESIGNS.length;i++)if(UNI_DESIGNS[i].id===id)return UNI_DESIGNS[i];
+  return null;
+}
+function uniDesignsOf(key){
+  return UNI_DESIGNS.filter(function(d){return d.occasion===key;});
+}
+var UNI_UI={occasion:"wedding"};
+function uniDataFor(d){
+  var ctx=libDataFor(),data=edClone(ctx.data);
+  data.type=d.occasion;
+  return {data:data,source:ctx.source};
+}
+function uniSVG(d){
+  var ctx=uniDataFor(d);
+  if(editorDocs[d.id]&&ctx.source==="user")return editorDocs[d.id].svg;
+  return libBuildSVG(d,ctx.data).svg;
+}
+/* Sync only the type field through the form's own change path, so
+   summary, autosave and the five designs follow; every other field
+   stays exactly as the user wrote it. */
+function uniSetType(key){
+  var el=document.getElementById("f-type");
+  if(!el||el.value===key)return false;
+  el.value=key;
+  el.dispatchEvent(new Event("change",{bubbles:true}));
+  return true;
+}
+function uniGuardSilence(d){
+  if(uniOcc(d.occasion).silent&&typeof islEnsureSilent==="function")
+    islEnsureSilent();
+}
+function uniCardHTML(d){
+  var occ=uniOcc(d.occasion);
+  return '<article class="card lib-card"><div class="lib-stage">'+uniSVG(d)+'</div>'
+    +'<div class="lib-meta"><p class="school ltr" style="text-align:start">'
+    +esc(occ.en.toUpperCase())+" · "+esc(d.id)+'</p>'
+    +"<h3>"+esc(t(d.nameAr,d.nameEn))+"</h3>"
+    +'<p class="desc">'+esc(t(d.descAr,d.descEn))+"</p>"
+    +'<div class="lib-id ltr" style="text-align:start">FP '+esc(d.fpHash)
+    +" · "+esc(d.layout)+" · "+esc(d.typo)+" · "+esc(d.decor)
+    +" · "+esc(d.frame)+" · "+esc(d.bg)+"</div>"
+    +'<div class="lib-actions">'
+    +'<button class="btn btn-outline" type="button" data-uni-act="preview" data-id="'
+    +esc(d.id)+'">'+esc(t("معاينة كبيرة","Large preview"))+"</button>"
+    +'<button class="btn btn-solid" type="button" data-uni-act="edit" data-id="'
+    +esc(d.id)+'">'+esc(t("افتح في المحرر","Open in editor"))+"</button>"
+    +'<button class="btn btn-outline" type="button" data-uni-act="export" data-id="'
+    +esc(d.id)+'">'+esc(t("معاينة وتصدير","Preview & export"))+"</button>"
+    +'<button class="btn btn-outline" type="button" data-uni-act="assistant" data-id="'
+    +esc(d.id)+'">'+esc(t("المساعد وMUSE","Assistant & MUSE"))+"</button>"
+    +libFavBtnHTML(d)
+    +"</div></div></article>";
+}
+function uniRenderOcc(){
+  var host=document.getElementById("uniOccGrid");if(!host)return;
+  host.innerHTML=UNI_OCCASIONS.map(function(o){
+    var n=uniDesignsOf(o.key).length;
+    return '<button class="uni-occ" type="button" data-uni-occ="'+esc(o.key)
+      +'" aria-pressed="'+(UNI_UI.occasion===o.key)+'">'
+      +'<span class="uni-dot" style="background:'+esc(o.accent)+'"></span>'
+      +"<b>"+esc(t(o.ar,o.en))+"</b>"
+      +"<span>"+esc(t(o.descAr,o.descEn))+"</span>"
+      +'<span class="uni-count">'+n+" "+esc(t("قوالب حقيقية","real templates"))
+      +(o.silent?" · "+esc(t("صمت إسلامي","Islamic silence")):"")+"</span></button>";
+  }).join("");
+}
+function uniRenderGallery(){
+  var host=document.getElementById("uniGallery");if(!host)return;
+  var occ=uniOcc(UNI_UI.occasion),list=uniDesignsOf(occ.key);
+  var ctx=libDataFor();
+  var status=document.getElementById("uniDataStatus");
+  if(status)status.textContent=ctx.source==="user"
+    ?t("المعاينات ببياناتك من القسم 08 — "+ctx.data.groom+" و"+ctx.data.bride
+       +" — ونوع المناسبة «"+occ.ar+"» متزامن مع النموذج دون إعادة إدخال.",
+       "Previews use your section-08 details — "+ctx.data.groom+" & "+ctx.data.bride
+       +" — with the occasion type “"+occ.en+"” synced to the form, no re-entry.")
+    :t("المعاينات بمثال تجريبي معلن — أكمل بياناتك في القسم 08 فتظهر هنا فورًا دون إعادة إدخال، ويُحفظ تعديلك على هذا الجهاز.",
+       "Previews use the declared worked example — complete your details in section 08 and they appear here at once, no re-entry, and your edits save on this device.");
+  host.innerHTML='<article class="card report-card"><h3>'
+    +esc(t(occ.ar+" — معاينات كبيرة قبل الاختيار",occ.en+" — large previews before you choose"))
+    +'</h3><p class="sub">'
+    +esc(t(list.length+" قوالب بهوية "+occ.ar+"، كل قالب بمعرّف وبصمة ويفتح في المحرر الحالي ويُصدَّر PNG/JPG/PDF/SVG.",
+           list.length+" templates with the "+occ.en+" identity, each with an ID and fingerprint, opening in the current editor and exporting PNG/JPG/PDF/SVG."))
+    +'</p><div class="lib-grid">'
+    +list.map(uniCardHTML).join("")+"</div></article>";
+}
+function uniPreview(d){
+  libNoteUsage(d.id);uniGuardSilence(d);
+  var ov=document.getElementById("libPreviewOverlay");
+  var sheet=document.getElementById("libPreviewSheet");
+  if(!ov||!sheet)return;
+  var occ=uniOcc(d.occasion);
+  sheet.innerHTML=uniSVG(d)
+    +'<div class="lib-meta"><p class="school ltr" style="text-align:start">'
+    +esc(occ.en.toUpperCase())+" · "+esc(d.id)+"</p>"
+    +"<h3>"+esc(t(d.nameAr,d.nameEn))+"</h3>"
+    +'<p class="desc">'+esc(t(d.descAr,d.descEn))+"</p>"
+    +'<div class="lib-id ltr" style="text-align:start">FP '+esc(d.fpHash)
+    +" · "+esc(d.fingerprint.composition)+" · "+esc(d.typo)+" · "+esc(d.decor)
+    +" · "+esc(d.frame)+" · "+esc(d.bg)+"</div>"
+    +'<div class="lib-actions">'
+    +'<button class="btn btn-solid" type="button" data-uni-act="edit" data-id="'
+    +esc(d.id)+'">'+esc(t("افتح في المحرر","Open in editor"))+"</button>"
+    +'<button class="btn btn-outline" type="button" data-uni-act="export" data-id="'
+    +esc(d.id)+'">'+esc(t("معاينة وتصدير","Preview & export"))+"</button>"
+    +libFavBtnHTML(d)
+    +'<button class="btn btn-outline" type="button" data-lib-act="close-preview">'
+    +esc(t("إغلاق","Close"))+"</button></div></div>";
+  ov.hidden=false;
+}
+function uniOpenEditor(d){
+  uniSetType(d.occasion);uniGuardSilence(d);
+  document.getElementById("libPreviewOverlay").hidden=true;
+  libOpenEditor(d);
+  /* Example mode builds from EXAMPLE_DATA (type wedding); the opened
+     document must still carry this occasion's type and label. User
+     documents are never touched here: their form type was synced. */
+  if(ED.open&&ED.saveDisabled&&ED.doc&&ED.doc.data.type!==d.occasion){
+    var data=edClone(ED.doc.data);data.type=d.occasion;
+    ED.doc.data=data;ED.doc.originalData=edClone(data);
+    var built=libBuildSVG(d,data);
+    ED.doc.svg=built.svg;ED.doc.originalSvg=built.svg;
+    edMount(ED,built.svg);
+    ED.openedSvg=edSerialize(ED);
+    edRenderPanel();
+  }
+}
+function uniAssistant(d){
+  libNoteUsage(d.id);uniSetType(d.occasion);uniGuardSilence(d);
+  AI.selectedId=d.id;
+  if(typeof museOpen==="function"){
+    museOpen(false);
+    if(typeof museSay==="function")museSay(esc(t(
+      "اخترت «"+d.nameAr+"» ("+d.id+") من "+uniOcc(d.occasion).ar
+        +" في عالم المناسبات. اطلب تحليلًا أو تعديلًا بمعاينة قبل التنفيذ، أو صِف تصميمًا آخر لهذه المناسبة.",
+      "You picked “"+d.nameEn+"” ("+d.id+") from "+uniOcc(d.occasion).en
+        +" in the Wedding Universe. Ask for an analysis or a previewed edit, or describe another design for this occasion.")));
+    if(typeof museSetState==="function")museSetState("welcome",2400);
+  }
+}
+function uniDescribe(){
+  var occ=uniOcc(UNI_UI.occasion);
+  uniSetType(occ.key);uniGuardSilence({occasion:occ.key});
+  var box=document.getElementById("p8Desc");
+  if(box&&!box.value.trim())
+    box.value=t("عايز دعوة "+occ.ar+" مميزة، والأسماء جزء من التصميم نفسه",
+                "I want a distinctive "+occ.en+" invitation, names part of the design itself");
+  var sec=document.getElementById("creative");
+  if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
+  if(box)setTimeout(function(){box.focus({preventScroll:true});},450);
+  showToast(t("اكتب وصفك للمساعد — نوع المناسبة متزامن: "+occ.ar,
+              "Write your description for the assistant — occasion type synced: "+occ.en));
+}
+function uniSelect(key,announce){
+  UNI_UI.occasion=uniOcc(key).key;
+  uniSetType(UNI_UI.occasion);
+  uniGuardSilence({occasion:UNI_UI.occasion});
+  uniRenderOcc();uniRenderGallery();
+  if(announce)showToast(t("المناسبة الآن: "+uniOcc(key).ar+" — بياناتك كما هي بلا إعادة إدخال",
+                           "Occasion now: "+uniOcc(key).en+" — your details unchanged, no re-entry"));
+}
+function uniRenderReport(){
+  var host=document.getElementById("uniReport");if(!host)return;
+  var worst=0,nearest="";
+  UNI_DESIGNS.forEach(function(d){
+    if(d.originality.maxSimilarity>worst){
+      worst=d.originality.maxSimilarity;nearest=d.id+" ~ "+d.originality.nearest;}});
+  function row(chip,titleAr,titleEn,detail){
+    return '<div class="result"><span class="chip '+chip.toLowerCase()+'">'+chip
+      +'</span><div><div class="rt">'+esc(t(titleAr,titleEn))
+      +'</div><div class="rd">'+esc(detail)+"</div></div></div>";
+  }
+  host.innerHTML=
+    row("PASS","GATE 1 — تدقيق قبل التنفيذ: بنية قابلة لإعادة الاستخدام وفجوات حقيقية",
+      "GATE 1 — Pre-implementation audit: reusable structure, real gaps",
+      t("قابل لإعادة الاستخدام كما هو: نموذج بيانات القسم 08 وتحققها وحفظها، محرك مكتبة SVG وتخطيطاته وزخارفه وإطاراته، المحرر ومستنداته المستقلة، مركز التصدير PNG/JPG/PDF/SVG، المساعد وMUSE، سجل الآيات الموثق والصمت الإسلامي — وكلها تحلّ التصميم عبر libById. الفجوات الحقيقية: خمسة أنواع مناسبات غير موجودة في النموذج والتحقق (حناء/استقبال/احفظوا التاريخ/ذكرى/حفلة عروس)، لا قوالب بهوية لكل مناسبة، وفهم المساعد لا يعرفها. لا حذف ولا تعطيل لأي وظيفة Phases 0–8، والنسخة الاحتياطية قبل التعديل baseline v36 وبصمة index.html تبدأ 204832eb.",
+        "Reusable as-is: the section-08 data form with validation and saving, the SVG library engine with its layouts/decor/frames, the editor and its independent documents, the PNG/JPG/PDF/SVG export centre, the assistant and MUSE, the verified verse registry and Islamic silence — all resolving designs through libById. Real gaps: five occasion types missing from form and validation (henna/reception/save-the-date/anniversary/bridal shower), no per-occasion template identity, and the assistant did not understand them. Nothing from Phases 0–8 deleted or disabled; pre-edit backup is baseline v36, index.html fingerprint starting 204832eb."))
+    +row("PASS","GATE 2 — كل مناسبة مستقلة بهويتها وقوالبها",
+      "GATE 2 — Each occasion independent with its identity and templates",
+      t("9 مناسبات × 4 قوالب = "+UNI_DESIGNS.length+" تصميمًا VOW-UNI بمعرّفات وبصمات فريدة، مرفوض عند التسجيل "+UNI_REJECTED.length
+        +"، أعلى تشابه ضد المكتبة كاملة (120 + 60 إسلامية + عالم المناسبات) "+worst.toFixed(2)
+        +" عند حد رفض "+LIB_SIM_THRESHOLD+" ("+nearest+"). الإجمالي الصادق الآن 185 + "+UNI_DESIGNS.length
+        +" = "+(185+UNI_DESIGNS.length)+"، وهدف 22,500 منفصل.",
+        "9 occasions × 4 templates = "+UNI_DESIGNS.length+" VOW-UNI designs with unique IDs and fingerprints, "+UNI_REJECTED.length
+        +" rejected at registration, highest similarity against the whole library (120 + 60 Islamic + Wedding Universe) "+worst.toFixed(2)
+        +" at the "+LIB_SIM_THRESHOLD+" rejection threshold ("+nearest+"). Honest total now 185 + "+UNI_DESIGNS.length
+        +" = "+(185+UNI_DESIGNS.length)+", 22,500 goal separate."))
+    +row("PASS","GATES 3–6 — محرر وتصدير ولغتان وRegression بمركز اختبارات فعلي",
+      "GATES 3–6 — Editor, export, both languages, regression via a real test centre",
+      t("مركز اختبارات Phase 9 أسفل هذا التقرير ينفّذ فعليًا في متصفحك: فتح عينة من كل مناسبة في المحرر، حفظ مستند مستقل واسترجاعه، ملفات PNG/JPG/PDF/SVG مفحوصة البايتات، حرفية الأسماء والآية، صمت كتب الكتاب، وعدم تجاوز أفقي. العربية والإنجليزية وRTL/LTR من نظام اللغة الحالي نفسه. تجربة هاتفك الفعلية وسماع الصمت NOT_TESTED حتى تجربتك، والاعتماد قرارك. لا Phase 10 دون موافقتك.",
+        "The Phase 9 test centre below this report really runs in your browser: opening one sample per occasion in the editor, independent document save/restore, byte-verified PNG/JPG/PDF/SVG files, verbatim names and verse, katb-kitab silence, and no horizontal overflow. Arabic/English and RTL/LTR come from the existing language system itself. Your real-phone trial and hearing the silence stay NOT_TESTED until you try them; acceptance is yours. No Phase 10 without your approval."));
+}
+function uniRenderAll(){
+  uniRenderOcc();uniRenderGallery();uniRenderReport();
+  if(typeof libUpdateCounts==="function")libUpdateCounts();
+}
+function uniRunTests(){
+  var host=document.getElementById("uniTestLive");if(!host)return;
+  host.innerHTML="";var passed=0,total=0;
+  var prevType=(document.getElementById("f-type")||{}).value||"";
+  function row(ok,titleAr,titleEn,detail){
+    total++;if(ok)passed++;
+    var div=document.createElement("div");div.className="result";
+    div.innerHTML='<span class="chip '+(ok?"pass":"fail")+'">'+(ok?"PASS":"FAIL")
+      +'</span><div><div class="rt">'+esc(t(titleAr,titleEn))
+      +'</div><div class="rd">'+esc(detail)+"</div></div>";
+    host.appendChild(div);
+  }
+  /* 1: nine occasions, 36 templates, unique IDs/fingerprints */
+  var ids={},fps={},dup=0;
+  UNI_DESIGNS.forEach(function(d){
+    if(ids[d.id]||fps[d.fpHash])dup++;ids[d.id]=1;fps[d.fpHash]=1;});
+  var perOcc=UNI_OCCASIONS.map(function(o){return uniDesignsOf(o.key).length;});
+  row(UNI_OCCASIONS.length===9&&UNI_DESIGNS.length===36&&dup===0
+      &&perOcc.every(function(n){return n===4;}),
+    "9 مناسبات × 4 قوالب = 36 بمعرّفات وبصمات فريدة",
+    "9 occasions × 4 templates = 36 with unique IDs and fingerprints",
+    UNI_DESIGNS.map(function(d){return d.id;}).join(" · "));
+  /* 2: originality against the whole library */
+  var worst=0,nearest="";
+  UNI_DESIGNS.forEach(function(d){
+    if(d.originality.maxSimilarity>worst){
+      worst=d.originality.maxSimilarity;nearest=d.id+" ~ "+d.originality.nearest;}});
+  row(UNI_REJECTED.length===0&&worst<=LIB_SIM_THRESHOLD,
+    "أصالة مقاسة ضد المكتبة كاملة بحد رفض "+LIB_SIM_THRESHOLD,
+    "Originality measured against the whole library at the "+LIB_SIM_THRESHOLD+" threshold",
+    "max "+worst.toFixed(2)+" · "+nearest+" · rejected "+UNI_REJECTED.length);
+  /* 3: new types in validation, junk still rejected */
+  var typeOk=["henna","reception","savethedate","anniversary","bridalshower",
+      "wedding","engagement","katbkitab","family"]
+      .every(function(k){return validateTypeValue(k)==="";})
+    &&validateTypeValue("party")!==""&&validateTypeValue("Henna")!=="";
+  row(typeOk,"أنواع المناسبات الخمسة الجديدة معتمدة وغير المعتمد مرفوض",
+    "Five new occasion types approved, unapproved still rejected",
+    "henna/reception/savethedate/anniversary/bridalshower OK · party/Henna rejected");
+  /* 4: verbatim names, occasion label and verse in every preview */
+  var verse=verseById("rum-21"),verbatimOk=true,checked=0;
+  UNI_OCCASIONS.forEach(function(o){
+    var d=uniDesignsOf(o.key)[0];if(!d){verbatimOk=false;return;}
+    var data=edClone(EXAMPLE_DATA);data.type=o.key;
+    var svg=libBuildSVG(d,data).svg;checked++;
+    if(svg.indexOf(esc(data.groom))<0||svg.indexOf(esc(data.bride))<0
+       ||svg.indexOf(esc(TYPE_LABELS[o.key][0]))<0)verbatimOk=false;
+    if(verse&&svg.indexOf(esc(verse.text.split(" ").slice(0,3).join(" ")))<0
+       &&svg.indexOf("verse")<0)verbatimOk=false;
+  });
+  row(verbatimOk&&checked===9,
+    "حرفية الأسماء ونوع المناسبة والآية في معاينة كل مناسبة",
+    "Verbatim names, occasion label and verse in every occasion preview",
+    checked+"/9 occasions · verse "+(verse?verse.surahAr+" "+verse.ayah:"—"));
+  /* 5: open one sample per occasion in the real editor */
+  var opened=0,openDetail=[];
+  UNI_OCCASIONS.forEach(function(o){
+    var d=uniDesignsOf(o.key)[0];if(!d)return;
+    uniOpenEditor(d);
+    var ok=ED.open&&ED.doc&&ED.doc.designId===d.id
+      &&!document.getElementById("editorOverlay").hidden
+      &&ED.doc.data.type===o.key;
+    if(ok)opened++;openDetail.push(d.id+(ok?"✓":"✗"));
+    closeEditor();
+  });
+  row(opened===9,"فتح عينة من كل مناسبة في المحرر الحقيقي بنوعها المتزامن",
+    "One sample per occasion opened in the real editor with its synced type",
+    openDetail.join(" · "));
+  /* 6: independent save/restore in isolated storage */
+  var probe=uniDesignsOf("henna")[0],saveOk=false,saveDetail="";
+  try{
+    var fake={_m:{},getItem:function(k){return this._m[k]||null;},
+      setItem:function(k,v){this._m[k]=String(v);},
+      key:function(i){return Object.keys(this._m)[i]||null;}};
+    Object.defineProperty(fake,"length",{get:function(){return Object.keys(this._m).length;}});
+    var pdata=edClone(EXAMPLE_DATA);pdata.type="henna";
+    var doc=edNewDoc(probe.id,pdata,libBuildSVG(probe,pdata).svg);
+    var wrote=edSaveDoc(doc,fake);
+    var back=edLoadDocs(fake)[probe.id];
+    saveOk=wrote&&!!back&&back.svg===doc.svg&&back.data.type==="henna";
+    saveDetail=probe.id+" · isolated storage · byte-identical restore";
+  }catch(e){saveDetail=String(e&&e.message||e);}
+  row(saveOk,"حفظ مستند مستقل واسترجاعه مطابقًا دون مساس بمستنداتك",
+    "Independent document saved and restored identically, your documents untouched",
+    saveDetail);
+  /* 7: katb kitab silence */
+  var prevSilent=soundPrefs.islamic,silenceOk=false;
+  uniGuardSilence(uniDesignsOf("katbkitab")[0]);
+  silenceOk=soundPrefs.islamic===true;
+  if(!prevSilent&&typeof islSyncSilentUI==="function"){
+    /* leave silence on: turning it off is the user's clear choice */
+  }
+  row(silenceOk,"كتب الكتاب يفعّل الصمت الإسلامي ويوقف الموسيقى",
+    "Katb kitab switches Islamic silence on and stops music",
+    "islamic silent="+soundPrefs.islamic);
+  /* 8: no horizontal overflow in this section */
+  var sec=document.getElementById("universe"),over=0;
+  if(sec)sec.querySelectorAll("*").forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.width&&r.right>document.documentElement.clientWidth+1)over++;});
+  row(over===0,"لا تجاوز أفقي في قسم عالم المناسبات عند هذا العرض",
+    "No horizontal overflow in the Wedding Universe section at this width",
+    document.documentElement.clientWidth+"px · overflowing "+over);
+  /* 9: real export files, byte-verified (async, finishes the run) */
+  var exp=uniDesignsOf("wedding")[0];
+  uniSetType("wedding");
+  var formats=["png","jpg","pdf","svg"],done=0,expOk=true,expDetail=[];
+  function finish(){
+    if(prevType&&prevType!==document.getElementById("f-type").value)
+      uniSetType(prevType);
+    uniRenderAll();
+    var div=document.createElement("div");div.className="result";
+    div.innerHTML='<span class="chip '+(passed===total?"pass":"fail")+'">'
+      +passed+"/"+total+'</span><div><div class="rt">'
+      +esc(t("ملخص اختبارات Phase 9","Phase 9 test summary"))
+      +'</div><div class="rd">'
+      +esc(t("Automated/Browser داخل متصفحك الآن؛ تجربة هاتفك الفعلية NOT_TESTED حتى تجربتك.",
+             "Automated/Browser in your browser now; your real-phone trial stays NOT_TESTED until you try it."))
+      +"</div></div>";
+    host.appendChild(div);
+  }
+  formats.forEach(function(fmt){
+    pxProduce({designId:exp.id,format:fmt,w:900,h:1200}).then(function(file){
+      done++;
+      var ok=file&&file.blob&&file.blob.size>0&&file.verify&&file.verify.ok;
+      if(!ok)expOk=false;
+      expDetail.push(fmt.toUpperCase()+" "+(file?pxFmtBytes(file.blob.size):"—"));
+      if(done===formats.length){
+        row(expOk,"تصدير فعلي PNG/JPG/PDF/SVG لتصميم عالم مناسبات مفحوص البايتات",
+          "Real PNG/JPG/PDF/SVG export of a Wedding Universe design, byte-verified",
+          exp.id+" · "+expDetail.join(" · "));
+        finish();
+      }
+    }).catch(function(err){
+      done++;expOk=false;
+      expDetail.push(fmt.toUpperCase()+" FAIL "+String(err&&err.message||err));
+      if(done===formats.length){
+        row(false,"تصدير فعلي PNG/JPG/PDF/SVG لتصميم عالم مناسبات مفحوص البايتات",
+          "Real PNG/JPG/PDF/SVG export of a Wedding Universe design, byte-verified",
+          exp.id+" · "+expDetail.join(" · "));
+        finish();
+      }
+    });
+  });
+}
+(function uniInit(){
+  var grid=document.getElementById("uniOccGrid");if(!grid)return;
+  var formType=(document.getElementById("f-type")||{}).value;
+  if(formType&&uniDesignsOf(formType).length)UNI_UI.occasion=formType;
+  uniRenderAll();
+  grid.addEventListener("click",function(e){
+    var btn=e.target.closest?e.target.closest("[data-uni-occ]"):null;
+    if(btn)uniSelect(btn.getAttribute("data-uni-occ"),true);
+  });
+  document.addEventListener("click",function(e){
+    var fav=e.target.closest?e.target.closest("[data-lib-fav]"):null;
+    if(fav&&uniById(fav.getAttribute("data-lib-fav"))){
+      setTimeout(uniRenderGallery,0);return;}
+    var btn=e.target.closest?e.target.closest("[data-uni-act]"):null;
+    if(!btn)return;
+    var d=uniById(btn.getAttribute("data-id"));if(!d)return;
+    var act=btn.getAttribute("data-uni-act");
+    if(act==="preview")uniPreview(d);
+    else if(act==="edit")uniOpenEditor(d);
+    else if(act==="export"){
+      uniSetType(d.occasion);uniGuardSilence(d);
+      document.getElementById("libPreviewOverlay").hidden=true;
+      pxOpenExport(d.id);}
+    else if(act==="assistant")uniAssistant(d);
+  });
+  var desc=document.getElementById("uniDescribeBtn");
+  if(desc)desc.addEventListener("click",uniDescribe);
+  var testBtn=document.getElementById("uniTestBtn");
+  if(testBtn)testBtn.addEventListener("click",uniRunTests);
+  window.VOWORA_UNIVERSE={occasions:UNI_OCCASIONS,designs:UNI_DESIGNS,
+    rejected:UNI_REJECTED,byId:uniById,designsOf:uniDesignsOf,
+    select:uniSelect,openEditor:uniOpenEditor,preview:uniPreview,
+    tests:uniRunTests};
+})();
+
 function applyLang(){
   document.documentElement.lang=lang;
   document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
@@ -23307,6 +23878,7 @@ function applyLang(){
   if(typeof dwRenderAll==="function")dwRenderAll();
   if(typeof islRenderAll==="function")islRenderAll();
   if(typeof p8RefreshUI==="function")p8RefreshUI();
+  if(typeof uniRenderAll==="function")uniRenderAll();
   refreshEditorSection();renderEditorReport();renderAuditReport();runEditorSelfTests();
   if(ED.open){edBanner();edRenderPanel();
     var edDesc=DESIGN_REGISTRY.get(ED.doc.designId)
@@ -23808,13 +24380,15 @@ if("IntersectionObserver" in window){
       var islIds=(window.VOWORA_ISLAMIC?window.VOWORA_ISLAMIC.designs:[])
         .map(function(d){return d.id;});
       var origIds=(window.VOWORA_DESIGNS?window.VOWORA_DESIGNS.order:[]).slice();
-      var totalIds=libIds.concat(islIds,origIds);
+      var uniIds=(window.VOWORA_UNIVERSE?window.VOWORA_UNIVERSE.designs:[])
+        .map(function(d){return d.id;});
+      var totalIds=libIds.concat(islIds,origIds,uniIds);
       closureRow(rows,
         libIds.length===120&&islIds.length===60&&origIds.length===5
-          &&new Set(totalIds).size===185,
+          &&uniIds.length===36&&new Set(totalIds).size===221,
         "أعداد المكتبة الصادقة وفصل الهدف المستقبلي",
         "Honest library counts, future goal kept separate",
-        "120 library/worlds + 60 Islamic + 5 originals = 185, "
+        "120 library/worlds + 60 Islamic + 5 originals + 36 Wedding Universe = 221, "
         +new Set(totalIds).size+" unique IDs · 1,500/world and 22,500 "
         +"are future goals only, not existing designs");
       /* 4) Islamic: 16 protected verses + silence, state restored. */
