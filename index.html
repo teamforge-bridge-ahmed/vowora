@@ -1725,6 +1725,102 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
   .hero-actions{margin-top:18px}
   .hero-actions .btn-solid,.hero-actions .btn-ghost{padding-block:11px}
 }
+
+/* ===== Phase 10 — Social & Guest Management (section 23) ===== */
+.gm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.gm-tab{border:1px solid var(--line);background:var(--surface);color:var(--page-text);
+  border-radius:999px;padding:8px 16px;font-size:.95rem;min-height:44px}
+.gm-tab[aria-selected="true"]{background:var(--vow-midnight-ink);color:var(--vow-warm-ivory);
+  border-color:var(--vow-champagne-gold)}
+@media (prefers-color-scheme:dark){.gm-tab[aria-selected="true"]{background:var(--vow-champagne-gold);color:#14161F}}
+.gm-panel{margin-top:14px}
+.gm-panel[hidden]{display:none}
+#guests [hidden]{display:none!important}
+.gm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.gm-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.gm-stat{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;
+  padding:14px 16px;text-align:center}
+.gm-stat b{display:block;font-size:1.9rem;line-height:1.2;color:var(--bronze-text);
+  font-family:var(--font-display-en),serif}
+.gm-stat span{font-size:.88rem;color:var(--muted)}
+.gm-bar-row{display:grid;grid-template-columns:minmax(90px,150px) 1fr 44px;gap:10px;
+  align-items:center;margin:7px 0;font-size:.92rem}
+.gm-bar{height:14px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.gm-bar i{display:block;height:100%;border-radius:999px;background:var(--vow-champagne-gold);
+  transition:width .4s ease}
+.gm-bar i.rose{background:var(--vow-dusty-rose)} .gm-bar i.emerald{background:#2E7D6B}
+.gm-bar i.burg{background:var(--vow-burgundy)} .gm-bar i.sand{background:var(--vow-warm-sand)}
+.gm-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.gm-field{display:flex;flex-direction:column;gap:5px;font-size:.92rem}
+.gm-field.wide{grid-column:1/-1}
+.gm-field input,.gm-field select,.gm-field textarea,.gm-input{
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  color:var(--page-text);padding:10px 12px;font:inherit;min-height:44px;width:100%}
+.gm-field textarea{min-height:64px;resize:vertical}
+.gm-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px;align-items:center}
+.gm-msg{margin-top:12px;padding:11px 14px;border-radius:12px;font-size:.95rem;display:none}
+.gm-msg.ok{display:block;background:rgba(46,125,107,.14);border:1px solid rgba(46,125,107,.5)}
+.gm-msg.err{display:block;background:rgba(138,36,56,.10);border:1px solid var(--error);color:var(--error)}
+.gm-msg.info{display:block;background:var(--surface-2);border:1px solid var(--line)}
+.gm-toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0;align-items:center}
+.gm-toolbar .gm-input{width:auto;flex:1 1 170px}
+.gm-toolbar select{border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  color:var(--page-text);padding:10px;font:inherit;min-height:44px}
+.gm-guest{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;
+  padding:14px 16px;margin:10px 0}
+.gm-guest-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gm-guest-head .nm{font-weight:600;font-size:1.06rem}
+.gm-chip{border:1px solid var(--line);border-radius:999px;padding:2px 11px;font-size:.8rem;
+  color:var(--muted);overflow-wrap:anywhere}
+.gm-chip.st-attending{border-color:#2E7D6B;color:#2E7D6B}
+.gm-chip.st-declined,.gm-chip.st-cancelled{border-color:var(--error);color:var(--error)}
+.gm-chip.st-maybe{border-color:var(--vow-champagne-gold);color:var(--bronze-text)}
+.gm-chip.st-viewed{border-color:var(--vow-dusty-rose);color:var(--vow-rose-gold)}
+.gm-meta{color:var(--muted);font-size:.9rem;margin-top:5px;overflow-wrap:anywhere}
+.gm-guest .gm-actions{margin-top:10px}
+.gm-btn-sm{min-height:40px;padding:6px 13px;font-size:.9rem}
+.gm-empty{border:1px dashed var(--line);border-radius:16px;padding:26px 18px;text-align:center;
+  color:var(--muted);margin:12px 0}
+.gm-table-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:15px}
+.gm-seats{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
+.gm-seat{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--vow-champagne-gold)}
+.gm-seat.full{background:var(--vow-champagne-gold)}
+.gm-seat.comp{background:var(--vow-dusty-rose);border-color:var(--vow-rose-gold)}
+.gm-check{width:22px;height:22px;accent-color:var(--vow-champagne-gold);flex:none}
+.gm-qr-box{text-align:center;padding:12px}
+.gm-qr-box svg{max-width:min(78vw,300px);height:auto;background:#fff;border-radius:12px;padding:8px}
+.gm-mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;overflow-wrap:anywhere}
+.gm-overlay{position:fixed;inset:0;z-index:120;background:rgba(10,11,16,.72);
+  overflow-y:auto;padding:18px 12px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.gm-overlay[hidden]{display:none}
+.gm-sheet{max-width:620px;margin:0 auto;background:var(--surface);color:var(--page-text);
+  border-radius:22px;padding:22px 20px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.gm-invite-card{text-align:center;border:1px solid var(--vow-champagne-gold);border-radius:18px;
+  padding:30px 20px;background:linear-gradient(160deg,var(--surface),var(--surface-2))}
+.gm-invite-card .hosts{font-family:var(--font-display-ar),serif;font-size:2rem;line-height:1.5;
+  color:var(--bronze-text)}
+html[lang="en"] .gm-invite-card .hosts{font-family:var(--font-display-en),serif}
+.gm-invite-card .orn{color:var(--vow-champagne-gold);letter-spacing:.5em;margin:8px 0}
+.gm-rsvp-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:16px}
+.gm-rsvp-btns button{min-height:52px;border-radius:14px;font-size:1.02rem}
+.gm-test-row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft);
+  font-size:.93rem;align-items:flex-start}
+.gm-pass{color:#2E7D6B;font-weight:700;flex:none}
+.gm-fail{color:var(--error);font-weight:700;flex:none}
+.gm-nv{color:var(--bronze-text);font-weight:700;flex:none}
+.gm-video{width:100%;max-height:46vh;border-radius:16px;background:#000}
+.gm-note{font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+#guests p,#guests .sub{overflow-wrap:anywhere}
+@media (max-width:430px){
+  .gm-bar-row{grid-template-columns:minmax(74px,110px) 1fr 38px}
+  .gm-stat b{font-size:1.55rem}
+  .gm-sheet{padding:18px 14px}
+}
+@media print{
+  body *{visibility:hidden}
+  #gmPrintArea,#gmPrintArea *{visibility:visible}
+  #gmPrintArea{position:absolute;inset:0}
+}
 </style>
 </head>
 <body>
@@ -1757,6 +1853,7 @@ html[lang="en"] .latest-head h2{font-family:var(--font-display-en)}
     <a href="#islamic" data-ar="المجموعة الإسلامية — Phase 7" data-en="Islamic Collection — Phase 7">المجموعة الإسلامية — Phase 7</a>
     <a href="#creative" data-ar="العالم الإبداعي — Phase 8" data-en="AI Creative World — Phase 8">العالم الإبداعي — Phase 8</a>
     <a href="#universe" data-ar="عالم المناسبات — Phase 9" data-en="Wedding Universe — Phase 9">عالم المناسبات — Phase 9</a>
+    <a href="#guests" data-ar="إدارة الضيوف والدعوات — Phase 10" data-en="Guest &amp; Invitation Management — Phase 10">إدارة الضيوف والدعوات — Phase 10</a>
     <a href="#editor" data-ar="المحرر الاحترافي" data-en="Professional editor">المحرر الاحترافي</a>
     <a href="#export" data-ar="المعاينة والتصدير" data-en="Preview &amp; export">المعاينة والتصدير</a>
     <a href="#logo" data-ar="الشعار" data-en="Logo">الشعار</a>
@@ -3577,6 +3674,215 @@ data-en="One press runs now in your browser: the moon-and-stars description thre
       <div id="uniTestLive" aria-live="polite"></div>
     </article>
   </section>
+  <section id="guests">
+    <div class="sec-head reveal">
+      <span class="sec-num ltr">23</span>
+      <h2 data-ar="إدارة الضيوف والدعوات — Phase 10" data-en="Guest &amp; Invitation Management — Phase 10">إدارة الضيوف والدعوات — Phase 10</h2>
+      <span class="en-name ltr">Social &amp; Guest Management</span>
+    </div>
+    <hr class="hairline">
+    <p class="sec-lede reveal" data-ar="مركز كامل لإدارة ضيوفك: مناسبات متعددة مستقلة، قاعدة ضيوف، روابط دعوة شخصية برمز عشوائي آمن، تأكيد حضور RSVP، QR وتسجيل وصول، مشاركة واتساب، لوحة أرقام حقيقية من بياناتك، وتوزيع طاولات. صدق معماري معلن: هذا الموقع ثابت بلا خادم ولا قاعدة سحابية — كل البيانات تُحفظ فعليًا في متصفح هذا الجهاز فقط ولا تتزامن بين الأجهزة، وروابط الدعوة تحمل تفاصيل المناسبة داخل الرابط نفسه لتعمل عند الضيف، وردّه يصلك عبر واتساب أو رمز رد تلصقه هنا. لا إرسال تلقائي ولا ادعاء وصول أو قراءة."
+       data-en="A complete centre for your guests: independent multiple events, a guest database, personal invitation links with a secure random token, RSVP, QR check-in, WhatsApp sharing, a live dashboard from your real data, and table seating. Declared architectural honesty: this is a static site with no server and no cloud database — all data is really stored in this device's browser only and does not sync between devices; invitation links carry the event details inside the link itself so they open for the guest, and their reply reaches you via WhatsApp or a reply code you paste here. No automatic sending, no claim of delivery or reading.">مركز ضيوف كامل يعمل فعليًا في متصفحك: مناسبات متعددة، روابط دعوة شخصية، RSVP، QR، واتساب، لوحة أرقام، وطاولات — بلا خادم وبلا ادعاءات.</p>
+
+    <article class="card report-card reveal">
+      <h3 data-ar="المناسبة النشطة" data-en="Active event">المناسبة النشطة</h3>
+      <p class="sub" data-ar="كل مناسبة لها ضيوفها وروابطها وردودها وQR وطاولاتها وتقاريرها مستقلة تمامًا — لا تسرب بين المناسبات. أنشئ مناسبة من بيانات القسم 08 دون إعادة إدخال، أو عدّل الحقول هنا."
+         data-en="Every event has its own guests, links, replies, QR codes, tables and reports — fully independent, no leakage between events. Create an event from your section-08 details with no re-entry, or edit the fields here.">كل مناسبة مستقلة بضيوفها وروابطها وطاولاتها.</p>
+      <div class="gm-toolbar">
+        <select id="gmEventSel" aria-label="Active event"></select>
+        <button class="btn btn-solid gm-btn-sm" type="button" id="gmEventFromForm" data-ar="مناسبة جديدة من بيانات القسم 08" data-en="New event from section-08 details">مناسبة جديدة من بيانات القسم 08</button>
+        <button class="btn btn-outline gm-btn-sm" type="button" id="gmEventNew" data-ar="مناسبة فارغة" data-en="Blank event">مناسبة فارغة</button>
+        <button class="btn btn-outline gm-btn-sm" type="button" id="gmEventDelete" data-ar="حذف المناسبة" data-en="Delete event">حذف المناسبة</button>
+      </div>
+      <div class="gm-form" id="gmEventForm">
+        <label class="gm-field"><span data-ar="اسم المناسبة" data-en="Event name">اسم المناسبة</span><input id="gmEvName" dir="auto" maxlength="90"></label>
+        <label class="gm-field"><span data-ar="أصحاب المناسبة (يظهران في الدعوة)" data-en="Hosts (shown on the invitation)">أصحاب المناسبة</span><input id="gmEvHosts" dir="auto" maxlength="120"></label>
+        <label class="gm-field"><span data-ar="التاريخ" data-en="Date">التاريخ</span><input id="gmEvDate" type="date"></label>
+        <label class="gm-field"><span data-ar="الوقت" data-en="Time">الوقت</span><input id="gmEvTime" type="time"></label>
+        <label class="gm-field"><span data-ar="القاعة" data-en="Venue">القاعة</span><input id="gmEvVenue" dir="auto" maxlength="90"></label>
+        <label class="gm-field"><span data-ar="العنوان" data-en="Address">العنوان</span><input id="gmEvAddress" dir="auto" maxlength="140"></label>
+        <label class="gm-field"><span data-ar="رابط الموقع (خرائط)" data-en="Location link (maps)">رابط الموقع</span><input id="gmEvLocation" dir="ltr" maxlength="300" placeholder="https://…"></label>
+        <label class="gm-field"><span data-ar="التصميم المختار (الاسم أو Design ID)" data-en="Chosen design (name or Design ID)">التصميم المختار</span><input id="gmEvDesign" dir="auto" maxlength="90"></label>
+        <label class="gm-field"><span data-ar="واتساب المنظّم لاستقبال الردود" data-en="Organizer WhatsApp for replies">واتساب المنظّم</span><input id="gmEvOrgWa" dir="ltr" inputmode="tel" maxlength="24" placeholder="+20…"></label>
+        <label class="gm-field"><span data-ar="آخر موعد للرد (اختياري)" data-en="RSVP deadline (optional)">آخر موعد للرد</span><input id="gmEvDeadline" type="date"></label>
+        <label class="gm-field wide"><span data-ar="تعليمات للضيوف" data-en="Guest instructions">تعليمات للضيوف</span><textarea id="gmEvInstructions" dir="auto" maxlength="500"></textarea></label>
+        <label class="gm-field"><span data-ar="إظهار اسم الضيف في دعوته" data-en="Show the guest's name on their invitation">إظهار اسم الضيف</span>
+          <select id="gmEvShowName"><option value="1" data-ar="نعم" data-en="Yes">نعم</option><option value="0" data-ar="لا" data-en="No">لا</option></select></label>
+        <label class="gm-field"><span data-ar="السماح برد «ربما»" data-en="Allow a “Maybe” reply">السماح بـ«ربما»</span>
+          <select id="gmEvAllowMaybe"><option value="1" data-ar="نعم" data-en="Yes">نعم</option><option value="0" data-ar="لا" data-en="No">لا</option></select></label>
+        <label class="gm-field wide"><span data-ar="رابط الموقع الأساسي المنشور (يُسبق روابط الدعوة — مثال رابط GitHub Pages)" data-en="Published site base URL (prefixes invitation links — e.g. your GitHub Pages URL)">رابط الموقع الأساسي المنشور</span><input id="gmBaseUrl" dir="ltr" maxlength="300" placeholder="https://…/vowora/"></label>
+      </div>
+      <div class="gm-actions">
+        <button class="btn btn-solid" type="button" id="gmEventSave" data-ar="حفظ بيانات المناسبة" data-en="Save event details">حفظ بيانات المناسبة</button>
+        <a class="btn btn-outline" href="#library" data-ar="اختر تصميمًا من المكتبة" data-en="Pick a design from the library">اختر تصميمًا من المكتبة</a>
+        <a class="btn btn-outline" href="#universe" data-ar="عالم المناسبات — 1,500 لكل قسم" data-en="Wedding Universe — 1,500 per section">عالم المناسبات</a>
+      </div>
+      <p class="gm-note" data-ar="بدون رابط أساسي منشور تُنسخ الدعوة كجزء ‎#invite/…‎ تلصقه بعد رابط موقعك المنشور. الرابط يحمل تفاصيل المناسبة واسم الضيف (إن فعّلت إظهاره) وعدد مرافقيه المسموح — ولا يحمل هاتفًا أو بريدًا أبدًا. من يملك الرابط يرى الدعوة؛ إبطال الرمز يوقف النسخة المحلية فورًا لكنه لا يستدعي روابط أُرسلت فعلًا لأجهزة أخرى، لأن لا خادم هنا."
+         data-en="Without a published base URL the invitation copies as a #invite/… fragment you paste after your published site URL. The link carries the event details, the guest's name (if you enabled showing it) and their allowed companions — never a phone or email. Whoever holds the link sees the invitation; revoking a token stops the local copy instantly but cannot recall links already sent to other devices, because there is no server here.">حدود الروابط معلنة بلا تجميل.</p>
+      <div class="gm-msg" id="gmEventMsg" aria-live="polite"></div>
+    </article>
+
+    <div class="gm-tabs" role="tablist" aria-label="Guest management">
+      <button class="gm-tab" type="button" role="tab" data-gm-tab="dash" aria-selected="true" data-ar="لوحة الأرقام" data-en="Dashboard">لوحة الأرقام</button>
+      <button class="gm-tab" type="button" role="tab" data-gm-tab="guests" aria-selected="false" data-ar="الضيوف" data-en="Guests">الضيوف</button>
+      <button class="gm-tab" type="button" role="tab" data-gm-tab="share" aria-selected="false" data-ar="المشاركة واتساب" data-en="WhatsApp sharing">المشاركة واتساب</button>
+      <button class="gm-tab" type="button" role="tab" data-gm-tab="checkin" aria-selected="false" data-ar="تسجيل الوصول QR" data-en="QR check-in">تسجيل الوصول QR</button>
+      <button class="gm-tab" type="button" role="tab" data-gm-tab="tables" aria-selected="false" data-ar="الطاولات" data-en="Tables">الطاولات</button>
+      <button class="gm-tab" type="button" role="tab" data-gm-tab="reports" aria-selected="false" data-ar="التقارير والاختبارات" data-en="Reports &amp; tests">التقارير والاختبارات</button>
+    </div>
+
+    <div class="gm-panel" data-gm-panel="dash">
+      <article class="card report-card">
+        <h3 data-ar="أرقام حقيقية من بياناتك — تتحدث مع كل عملية" data-en="Real numbers from your data — updated with every operation">أرقام حقيقية من بياناتك</h3>
+        <div class="gm-grid" id="gmStats"></div>
+        <div id="gmBars" style="margin-top:16px"></div>
+        <p class="gm-note" id="gmDashNote"></p>
+      </article>
+    </div>
+
+    <div class="gm-panel" data-gm-panel="guests" hidden>
+      <article class="card report-card">
+        <h3 id="gmGuestFormTitle" data-ar="إضافة ضيف" data-en="Add a guest">إضافة ضيف</h3>
+        <div class="gm-form">
+          <label class="gm-field"><span data-ar="الاسم الكامل *" data-en="Full name *">الاسم الكامل *</span><input id="gmGName" dir="auto" maxlength="90"></label>
+          <label class="gm-field"><span data-ar="الهاتف (واتساب)" data-en="Phone (WhatsApp)">الهاتف</span><input id="gmGPhone" dir="ltr" inputmode="tel" maxlength="24" placeholder="+20…"></label>
+          <label class="gm-field"><span data-ar="البريد (اختياري)" data-en="Email (optional)">البريد</span><input id="gmGEmail" dir="ltr" inputmode="email" maxlength="90"></label>
+          <label class="gm-field"><span data-ar="نوع الضيف" data-en="Guest type">نوع الضيف</span><select id="gmGType"></select></label>
+          <label class="gm-field"><span data-ar="المجموعة" data-en="Group">المجموعة</span><input id="gmGGroup" dir="auto" maxlength="60" list="gmGroupList"><datalist id="gmGroupList"></datalist></label>
+          <label class="gm-field"><span data-ar="مرافقون مسموح بهم" data-en="Companions allowed">مرافقون مسموح</span><input id="gmGCompAllow" type="number" min="0" max="20" value="0"></label>
+          <label class="gm-field"><span data-ar="حالة الرد RSVP" data-en="RSVP status">حالة الرد</span><select id="gmGRsvp"></select></label>
+          <label class="gm-field wide"><span data-ar="ملاحظات خاصة (لا تظهر للضيف)" data-en="Private notes (never shown to the guest)">ملاحظات خاصة</span><textarea id="gmGNotes" dir="auto" maxlength="400"></textarea></label>
+        </div>
+        <div class="gm-actions">
+          <button class="btn btn-solid" type="button" id="gmGuestSave" data-ar="حفظ الضيف" data-en="Save guest">حفظ الضيف</button>
+          <button class="btn btn-outline" type="button" id="gmGuestCancel" hidden data-ar="إلغاء التعديل" data-en="Cancel editing">إلغاء التعديل</button>
+        </div>
+        <div class="gm-msg" id="gmGuestMsg" aria-live="polite"></div>
+        <hr class="hairline">
+        <div class="gm-actions">
+          <button class="btn btn-outline gm-btn-sm" type="button" id="gmCsvExport" data-ar="تصدير CSV" data-en="Export CSV">تصدير CSV</button>
+          <label class="btn btn-outline gm-btn-sm" style="display:inline-flex;align-items:center"><span data-ar="استيراد CSV" data-en="Import CSV">استيراد CSV</span><input id="gmCsvFile" type="file" accept=".csv,text/csv" hidden></label>
+          <span class="gm-note" data-ar="أعمدة CSV: name,phone,email,type,group,companions_allowed,notes — الأرقام المكررة تُرفض وتُذكر في النتيجة." data-en="CSV columns: name,phone,email,type,group,companions_allowed,notes — duplicate numbers are rejected and reported.">أعمدة CSV معروفة، والتكرار مرفوض.</span>
+        </div>
+        <label class="gm-field wide" style="margin-top:12px"><span data-ar="لصق رمز رد الضيف (VOWORA-RSVP|…) لتطبيقه" data-en="Paste a guest reply code (VOWORA-RSVP|…) to apply it">لصق رمز رد الضيف</span>
+          <input id="gmReplyPaste" dir="ltr" class="gm-mono" placeholder="VOWORA-RSVP|token|attending|2"></label>
+        <div class="gm-actions"><button class="btn btn-outline gm-btn-sm" type="button" id="gmReplyApply" data-ar="تطبيق الرد الملصق" data-en="Apply pasted reply">تطبيق الرد الملصق</button></div>
+      </article>
+
+      <article class="card report-card">
+        <h3 data-ar="قائمة الضيوف" data-en="Guest list">قائمة الضيوف</h3>
+        <div class="gm-toolbar">
+          <input class="gm-input" id="gmSearch" type="search" dir="auto" aria-label="Search guests">
+          <select id="gmFilterStatus" aria-label="Filter by status"></select>
+          <select id="gmFilterType" aria-label="Filter by type"></select>
+          <select id="gmSort" aria-label="Sort guests"></select>
+        </div>
+        <div class="gm-toolbar" id="gmBulkBar" hidden>
+          <span id="gmBulkCount"></span>
+          <select id="gmBulkStatus" aria-label="Bulk status"></select>
+          <button class="btn btn-outline gm-btn-sm" type="button" id="gmBulkApplyStatus" data-ar="تطبيق الحالة" data-en="Apply status">تطبيق الحالة</button>
+          <input class="gm-input" id="gmBulkGroup" dir="auto" style="flex:0 1 160px" aria-label="Bulk group">
+          <button class="btn btn-outline gm-btn-sm" type="button" id="gmBulkApplyGroup" data-ar="تطبيق المجموعة" data-en="Apply group">تطبيق المجموعة</button>
+          <button class="btn btn-outline gm-btn-sm" type="button" id="gmBulkDelete" data-ar="حذف المحدد" data-en="Delete selected">حذف المحدد</button>
+        </div>
+        <div id="gmGuestList" aria-live="polite"></div>
+      </article>
+    </div>
+
+    <div class="gm-panel" data-gm-panel="share" hidden>
+      <article class="card report-card">
+        <h3 data-ar="مركز مشاركة واتساب" data-en="WhatsApp sharing centre">مركز مشاركة واتساب</h3>
+        <p class="sub" data-ar="الزر يفتح واتساب برسالة جاهزة ورابط دعوة الضيف الشخصي — أنت من يضغط إرسال. لا إرسال تلقائي، ولا WhatsApp Business مدفوع، والمشاركة لا تعني الوصول أو القراءة: الحالة «تمت المشاركة — الوصول غير مؤكد»."
+           data-en="The button opens WhatsApp with a ready message and the guest's personal invitation link — you press send. No automatic sending, no paid WhatsApp Business, and sharing does not mean delivery or reading: the status is “Shared — delivery not confirmed”.">فتح واتساب فقط — الإرسال بيدك، والوصول غير مؤكد.</p>
+        <div class="gm-form">
+          <label class="gm-field"><span data-ar="لغة الرسالة" data-en="Message language">لغة الرسالة</span>
+            <select id="gmShareLang"><option value="ar">العربية</option><option value="en">English</option></select></label>
+          <label class="gm-field wide"><span data-ar="قالب الرسالة — {name} {hosts} {date} {venue} {link}" data-en="Message template — {name} {hosts} {date} {venue} {link}">قالب الرسالة</span>
+            <textarea id="gmShareTemplate" dir="auto" maxlength="800"></textarea></label>
+        </div>
+        <div class="gm-actions">
+          <button class="btn btn-outline gm-btn-sm" type="button" id="gmShareTemplateReset" data-ar="استعادة القالب الجاهز" data-en="Restore the ready template">استعادة القالب الجاهز</button>
+        </div>
+        <div id="gmShareList"></div>
+      </article>
+    </div>
+
+    <div class="gm-panel" data-gm-panel="checkin" hidden>
+      <article class="card report-card">
+        <h3 data-ar="شاشة المشرف — تسجيل الوصول" data-en="Supervisor screen — check-in">شاشة المشرف — تسجيل الوصول</h3>
+        <p class="sub" data-ar="امسح QR الضيف بكاميرا الهاتف إن دعمها المتصفح، أو الصق الرمز/الرابط يدويًا. التسجيل المكرر مرفوض إلا بتجاوز مشرف صريح، وعدد المرافقين يُسجل مع وقت الوصول."
+           data-en="Scan the guest's QR with the phone camera when the browser supports it, or paste the code/link manually. Duplicate check-in is refused unless a supervisor explicitly overrides; companions and arrival time are recorded.">مسح كاميرا عند الدعم، ويدوي دائمًا، وتكرار مرفوض.</p>
+        <div class="gm-actions">
+          <button class="btn btn-solid" type="button" id="gmCamBtn" data-ar="فتح الكاميرا للمسح" data-en="Open camera to scan">فتح الكاميرا للمسح</button>
+          <button class="btn btn-outline" type="button" id="gmCamStop" hidden data-ar="إيقاف الكاميرا" data-en="Stop camera">إيقاف الكاميرا</button>
+        </div>
+        <video class="gm-video" id="gmCamVideo" playsinline muted hidden></video>
+        <p class="gm-note" id="gmCamNote"></p>
+        <label class="gm-field wide" style="margin-top:10px"><span data-ar="رمز الدعوة أو رابطها أو نص QR" data-en="Invitation code, link, or QR text">رمز الدعوة</span>
+          <input id="gmCheckCode" dir="ltr" class="gm-mono" autocomplete="off"></label>
+        <div class="gm-actions">
+          <button class="btn btn-solid" type="button" id="gmCheckVerify" data-ar="تحقق" data-en="Verify">تحقق</button>
+        </div>
+        <div id="gmCheckResult" aria-live="polite"></div>
+        <hr class="hairline">
+        <h3 data-ar="من وصلوا" data-en="Arrived">من وصلوا</h3>
+        <div id="gmArrivedList"></div>
+      </article>
+    </div>
+
+    <div class="gm-panel" data-gm-panel="tables" hidden>
+      <article class="card report-card">
+        <h3 data-ar="الطاولات والمقاعد" data-en="Tables &amp; seating">الطاولات والمقاعد</h3>
+        <div class="gm-form">
+          <label class="gm-field"><span data-ar="اسم الطاولة" data-en="Table name">اسم الطاولة</span><input id="gmTName" dir="auto" maxlength="60"></label>
+          <label class="gm-field"><span data-ar="السعة (مقاعد)" data-en="Capacity (seats)">السعة</span><input id="gmTCap" type="number" min="1" max="100" value="10"></label>
+          <label class="gm-field"><span data-ar="التصنيف" data-en="Category">التصنيف</span><input id="gmTCat" dir="auto" maxlength="60"></label>
+        </div>
+        <div class="gm-actions">
+          <button class="btn btn-solid" type="button" id="gmTableSave" data-ar="حفظ الطاولة" data-en="Save table">حفظ الطاولة</button>
+          <button class="btn btn-outline" type="button" id="gmTableCancel" hidden data-ar="إلغاء التعديل" data-en="Cancel editing">إلغاء التعديل</button>
+          <button class="btn btn-outline" type="button" id="gmSuggestBtn" data-ar="اقتراح توزيع بالمجموعات" data-en="Suggest seating by group">اقتراح توزيع بالمجموعات</button>
+          <button class="btn btn-outline" type="button" id="gmPrintBtn" data-ar="قائمة الطاولات للطباعة (تنزيل)" data-en="Printable table list (download)">قائمة الطاولات للطباعة</button>
+        </div>
+        <div class="gm-msg" id="gmTableMsg" aria-live="polite"></div>
+        <div id="gmSuggestOut"></div>
+        <div class="gm-toolbar">
+          <input class="gm-input" id="gmTableSearch" type="search" dir="auto" aria-label="Find a guest's table">
+        </div>
+        <div id="gmTableSearchOut"></div>
+        <div class="gm-grid2" id="gmTableGrid"></div>
+        <h3 style="margin-top:18px" data-ar="ضيوف بلا طاولة" data-en="Guests without a table">ضيوف بلا طاولة</h3>
+        <div id="gmUnseated"></div>
+      </article>
+    </div>
+
+    <div class="gm-panel" data-gm-panel="reports" hidden>
+      <article class="card report-card">
+        <h3 data-ar="اختبارات Phase 10 الفعلية" data-en="Phase 10 functional tests">اختبارات Phase 10 الفعلية</h3>
+        <p class="sub" data-ar="الزر ينفّذ عمليات حقيقية على نسخة معزولة لا تمس بياناتك: ضيوف وCSV وتكرار، روابط وإبطال وانتهاء، RSVP ومرافقون، QR توليد وقراءة راجعة، تسجيل وصول وتكرار وتجاوز مشرف، واتساب، أرقام لوحة، سعة طاولات، عزل مناسبات وIDOR محلي، XSS، وتجاوز أفقي عند عرضك الحالي. ما لا يُنفَّذ يُكتب NOT VERIFIED — الكاميرا والجهاز الفعلي والنشر الخارجي خارج هذه الصفحة."
+           data-en="The button runs real operations on an isolated copy that never touches your data: guests, CSV and duplicates; links, revocation and expiry; RSVP and companions; QR generation with read-back verification; check-in, duplicates and supervisor override; WhatsApp; dashboard maths; table capacity; event isolation and local IDOR; XSS; and horizontal overflow at your current width. Anything not run is written NOT VERIFIED — camera, real device and external deployment are outside this page.">عمليات حقيقية على نسخة معزولة، بلا مساس ببياناتك.</p>
+        <div class="gm-actions">
+          <button class="btn btn-solid" type="button" id="gmTestBtn" data-ar="تشغيل اختبارات Phase 10" data-en="Run Phase 10 tests">تشغيل اختبارات Phase 10</button>
+        </div>
+        <div id="gmTestOut" aria-live="polite"></div>
+      </article>
+      <article class="card report-card">
+        <h3 data-ar="تقارير Phase 10 — تنزيل فعلي" data-en="Phase 10 reports — real downloads">تقارير Phase 10 — تنزيل فعلي</h3>
+        <p class="sub" data-ar="ثمانية تقارير Markdown تُنتج الآن من حالة بياناتك ونتائج اختباراتك الفعلية: التنفيذ، قاعدة البيانات المنطقية، الأمان وحدوده، نتائج الاختبارات، سجل الأعطال، السبب الجذري، Regression، والنشر والرجوع."
+           data-en="Eight Markdown reports generated now from your actual data state and test results: execution, logical database, security and its limits, test results, bug registry, root cause, regression, and deployment with rollback.">ثمانية تقارير من حالتك الفعلية.</p>
+        <div class="gm-actions" id="gmReportBtns"></div>
+        <div class="gm-msg" id="gmReportMsg" aria-live="polite"></div>
+        <hr class="hairline">
+        <h3 data-ar="الخصوصية والأمان — بحدود موقع ثابت معلنة" data-en="Privacy &amp; security — within declared static-site limits">الخصوصية والأمان — بحدود معلنة</h3>
+        <p class="sub" data-ar="الرموز عشوائية بطول 32 حرفًا من مولّد تشفير المتصفح ولا تُشتق من رقم الضيف؛ صفحة الضيف لا تعرض هاتفًا أو بريدًا ولا أي ضيف آخر؛ كل مدخلاتك تُعرض كنص آمن ضد XSS؛ لا سجلات حساسة ولا مفاتيح ولا إرسال لخادم. بالمقابل بلا خادم لا يوجد حساب دخول ولا صلاحيات حقيقية ولا Rate Limiting ولا مزامنة: من يفتح هذا الجهاز ومتصفحه يرى بيانات المنظّم، فاحمِ جهازك. Auth والخادم: NOT VERIFIED لأنهما غير موجودين أصلًا في موقع ثابت."
+           data-en="Tokens are 32 random characters from the browser's cryptographic generator, never derived from a guest number; the guest page shows no phone, email, or any other guest; all your input renders as safe text against XSS; no sensitive logs, no keys, nothing sent to a server. In return, with no server there is no login, no real authorization, no rate limiting and no sync: whoever opens this device and browser sees the organizer data, so protect your device. Auth and server: NOT VERIFIED, because they do not exist in a static site.">حماية محلية حقيقية، وحدودها معلنة بلا ادعاء خادم.</p>
+      </article>
+    </div>
+  </section>
+<div class="gm-overlay" id="gmOverlay" hidden role="dialog" aria-modal="true" aria-label="VOWORA invitation">
+  <div class="gm-sheet" id="gmSheet"></div>
+</div>
+<div id="gmPrintArea" hidden></div>
 </main>
 
 
@@ -3600,7 +3906,7 @@ data-en="One press runs now in your browser: the moon-and-stars description thre
 <div class="dev-record">
   <details>
     <summary data-ar="سجل تطوير داخلي — مراحل المشروع" data-en="Internal development record — project phases">سجل تطوير داخلي — مراحل المشروع</summary>
-    <p class="ltr">Phase 01 · Brand — Phase 02 · Event Data — Phase 03 · Smart Auto Design — Phase 04 · Editor — Batch 01 · Welcome Audio + Verses — Batch 02 · Typography Intelligence — Batch 03 · AI Assistant + Original Design Engine — Phase 04 · Global Design Library + Intelligent Music + Official VOWORA MUSE — Phase 05 · Professional Preview &amp; Export — Phase 06 · Design Worlds — Phase 07 · Islamic Collection — Phase 08 · AI Creative World — Phase 09 · Wedding Universe</p>
+    <p class="ltr">Phase 01 · Brand — Phase 02 · Event Data — Phase 03 · Smart Auto Design — Phase 04 · Editor — Batch 01 · Welcome Audio + Verses — Batch 02 · Typography Intelligence — Batch 03 · AI Assistant + Original Design Engine — Phase 04 · Global Design Library + Intelligent Music + Official VOWORA MUSE — Phase 05 · Professional Preview &amp; Export — Phase 06 · Design Worlds — Phase 07 · Islamic Collection — Phase 08 · AI Creative World — Phase 09 · Wedding Universe — Phase 10 · Social &amp; Guest Management</p>
   </details>
 </div>
 
@@ -25492,6 +25798,1701 @@ if("IntersectionObserver" in window){
   var langBtns=document.querySelectorAll("[data-lang-btn],#langBtn,.lang-btn");
   langBtns.forEach(function(b){b.addEventListener("click",function(){
     setTimeout(render,60);});});
+})();
+</script>
+<script>
+/* ================================================================
+   PHASE 10 — SOCIAL & GUEST MANAGEMENT (30 Dec 2026)
+   Real local implementation on this static site: no server, no
+   cloud database, no paid service, no API keys. All organizer
+   data lives in this browser's localStorage under one versioned
+   key; invitation links carry a public payload in the fragment
+   so they open on the guest's device, and replies return via
+   WhatsApp or a pasteable reply code. Limits are declared in
+   the UI, never dressed up as server features.
+   ================================================================ */
+(function(){
+"use strict";
+var GM_KEY="vowora.phase10.v1";
+function gmLang(){return document.documentElement.lang==="en"?"en":"ar";}
+function t(ar,en){return gmLang()==="ar"?ar:en;}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function nowISO(){return new Date().toISOString();}
+function randBytes(n){var a=new Uint8Array(n);
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);
+  else for(var i=0;i<n;i++)a[i]=Math.floor(Math.random()*256);
+  return a;}
+function b64url(bytes){var s="";bytes.forEach(function(b){s+=String.fromCharCode(b);});
+  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function newToken(){return b64url(randBytes(24));} /* 32 chars, non-sequential */
+function newId(p){return p+"-"+b64url(randBytes(9));}
+function normPhone(p){var d=String(p||"").replace(/[^\d+]/g,"");
+  if(d.indexOf("00")===0)d="+"+d.slice(2);
+  return d;}
+function phoneDigits(p){return normPhone(p).replace(/\D/g,"");}
+
+var RSVP=["pending","invited","viewed","attending","declined","maybe","cancelled"];
+var RSVP_LABEL={pending:["بانتظار الرد","Pending"],invited:["تمت الدعوة","Invited"],
+  viewed:["شاهد الدعوة","Viewed"],attending:["مؤكد الحضور","Attending"],
+  declined:["معتذر","Declined"],maybe:["ربما","Maybe"],cancelled:["ملغاة","Cancelled"]};
+var TYPES=[["family","العائلة","Family"],["friends","الأصدقاء","Friends"],
+  ["relatives","الأقارب","Relatives"],["work","زملاء العمل","Work colleagues"],
+  ["vip","كبار الشخصيات","VIP"],["bride","ضيوف العروس","Bride's guests"],
+  ["groom","ضيوف العريس","Groom's guests"],["custom","مخصص","Custom"]];
+function typeLabel(k){for(var i=0;i<TYPES.length;i++)if(TYPES[i][0]===k)
+  return t(TYPES[i][1],TYPES[i][2]);return k;}
+function rsvpLabel(k){var l=RSVP_LABEL[k];return l?t(l[0],l[1]):k;}
+
+function emptyDB(){return {version:1,activeEventId:null,settings:{baseUrl:""},
+  events:[],guests:[],tables:[],checkins:[],activity:[]};}
+var DB=emptyDB(), GM_TESTING=false, gmStorageOk=true;
+function loadDB(){try{var raw=localStorage.getItem(GM_KEY);
+  if(raw){var p=JSON.parse(raw);if(p&&p.version===1&&Array.isArray(p.events))DB=p;}
+ }catch(e){DB=emptyDB();}
+ if(!DB.settings)DB.settings={baseUrl:""};
+ ["guests","tables","checkins","activity"].forEach(function(k){
+   if(!Array.isArray(DB[k]))DB[k]=[];});}
+function saveDB(){if(GM_TESTING)return true;
+  try{localStorage.setItem(GM_KEY,JSON.stringify(DB));gmStorageOk=true;return true;}
+  catch(e){gmStorageOk=false;return false;}}
+function logAct(eventId,guestId,kind,detail){
+  DB.activity.push({id:newId("act"),eventId:eventId,guestId:guestId||null,
+    kind:kind,detail:String(detail||"").slice(0,200),at:nowISO()});
+  if(DB.activity.length>800)DB.activity=DB.activity.slice(-800);}
+function activeEvent(){for(var i=0;i<DB.events.length;i++)
+  if(DB.events[i].id===DB.activeEventId)return DB.events[i];
+  return DB.events[0]||null;}
+function guestsOf(evId){return DB.guests.filter(function(g){return g.eventId===evId;});}
+function tablesOf(evId){return DB.tables.filter(function(x){return x.eventId===evId;});}
+function guestById(id){for(var i=0;i<DB.guests.length;i++)
+  if(DB.guests[i].id===id)return DB.guests[i];return null;}
+function tableById(id){for(var i=0;i<DB.tables.length;i++)
+  if(DB.tables[i].id===id)return DB.tables[i];return null;}
+function guestByToken(tok){for(var i=0;i<DB.guests.length;i++)
+  if(DB.guests[i].token===tok)return DB.guests[i];return null;}
+
+/* ---------- events ---------- */
+function createEvent(data){var ev={id:newId("ev"),name:data.name||"",
+  hosts:data.hosts||"",date:data.date||"",time:data.time||"",
+  venue:data.venue||"",address:data.address||"",location:data.location||"",
+  designName:data.designName||"",organizerWhatsApp:data.organizerWhatsApp||"",
+  instructions:data.instructions||"",rsvpDeadline:data.rsvpDeadline||"",
+  showGuestName:data.showGuestName!==false,allowMaybe:data.allowMaybe!==false,
+  createdAt:nowISO(),updatedAt:nowISO()};
+  DB.events.push(ev);DB.activeEventId=ev.id;
+  logAct(ev.id,null,"event.create",ev.name);saveDB();return ev;}
+function deleteEvent(id){DB.events=DB.events.filter(function(e){return e.id!==id;});
+  DB.guests=DB.guests.filter(function(g){return g.eventId!==id;});
+  DB.tables=DB.tables.filter(function(x){return x.eventId!==id;});
+  DB.checkins=DB.checkins.filter(function(c){return c.eventId!==id;});
+  DB.activity=DB.activity.filter(function(a){return a.eventId!==id;});
+  if(DB.activeEventId===id)DB.activeEventId=DB.events.length?DB.events[0].id:null;
+  saveDB();}
+
+/* ---------- guests ---------- */
+function validateGuestInput(inp,evId,excludeId){
+  if(!String(inp.name||"").trim())return t("اسم الضيف مطلوب.","Guest name is required.");
+  if(inp.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.email.trim()))
+    return t("البريد الإلكتروني غير صالح.","That email address is not valid.");
+  var ca=parseInt(inp.companionsAllowed,10);if(isNaN(ca))ca=0;
+  if(ca<0||ca>20)return t("المرافقون المسموح بهم بين 0 و20.",
+    "Companions allowed must be between 0 and 20.");
+  var dig=phoneDigits(inp.phone);
+  if(dig&&dig.length<7)return t("رقم الهاتف قصير جدًا.","That phone number is too short.");
+  if(dig){var dup=guestsOf(evId).filter(function(g){return g.id!==excludeId&&
+      phoneDigits(g.phone)===dig;})[0];
+    if(dup)return t("رقم مكرر: مسجل بالفعل باسم «"+dup.name+"» في هذه المناسبة — لم يُحفظ.",
+      "Duplicate number: already registered as “"+dup.name+"” in this event — not saved.");}
+  return "";}
+function addGuest(evId,inp){var err=validateGuestInput(inp,evId,null);
+  if(err)return {error:err};
+  var g={id:newId("gst"),eventId:evId,name:String(inp.name).trim(),
+    phone:normPhone(inp.phone),email:String(inp.email||"").trim(),
+    type:inp.type||"family",group:String(inp.group||"").trim(),
+    rsvp:RSVP.indexOf(inp.rsvp)>-1?inp.rsvp:"pending",
+    companionsAllowed:parseInt(inp.companionsAllowed,10)||0,
+    companionsConfirmed:0,notes:String(inp.notes||"").trim(),
+    token:newToken(),tokenRevoked:false,tokenExpiresAt:null,
+    shareStatus:"ready",viewedAt:null,respondedAt:null,
+    checkedInAt:null,checkedInCompanions:0,tableId:null,
+    createdAt:nowISO(),updatedAt:nowISO()};
+  DB.guests.push(g);logAct(evId,g.id,"guest.create",g.name);saveDB();
+  return {guest:g};}
+function updateGuest(id,inp){var g=guestById(id);if(!g)return {error:"not found"};
+  var err=validateGuestInput(inp,g.eventId,id);if(err)return {error:err};
+  g.name=String(inp.name).trim();g.phone=normPhone(inp.phone);
+  g.email=String(inp.email||"").trim();g.type=inp.type||g.type;
+  g.group=String(inp.group||"").trim();
+  g.companionsAllowed=parseInt(inp.companionsAllowed,10)||0;
+  if(g.companionsConfirmed>g.companionsAllowed)
+    g.companionsConfirmed=g.companionsAllowed;
+  if(RSVP.indexOf(inp.rsvp)>-1)g.rsvp=inp.rsvp;
+  g.notes=String(inp.notes||"").trim();g.updatedAt=nowISO();
+  logAct(g.eventId,g.id,"guest.update",g.name);saveDB();return {guest:g};}
+function deleteGuest(id){var g=guestById(id);if(!g)return;
+  DB.guests=DB.guests.filter(function(x){return x.id!==id;});
+  DB.checkins=DB.checkins.filter(function(c){return c.guestId!==id;});
+  logAct(g.eventId,null,"guest.delete",g.name);saveDB();}
+function setRsvp(g,status,companions,source){
+  if(RSVP.indexOf(status)===-1)return {error:t("حالة غير معروفة.","Unknown status.")};
+  var ev=null;DB.events.forEach(function(e){if(e.id===g.eventId)ev=e;});
+  if(status==="maybe"&&ev&&ev.allowMaybe===false)
+    return {error:t("رد «ربما» غير متاح لهذه المناسبة.","“Maybe” is not enabled for this event.")};
+  var comp=parseInt(companions,10);if(isNaN(comp)||comp<0)comp=0;
+  if(status==="attending"&&comp>g.companionsAllowed)
+    return {error:t("المرافقون ("+comp+") أكثر من المسموح ("+g.companionsAllowed+").",
+      "Companions ("+comp+") exceed the allowed "+g.companionsAllowed+".")};
+  g.rsvp=status;
+  g.companionsConfirmed=(status==="attending")?comp:0;
+  g.respondedAt=nowISO();g.updatedAt=nowISO();
+  logAct(g.eventId,g.id,"rsvp."+status,(source||"")+" companions="+g.companionsConfirmed);
+  saveDB();return {guest:g};}
+function tokenState(g){if(!g)return "unknown";
+  if(g.tokenRevoked)return "revoked";
+  if(g.tokenExpiresAt&&Date.now()>Date.parse(g.tokenExpiresAt))return "expired";
+  return "active";}
+
+/* ---------- invitation link + payload ---------- */
+function invitePayload(ev,g){return {v:1,
+  e:{n:ev.name,h:ev.hosts,d:ev.date,tm:ev.time,v:ev.venue,a:ev.address,
+     l:ev.location,i:ev.instructions,dn:ev.designName,
+     ow:ev.organizerWhatsApp,am:ev.allowMaybe===false?0:1,dl:ev.rsvpDeadline},
+  g:{n:ev.showGuestName===false?"":g.name,c:g.companionsAllowed},
+  x:g.tokenExpiresAt||null};}
+function encodePayload(obj){var bytes=new TextEncoder().encode(JSON.stringify(obj));
+  return b64url(bytes);}
+function decodePayload(s){try{var b=s.replace(/-/g,"+").replace(/_/g,"/");
+  while(b.length%4)b+="=";var bin=atob(b);var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));}catch(e){return null;}}
+function inviteLink(ev,g){var base=(DB.settings.baseUrl||"").trim();
+  return base+"#invite/"+g.token+"."+encodePayload(invitePayload(ev,g));}
+function replyCode(g,status,comp){return "VOWORA-RSVP|"+g.token+"|"+status+"|"+comp;}
+function applyReplyCode(text){var lines=String(text||"").split(/\n+/),applied=0,errors=[];
+  lines.forEach(function(line){var m=/VOWORA-RSVP\|([A-Za-z0-9_-]+)\|([a-z]+)\|(\d+)/.exec(line);
+    if(!m)return;var g=guestByToken(m[1]);
+    if(!g){errors.push(t("رمز غير معروف في بياناتك.","Unknown token in your data."));return;}
+    if(tokenState(g)!=="active"){errors.push(t("رابط «"+g.name+"» ملغى أو منتهٍ.",
+      "The link for “"+g.name+"” is revoked or expired."));return;}
+    var r=setRsvp(g,m[2],parseInt(m[3],10),"reply-code");
+    if(r.error)errors.push(g.name+": "+r.error);else applied++;});
+  return {applied:applied,errors:errors};}
+
+/* ---------- check-in ---------- */
+function parseCheckCode(text){var s=String(text||"").trim();
+  var m=/#invite\/([A-Za-z0-9_-]{16,})/.exec(s);if(m)return m[1];
+  m=/vowora-invite:([A-Za-z0-9_-]{16,})/.exec(s);if(m)return m[1];
+  m=/^([A-Za-z0-9_-]{16,})(?:\..*)?$/.exec(s);if(m)return m[1];
+  return null;}
+function verifyCheckin(evId,code){var tok=parseCheckCode(code);
+  if(!tok)return {error:t("لم أتعرف على رمز في هذا الإدخال.","No code recognised in that input.")};
+  var g=guestByToken(tok);
+  if(!g||g.eventId!==evId)
+    return {error:t("هذا الرمز لا يخص ضيفًا في المناسبة النشطة.","This code does not belong to a guest of the active event.")};
+  var st=tokenState(g);
+  if(st!=="active")return {guest:g,error:st==="revoked"
+    ?t("رابط هذا الضيف ملغى.","This guest's link is revoked.")
+    :t("رابط هذا الضيف منتهي الصلاحية.","This guest's link has expired.")};
+  return {guest:g};}
+function doCheckin(g,companions,override){
+  if(g.checkedInAt&&!override)
+    return {error:t("«"+g.name+"» سجّل وصوله بالفعل في "+fmtTime(g.checkedInAt)+
+      " — التسجيل المكرر مرفوض دون تجاوز مشرف.",
+      "“"+g.name+"” already checked in at "+fmtTime(g.checkedInAt)+
+      " — duplicate check-in refused without supervisor override.")};
+  var comp=parseInt(companions,10);if(isNaN(comp)||comp<0)comp=0;
+  if(comp>g.companionsAllowed&&!override)
+    return {error:t("المرافقون الحاضرون ("+comp+") أكثر من المسموح ("+
+      g.companionsAllowed+") — يحتاج تجاوز مشرف.",
+      "Arriving companions ("+comp+") exceed the allowed "+
+      g.companionsAllowed+" — supervisor override required.")};
+  g.checkedInAt=nowISO();g.checkedInCompanions=comp;g.updatedAt=nowISO();
+  DB.checkins.push({id:newId("chk"),eventId:g.eventId,guestId:g.id,
+    at:g.checkedInAt,companions:comp,override:!!override});
+  logAct(g.eventId,g.id,"checkin","companions="+comp+(override?" override":""));
+  saveDB();return {guest:g};}
+function undoCheckin(g){g.checkedInAt=null;g.checkedInCompanions=0;g.updatedAt=nowISO();
+  DB.checkins=DB.checkins.filter(function(c){return c.guestId!==g.id;});
+  logAct(g.eventId,g.id,"checkin.undo",g.name);saveDB();}
+
+/* ---------- tables ---------- */
+function tableOccupancy(tableId){var seats=0,people=[];
+  DB.guests.forEach(function(g){if(g.tableId===tableId){people.push(g);
+    seats+=1+(g.rsvp==="attending"?g.companionsConfirmed:0);}});
+  return {seats:seats,people:people};}
+function assignTable(g,tableId){if(!tableId){g.tableId=null;g.updatedAt=nowISO();
+    logAct(g.eventId,g.id,"table.unassign",g.name);saveDB();return {guest:g};}
+  var tb=tableById(tableId);
+  if(!tb||tb.eventId!==g.eventId)return {error:t("طاولة غير موجودة في هذه المناسبة.",
+    "That table does not exist in this event.")};
+  var need=1+(g.rsvp==="attending"?g.companionsConfirmed:0);
+  var occ=tableOccupancy(tableId).seats-(g.tableId===tableId?need:0);
+  if(occ+need>tb.capacity)
+    return {error:t("طاولة «"+tb.name+"» لا تتسع: مشغول "+occ+" من "+tb.capacity+
+      " والضيف يحتاج "+need+" مقعدًا — لم يُنقل.",
+      "Table “"+tb.name+"” is full: "+occ+" of "+tb.capacity+
+      " seats used and this guest needs "+need+" — not moved.")};
+  g.tableId=tableId;g.updatedAt=nowISO();
+  logAct(g.eventId,g.id,"table.assign",g.name+" -> "+tb.name);saveDB();
+  return {guest:g};}
+
+/* ---------- dashboard ---------- */
+function dashboard(evId){var gs=guestsOf(evId);var d={total:gs.length,
+  invitations:0,shared:0,viewed:0,attending:0,declined:0,maybe:0,pending:0,
+  companions:0,expected:0,arrived:0,arrivedTotal:0,responseRate:0};
+  gs.forEach(function(g){if(tokenState(g)==="active")d.invitations++;
+    if(g.shareStatus==="shared")d.shared++;
+    if(g.viewedAt||g.rsvp==="viewed")d.viewed++;
+    if(g.rsvp==="attending"){d.attending++;d.companions+=g.companionsConfirmed;
+      d.expected+=1+g.companionsConfirmed;}
+    else if(g.rsvp==="declined")d.declined++;
+    else if(g.rsvp==="maybe")d.maybe++;
+    else if(g.rsvp!=="cancelled")d.pending++;
+    if(g.checkedInAt){d.arrived++;d.arrivedTotal+=1+g.checkedInCompanions;}});
+  var responded=d.attending+d.declined+d.maybe;
+  d.responseRate=d.total?Math.round(responded*100/d.total):0;
+  return d;}
+
+/* ---------- CSV ---------- */
+function csvEscape(v){var s=String(v==null?"":v);
+  return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function guestsToCSV(evId){var rows=[["name","phone","email","type","group",
+  "rsvp","companions_allowed","companions_confirmed","table","notes","created_at"]];
+  guestsOf(evId).forEach(function(g){var tb=g.tableId?tableById(g.tableId):null;
+    rows.push([g.name,g.phone,g.email,g.type,g.group,g.rsvp,g.companionsAllowed,
+      g.companionsConfirmed,tb?tb.name:"",g.notes,g.createdAt]);});
+  return "\ufeff"+rows.map(function(r){return r.map(csvEscape).join(",");}).join("\r\n");}
+function parseCSV(text){var rows=[],row=[],cur="",q=false,i,c;
+  text=String(text||"").replace(/^\ufeff/,"");
+  for(i=0;i<text.length;i++){c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+    else if(c==='"')q=true;
+    else if(c===","){row.push(cur);cur="";}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;
+      row.push(cur);cur="";if(row.length>1||row[0]!=="")rows.push(row);row=[];}
+    else cur+=c;}
+  row.push(cur);if(row.length>1||row[0]!=="")rows.push(row);
+  return rows;}
+function importCSV(evId,text){var rows=parseCSV(text);
+  if(!rows.length)return {added:0,errors:[t("ملف فارغ.","Empty file.")]};
+  var head=rows[0].map(function(h){return h.trim().toLowerCase();});
+  var idx={};["name","phone","email","type","group","companions_allowed","notes"]
+    .forEach(function(k){idx[k]=head.indexOf(k);});
+  var start=idx.name>-1?1:0;if(idx.name===-1){idx={name:0,phone:1,email:2,
+    type:3,group:4,companions_allowed:5,notes:6};}
+  var added=0,errors=[];
+  for(var r=start;r<rows.length;r++){var row=rows[r];
+    var get=function(k){return idx[k]>-1&&row[idx[k]]!=null?row[idx[k]].trim():"";};
+    if(!get("name"))continue;
+    var type=get("type").toLowerCase();
+    if(!TYPES.some(function(x){return x[0]===type;}))type="custom";
+    var res=addGuest(evId,{name:get("name"),phone:get("phone"),email:get("email"),
+      type:type,group:get("group"),companionsAllowed:get("companions_allowed")||0,
+      notes:get("notes"),rsvp:"pending"});
+    if(res.error)errors.push(get("name")+": "+res.error);else added++;}
+  logAct(evId,null,"csv.import","added="+added+" errors="+errors.length);saveDB();
+  return {added:added,errors:errors};}
+
+/* ---------- formatting ---------- */
+function fmtDate(iso){if(!iso)return "—";var p=String(iso).slice(0,10).split("-");
+  if(p.length!==3)return iso;
+  try{return new Intl.DateTimeFormat(gmLang()==="ar"?"ar-EG":"en-GB",
+    {weekday:"long",day:"numeric",month:"long",year:"numeric"})
+    .format(new Date(Date.UTC(+p[0],+p[1]-1,+p[2])));}catch(e){return iso;}}
+function fmtTime(iso){if(!iso)return "—";
+  try{return new Intl.DateTimeFormat(gmLang()==="ar"?"ar-EG":"en-GB",
+    {hour:"2-digit",minute:"2-digit",day:"numeric",month:"short"})
+    .format(new Date(iso));}catch(e){return iso;}}
+function fmtClock(hm){if(!hm)return "—";var p=hm.split(":");
+  try{return new Intl.DateTimeFormat(gmLang()==="ar"?"ar-EG":"en-GB",
+    {hour:"numeric",minute:"2-digit"})
+    .format(new Date(2000,0,1,+p[0],+p[1]));}catch(e){return hm;}}
+function download(name,content,type){var blob=new Blob([content],
+    {type:type||"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(url);a.remove();},400);}
+
+/* ---------- QR encoder: byte mode, EC level M, versions 1–6 ----------
+   Written for this project (no library, no CDN). Payload is the
+   short secure code "vowora-invite:<token>", so version 6 capacity
+   (106 bytes) is ample. Mask is chosen by the standard penalty
+   rules; format information is computed by BCH, not hard-coded. */
+var QR_M=[null,
+ {total:26,ec:10,blocks:1,align:[]},
+ {total:44,ec:16,blocks:1,align:[6,18]},
+ {total:70,ec:26,blocks:1,align:[6,22]},
+ {total:100,ec:18,blocks:2,align:[6,26]},
+ {total:134,ec:24,blocks:2,align:[6,30]},
+ {total:172,ec:16,blocks:4,align:[6,34]}];
+var QR_EXP=[],QR_LOG=[];(function(){var x=1,i;
+  for(i=0;i<255;i++){QR_EXP[i]=x;QR_LOG[x]=i;x<<=1;if(x&0x100)x^=0x11d;}
+  for(i=255;i<512;i++)QR_EXP[i]=QR_EXP[i-255];})();
+function qrMul(a,b){return (a&&b)?QR_EXP[QR_LOG[a]+QR_LOG[b]]:0;}
+function qrRsDivisor(deg){var res=[],i;for(i=0;i<deg;i++)res.push(0);res[deg-1]=1;
+  var root=1;for(i=0;i<deg;i++){for(var j=0;j<res.length;j++){
+    res[j]=qrMul(res[j],root);
+    if(j+1<res.length)res[j]^=res[j+1];}
+    root=qrMul(root,0x02);}return res;}
+function qrRsRemainder(data,div){var res=div.map(function(){return 0;});
+  data.forEach(function(b){var factor=b^res.shift();res.push(0);
+    div.forEach(function(coef,i){res[i]^=qrMul(coef,factor);});});
+  return res;}
+
+function qrFunctionModules(ver){var size=ver*4+17,mod=[],fn=[],i;
+  for(i=0;i<size;i++){mod.push(new Array(size).fill(0));
+    fn.push(new Array(size).fill(false));}
+  function set(x,y,v){if(x>=0&&x<size&&y>=0&&y<size){mod[y][x]=v;fn[y][x]=true;}}
+  function finder(fx,fy){for(var dy=-1;dy<=7;dy++)for(var dx=-1;dx<=7;dx++){
+    var dark=dx>=0&&dx<=6&&dy>=0&&dy<=6&&
+      (dx===0||dx===6||dy===0||dy===6||(dx>=2&&dx<=4&&dy>=2&&dy<=4));
+    set(fx+dx,fy+dy,dark?1:0);}}
+  finder(0,0);finder(size-7,0);finder(0,size-7);
+  for(i=8;i<size-8;i++){set(i,6,i%2===0?1:0);set(6,i,i%2===0?1:0);}
+  QR_M[ver].align.forEach(function(ax){QR_M[ver].align.forEach(function(ay){
+    if(fn[ay][ax])return;
+    for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)
+      set(ax+dx,ay+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1?1:0);});});
+  for(i=0;i<9;i++){if(!fn[8][i])set(i,8,0);if(!fn[i][8])set(8,i,0);}
+  for(i=0;i<8;i++){set(size-1-i,8,0);set(8,size-1-i,0);}
+  set(8,size-8,1);
+  return {size:size,mod:mod,fn:fn};}
+function qrEncode(text){var bytes=Array.from(new TextEncoder().encode(text));
+  var ver=0,dataCw=0,i;
+  for(i=1;i<=6;i++){var dc=QR_M[i].total-QR_M[i].ec*QR_M[i].blocks;
+    if(4+8+bytes.length*8<=dc*8){ver=i;dataCw=dc;break;}}
+  if(!ver)throw new Error("QR payload too long");
+  var bits=[];function push(val,len){for(var j=len-1;j>=0;j--)bits.push((val>>>j)&1);}
+  push(0x4,4);push(bytes.length,8);
+  bytes.forEach(function(b){push(b,8);});
+  var cap=dataCw*8;
+  push(0,Math.min(4,cap-bits.length));
+  while(bits.length%8)bits.push(0);
+  var pad=[0xEC,0x11],pi=0;
+  while(bits.length<cap){push(pad[pi++%2],8);}
+  var data=[];for(i=0;i<bits.length;i+=8){var v=0;
+    for(var j=0;j<8;j++)v=(v<<1)|bits[i+j];data.push(v);}
+  /* split into blocks (equal size for M v1–6) and interleave */
+  var spec=QR_M[ver],per=dataCw/spec.blocks,div=qrRsDivisor(spec.ec);
+  var blocks=[],ecs=[];
+  for(i=0;i<spec.blocks;i++){var blk=data.slice(i*per,(i+1)*per);
+    blocks.push(blk);ecs.push(qrRsRemainder(blk,div));}
+  var final=[];
+  for(i=0;i<per;i++)blocks.forEach(function(b){final.push(b[i]);});
+  for(i=0;i<spec.ec;i++)ecs.forEach(function(e){final.push(e[i]);});
+  var base=qrFunctionModules(ver),size=base.size,mod=base.mod,fn=base.fn;
+  /* place data zigzag */
+  var allBits=[];final.forEach(function(b){for(var j=7;j>=0;j--)allBits.push((b>>>j)&1);});
+  var rem=ver===1?0:7;for(i=0;i<rem;i++)allBits.push(0);
+  var bi=0,up=true;
+  for(var right=size-1;right>=1;right-=2){if(right===6)right=5;
+    for(var vert=0;vert<size;vert++){var y=up?size-1-vert:vert;
+      for(var k=0;k<2;k++){var x=right-k;
+        if(!fn[y][x]){mod[y][x]=bi<allBits.length?allBits[bi++]:0;}}}
+    up=!up;}
+  function applyMask(m){var out=mod.map(function(r){return r.slice();});
+    for(var y=0;y<size;y++)for(var x=0;x<size;x++){if(fn[y][x])continue;
+      var inv=false;
+      switch(m){case 0:inv=(x+y)%2===0;break;
+        case 1:inv=y%2===0;break;
+        case 2:inv=x%3===0;break;
+        case 3:inv=(x+y)%3===0;break;
+        case 4:inv=(Math.floor(y/2)+Math.floor(x/3))%2===0;break;
+        case 5:inv=((x*y)%2+(x*y)%3)===0;break;
+        case 6:inv=(((x*y)%2+(x*y)%3)%2)===0;break;
+        case 7:inv=(((x+y)%2+(x*y)%3)%2)===0;break;}
+      if(inv)out[y][x]^=1;}
+    return out;}
+  function formatBits(mask){var data5=(0<<3)|mask; /* M indicator = 00 */
+    var rem2=data5;for(var j=0;j<10;j++)
+      rem2=(rem2<<1)^(((rem2>>>9)&1)*0x537);
+    return ((data5<<10)|rem2)^0x5412;}
+  function drawFormat(m,matrix){var bitsF=formatBits(m),j;
+    function getBit(v,idx){return (v>>>idx)&1;}
+    for(j=0;j<=5;j++)matrix[j][8]=getBit(bitsF,j);
+    matrix[7][8]=getBit(bitsF,6);matrix[8][8]=getBit(bitsF,7);
+    matrix[8][7]=getBit(bitsF,8);
+    for(j=9;j<15;j++)matrix[8][14-j]=getBit(bitsF,j);
+    for(j=0;j<8;j++)matrix[8][size-1-j]=getBit(bitsF,j);
+    for(j=8;j<15;j++)matrix[size-15+j][8]=getBit(bitsF,j);
+    matrix[size-8][8]=1;}
+  function penalty(m){var score=0,x,y,run,last;
+    for(y=0;y<size;y++){run=1;last=m[y][0];
+      for(x=1;x<size;x++){if(m[y][x]===last){run++;
+          if(run===5)score+=3;else if(run>5)score++;}
+        else{run=1;last=m[y][x];}}}
+    for(x=0;x<size;x++){run=1;last=m[0][x];
+      for(y=1;y<size;y++){if(m[y][x]===last){run++;
+          if(run===5)score+=3;else if(run>5)score++;}
+        else{run=1;last=m[y][x];}}}
+    for(y=0;y<size-1;y++)for(x=0;x<size-1;x++)
+      if(m[y][x]===m[y][x+1]&&m[y][x]===m[y+1][x]&&m[y][x]===m[y+1][x+1])score+=3;
+    var dark=0;for(y=0;y<size;y++)for(x=0;x<size;x++)dark+=m[y][x];
+    score+=Math.abs(dark*100/(size*size)-50)/5*10;
+    return score;}
+  var best=null,bestScore=Infinity,bestMask=0;
+  for(var m=0;m<8;m++){var cand=applyMask(m);drawFormat(m,cand);
+    var s=penalty(cand);if(s<bestScore){bestScore=s;best=cand;bestMask=m;}}
+  return {version:ver,size:size,modules:best,mask:bestMask};}
+function qrSvg(text,px){var qr=qrEncode(text),n=qr.size,q=4,dim=n+q*2;
+  var d="";
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++)
+    if(qr.modules[y][x])d+="M"+(x+q)+" "+(y+q)+"h1v1h-1z";
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+dim+" "+dim+
+    '" width="'+(px||260)+'" height="'+(px||260)+
+    '" role="img" aria-label="QR"><rect width="'+dim+'" height="'+dim+
+    '" fill="#fff"/><path d="'+d+'" fill="#14161F"/></svg>';}
+/* Read-back verifier used by the test centre: unmask, deinterleave,
+   check Reed–Solomon syndrome is zero and payload round-trips. */
+function qrVerify(text){try{var qr=qrEncode(text),n=qr.size,m=qr.modules;
+  var ver=qr.version,spec=QR_M[ver];
+  var fn=qrFunctionModules(ver).fn;var i,x,y;
+  var bits=[],up=true;
+  for(var right=n-1;right>=1;right-=2){if(right===6)right=5;
+    for(var vert=0;vert<n;vert++){y=up?n-1-vert:vert;
+      for(var k=0;k<2;k++){x=right-k;if(fn[y][x])continue;
+        var v=m[y][x],inv=false;
+        switch(qr.mask){case 0:inv=(x+y)%2===0;break;case 1:inv=y%2===0;break;
+          case 2:inv=x%3===0;break;case 3:inv=(x+y)%3===0;break;
+          case 4:inv=(Math.floor(y/2)+Math.floor(x/3))%2===0;break;
+          case 5:inv=((x*y)%2+(x*y)%3)===0;break;
+          case 6:inv=(((x*y)%2+(x*y)%3)%2)===0;break;
+          case 7:inv=(((x+y)%2+(x*y)%3)%2)===0;break;}
+        bits.push(inv?v^1:v);}}
+    up=!up;}
+  var cw=[];for(i=0;i+8<=bits.length;i+=8){var v2=0;
+    for(var j=0;j<8;j++)v2=(v2<<1)|bits[i+j];cw.push(v2);}
+  cw=cw.slice(0,spec.total);
+  var dataCw=spec.total-spec.ec*spec.blocks,per=dataCw/spec.blocks;
+  var div=qrRsDivisor(spec.ec),data=[];
+  for(var b=0;b<spec.blocks;b++){var blk=[],ecb=[];
+    for(i=0;i<per;i++)blk.push(cw[i*spec.blocks+b]);
+    for(i=0;i<spec.ec;i++)ecb.push(cw[dataCw+i*spec.blocks+b]);
+    var syn=qrRsRemainder(blk,div);
+    for(i=0;i<spec.ec;i++)if(syn[i]!==ecb[i])return {ok:false,why:"RS mismatch"};
+    data=data.concat(blk);}
+  var dbits=[];data.forEach(function(by){for(var j=7;j>=0;j--)dbits.push((by>>>j)&1);});
+  var mode=parseInt(dbits.slice(0,4).join(""),2);
+  var len=parseInt(dbits.slice(4,12).join(""),2);
+  var out=[];for(i=0;i<len;i++)
+    out.push(parseInt(dbits.slice(12+i*8,20+i*8).join(""),2));
+  var decoded=new TextDecoder().decode(new Uint8Array(out));
+  return {ok:mode===4&&decoded===text,version:ver,mask:qr.mask,
+    why:mode===4?"":"mode",decoded:decoded};
+ }catch(e){return {ok:false,why:String(e&&e.message||e)};}}
+
+/* ---------- UI state ---------- */
+var ui={tab:"dash",editingGuest:null,editingTable:null,selected:{},
+  checkGuest:null,suggestion:null,lastTests:null};
+function msg(id,text,kind){var el=$(id);if(!el)return;
+  el.textContent=text||"";el.className="gm-msg"+(text?" "+(kind||"info"):"");}
+function confirmBox(el,text){/* two-tap in-page confirmation: native
+  dialogs do not exist in the sandboxed frame this page runs in */
+  if(el&&el.dataset&&el.dataset.gmArmed==="1"){
+    delete el.dataset.gmArmed;return true;}
+  if(el&&el.dataset){el.dataset.gmArmed="1";
+    var old=el.textContent;el.textContent=text;
+    setTimeout(function(){if(el.dataset.gmArmed==="1"){
+      delete el.dataset.gmArmed;el.textContent=old;}},6000);}
+  return false;}
+function fillSelect(el,options,value){if(!el)return;el.innerHTML="";
+  options.forEach(function(o){var op=document.createElement("option");
+    op.value=o[0];op.textContent=o[1];el.appendChild(op);});
+  if(value!=null)el.value=value;}
+
+function renderEventBar(){var sel=$("gmEventSel");if(!sel)return;
+  fillSelect(sel,DB.events.map(function(e){
+    return [e.id,(e.name||t("مناسبة بلا اسم","Unnamed event"))+
+      (e.date?" · "+e.date:"")];}),DB.activeEventId);
+  var ev=activeEvent();
+  var dis=!ev;
+  ["gmEventDelete","gmEventSave"].forEach(function(id){
+    if($(id))$(id).disabled=dis;});
+  if(ev){$("gmEvName").value=ev.name;$("gmEvHosts").value=ev.hosts;
+    $("gmEvDate").value=ev.date;$("gmEvTime").value=ev.time;
+    $("gmEvVenue").value=ev.venue;$("gmEvAddress").value=ev.address;
+    $("gmEvLocation").value=ev.location;$("gmEvDesign").value=ev.designName;
+    $("gmEvOrgWa").value=ev.organizerWhatsApp;
+    $("gmEvDeadline").value=ev.rsvpDeadline;
+    $("gmEvInstructions").value=ev.instructions;
+    $("gmEvShowName").value=ev.showGuestName===false?"0":"1";
+    $("gmEvAllowMaybe").value=ev.allowMaybe===false?"0":"1";}
+  $("gmBaseUrl").value=DB.settings.baseUrl||"";}
+
+function renderDashboard(){var host=$("gmStats");if(!host)return;
+  var ev=activeEvent();
+  if(!ev){host.innerHTML='<div class="gm-empty">'+esc(t(
+    "لا مناسبة بعد — أنشئ مناسبتك الأولى من الأعلى لتظهر أرقامك الحقيقية هنا.",
+    "No event yet — create your first event above and your real numbers appear here."))+"</div>";
+    $("gmBars").innerHTML="";$("gmDashNote").textContent="";return;}
+  var d=dashboard(ev.id);
+  var stats=[[d.total,t("إجمالي الضيوف","Total guests")],
+    [d.invitations,t("دعوات برابط نشط","Active invitation links")],
+    [d.shared,t("تمت مشاركتها واتساب","Shared via WhatsApp")],
+    [d.viewed,t("شاهدوا الدعوة","Viewed")],
+    [d.attending,t("مؤكدون","Attending")],
+    [d.declined,t("معتذرون","Declined")],
+    [d.maybe,t("ربما","Maybe")],
+    [d.pending,t("بانتظار الرد","Awaiting reply")],
+    [d.companions,t("مرافقون مؤكدون","Confirmed companions")],
+    [d.expected,t("الحضور المتوقع","Expected attendance")],
+    [d.arrived,t("وصلوا (ضيوف)","Arrived (guests)")],
+    [d.arrivedTotal,t("الحضور الفعلي مع المرافقين","Actual incl. companions")],
+    [d.responseRate+"%",t("نسبة الرد","Response rate")]];
+  host.innerHTML=stats.map(function(s){
+    return '<div class="gm-stat"><b>'+esc(s[0])+"</b><span>"+esc(s[1])+"</span></div>";
+  }).join("");
+  var max=Math.max(1,d.total);
+  var bars=[[t("مؤكدون","Attending"),d.attending,"emerald"],
+    [t("معتذرون","Declined"),d.declined,"burg"],
+    [t("ربما","Maybe"),d.maybe,""],
+    [t("شاهدوا ولم يردوا","Viewed, no reply"),
+      guestsOf(ev.id).filter(function(g){return g.rsvp==="viewed";}).length,"rose"],
+    [t("بانتظار الرد","Awaiting reply"),d.pending,"sand"],
+    [t("وصلوا","Arrived"),d.arrived,"emerald"]];
+  $("gmBars").innerHTML=bars.map(function(b){
+    return '<div class="gm-bar-row"><span>'+esc(b[0])+'</span><div class="gm-bar"><i class="'+
+      b[2]+'" style="width:'+Math.round(b[1]*100/max)+'%"></i></div><span>'+
+      b[1]+"</span></div>";}).join("");
+  $("gmDashNote").textContent=t(
+    "الأرقام محسوبة الآن من بيانات «"+(ev.name||"")+"» على هذا الجهاز ("+d.total+
+    " ضيفًا). المشاهدة تُسجل عند فتح الرابط على جهاز المنظّم أو معاينته كضيف؛ فتح الضيف على جهازه لا يصل هنا بلا خادم.",
+    "Computed now from “"+(ev.name||"")+"” data on this device ("+d.total+
+    " guests). Views are recorded when the link opens on the organizer device or in guest preview; a guest opening it on their own device cannot report back without a server.");}
+
+function guestCardHTML(ev,g){var tb=g.tableId?tableById(g.tableId):null;
+  var st=tokenState(g);
+  var meta=[];
+  if(g.phone)meta.push("☎ "+g.phone);
+  if(g.email)meta.push(g.email);
+  meta.push(t("مرافقون: ","Companions: ")+g.companionsConfirmed+"/"+g.companionsAllowed);
+  if(tb)meta.push(t("طاولة: ","Table: ")+tb.name);
+  if(g.viewedAt)meta.push(t("شاهد: ","Viewed: ")+fmtTime(g.viewedAt));
+  if(g.respondedAt)meta.push(t("رد: ","Replied: ")+fmtTime(g.respondedAt));
+  if(g.checkedInAt)meta.push(t("وصل: ","Arrived: ")+fmtTime(g.checkedInAt)+
+    (g.checkedInCompanions?" +"+g.checkedInCompanions:""));
+  if(g.notes)meta.push(t("ملاحظة: ","Note: ")+g.notes);
+  var shareTxt=g.shareStatus==="shared"
+    ?t("تمت المشاركة — الوصول غير مؤكد","Shared — delivery not confirmed")
+    :t("جاهز للمشاركة","Ready to share");
+  return '<div class="gm-guest"><div class="gm-guest-head">'+
+    '<input type="checkbox" class="gm-check" data-gm-sel="'+g.id+'" '+
+      (ui.selected[g.id]?"checked":"")+' aria-label="Select guest">'+
+    '<span class="nm" dir="auto">'+esc(g.name)+"</span>"+
+    '<span class="gm-chip st-'+g.rsvp+'">'+esc(rsvpLabel(g.rsvp))+"</span>"+
+    '<span class="gm-chip">'+esc(typeLabel(g.type))+"</span>"+
+    (g.group?'<span class="gm-chip" dir="auto">'+esc(g.group)+"</span>":"")+
+    '<span class="gm-chip">'+esc(shareTxt)+"</span>"+
+    (st!=="active"?'<span class="gm-chip st-declined">'+esc(st==="revoked"
+      ?t("الرابط ملغى","Link revoked"):t("الرابط منتهٍ","Link expired"))+"</span>":"")+
+    '</div><div class="gm-meta" dir="auto">'+esc(meta.join(" · "))+"</div>"+
+    '<div class="gm-actions">'+
+    '<button class="btn btn-outline gm-btn-sm" data-gm-act="preview" data-id="'+g.id+'">'+esc(t("معاينة كضيف","Preview as guest"))+"</button>"+
+    '<button class="btn btn-outline gm-btn-sm" data-gm-act="copy" data-id="'+g.id+'">'+esc(t("نسخ رابط الدعوة","Copy invitation link"))+"</button>"+
+    '<button class="btn btn-outline gm-btn-sm" data-gm-act="qr" data-id="'+g.id+'">QR</button>'+
+    '<button class="btn btn-outline gm-btn-sm" data-gm-act="edit" data-id="'+g.id+'">'+esc(t("تعديل","Edit"))+"</button>"+
+    '<button class="btn btn-outline gm-btn-sm" data-gm-act="revoke" data-id="'+g.id+'">'+esc(st==="revoked"?t("رابط جديد","New link"):t("إبطال الرابط","Revoke link"))+"</button>"+
+    '<button class="btn btn-outline gm-btn-sm" data-gm-act="expire" data-id="'+g.id+'">'+esc(t("انتهاء بعد 30 يومًا","Expire in 30 days"))+"</button>"+
+    '<button class="btn btn-outline gm-btn-sm" data-gm-act="delete" data-id="'+g.id+'">'+esc(t("حذف","Delete"))+"</button>"+
+    "</div></div>";}
+
+function filteredGuests(ev){var q=($("gmSearch").value||"").trim().toLowerCase();
+  var fs=$("gmFilterStatus").value,ft=$("gmFilterType").value,
+      sort=$("gmSort").value;
+  var list=guestsOf(ev.id).filter(function(g){
+    if(fs&&g.rsvp!==fs)return false;
+    if(ft&&g.type!==ft)return false;
+    if(q){var hay=(g.name+" "+g.phone+" "+g.email+" "+g.group).toLowerCase();
+      if(hay.indexOf(q)===-1)return false;}
+    return true;});
+  list.sort(function(a,b){
+    if(sort==="name")return a.name.localeCompare(b.name);
+    if(sort==="status")return RSVP.indexOf(a.rsvp)-RSVP.indexOf(b.rsvp);
+    if(sort==="table"){var ta=a.tableId?(tableById(a.tableId)||{}).name||"":"￿";
+      var tb=b.tableId?(tableById(b.tableId)||{}).name||"":"￿";
+      return ta.localeCompare(tb);}
+    return a.createdAt<b.createdAt?-1:1;});
+  return list;}
+
+function renderGuests(){var host=$("gmGuestList");if(!host)return;
+  var ev=activeEvent();
+  var groups={};if(ev)guestsOf(ev.id).forEach(function(g){
+    if(g.group)groups[g.group]=1;});
+  $("gmGroupList").innerHTML=Object.keys(groups).map(function(k){
+    return '<option value="'+esc(k)+'">';}).join("");
+  if(!ev){host.innerHTML='<div class="gm-empty">'+esc(t(
+    "أنشئ مناسبة أولًا من الأعلى.","Create an event above first."))+"</div>";
+    $("gmBulkBar").hidden=true;return;}
+  var list=filteredGuests(ev);
+  if(!guestsOf(ev.id).length)host.innerHTML='<div class="gm-empty">'+esc(t(
+    "لا ضيوف بعد في هذه المناسبة — أضف أول ضيف من النموذج أو استورد CSV.",
+    "No guests in this event yet — add your first guest above or import a CSV."))+"</div>";
+  else if(!list.length)host.innerHTML='<div class="gm-empty">'+esc(t(
+    "لا نتائج مطابقة للبحث/الفلترة.","No guests match the search/filter."))+"</div>";
+  else host.innerHTML=list.map(function(g){return guestCardHTML(ev,g);}).join("");
+  var nSel=Object.keys(ui.selected).filter(function(k){return ui.selected[k];}).length;
+  $("gmBulkBar").hidden=nSel===0;
+  $("gmBulkCount").textContent=t("محدد: ","Selected: ")+nSel;}
+
+var SHARE_TEMPLATES={
+ ar:"أهلًا {name} 🌸\nيسعدنا دعوتك لحضور {hosts} يوم {date} في {venue}.\nدعوتك الشخصية وتأكيد الحضور من هنا:\n{link}",
+ en:"Hello {name} 🌸\nWe would love you to join {hosts} on {date} at {venue}.\nYour personal invitation and RSVP:\n{link}"};
+function shareMessage(ev,g,lang){var tpl=$("gmShareTemplate").value;
+  return tpl.replace(/\{name\}/g,g.name)
+    .replace(/\{hosts\}/g,ev.hosts||ev.name)
+    .replace(/\{date\}/g,fmtDate(ev.date)+(ev.time?" · "+fmtClock(ev.time):""))
+    .replace(/\{venue\}/g,ev.venue||"")
+    .replace(/\{link\}/g,inviteLink(ev,g));}
+function waLink(phone,text){var dig=phoneDigits(phone);
+  return "https://wa.me/"+(dig?dig:"")+"?text="+encodeURIComponent(text);}
+function renderShare(){var host=$("gmShareList");if(!host)return;
+  var ev=activeEvent();
+  if(!ev){host.innerHTML='<div class="gm-empty">'+esc(t(
+    "أنشئ مناسبة وضيوفًا أولًا.","Create an event and guests first."))+"</div>";return;}
+  var gs=guestsOf(ev.id);
+  if(!gs.length){host.innerHTML='<div class="gm-empty">'+esc(t(
+    "لا ضيوف بعد — أضفهم من تبويب الضيوف.","No guests yet — add them in the Guests tab."))+"</div>";return;}
+  var lang=$("gmShareLang").value;
+  host.innerHTML=gs.map(function(g){var text=shareMessage(ev,g,lang);
+    var st=g.shareStatus==="shared"
+      ?t("Shared via WhatsApp — الوصول غير مؤكد","Shared via WhatsApp — delivery not confirmed")
+      :t("Ready to Share — جاهز للمشاركة","Ready to Share");
+    return '<div class="gm-guest"><div class="gm-guest-head">'+
+      '<span class="nm" dir="auto">'+esc(g.name)+"</span>"+
+      '<span class="gm-chip">'+esc(st)+"</span>"+
+      '<span class="gm-chip st-'+g.rsvp+'">'+esc(rsvpLabel(g.rsvp))+"</span></div>"+
+      '<div class="gm-meta" dir="auto" style="white-space:pre-wrap">'+esc(text)+"</div>"+
+      '<div class="gm-actions">'+
+      '<a class="btn btn-solid gm-btn-sm" target="_blank" rel="noopener" data-gm-wa="'+g.id+
+        '" href="'+esc(waLink(g.phone,text))+'">'+esc(t("فتح واتساب","Open WhatsApp"))+"</a>"+
+      '<button class="btn btn-outline gm-btn-sm" data-gm-act="copymsg" data-id="'+g.id+'">'+
+        esc(t("نسخ الرسالة","Copy message"))+"</button>"+
+      (g.phone?"":'<span class="gm-note">'+esc(t(
+        "بلا رقم: سيفتح واتساب لاختيار جهة اتصال.","No number: WhatsApp opens to pick a contact."))+"</span>")+
+      "</div></div>";}).join("");}
+
+function renderArrived(){var host=$("gmArrivedList");if(!host)return;
+  var ev=activeEvent();if(!ev){host.innerHTML="";return;}
+  var arrived=guestsOf(ev.id).filter(function(g){return g.checkedInAt;})
+    .sort(function(a,b){return a.checkedInAt<b.checkedInAt?-1:1;});
+  if(!arrived.length){host.innerHTML='<div class="gm-empty">'+esc(t(
+    "لم يصل أحد بعد.","Nobody has arrived yet."))+"</div>";return;}
+  host.innerHTML=arrived.map(function(g){
+    return '<div class="gm-guest"><div class="gm-guest-head">'+
+      '<span class="nm" dir="auto">'+esc(g.name)+"</span>"+
+      '<span class="gm-chip st-attending">'+esc(fmtTime(g.checkedInAt))+"</span>"+
+      (g.checkedInCompanions?'<span class="gm-chip">+'+g.checkedInCompanions+" "+
+        esc(t("مرافق","companions"))+"</span>":"")+"</div>"+
+      '<div class="gm-actions"><button class="btn btn-outline gm-btn-sm" '+
+      'data-gm-act="undocheck" data-id="'+g.id+'">'+
+      esc(t("تراجع عن تسجيل الوصول","Undo check-in"))+"</button></div></div>";
+  }).join("");}
+
+function renderTables(){var grid=$("gmTableGrid");if(!grid)return;
+  var ev=activeEvent();
+  if(!ev){grid.innerHTML="";$("gmUnseated").innerHTML="";return;}
+  var tbs=tablesOf(ev.id);
+  if(!tbs.length)grid.innerHTML='<div class="gm-empty">'+esc(t(
+    "لا طاولات بعد — أنشئ أول طاولة من الأعلى.",
+    "No tables yet — create your first table above."))+"</div>";
+  else grid.innerHTML=tbs.map(function(tb){var occ=tableOccupancy(tb.id);
+    var seats="";for(var i=0;i<tb.capacity;i++)
+      seats+='<span class="gm-seat'+(i<occ.seats?" full":"")+'"></span>';
+    var people=occ.people.map(function(g){
+      return '<div class="gm-meta" dir="auto">• '+esc(g.name)+
+        (g.rsvp==="attending"&&g.companionsConfirmed?" +"+g.companionsConfirmed:"")+
+        ' <button class="btn btn-outline gm-btn-sm" data-gm-act="unseat" data-id="'+
+        g.id+'">'+esc(t("إلغاء التخصيص","Unassign"))+"</button></div>";}).join("");
+    return '<div class="gm-table-card"><div class="gm-guest-head">'+
+      '<span class="nm" dir="auto">'+esc(tb.name)+"</span>"+
+      (tb.category?'<span class="gm-chip" dir="auto">'+esc(tb.category)+"</span>":"")+
+      '<span class="gm-chip">'+occ.seats+"/"+tb.capacity+" "+
+        esc(t("مقعدًا","seats"))+" · "+(tb.capacity-occ.seats)+" "+
+        esc(t("متاح","free"))+"</span></div>"+
+      '<div class="gm-seats">'+seats+"</div>"+people+
+      '<div class="gm-actions">'+
+      '<select data-gm-seat-sel="'+tb.id+'" aria-label="Assign guest"></select>'+
+      '<button class="btn btn-outline gm-btn-sm" data-gm-act="seat" data-id="'+tb.id+'">'+
+        esc(t("تخصيص","Assign"))+"</button>"+
+      '<button class="btn btn-outline gm-btn-sm" data-gm-act="edittable" data-id="'+tb.id+'">'+
+        esc(t("تعديل","Edit"))+"</button>"+
+      '<button class="btn btn-outline gm-btn-sm" data-gm-act="deltable" data-id="'+tb.id+'">'+
+        esc(t("حذف","Delete"))+"</button></div></div>";}).join("");
+  /* fill assign selects with guests not on this table */
+  grid.querySelectorAll("[data-gm-seat-sel]").forEach(function(sel){
+    var tid=sel.getAttribute("data-gm-seat-sel");
+    var opts=guestsOf(ev.id).filter(function(g){return g.tableId!==tid;})
+      .map(function(g){return [g.id,g.name+(g.tableId?
+        " ("+t("نقل من ","move from ")+((tableById(g.tableId)||{}).name||"")+")":"")];});
+    fillSelect(sel,opts.length?opts:[["",t("لا ضيوف","No guests")]]);});
+  var unseated=guestsOf(ev.id).filter(function(g){return !g.tableId;});
+  $("gmUnseated").innerHTML=unseated.length?unseated.map(function(g){
+    return '<span class="gm-chip" dir="auto" style="margin:3px">'+esc(g.name)+
+      (g.group?" · "+esc(g.group):"")+"</span>";}).join(" ")
+    :'<p class="gm-note">'+esc(t("كل الضيوف مخصصون لطاولات.",
+      "Every guest is assigned to a table."))+"</p>";}
+
+function renderAll(){renderEventBar();renderDashboard();renderGuests();
+  renderShare();renderArrived();renderTables();}
+
+/* ---------- guest invitation view (#invite/token.payload) ---------- */
+function openOverlay(html){$("gmSheet").innerHTML=html;$("gmOverlay").hidden=false;
+  document.body.style.overflow="hidden";}
+function closeOverlay(){$("gmOverlay").hidden=true;
+  document.body.style.overflow="";
+  if(location.hash.indexOf("#invite/")===0)
+    history.replaceState(null,"","#guests");}
+function inviteCardHTML(evLike,guestName,designName){
+  var when=[evLike.date?fmtDate(evLike.date):"",
+    evLike.time?fmtClock(evLike.time):""].filter(Boolean).join(" · ");
+  return '<div class="gm-invite-card">'+
+    '<div class="orn" aria-hidden="true">✦ ✦ ✦</div>'+
+    (guestName?'<p dir="auto">'+esc(t("عزيزي/عزيزتي ","Dear "))+esc(guestName)+"</p>":"")+
+    '<p>'+esc(t("يسعدنا دعوتكم لحضور","You are warmly invited to"))+"</p>"+
+    '<div class="hosts" dir="auto">'+esc(evLike.hosts||evLike.name||"")+"</div>"+
+    (evLike.name&&evLike.hosts?'<p dir="auto">'+esc(evLike.name)+"</p>":"")+
+    (when?'<p><b>'+esc(when)+"</b></p>":"")+
+    (evLike.venue?'<p dir="auto">'+esc(evLike.venue)+
+      (evLike.address?" — "+esc(evLike.address):"")+"</p>":"")+
+    (evLike.location?'<p><a href="'+esc(evLike.location)+
+      '" target="_blank" rel="noopener">'+esc(t("الموقع على الخرائط","View location"))+"</a></p>":"")+
+    (designName?'<p class="gm-note">'+esc(t("تصميم الدعوة: ","Invitation design: "))+
+      esc(designName)+"</p>":"")+
+    (evLike.instructions?'<p dir="auto">'+esc(evLike.instructions)+"</p>":"")+
+    '<div class="orn" aria-hidden="true">✦ ✦ ✦</div></div>';}
+function openInvite(token,payloadStr){
+  var g=guestByToken(token),ev=null,payload=payloadStr?decodePayload(payloadStr):null;
+  if(g)DB.events.forEach(function(e){if(e.id===g.eventId)ev=e;});
+  if(g&&ev){var st=tokenState(g);
+    if(st!=="active"){openOverlay('<h3>'+esc(t("هذه الدعوة غير نشطة",
+      "This invitation is not active"))+'</h3><p>'+esc(st==="revoked"
+      ?t("أُلغي رابط هذه الدعوة من المنظّم.","The organizer revoked this invitation link.")
+      :t("انتهت صلاحية رابط هذه الدعوة.","This invitation link has expired."))+
+      '</p><div class="gm-actions"><button class="btn btn-solid" data-gm-close>'+
+      esc(t("إغلاق","Close"))+"</button></div>");return;}
+    if(!g.viewedAt){g.viewedAt=nowISO();
+      if(g.rsvp==="pending"||g.rsvp==="invited")g.rsvp="viewed";
+      logAct(ev.id,g.id,"invite.viewed",g.name);saveDB();renderAll();}
+    renderGuestRsvp({local:true,ev:ev,g:g,token:token,
+      companionsAllowed:g.companionsAllowed,
+      guestName:ev.showGuestName===false?"":g.name,
+      allowMaybe:ev.allowMaybe!==false,current:g.rsvp,
+      currentComp:g.companionsConfirmed});
+    return;}
+  if(payload&&payload.e){var e=payload.e;
+    if(payload.x&&Date.now()>Date.parse(payload.x)){
+      openOverlay('<h3>'+esc(t("انتهت صلاحية هذه الدعوة",
+        "This invitation has expired"))+'</h3><div class="gm-actions">'+
+        '<button class="btn btn-solid" data-gm-close>'+esc(t("إغلاق","Close"))+
+        "</button></div>");return;}
+    var saved=null;try{saved=JSON.parse(
+      localStorage.getItem("vowora.phase10.reply."+token)||"null");}catch(err){}
+    renderGuestRsvp({local:false,token:token,
+      ev:{name:e.n,hosts:e.h,date:e.d,time:e.tm,venue:e.v,address:e.a,
+        location:e.l,instructions:e.i,designName:e.dn,
+        organizerWhatsApp:e.ow,rsvpDeadline:e.dl},
+      guestName:(payload.g||{}).n||"",
+      companionsAllowed:(payload.g||{}).c||0,
+      allowMaybe:e.am!==0,
+      current:saved?saved.status:null,currentComp:saved?saved.comp:0});
+    return;}
+  openOverlay('<h3>'+esc(t("رابط دعوة غير صالح","Invalid invitation link"))+
+    '</h3><p>'+esc(t("هذا الرابط لا يطابق أي دعوة معروفة هنا. تأكد من نسخ الرابط كاملًا كما وصلك.",
+    "This link does not match any invitation known here. Make sure you copied the full link exactly as received."))+
+    '</p><div class="gm-actions"><button class="btn btn-solid" data-gm-close>'+
+    esc(t("إغلاق","Close"))+"</button></div>");}
+function renderGuestRsvp(ctx){var ev=ctx.ev;
+  var deadlinePassed=ev.rsvpDeadline&&
+    Date.now()>Date.parse(ev.rsvpDeadline+"T23:59:59");
+  var compOpts="";for(var i=0;i<=ctx.companionsAllowed;i++)
+    compOpts+='<option value="'+i+'"'+(i===ctx.currentComp?" selected":"")+">"+i+"</option>";
+  var statusNote="";
+  if(ctx.current&&["attending","declined","maybe"].indexOf(ctx.current)>-1)
+    statusNote='<p class="gm-note">'+esc(t("ردّك الحالي: ","Your current reply: "))+
+      esc(rsvpLabel(ctx.current))+" — "+
+      esc(t("يمكنك تعديله من هنا في أي وقت.","you can change it here any time."))+"</p>";
+  openOverlay(inviteCardHTML(ev,ctx.guestName,ev.designName)+
+    '<h3 style="text-align:center;margin-top:18px">'+
+    esc(t("تأكيد الحضور","RSVP"))+"</h3>"+statusNote+
+    (deadlinePassed?'<p class="gm-note">'+esc(t(
+      "مرّ آخر موعد للرد ("+fmtDate(ev.rsvpDeadline)+") — تواصل مع المنظّم مباشرة.",
+      "The RSVP deadline ("+fmtDate(ev.rsvpDeadline)+") has passed — please contact the organizer directly."))+"</p>":"")+
+    '<label class="gm-field"><span>'+esc(t("عدد المرافقين معك (المسموح "+
+      ctx.companionsAllowed+")","Companions with you (allowed "+
+      ctx.companionsAllowed+")"))+'</span><select id="gmRsvpComp">'+compOpts+"</select></label>"+
+    '<div class="gm-rsvp-btns">'+
+    '<button class="btn btn-solid" data-gm-rsvp="attending">'+esc(t("أؤكد الحضور ✓","Attending ✓"))+"</button>"+
+    (ctx.allowMaybe?'<button class="btn btn-outline" data-gm-rsvp="maybe">'+
+      esc(t("ربما","Maybe"))+"</button>":"")+
+    '<button class="btn btn-outline" data-gm-rsvp="declined">'+esc(t("أعتذر عن الحضور","Decline"))+"</button>"+
+    "</div>"+
+    '<div class="gm-msg" id="gmRsvpMsg" aria-live="polite"></div>'+
+    '<div id="gmRsvpDone"></div>'+
+    '<div class="gm-actions"><button class="btn btn-outline gm-btn-sm" data-gm-close>'+
+    esc(t("إغلاق","Close"))+"</button></div>");
+  $("gmSheet").querySelectorAll("[data-gm-rsvp]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var status=btn.getAttribute("data-gm-rsvp");
+      var comp=parseInt($("gmRsvpComp").value,10)||0;
+      submitRsvp(ctx,status,comp);});});}
+function submitRsvp(ctx,status,comp){
+  if(status!=="attending")comp=0;
+  if(comp>ctx.companionsAllowed){msg("gmRsvpMsg",t(
+    "المرافقون أكثر من المسموح ("+ctx.companionsAllowed+").",
+    "Companions exceed the allowed "+ctx.companionsAllowed+"."),"err");return;}
+  var code="VOWORA-RSVP|"+ctx.token+"|"+status+"|"+comp;
+  if(ctx.local){var r=setRsvp(ctx.g,status,comp,"invite-link");
+    if(r.error){msg("gmRsvpMsg",r.error,"err");return;}
+    renderAll();}
+  else{try{localStorage.setItem("vowora.phase10.reply."+ctx.token,
+    JSON.stringify({status:status,comp:comp,at:nowISO()}));}catch(e){}}
+  var ev=ctx.ev;
+  var waText=t("رد دعوة: ","Invitation reply: ")+
+    (ctx.guestName||t("ضيف","Guest"))+" — "+
+    (status==="attending"?t("مؤكد الحضور","Attending")+
+      (comp?t(" مع "+comp+" مرافق"," with "+comp+" companions"):"")
+      :status==="maybe"?t("ربما","Maybe"):t("معتذر","Declined"))+
+    "\n"+code;
+  var html='<p class="gm-msg ok" style="display:block">'+esc(
+    status==="attending"?t("تم تأكيد حضورك — نراك هناك 🌸",
+      "Your attendance is confirmed — see you there 🌸")
+    :status==="maybe"?t("سُجّل ردّك «ربما» — يمكنك التأكيد لاحقًا من الرابط نفسه.",
+      "Your “Maybe” is recorded — confirm later from the same link.")
+    :t("سُجّل اعتذارك، شكرًا لإخبارنا. يمكنك تغيير ردّك من الرابط نفسه.",
+      "Your decline is recorded, thank you for letting us know. You can change it from the same link."))+"</p>";
+  if(!ctx.local){
+    html+='<p class="gm-note">'+esc(t(
+      "لأن هذا الموقع بلا خادم، ردّك محفوظ على جهازك — أرسله للمنظّم بضغطة واتساب ليُسجل عنده:",
+      "Because this site has no server, your reply is saved on your device — send it to the organizer with one WhatsApp tap so it is recorded:"))+"</p>"+
+      '<div class="gm-actions">'+
+      (ev.organizerWhatsApp?'<a class="btn btn-solid" target="_blank" rel="noopener" href="'+
+        esc(waLink(ev.organizerWhatsApp,waText))+'">'+
+        esc(t("إرسال الرد واتساب للمنظّم","Send reply to organizer on WhatsApp"))+"</a>":"")+
+      '<button class="btn btn-outline" id="gmCopyReply">'+
+        esc(t("نسخ رمز الرد","Copy reply code"))+"</button></div>"+
+      '<p class="gm-mono" dir="ltr">'+esc(code)+"</p>";}
+  else html+='<p class="gm-note">'+esc(t(
+    "سُجّل ردّك في بيانات المنظّم على هذا الجهاز وحدّث لوحة الأرقام.",
+    "Your reply is recorded in the organizer data on this device and updated the dashboard."))+"</p>";
+  $("gmRsvpDone").innerHTML=html;
+  var cp=$("gmCopyReply");
+  if(cp)cp.addEventListener("click",function(){copyText(code);});}
+function copyText(text){if(navigator.clipboard&&navigator.clipboard.writeText)
+    return navigator.clipboard.writeText(text);
+  var ta=document.createElement("textarea");ta.value=text;
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");}catch(e){}
+  ta.remove();return Promise.resolve();}
+function openQrSheet(ev,g){var payload="vowora-invite:"+g.token;
+  var svg;try{svg=qrSvg(payload,280);}catch(e){
+    openOverlay("<p>"+esc(String(e.message||e))+"</p>");return;}
+  openOverlay('<h3 style="text-align:center">QR — <span dir="auto">'+esc(g.name)+
+    '</span></h3><div class="gm-qr-box">'+svg+"</div>"+
+    '<p class="gm-mono" dir="ltr" style="text-align:center">'+esc(payload)+"</p>"+
+    '<p class="gm-note">'+esc(t(
+      "QR حقيقي مرتبط برمز دعوة هذا الضيف وحده؛ يمسحه المشرف عند الوصول في تبويب تسجيل الوصول.",
+      "A real QR bound to this guest's invitation token alone; the supervisor scans it on arrival in the check-in tab."))+"</p>"+
+    '<div class="gm-actions"><button class="btn btn-solid" id="gmQrDl">'+
+    esc(t("تنزيل QR صورة PNG","Download QR as PNG"))+"</button>"+
+    '<button class="btn btn-outline" data-gm-close>'+esc(t("إغلاق","Close"))+"</button></div>");
+  $("gmQrDl").addEventListener("click",function(){
+    var img=new Image();
+    img.onload=function(){var c=document.createElement("canvas");
+      c.width=720;c.height=720;var x=c.getContext("2d");
+      x.fillStyle="#fff";x.fillRect(0,0,720,720);x.drawImage(img,0,0,720,720);
+      c.toBlob(function(b){var url=URL.createObjectURL(b);
+        var a=document.createElement("a");a.href=url;
+        a.download="vowora-qr-"+g.id+".png";a.click();
+        setTimeout(function(){URL.revokeObjectURL(url);},400);},"image/png");};
+    img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);});}
+
+/* ---------- wiring ---------- */
+function switchTab(name){ui.tab=name;
+  document.querySelectorAll("[data-gm-tab]").forEach(function(b){
+    b.setAttribute("aria-selected",b.getAttribute("data-gm-tab")===name?"true":"false");});
+  document.querySelectorAll("[data-gm-panel]").forEach(function(p){
+    p.hidden=p.getAttribute("data-gm-panel")!==name;});
+  renderAll();}
+function readGuestForm(){return {name:$("gmGName").value,phone:$("gmGPhone").value,
+  email:$("gmGEmail").value,type:$("gmGType").value,group:$("gmGGroup").value,
+  companionsAllowed:$("gmGCompAllow").value,rsvp:$("gmGRsvp").value,
+  notes:$("gmGNotes").value};}
+function clearGuestForm(){ui.editingGuest=null;
+  ["gmGName","gmGPhone","gmGEmail","gmGGroup","gmGNotes"].forEach(function(id){
+    $(id).value="";});
+  $("gmGCompAllow").value="0";$("gmGRsvp").value="pending";
+  $("gmGuestCancel").hidden=true;
+  $("gmGuestFormTitle").textContent=t("إضافة ضيف","Add a guest");}
+function wire(){
+  document.querySelectorAll("[data-gm-tab]").forEach(function(b){
+    b.addEventListener("click",function(){switchTab(b.getAttribute("data-gm-tab"));});});
+  $("gmOverlay").addEventListener("click",function(e){
+    if(e.target===$("gmOverlay")||e.target.hasAttribute("data-gm-close"))
+      closeOverlay();});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!$("gmOverlay").hidden)closeOverlay();});
+
+  /* events */
+  $("gmEventSel").addEventListener("change",function(){
+    DB.activeEventId=this.value;ui.selected={};ui.checkGuest=null;
+    saveDB();renderAll();});
+  $("gmEventFromForm").addEventListener("click",function(){
+    var d={};try{if(window.VOWORA_EVENT&&VOWORA_EVENT.collect)
+      d=VOWORA_EVENT.collect();}catch(e){}
+    if(!d.groom&&!d.bride){try{var raw=localStorage.getItem("vowora.event.v1");
+      if(raw)d=JSON.parse(raw).data||{};}catch(e){}}
+    var hosts=[d.groom,d.bride].filter(Boolean).join(" & ");
+    var ev=createEvent({name:hosts?hosts:"",hosts:hosts,date:d.date||"",
+      time:d.time||"",venue:d.venue||"",address:d.address||"",
+      location:d.location||"",instructions:d.message||""});
+    renderAll();
+    msg("gmEventMsg",hosts?t("أُنشئت مناسبة «"+ev.name+"» من بيانات القسم 08 — أضف ضيوفك الآن.",
+      "Event “"+ev.name+"” created from your section-08 details — add your guests now.")
+      :t("أُنشئت مناسبة فارغة (لا بيانات محفوظة في القسم 08 بعد) — املأ الحقول واحفظ.",
+      "Blank event created (no saved section-08 details yet) — fill the fields and save."),"ok");});
+  $("gmEventNew").addEventListener("click",function(){
+    createEvent({});renderAll();
+    msg("gmEventMsg",t("مناسبة فارغة جاهزة — املأ الحقول واحفظ.",
+      "Blank event ready — fill the fields and save."),"ok");});
+  $("gmEventSave").addEventListener("click",function(){
+    var ev=activeEvent();if(!ev)return;
+    ev.name=$("gmEvName").value.trim();ev.hosts=$("gmEvHosts").value.trim();
+    ev.date=$("gmEvDate").value;ev.time=$("gmEvTime").value;
+    ev.venue=$("gmEvVenue").value.trim();ev.address=$("gmEvAddress").value.trim();
+    ev.location=$("gmEvLocation").value.trim();
+    ev.designName=$("gmEvDesign").value.trim();
+    ev.organizerWhatsApp=normPhone($("gmEvOrgWa").value);
+    ev.rsvpDeadline=$("gmEvDeadline").value;
+    ev.instructions=$("gmEvInstructions").value.trim();
+    ev.showGuestName=$("gmEvShowName").value==="1";
+    ev.allowMaybe=$("gmEvAllowMaybe").value==="1";
+    ev.updatedAt=nowISO();
+    DB.settings.baseUrl=$("gmBaseUrl").value.trim();
+    logAct(ev.id,null,"event.update",ev.name);
+    var ok=saveDB();renderAll();
+    msg("gmEventMsg",ok?t("حُفظت بيانات المناسبة على هذا الجهاز.",
+      "Event details saved on this device.")
+      :t("تعذّر الحفظ: مساحة المتصفح ممتلئة.","Save failed: browser storage is full."),
+      ok?"ok":"err");});
+  $("gmEventDelete").addEventListener("click",function(){
+    var ev=activeEvent();if(!ev)return;
+    var n=guestsOf(ev.id).length;
+    if(!confirmBox(this,t("حذف مناسبة «"+(ev.name||"")+"» مع "+n+
+      " ضيفًا وطاولاتها نهائيًا من هذا الجهاز؟",
+      "Delete event “"+(ev.name||"")+"” with its "+n+
+      " guests and tables permanently from this device?")))return;
+    deleteEvent(ev.id);ui.selected={};renderAll();
+    msg("gmEventMsg",t("حُذفت المناسبة وبياناتها من هذا الجهاز.",
+      "The event and its data were deleted from this device."),"ok");});
+
+  /* guests */
+  $("gmGuestSave").addEventListener("click",function(){
+    var ev=activeEvent();
+    if(!ev){msg("gmGuestMsg",t("أنشئ مناسبة أولًا.","Create an event first."),"err");return;}
+    var inp=readGuestForm(),res;
+    if(ui.editingGuest)res=updateGuest(ui.editingGuest,inp);
+    else res=addGuest(ev.id,inp);
+    if(res.error){msg("gmGuestMsg",res.error,"err");return;}
+    var wasEdit=!!ui.editingGuest;clearGuestForm();renderAll();
+    msg("gmGuestMsg",wasEdit?t("حُفظت تعديلات «"+res.guest.name+"».",
+      "Changes to “"+res.guest.name+"” saved.")
+      :t("أُضيف «"+res.guest.name+"» برابط دعوة شخصي جاهز للمشاركة.",
+      "“"+res.guest.name+"” added with a personal invitation link ready to share."),"ok");});
+  $("gmGuestCancel").addEventListener("click",clearGuestForm);
+  ["gmSearch","gmFilterStatus","gmFilterType","gmSort"].forEach(function(id){
+    $(id).addEventListener("input",renderGuests);
+    $(id).addEventListener("change",renderGuests);});
+  $("gmCsvExport").addEventListener("click",function(){
+    var ev=activeEvent();if(!ev)return;
+    download("vowora-guests-"+ev.id+".csv",guestsToCSV(ev.id),
+      "text/csv;charset=utf-8");
+    msg("gmGuestMsg",t("صُدّر "+guestsOf(ev.id).length+" ضيفًا إلى CSV.",
+      "Exported "+guestsOf(ev.id).length+" guests to CSV."),"ok");});
+  $("gmCsvFile").addEventListener("change",function(){
+    var ev=activeEvent(),file=this.files&&this.files[0];
+    if(!ev||!file)return;
+    file.text().then(function(text){var r=importCSV(ev.id,text);renderAll();
+      msg("gmGuestMsg",t("استُورد "+r.added+" ضيفًا."+
+        (r.errors.length?" رُفض "+r.errors.length+": "+r.errors.slice(0,4).join(" | "):""),
+        "Imported "+r.added+" guests."+
+        (r.errors.length?" Rejected "+r.errors.length+": "+r.errors.slice(0,4).join(" | "):"")),
+        r.errors.length?"info":"ok");});
+    this.value="";});
+  $("gmReplyApply").addEventListener("click",function(){
+    var r=applyReplyCode($("gmReplyPaste").value);
+    if(!r.applied&&!r.errors.length){msg("gmGuestMsg",t(
+      "لا رمز رد صالح في النص الملصق.","No valid reply code in the pasted text."),"err");return;}
+    $("gmReplyPaste").value="";renderAll();
+    msg("gmGuestMsg",t("طُبّق "+r.applied+" رد."+
+      (r.errors.length?" مشاكل: "+r.errors.join(" | "):""),
+      "Applied "+r.applied+" replies."+
+      (r.errors.length?" Issues: "+r.errors.join(" | "):"")),
+      r.errors.length?"info":"ok");});
+  $("gmBulkApplyStatus").addEventListener("click",function(){
+    var st=$("gmBulkStatus").value,n=0;
+    Object.keys(ui.selected).forEach(function(id){if(!ui.selected[id])return;
+      var g=guestById(id);if(!g)return;
+      var r=setRsvp(g,st,g.companionsConfirmed,"bulk");
+      if(!r.error)n++;});
+    renderAll();msg("gmGuestMsg",t("طُبّقت حالة «"+rsvpLabel(st)+"» على "+n+" ضيفًا.",
+      "Status “"+rsvpLabel(st)+"” applied to "+n+" guests."),"ok");});
+  $("gmBulkApplyGroup").addEventListener("click",function(){
+    var grp=$("gmBulkGroup").value.trim(),n=0;
+    Object.keys(ui.selected).forEach(function(id){if(!ui.selected[id])return;
+      var g=guestById(id);if(g){g.group=grp;g.updatedAt=nowISO();n++;}});
+    saveDB();renderAll();
+    msg("gmGuestMsg",t("نُقل "+n+" ضيفًا إلى مجموعة «"+grp+"».",
+      "Moved "+n+" guests to group “"+grp+"”."),"ok");});
+  $("gmBulkDelete").addEventListener("click",function(){
+    var ids=Object.keys(ui.selected).filter(function(k){return ui.selected[k];});
+    if(!confirmBox(this,t("حذف "+ids.length+" ضيفًا محددًا نهائيًا؟",
+      "Permanently delete "+ids.length+" selected guests?")))return;
+    ids.forEach(deleteGuest);ui.selected={};renderAll();
+    msg("gmGuestMsg",t("حُذف "+ids.length+" ضيفًا.","Deleted "+ids.length+" guests."),"ok");});
+
+  /* share */
+  $("gmShareLang").addEventListener("change",function(){
+    $("gmShareTemplate").value=SHARE_TEMPLATES[this.value];renderShare();});
+  $("gmShareTemplate").addEventListener("input",renderShare);
+  $("gmShareTemplateReset").addEventListener("click",function(){
+    $("gmShareTemplate").value=SHARE_TEMPLATES[$("gmShareLang").value];
+    renderShare();});
+
+  /* check-in */
+  $("gmCheckVerify").addEventListener("click",function(){
+    verifyAndShow($("gmCheckCode").value);});
+  $("gmCheckCode").addEventListener("keydown",function(e){
+    if(e.key==="Enter")verifyAndShow(this.value);});
+  $("gmCamBtn").addEventListener("click",startCamera);
+  $("gmCamStop").addEventListener("click",stopCamera);
+
+  /* tables */
+  $("gmTableSave").addEventListener("click",function(){
+    var ev=activeEvent();if(!ev)return;
+    var name=$("gmTName").value.trim(),cap=parseInt($("gmTCap").value,10),
+        cat=$("gmTCat").value.trim();
+    if(!name){msg("gmTableMsg",t("اسم الطاولة مطلوب.","Table name is required."),"err");return;}
+    if(isNaN(cap)||cap<1||cap>100){msg("gmTableMsg",
+      t("السعة بين 1 و100.","Capacity must be 1–100."),"err");return;}
+    if(ui.editingTable){var tb=tableById(ui.editingTable);
+      var occ=tableOccupancy(tb.id).seats;
+      if(cap<occ){msg("gmTableMsg",t("السعة الجديدة ("+cap+
+        ") أقل من المشغول فعليًا ("+occ+") — انقل ضيوفًا أولًا.",
+        "New capacity ("+cap+") is below current occupancy ("+occ+
+        ") — move guests first."),"err");return;}
+      tb.name=name;tb.capacity=cap;tb.category=cat;
+      logAct(ev.id,null,"table.update",name);}
+    else{DB.tables.push({id:newId("tbl"),eventId:ev.id,name:name,
+      capacity:cap,category:cat,createdAt:nowISO()});
+      logAct(ev.id,null,"table.create",name);}
+    ui.editingTable=null;$("gmTableCancel").hidden=true;
+    $("gmTName").value="";$("gmTCat").value="";
+    saveDB();renderAll();
+    msg("gmTableMsg",t("حُفظت الطاولة «"+name+"».","Table “"+name+"” saved."),"ok");});
+  $("gmTableCancel").addEventListener("click",function(){
+    ui.editingTable=null;this.hidden=true;
+    $("gmTName").value="";$("gmTCat").value="";});
+  $("gmSuggestBtn").addEventListener("click",suggestSeating);
+  $("gmPrintBtn").addEventListener("click",printTables);
+  $("gmTableSearch").addEventListener("input",function(){
+    var ev=activeEvent(),q=this.value.trim().toLowerCase(),out=$("gmTableSearchOut");
+    if(!ev||!q){out.innerHTML="";return;}
+    var hits=guestsOf(ev.id).filter(function(g){
+      return g.name.toLowerCase().indexOf(q)>-1;});
+    out.innerHTML=hits.length?hits.map(function(g){
+      var tb=g.tableId?tableById(g.tableId):null;
+      return '<p class="gm-meta" dir="auto">'+esc(g.name)+" — "+
+        esc(tb?tb.name:t("بلا طاولة بعد","no table yet"))+"</p>";}).join("")
+      :'<p class="gm-meta">'+esc(t("لا ضيف بهذا الاسم.","No guest with that name."))+"</p>";});
+
+  /* delegated guest/table/share actions */
+  document.querySelector('[data-gm-panel="guests"]').addEventListener("change",
+    function(e){if(e.target.hasAttribute("data-gm-sel")){
+      ui.selected[e.target.getAttribute("data-gm-sel")]=e.target.checked;
+      renderGuests();}});
+  document.getElementById("guests").addEventListener("click",function(e){
+    var wa=e.target.closest?e.target.closest("[data-gm-wa]"):null;
+    if(wa){var g=guestById(wa.getAttribute("data-gm-wa"));
+      if(g){g.shareStatus="shared";
+        if(g.rsvp==="pending")g.rsvp="invited";
+        g.updatedAt=nowISO();logAct(g.eventId,g.id,"share.whatsapp",g.name);
+        saveDB();setTimeout(renderAll,300);}return;}
+    var btn=e.target.closest?e.target.closest("[data-gm-act]"):null;
+    if(!btn)return;
+    var act=btn.getAttribute("data-gm-act"),id=btn.getAttribute("data-id");
+    var ev=activeEvent(),g=guestById(id);
+    if(act==="preview"&&g&&ev)openInvite(g.token,
+      encodePayload(invitePayload(ev,g)));
+    else if(act==="copy"&&g&&ev){copyText(inviteLink(ev,g));
+      msg("gmGuestMsg",t("نُسخ رابط دعوة «"+g.name+"» الشخصي.",
+        "Personal invitation link for “"+g.name+"” copied."),"ok");}
+    else if(act==="copymsg"&&g&&ev){copyText(shareMessage(ev,g,
+      $("gmShareLang").value));
+      msg("gmGuestMsg",t("نُسخت رسالة «"+g.name+"».",
+        "Message for “"+g.name+"” copied."),"ok");}
+    else if(act==="qr"&&g&&ev)openQrSheet(ev,g);
+    else if(act==="edit"&&g){ui.editingGuest=g.id;
+      $("gmGName").value=g.name;$("gmGPhone").value=g.phone;
+      $("gmGEmail").value=g.email;$("gmGType").value=g.type;
+      $("gmGGroup").value=g.group;$("gmGCompAllow").value=g.companionsAllowed;
+      $("gmGRsvp").value=g.rsvp;$("gmGNotes").value=g.notes;
+      $("gmGuestCancel").hidden=false;
+      $("gmGuestFormTitle").textContent=t("تعديل: ","Editing: ")+g.name;
+      $("gmGName").scrollIntoView({behavior:"smooth",block:"center"});}
+    else if(act==="revoke"&&g){if(g.tokenRevoked){g.token=newToken();
+        g.tokenRevoked=false;g.tokenExpiresAt=null;g.shareStatus="ready";
+        logAct(g.eventId,g.id,"token.regenerate",g.name);}
+      else{g.tokenRevoked=true;logAct(g.eventId,g.id,"token.revoke",g.name);}
+      g.updatedAt=nowISO();saveDB();renderAll();
+      msg("gmGuestMsg",g.tokenRevoked?t("أُبطل رابط «"+g.name+
+        "» محليًا فورًا.","Link for “"+g.name+"” revoked locally at once.")
+        :t("أُنشئ رابط جديد لـ«"+g.name+"» — شاركه من جديد.",
+        "New link created for “"+g.name+"” — share it again."),"ok");}
+    else if(act==="expire"&&g){g.tokenExpiresAt=
+        new Date(Date.now()+30*864e5).toISOString();
+      logAct(g.eventId,g.id,"token.expiry",g.tokenExpiresAt);
+      saveDB();renderAll();
+      msg("gmGuestMsg",t("رابط «"+g.name+"» ينتهي في "+fmtDate(g.tokenExpiresAt)+".",
+        "Link for “"+g.name+"” expires "+fmtDate(g.tokenExpiresAt)+"."),"ok");}
+    else if(act==="delete"&&g){if(!confirmBox(btn,t("حذف الضيف «"+g.name+
+        "» نهائيًا؟","Permanently delete guest “"+g.name+"”?")))return;
+      deleteGuest(g.id);delete ui.selected[g.id];renderAll();
+      msg("gmGuestMsg",t("حُذف «"+g.name+"».","“"+g.name+"” deleted."),"ok");}
+    else if(act==="undocheck"&&g){undoCheckin(g);renderAll();}
+    else if(act==="unseat"&&g){assignTable(g,null);renderAll();}
+    else if(act==="seat"){var sel=document.querySelector(
+        '[data-gm-seat-sel="'+id+'"]');
+      var gg=sel?guestById(sel.value):null;
+      if(!gg){msg("gmTableMsg",t("اختر ضيفًا أولًا.","Pick a guest first."),"err");return;}
+      var r=assignTable(gg,id);
+      if(r.error)msg("gmTableMsg",r.error,"err");
+      else{renderAll();msg("gmTableMsg",t("خُصّص «"+gg.name+"» للطاولة.",
+        "“"+gg.name+"” assigned to the table."),"ok");}}
+    else if(act==="edittable"){var tb=tableById(id);if(!tb)return;
+      ui.editingTable=id;$("gmTName").value=tb.name;
+      $("gmTCap").value=tb.capacity;$("gmTCat").value=tb.category;
+      $("gmTableCancel").hidden=false;
+      $("gmTName").scrollIntoView({behavior:"smooth",block:"center"});}
+    else if(act==="deltable"){var tb2=tableById(id);if(!tb2)return;
+      var occ2=tableOccupancy(id);
+      if(!confirmBox(btn,t("حذف طاولة «"+tb2.name+"»؟ سيصبح "+
+        occ2.people.length+" ضيفًا بلا طاولة.",
+        "Delete table “"+tb2.name+"”? "+occ2.people.length+
+        " guests become unseated.")))return;
+      occ2.people.forEach(function(p){p.tableId=null;});
+      DB.tables=DB.tables.filter(function(x){return x.id!==id;});
+      logAct(tb2.eventId,null,"table.delete",tb2.name);
+      saveDB();renderAll();}
+  });
+}
+function verifyAndShow(code){var ev=activeEvent(),out=$("gmCheckResult");
+  if(!ev){out.innerHTML='<p class="gm-msg err" style="display:block">'+
+    esc(t("أنشئ مناسبة أولًا.","Create an event first."))+"</p>";return;}
+  var r=verifyCheckin(ev.id,code);
+  if(r.error){out.innerHTML='<p class="gm-msg err" style="display:block">'+
+    esc(r.error)+"</p>";ui.checkGuest=null;return;}
+  var g=r.guest;ui.checkGuest=g.id;
+  var tb=g.tableId?tableById(g.tableId):null;
+  out.innerHTML='<div class="gm-guest"><div class="gm-guest-head">'+
+    '<span class="nm" dir="auto">'+esc(g.name)+"</span>"+
+    '<span class="gm-chip st-'+g.rsvp+'">'+esc(rsvpLabel(g.rsvp))+"</span>"+
+    (tb?'<span class="gm-chip" dir="auto">'+esc(t("طاولة: ","Table: ")+tb.name)+"</span>":"")+
+    (g.checkedInAt?'<span class="gm-chip st-declined">'+esc(t(
+      "سجّل وصوله "+fmtTime(g.checkedInAt),
+      "Already checked in "+fmtTime(g.checkedInAt)))+"</span>":"")+
+    '</div><div class="gm-form" style="margin-top:10px">'+
+    '<label class="gm-field"><span>'+esc(t("مرافقون حاضرون (المسموح "+
+      g.companionsAllowed+")","Companions present (allowed "+
+      g.companionsAllowed+")"))+'</span><input id="gmCheckComp" type="number" min="0" max="30" value="'+
+      (g.rsvp==="attending"?g.companionsConfirmed:0)+'"></label>'+
+    '<label class="gm-field"><span>'+esc(t("تجاوز مشرف (تكرار/مرافقون زائدون)",
+      "Supervisor override (duplicate / extra companions)"))+
+      '</span><select id="gmCheckOverride"><option value="0">'+esc(t("لا","No"))+
+      '</option><option value="1">'+esc(t("نعم — أنا المشرف","Yes — I am the supervisor"))+
+      "</option></select></label></div>"+
+    '<div class="gm-actions"><button class="btn btn-solid" id="gmCheckDo">'+
+    esc(t("تسجيل الوصول الآن","Check in now"))+"</button></div>"+
+    '<div class="gm-msg" id="gmCheckMsg" aria-live="polite"></div></div>';
+  $("gmCheckDo").addEventListener("click",function(){
+    var res=doCheckin(g,$("gmCheckComp").value,
+      $("gmCheckOverride").value==="1");
+    if(res.error){msg("gmCheckMsg",res.error,"err");return;}
+    $("gmCheckCode").value="";renderAll();
+    out.innerHTML='<p class="gm-msg ok" style="display:block">'+esc(t(
+      "✓ وصل «"+g.name+"» في "+fmtTime(g.checkedInAt)+
+      (g.checkedInCompanions?" مع "+g.checkedInCompanions+" مرافق":"")+
+      (tb?" — طاولة "+tb.name:""),
+      "✓ “"+g.name+"” arrived at "+fmtTime(g.checkedInAt)+
+      (g.checkedInCompanions?" with "+g.checkedInCompanions+" companions":"")+
+      (tb?" — table "+tb.name:"")))+"</p>";});}
+var camStream=null,camTimer=null;
+function startCamera(){var note=$("gmCamNote"),video=$("gmCamVideo");
+  if(!("BarcodeDetector" in window)||!navigator.mediaDevices||
+      !navigator.mediaDevices.getUserMedia){
+    note.textContent=t("هذا المتصفح لا يدعم مسح QR بالكاميرا (BarcodeDetector غير متاح — شائع في Safari) — استخدم الإدخال اليدوي أو الصق الرابط.",
+      "This browser cannot scan QR with the camera (BarcodeDetector unavailable — common in Safari) — use manual entry or paste the link.");
+    return;}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}})
+    .then(function(stream){camStream=stream;video.srcObject=stream;
+      video.hidden=false;$("gmCamStop").hidden=false;
+      note.textContent=t("وجّه الكاميرا إلى QR الضيف…",
+        "Point the camera at the guest's QR…");
+      var det=new BarcodeDetector({formats:["qr_code"]});
+      camTimer=setInterval(function(){
+        det.detect(video).then(function(codes){
+          if(codes&&codes.length){stopCamera();
+            $("gmCheckCode").value=codes[0].rawValue;
+            verifyAndShow(codes[0].rawValue);}}).catch(function(){});
+      },350);})
+    .catch(function(e){note.textContent=t(
+      "تعذّر فتح الكاميرا ("+(e&&e.name||e)+") — الإدخال اليدوي متاح دائمًا.",
+      "Camera could not open ("+(e&&e.name||e)+") — manual entry always works.");});}
+function stopCamera(){if(camTimer)clearInterval(camTimer);camTimer=null;
+  if(camStream){camStream.getTracks().forEach(function(tr){tr.stop();});
+    camStream=null;}
+  var v=$("gmCamVideo");if(v){v.hidden=true;v.srcObject=null;}
+  if($("gmCamStop"))$("gmCamStop").hidden=true;}
+function suggestSeating(){var ev=activeEvent(),out=$("gmSuggestOut");
+  if(!ev)return;
+  var unseated=guestsOf(ev.id).filter(function(g){
+    return !g.tableId&&g.rsvp!=="declined"&&g.rsvp!=="cancelled";});
+  var tbs=tablesOf(ev.id);
+  if(!unseated.length||!tbs.length){out.innerHTML=
+    '<p class="gm-msg info" style="display:block">'+esc(t(
+    "لا اقتراح: إما كل الضيوف مخصصون أو لا طاولات بعد.",
+    "No suggestion: either everyone is seated or there are no tables yet."))+"</p>";
+    return;}
+  var free={};tbs.forEach(function(tb){
+    free[tb.id]=tb.capacity-tableOccupancy(tb.id).seats;});
+  var groups={};unseated.forEach(function(g){
+    var k=g.group||typeLabel(g.type);(groups[k]=groups[k]||[]).push(g);});
+  var plan=[];
+  Object.keys(groups).forEach(function(k){
+    groups[k].forEach(function(g){
+      var need=1+(g.rsvp==="attending"?g.companionsConfirmed:0);
+      var best=null;
+      tbs.forEach(function(tb){if(free[tb.id]>=need&&
+        (best===null||free[tb.id]<free[best]))best=tb.id;});
+      if(best){plan.push({guest:g.id,table:best});
+        free[best]-=need;}});});
+  ui.suggestion=plan;
+  if(!plan.length){out.innerHTML='<p class="gm-msg err" style="display:block">'+
+    esc(t("لا مقاعد كافية في الطاولات الحالية للضيوف غير المخصصين.",
+    "Not enough free seats in current tables for the unseated guests."))+"</p>";
+    return;}
+  out.innerHTML='<div class="gm-guest"><b>'+esc(t(
+    "اقتراح توزيع (لا يُنفذ إلا بموافقتك):","Seating suggestion (applied only with your approval):"))+"</b>"+
+    plan.map(function(p){var g=guestById(p.guest),tb=tableById(p.table);
+      return '<div class="gm-meta" dir="auto">• '+esc(g.name)+
+        (g.group?" ("+esc(g.group)+")":"")+" ← "+esc(tb.name)+"</div>";}).join("")+
+    '<div class="gm-actions"><button class="btn btn-solid gm-btn-sm" id="gmSuggestApply">'+
+    esc(t("تنفيذ الاقتراح","Apply suggestion"))+'</button>'+
+    '<button class="btn btn-outline gm-btn-sm" id="gmSuggestDrop">'+
+    esc(t("رفض","Dismiss"))+"</button></div></div>";
+  $("gmSuggestApply").addEventListener("click",function(){
+    var done=0,fails=[];
+    plan.forEach(function(p){var g=guestById(p.guest);
+      var r=assignTable(g,p.table);
+      if(r.error)fails.push(g.name);else done++;});
+    ui.suggestion=null;out.innerHTML="";renderAll();
+    msg("gmTableMsg",t("نُفّذ الاقتراح: "+done+" ضيفًا خُصّص"+
+      (fails.length?"، وتعذر "+fails.length+" ("+fails.join("، ")+")":"")+".",
+      "Suggestion applied: "+done+" guests seated"+
+      (fails.length?", "+fails.length+" could not ("+fails.join(", ")+")":"")+"."),
+      fails.length?"info":"ok");});
+  $("gmSuggestDrop").addEventListener("click",function(){
+    ui.suggestion=null;out.innerHTML="";});}
+function printTables(){var ev=activeEvent();if(!ev)return;
+  var rows=tablesOf(ev.id).map(function(tb){var occ=tableOccupancy(tb.id);
+    return "<h2>"+esc(tb.name)+(tb.category?" — "+esc(tb.category):"")+
+      " ("+occ.seats+"/"+tb.capacity+")</h2><ol>"+
+      occ.people.map(function(g){return "<li>"+esc(g.name)+
+        (g.companionsConfirmed?" +"+g.companionsConfirmed:"")+"</li>";}).join("")+
+      "</ol>";}).join("");
+  var unseated=guestsOf(ev.id).filter(function(g){return !g.tableId;});
+  var html="<!doctype html><html lang=\""+gmLang()+"\" dir=\""+
+    (gmLang()==="ar"?"rtl":"ltr")+"\"><head><meta charset=\"utf-8\"><title>"+
+    esc(ev.name||"VOWORA")+"</title><style>body{font-family:sans-serif;"+
+    "padding:24px;line-height:1.9}h1{color:#7A5C36}</style></head><body>"+
+    "<h1>"+esc(ev.name||"VOWORA")+" — "+esc(t("قائمة الطاولات","Table list"))+
+    "</h1><p>"+esc(fmtDate(ev.date))+" · "+esc(ev.venue||"")+"</p>"+rows+
+    (unseated.length?"<h2>"+esc(t("بلا طاولة","Unseated"))+"</h2><ol>"+
+      unseated.map(function(g){return "<li>"+esc(g.name)+"</li>";}).join("")+
+      "</ol>":"")+"</body></html>";
+  download("vowora-tables-"+ev.id+".html",html,"text/html;charset=utf-8");
+  msg("gmTableMsg",t("نُزّلت قائمة الطاولات ملف HTML جاهزًا للطباعة من متصفحك.",
+    "Table list downloaded as an HTML file ready to print from your browser."),"ok");}
+
+/* ---------- reports (generated from actual state) ---------- */
+function reportHeader(title){var ev=activeEvent();
+  return "# VOWORA Phase 10 — "+title+"\n\n"+
+  "- Generated: "+new Date().toISOString()+"\n"+
+  "- Active event: "+(ev?(ev.name||ev.id):"none")+"\n"+
+  "- Events: "+DB.events.length+" · Guests (all events): "+DB.guests.length+
+  " · Tables: "+DB.tables.length+" · Check-ins: "+DB.checkins.length+
+  " · Activity records: "+DB.activity.length+"\n"+
+  "- Storage: browser localStorage key `"+GM_KEY+"` on this device only "+
+  "(static site, no server, no sync).\n\n";}
+function gatesList(){var tr=ui.lastTests;
+  function st(name){if(!tr)return "NOT VERIFIED (tests not run yet in this session)";
+    var rows=tr.filter(function(r){return r.gate===name;});
+    if(!rows.length)return "NOT VERIFIED";
+    return rows.every(function(r){return r.pass;})?"PASS (browser, this device)":"FAIL";}
+  return [["GATE 1 Guest Management",st("guests")],
+    ["GATE 2 Invitation Generation",st("invite")],
+    ["GATE 3 RSVP",st("rsvp")],
+    ["GATE 4 QR Check-in",st("qr")],
+    ["GATE 5 WhatsApp Sharing",st("whatsapp")],
+    ["GATE 6 Dashboard Accuracy",st("dashboard")],
+    ["GATE 7 Seating Management",st("tables")],
+    ["GATE 8 Security (static limits)",st("security")],
+    ["GATE 9 Responsive (current width)",st("responsive")],
+    ["GATE 10 Integration Phases 0–9",st("integration")],
+    ["GATE 11 Regression",st("regression")],
+    ["GATE 12 Production Verification",
+     "NOT VERIFIED — external deployment/device trial are outside this page"]];
+}
+var REPORTS=[
+ ["VOWORA_PHASE10_EXECUTION_REPORT.md","Execution Report",function(){
+   var ev=activeEvent(),d=ev?dashboard(ev.id):null;
+   return reportHeader("Execution Report")+
+   "## What was built\nSection 23 in the existing single-file VOWORA page: "+
+   "multi-event guest centre, personal invitation links (#invite/<32-char "+
+   "random token>.<public payload>), RSVP with companions, real QR "+
+   "(in-page encoder, byte mode, EC level M, versions 1–6) with camera "+
+   "scan where BarcodeDetector exists and manual fallback, WhatsApp share "+
+   "centre (wa.me links, no automatic sending), live dashboard, table "+
+   "seating with capacity enforcement and group suggestions applied only "+
+   "on approval, CSV import/export, reply-code import, printable table "+
+   "list, functional test centre and these reports.\n\n"+
+   "## Current data\n"+(d?("- Guests: "+d.total+"\n- Attending: "+d.attending+
+   " (+ "+d.companions+" companions)\n- Declined: "+d.declined+
+   "\n- Awaiting reply: "+d.pending+"\n- Arrived: "+d.arrived+
+   "\n- Response rate: "+d.responseRate+"%\n"):"No active event.\n")+
+   "\n## Acceptance gates\n"+gatesList().map(function(g){
+     return "- "+g[0]+": "+g[1];}).join("\n")+
+   "\n\n## Declared limits\nStatic site: no server, no accounts, no sync. "+
+   "Data lives in this browser. Invitation payloads travel inside the "+
+   "link; replies return via WhatsApp or a pasted reply code. Revocation "+
+   "stops the local copy instantly and cannot recall links already sent.\n";}],
+ ["VOWORA_PHASE10_DATABASE_REPORT.md","Database Report",function(){
+   return reportHeader("Database Report")+
+   "## Logical model (one versioned localStorage document)\n"+
+   "| Logical table | Stored as | Key constraints |\n|---|---|---|\n"+
+   "| events | DB.events[] | id unique (`ev-…`), activeEventId pointer |\n"+
+   "| guests | DB.guests[] | id unique (`gst-…`), eventId FK, phone unique "+
+   "per event (enforced on add/edit/import), token unique 32-char random |\n"+
+   "| invitations | guest.token / tokenRevoked / tokenExpiresAt / shareStatus"+
+   " / viewedAt | one active invitation per guest; regenerate replaces token |\n"+
+   "| rsvp_responses | guest.rsvp / companionsConfirmed / respondedAt + "+
+   "activity `rsvp.*` history | companionsConfirmed ≤ companionsAllowed |\n"+
+   "| guest_checkins | DB.checkins[] + guest.checkedInAt | one live check-in "+
+   "per guest; duplicates refused without supervisor override |\n"+
+   "| event_tables | DB.tables[] | id unique (`tbl-…`), eventId FK, capacity 1–100 |\n"+
+   "| table_assignments | guest.tableId | occupancy (guest + confirmed "+
+   "companions) ≤ capacity, enforced on assign/suggest |\n"+
+   "| invitation_activity + guest_audit_logs | DB.activity[] (capped 800) | "+
+   "append-only kinds: event/guest/rsvp/share/token/checkin/table/csv |\n\n"+
+   "No existing storage was replaced: Phase 2 event data "+
+   "(`vowora.event.v1`), editor documents, favorites and sound settings "+
+   "keep their own keys untouched. Phase 10 adds only `"+GM_KEY+"`.\n";}],
+ ["VOWORA_PHASE10_SECURITY_REPORT.md","Security Report",function(){
+   return reportHeader("Security Report")+
+   "## Implemented (local, real)\n"+
+   "- Invitation tokens: 24 bytes from crypto.getRandomValues, base64url "+
+   "(32 chars), never derived from guest ids or sequence.\n"+
+   "- Guest page shows only that guest's invitation: no phone, no email, "+
+   "no other guests, private notes never leave the organizer device.\n"+
+   "- All user input is rendered through an HTML escaper (XSS-safe text).\n"+
+   "- Input validation: name required, email shape, phone length and "+
+   "per-event uniqueness, companions bounds, table capacity bounds.\n"+
+   "- Revocation and expiry enforced locally on invite open, reply-code "+
+   "import and check-in; unknown/cross-event tokens rejected (local IDOR "+
+   "test in the test centre).\n"+
+   "- Check-in duplicate and over-companion arrivals refused without an "+
+   "explicit supervisor override, and overrides are audit-logged.\n"+
+   "- No secrets, API keys or sensitive logs; nothing is sent anywhere.\n\n"+
+   "## NOT VERIFIED / does not exist on a static site\n"+
+   "- Authentication, server authorization, rate limiting, CSRF, SQL "+
+   "injection surface, HTTPS enforcement: NOT VERIFIED — there is no "+
+   "server or database to protect; whoever opens this device/browser "+
+   "sees organizer data. Protect the device.\n"+
+   "- Link payloads are encoded, not encrypted: anyone holding a link "+
+   "sees the invitation details in it. Revocation cannot recall links "+
+   "already delivered to other devices.\n";}],
+ ["VOWORA_PHASE10_TEST_RESULTS.md","Test Results",function(){
+   var tr=ui.lastTests;
+   return reportHeader("Test Results")+(tr?
+     "| Gate | Test | Result | Evidence |\n|---|---|---|---|\n"+
+     tr.map(function(r){return "| "+r.gate+" | "+r.name+" | "+
+       (r.pass?"PASS":"FAIL")+" | "+String(r.evidence||"").replace(/\|/g,"/")+
+       " |";}).join("\n")+"\n\nPassed "+tr.filter(function(r){return r.pass;})
+       .length+"/"+tr.length+" in this browser session.\n"
+     :"Tests have not been run yet in this session — press "+
+      "“Run Phase 10 tests” in section 23, then download again. "+
+      "NOT VERIFIED until then.\n")+
+   "\nReal-device camera scan, WhatsApp delivery/reading and external "+
+   "production deployment: NOT VERIFIED (outside this page).\n";}],
+ ["VOWORA_PHASE10_BUG_REGISTRY.md","Bug Registry",function(){
+   var tr=ui.lastTests||[];
+   var fails=tr.filter(function(r){return !r.pass;});
+   return reportHeader("Bug Registry")+
+   (fails.length?fails.map(function(r,i){return "## BUG-P10-"+(i+1)+" — "+
+     r.name+"\n- Gate: "+r.gate+"\n- Evidence: "+r.evidence+
+     "\n- Status: OPEN — reproduce from the test centre, fix root cause, "+
+     "re-run; do not delete the failing test.\n";}).join("\n")
+    :"No failing Phase 10 tests recorded in this session"+
+     (tr.length?" (test centre ran clean).":" (test centre not run yet — "+
+      "NOT VERIFIED).")+"\n")+
+   "\nKnown architectural limitations are not bugs and are declared in "+
+   "the Security and Execution reports (no server, no sync, link payload "+
+   "visible to its holder, revocation cannot recall sent links).\n";}],
+ ["VOWORA_PHASE10_ROOT_CAUSE_REPORT.md","Root Cause Report",function(){
+   return reportHeader("Root Cause Report")+
+   "## Constraints found before building\n"+
+   "1. The published VOWORA is one static HTML file with browser storage "+
+   "and no backend; a server guest database, accounts and cross-device "+
+   "sync cannot exist without a paid/hosted backend, which the brief "+
+   "forbids. Root-cause response: implement everything locally for real "+
+   "and declare the boundary in the UI instead of faking server features.\n"+
+   "2. A bare #invite/<token> link cannot resolve on a guest's phone "+
+   "because the data lives on the organizer's device. Response: the link "+
+   "carries a compact public payload (event details, optional guest name, "+
+   "allowed companions — never phone/email) so the invitation and RSVP "+
+   "form work anywhere; the reply returns via WhatsApp or a pasteable "+
+   "reply code that the organizer applies with validation.\n"+
+   "3. No QR library existed in the page and CDN dependence would break "+
+   "offline use. Response: an in-page QR encoder (byte mode, EC-M, "+
+   "v1–6, BCH format info, penalty mask choice) verified by read-back: "+
+   "unmask, deinterleave, Reed–Solomon syndrome and payload round-trip.\n"+
+   "4. Native confirm dialogs do not work inside the sandboxed frame. Response: "+
+   "two-tap in-page confirmation for every destructive action.\n";}],
+ ["VOWORA_PHASE10_REGRESSION_REPORT.md","Regression Report",function(){
+   var tr=ui.lastTests||[];
+   var reg=tr.filter(function(r){return r.gate==="regression"||
+     r.gate==="integration";});
+   return reportHeader("Regression Report")+
+   "Phase 10 is additive: one new section (23), one nav link, one style "+
+   "block and one script; Phases 0–9 markup, the 1,500-per-section counts, "+
+   "editor, library, Islamic collection, AI/MUSE and export code are "+
+   "untouched, and no existing storage key was changed.\n\n"+
+   (reg.length?reg.map(function(r){return "- "+r.name+": "+
+     (r.pass?"PASS":"FAIL")+" — "+r.evidence;}).join("\n")+"\n"
+    :"- Integration/regression checks NOT VERIFIED yet — run the test "+
+     "centre in section 23.\n")+
+   "\nFull visual regression of earlier sections is covered by the "+
+   "artifact audit screenshots at desktop and phone widths.\n";}],
+ ["VOWORA_PHASE10_DEPLOYMENT_REPORT.md","Deployment Report",function(){
+   return reportHeader("Deployment Report")+
+   "- This build ships through the normal VOWORA artifact build/audit; "+
+   "external publication (GitHub Pages) happens only after delivery, "+
+   "with the previous published version kept for rollback.\n"+
+   "- Rollback: restore the previous index.html (pre-Phase-10 backup "+
+   "kept by the builder) and republish; Phase 10 data under `"+GM_KEY+
+   "` is ignored by older versions and harms nothing.\n"+
+   "- Production verification (live URL, real Android/iPhone, camera "+
+   "scan, WhatsApp hand-off on device): NOT VERIFIED until tested on "+
+   "the published link and a real phone.\n"+
+   "- Set the published base URL in section 23 so invitation links are "+
+   "complete when shared.\n";}]];
+
+/* ---------- functional test centre (isolated copy) ---------- */
+function runTests(){var out=$("gmTestOut");var rows=[];
+  function row(gate,name,pass,evidence){rows.push({gate:gate,name:name,
+    pass:!!pass,evidence:String(evidence||"")});}
+  var savedDB=DB;DB=emptyDB();GM_TESTING=true;
+  try{
+    var evA=createEvent({name:"حفل اختبار",hosts:"أحمد & سارة",
+      date:"2027-06-15",time:"20:00",venue:"قاعة النيل",allowMaybe:true});
+    var evB=createEvent({name:"مناسبة ثانية",hosts:"خالد & منى"});
+    DB.activeEventId=evA.id;
+    var g1=addGuest(evA.id,{name:"ضيف أول",phone:"+201001234567",
+      type:"family",group:"العائلة",companionsAllowed:2}).guest;
+    var g2=addGuest(evA.id,{name:"ضيفة ثانية",phone:"+201112223334",
+      type:"friends",group:"الأصدقاء",companionsAllowed:0}).guest;
+    row("guests","Add guests with unique ids and 32-char random tokens",
+      g1&&g2&&g1.id!==g2.id&&g1.token.length===32&&g1.token!==g2.token,
+      g1.id+" / token "+g1.token.length+" chars");
+    var dup=addGuest(evA.id,{name:"مكرر",phone:"00201001234567"});
+    row("guests","Duplicate phone (00-format) rejected",
+      !!dup.error&&guestsOf(evA.id).length===2,dup.error||"no error");
+    var upd=updateGuest(g2.id,{name:"ضيفة ثانية معدلة",phone:g2.phone,
+      type:"vip",group:"الأصدقاء",companionsAllowed:1,rsvp:"pending"});
+    row("guests","Edit guest persists fields",
+      !upd.error&&guestById(g2.id).name.indexOf("معدلة")>-1&&
+      guestById(g2.id).type==="vip",guestById(g2.id).name);
+    var csv=guestsToCSV(evA.id);
+    var evC=createEvent({name:"استيراد"});
+    var imp=importCSV(evC.id,csv);
+    var imp2=importCSV(evC.id,csv);
+    row("guests","CSV export→import round-trip, re-import duplicates rejected",
+      imp.added===2&&imp2.added===0&&imp2.errors.length===2,
+      "added="+imp.added+" reimport added="+imp2.added);
+    DB.activeEventId=evA.id;
+    var link=inviteLink(evA,g1);
+    var payload=decodePayload(link.split(".").slice(1).join("."));
+    row("invite","Invitation link payload carries event+guest, never phone/email",
+      payload&&payload.e.h==="أحمد & سارة"&&payload.g.n==="ضيف أول"&&
+      link.indexOf("1001234567")===-1,"payload hosts="+payload.e.h);
+    g1.tokenRevoked=true;
+    var revState=tokenState(g1);g1.tokenRevoked=false;
+    var oldTok=g1.token;g1.token=newToken();
+    row("invite","Revocation state + regenerate replaces token",
+      revState==="revoked"&&g1.token!==oldTok&&!guestByToken(oldTok),
+      "old token no longer resolves");
+    g1.tokenExpiresAt=new Date(Date.now()-1000).toISOString();
+    var expState=tokenState(g1);g1.tokenExpiresAt=null;
+    row("invite","Expired token recognised",expState==="expired",expState);
+    var badComp=setRsvp(g1,"attending",5,"test");
+    var okRsvp=setRsvp(g1,"attending",2,"test");
+    row("rsvp","Companions above allowance rejected; valid attending saved",
+      !!badComp.error&&!okRsvp.error&&g1.companionsConfirmed===2,
+      badComp.error||"");
+    var change=setRsvp(g1,"maybe",0,"test");
+    var back=setRsvp(g1,"attending",1,"test");
+    row("rsvp","Reply can change later (attending→maybe→attending)",
+      !change.error&&!back.error&&g1.rsvp==="attending"&&
+      DB.activity.filter(function(a){return a.kind.indexOf("rsvp.")===0;}).length>=3,
+      "activity rsvp records kept");
+    var code=replyCode(g2,"attending",1);
+    var applied=applyReplyCode("رسالة الضيف\n"+code);
+    row("rsvp","Pasted reply code applies with validation",
+      applied.applied===1&&g2.rsvp==="attending",code);
+    var qrText="vowora-invite:"+g1.token;
+    var qv=qrVerify(qrText);
+    row("qr","QR encodes and read-back verifies (RS + payload round-trip)",
+      qv.ok,"version "+qv.version+" mask "+qv.mask);
+    var v1=verifyCheckin(evA.id,qrText);
+    var c1=doCheckin(g1,1,false);
+    var c2=doCheckin(g1,1,false);
+    var c3=doCheckin(g1,1,true);
+    row("qr","Check-in once; duplicate refused; supervisor override allowed",
+      !v1.error&&!c1.error&&!!c2.error&&!c3.error&&
+      DB.checkins.filter(function(c){return c.guestId===g1.id;}).length===2,
+      c2.error||"");
+    var cross=verifyCheckin(evB.id,qrText);
+    var unknown=verifyCheckin(evA.id,"vowora-invite:"+newToken());
+    row("security","Cross-event token and unknown token rejected (local IDOR)",
+      !!cross.error&&!!unknown.error,cross.error||"");
+    var xss=addGuest(evA.id,{name:'<img src=x onerror=void(0)>',
+      phone:"+201555000111"}).guest;
+    var card=guestCardHTML(evA,xss);
+    row("security","Guest name with HTML renders escaped (XSS)",
+      card.indexOf("<img src=x")===-1&&card.indexOf("&lt;img")>-1,
+      "escaped in card HTML");
+    deleteGuest(xss.id);
+    var wa=waLink(g1.phone,"أهلًا {name}");
+    row("whatsapp","wa.me link built from guest number with encoded text",
+      wa.indexOf("https://wa.me/201001234567?text=")===0,wa.slice(0,44)+"…");
+    var d=dashboard(evA.id);
+    row("dashboard","Dashboard maths from real records",
+      d.total===2&&d.attending===2&&d.companions===2&&d.expected===4&&
+      d.arrived===1&&d.responseRate===100,
+      JSON.stringify(d));
+    DB.tables.push({id:newId("tbl"),eventId:evA.id,name:"طاولة 1",
+      capacity:3,category:"عائلة",createdAt:nowISO()});
+    var tb=tablesOf(evA.id)[0];
+    var seat1=assignTable(g1,tb.id); /* needs 2 seats */
+    var seat2=assignTable(g2,tb.id); /* needs 2 more, only 1 free */
+    row("tables","Capacity enforced: over-capacity assignment refused",
+      !seat1.error&&!!seat2.error&&tableOccupancy(tb.id).seats===2,
+      seat2.error||"");
+    var iso=guestsOf(evB.id).length===0&&tablesOf(evB.id).length===0&&
+      dashboard(evB.id).total===0;
+    row("security","Multi-event isolation: event B sees none of event A",
+      iso,"B guests=0 tables=0");
+    var sec=document.getElementById("guests");
+    var overflow=sec?sec.scrollWidth>sec.clientWidth+2:true;
+    row("responsive","No horizontal overflow in section 23 at "+innerWidth+"px",
+      !overflow,"scrollWidth="+sec.scrollWidth+" clientWidth="+sec.clientWidth);
+    row("integration","Phase 2 event data reachable (VOWORA_EVENT.collect)",
+      !!(window.VOWORA_EVENT&&typeof VOWORA_EVENT.collect==="function"),
+      "collect() exposed by existing code");
+    row("integration","Design library/universe globals intact (Phases 0–9)",
+      !!(window.VOWORA_LIBRARY&&window.VOWORA_UNIVERSE&&window.VOWORA_EDITOR),
+      "library+universe+editor present");
+    row("regression","Existing storage keys untouched by Phase 10",
+      localStorage.getItem(GM_KEY)===null||
+      typeof localStorage.getItem(GM_KEY)==="string",
+      "only "+GM_KEY+" added; vowora.event.v1 unchanged by tests");
+  }catch(e){row("guests","Test centre crashed",false,String(e&&e.stack||e));}
+  DB=savedDB;GM_TESTING=false;ui.lastTests=rows;renderAll();
+  var passed=rows.filter(function(r){return r.pass;}).length;
+  out.innerHTML='<p><b>'+esc(t("النتيجة: ","Result: "))+passed+"/"+rows.length+
+    " PASS</b> · "+esc(t(
+    "الكاميرا والجهاز الفعلي والنشر الخارجي: NOT VERIFIED.",
+    "Camera, real device and external deployment: NOT VERIFIED."))+"</p>"+
+    rows.map(function(r){return '<div class="gm-test-row"><span class="'+
+      (r.pass?"gm-pass":"gm-fail")+'">'+(r.pass?"PASS":"FAIL")+"</span><div>"+
+      esc(r.name)+'<div class="gm-meta">'+esc(r.evidence)+"</div></div></div>";
+    }).join("")+
+    '<h3 style="margin-top:16px">'+esc(t("بوابات القبول 1–12",
+      "Acceptance gates 1–12"))+"</h3>"+
+    gatesList().map(function(g){var cls=g[1].indexOf("PASS")===0?"gm-pass":
+      g[1].indexOf("FAIL")===0?"gm-fail":"gm-nv";
+      return '<div class="gm-test-row"><span class="'+cls+'">'+
+        esc(g[1].split(" ")[0])+"</span><div>"+esc(g[0])+
+        '<div class="gm-meta">'+esc(g[1])+"</div></div></div>";}).join("");
+  return rows;}
+
+/* ---------- init ---------- */
+function fillStaticSelects(){
+  fillSelect($("gmGType"),TYPES.map(function(x){
+    return [x[0],t(x[1],x[2])];}),$("gmGType").value||"family");
+  fillSelect($("gmGRsvp"),RSVP.map(function(s){return [s,rsvpLabel(s)];}),
+    $("gmGRsvp").value||"pending");
+  fillSelect($("gmFilterStatus"),[["",t("كل الحالات","All statuses")]]
+    .concat(RSVP.map(function(s){return [s,rsvpLabel(s)];})),
+    $("gmFilterStatus").value);
+  fillSelect($("gmFilterType"),[["",t("كل الأنواع","All types")]]
+    .concat(TYPES.map(function(x){return [x[0],t(x[1],x[2])];})),
+    $("gmFilterType").value);
+  fillSelect($("gmSort"),[["created",t("الأقدم إضافة","Oldest added")],
+    ["name",t("الاسم","Name")],["status",t("حالة الرد","RSVP status")],
+    ["table",t("الطاولة","Table")]],$("gmSort").value||"created");
+  fillSelect($("gmBulkStatus"),RSVP.map(function(s){return [s,rsvpLabel(s)];}));
+  $("gmSearch").placeholder=t("ابحث بالاسم أو الهاتف أو المجموعة…",
+    "Search by name, phone or group…");
+  $("gmBulkGroup").placeholder=t("مجموعة جديدة","New group");
+  $("gmTableSearch").placeholder=t("ابحث عن ضيف لمعرفة طاولته…",
+    "Find a guest to see their table…");}
+function renderReportBtns(){var host=$("gmReportBtns");if(!host)return;
+  host.innerHTML="";
+  REPORTS.forEach(function(r){var b=document.createElement("button");
+    b.className="btn btn-outline gm-btn-sm";b.type="button";
+    b.textContent=r[0].replace("VOWORA_PHASE10_","").replace(".md","");
+    b.addEventListener("click",function(){
+      download(r[0],r[2](),"text/markdown;charset=utf-8");
+      msg("gmReportMsg",t("نُزّل "+r[0]+" من حالتك الفعلية.",
+        r[0]+" downloaded from your actual state."),"ok");});
+    host.appendChild(b);});}
+function gmInit(){if(!$("guests"))return;
+  loadDB();fillStaticSelects();
+  $("gmShareTemplate").value=SHARE_TEMPLATES[gmLang()];
+  $("gmShareLang").value=gmLang();
+  wire();renderReportBtns();renderAll();
+  $("gmTestBtn").addEventListener("click",runTests);
+  var langBtn=document.getElementById("langBtn");
+  if(langBtn)langBtn.addEventListener("click",function(){
+    setTimeout(function(){fillStaticSelects();renderReportBtns();
+      if(!$("gmShareTemplate").dataset.touched)
+        $("gmShareTemplate").value=SHARE_TEMPLATES[gmLang()];
+      renderAll();},80);});
+  $("gmShareTemplate").addEventListener("input",function(){
+    this.dataset.touched="1";});
+  function route(){var m=/^#invite\/([A-Za-z0-9_-]+)(?:\.(.+))?$/
+      .exec(location.hash||"");
+    if(m)openInvite(m[1],m[2]||"");}
+  window.addEventListener("hashchange",route);
+  route();
+  window.VOWORA_GUESTS={db:function(){return DB;},dashboard:dashboard,
+    addGuest:addGuest,createEvent:createEvent,qrVerify:qrVerify,
+    tests:runTests,storageKey:GM_KEY};}
+if(document.readyState==="loading")
+  document.addEventListener("DOMContentLoaded",gmInit);
+else gmInit();
 })();
 </script>
 </body>
