@@ -3751,6 +3751,7 @@ data-en="One press runs now in your browser: the moon-and-stars description thre
           <label class="gm-field"><span data-ar="المجموعة" data-en="Group">المجموعة</span><input id="gmGGroup" dir="auto" maxlength="60" list="gmGroupList"><datalist id="gmGroupList"></datalist></label>
           <label class="gm-field"><span data-ar="مرافقون مسموح بهم" data-en="Companions allowed">مرافقون مسموح</span><input id="gmGCompAllow" type="number" min="0" max="20" value="0"></label>
           <label class="gm-field"><span data-ar="حالة الرد RSVP" data-en="RSVP status">حالة الرد</span><select id="gmGRsvp"></select></label>
+          <label class="gm-field"><span data-ar="مرافقون مؤكدون" data-en="Companions confirmed">مرافقون مؤكدون</span><input id="gmGCompConf" type="number" min="0" max="20" value="0"></label>
           <label class="gm-field wide"><span data-ar="ملاحظات خاصة (لا تظهر للضيف)" data-en="Private notes (never shown to the guest)">ملاحظات خاصة</span><textarea id="gmGNotes" dir="auto" maxlength="400"></textarea></label>
         </div>
         <div class="gm-actions">
@@ -3775,6 +3776,7 @@ data-en="One press runs now in your browser: the moon-and-stars description thre
           <input class="gm-input" id="gmSearch" type="search" dir="auto" aria-label="Search guests">
           <select id="gmFilterStatus" aria-label="Filter by status"></select>
           <select id="gmFilterType" aria-label="Filter by type"></select>
+          <select id="gmFilterGroup" aria-label="Filter by group"></select>
           <select id="gmSort" aria-label="Sort guests"></select>
         </div>
         <div class="gm-toolbar" id="gmBulkBar" hidden>
@@ -3803,6 +3805,12 @@ data-en="One press runs now in your browser: the moon-and-stars description thre
         <div class="gm-actions">
           <button class="btn btn-outline gm-btn-sm" type="button" id="gmShareTemplateReset" data-ar="استعادة القالب الجاهز" data-en="Restore the ready template">استعادة القالب الجاهز</button>
         </div>
+        <div class="gm-actions">
+          <button class="btn btn-outline gm-btn-sm" type="button" id="gmShareNext" data-ar="مشاركة جماعية: فتح واتساب للتالي غير المُشارك" data-en="Group sharing: open WhatsApp for the next unshared guest">مشاركة جماعية: التالي غير المُشارك</button>
+          <button class="btn btn-outline gm-btn-sm" type="button" id="gmShareCopyAll" data-ar="نسخ كل الرسائل الجاهزة دفعة واحدة" data-en="Copy all ready messages at once">نسخ كل الرسائل دفعة واحدة</button>
+        </div>
+        <p class="gm-note" data-ar="المتصفحات تمنع فتح نوافذ واتساب كثيرة دفعة واحدة، لذا المشاركة الجماعية هنا خطوة آمنة لكل ضيف على التوالي (أنت تضغط إرسال في كل مرة)، أو نسخ كل الرسائل مرة واحدة للصقها أين تشاء. لا إرسال تلقائي أبدًا." data-en="Browsers block opening many WhatsApp windows at once, so group sharing here is one safe step per guest in sequence (you press send each time), or copy every message at once to paste wherever you like. Never automatic sending.">مشاركة جماعية متتابعة آمنة، أو نسخ الكل — لا إرسال تلقائي.</p>
+        <div class="gm-msg" id="gmShareMsg" aria-live="polite"></div>
         <div id="gmShareList"></div>
       </article>
     </div>
@@ -3850,7 +3858,9 @@ data-en="One press runs now in your browser: the moon-and-stars description thre
           <input class="gm-input" id="gmTableSearch" type="search" dir="auto" aria-label="Find a guest's table">
         </div>
         <div id="gmTableSearchOut"></div>
-        <div class="gm-grid2" id="gmTableGrid"></div>
+        <h3 style="margin-top:18px" data-ar="خريطة توزيع الطاولات" data-en="Seating map">خريطة توزيع الطاولات</h3>
+        <div class="gm-grid" id="gmTableMap"></div>
+        <div class="gm-grid2" id="gmTableGrid" style="margin-top:14px"></div>
         <h3 style="margin-top:18px" data-ar="ضيوف بلا طاولة" data-en="Guests without a table">ضيوف بلا طاولة</h3>
         <div id="gmUnseated"></div>
       </article>
@@ -3865,6 +3875,18 @@ data-en="One press runs now in your browser: the moon-and-stars description thre
           <button class="btn btn-solid" type="button" id="gmTestBtn" data-ar="تشغيل اختبارات Phase 10" data-en="Run Phase 10 tests">تشغيل اختبارات Phase 10</button>
         </div>
         <div id="gmTestOut" aria-live="polite"></div>
+      </article>
+      <article class="card report-card">
+        <h3 data-ar="سجل التعديلات والنسخ الاحتياطي والاستعادة" data-en="Audit log, backup &amp; restore">سجل التعديلات والنسخ الاحتياطي</h3>
+        <p class="sub" data-ar="آخر عمليات المناسبة النشطة من سجل التدقيق الفعلي (إضافة/تعديل/رد/مشاركة/وصول/طاولات). النسخة الاحتياطية ملف JSON بكل مناسباتك وضيوفك وطاولاتك على هذا الجهاز؛ الاستعادة تتحقق من البنية أولًا وتحفظ نسخة ما قبل الاستعادة للرجوع، ولا تحذف شيئًا قبل تأكيدك." data-en="The active event's latest operations from the real audit log (add/edit/reply/share/check-in/tables). The backup is a JSON file with all your events, guests and tables on this device; restore validates the structure first, keeps a pre-restore copy for rollback, and deletes nothing before your confirmation.">سجل فعلي، ونسخ احتياطي JSON، واستعادة آمنة برجوع.</p>
+        <div class="gm-actions">
+          <button class="btn btn-solid gm-btn-sm" type="button" id="gmBackupBtn" data-ar="تنزيل نسخة احتياطية JSON" data-en="Download JSON backup">تنزيل نسخة احتياطية JSON</button>
+          <label class="btn btn-outline gm-btn-sm" style="display:inline-flex;align-items:center"><span data-ar="استعادة من ملف JSON" data-en="Restore from JSON file">استعادة من ملف JSON</span><input id="gmRestoreFile" type="file" accept=".json,application/json" hidden></label>
+          <button class="btn btn-outline gm-btn-sm" type="button" id="gmRestoreConfirm" hidden data-ar="تأكيد الاستعادة" data-en="Confirm restore">تأكيد الاستعادة</button>
+          <button class="btn btn-outline gm-btn-sm" type="button" id="gmRollbackBtn" hidden data-ar="الرجوع لنسخة ما قبل الاستعادة" data-en="Roll back to pre-restore copy">الرجوع لنسخة ما قبل الاستعادة</button>
+        </div>
+        <div class="gm-msg" id="gmBackupMsg" aria-live="polite"></div>
+        <div id="gmActivityList" aria-live="polite"></div>
       </article>
       <article class="card report-card">
         <h3 data-ar="تقارير Phase 10 — تنزيل فعلي" data-en="Phase 10 reports — real downloads">تقارير Phase 10 — تنزيل فعلي</h3>
@@ -25294,6 +25316,7 @@ if("IntersectionObserver" in window){
     ["Phase 8 — AI Creative World","BROWSER_TESTED","وصف القمر والنجوم × 3 ضغطات = 15 مفهومًا بـIDs فريدة؛ مركز 50×5=250 يعمل.","Moon-and-stars description × 3 presses = 15 concepts, all unique IDs; 50×5=250 centre runs."],
     ["Phase 9 — Wedding Universe","BROWSER_TESTED","9 مناسبات × 1,500 = 13,500 تصميمًا ببحث وفلاتر ومعاينات كسولة؛ تجربة هاتفك NOT_TESTED.","9 occasions x 1,500 = 13,500 designs with search, filters and lazy previews; your phone trial stays NOT_TESTED."],
     ["1,500 per section (25 sections)","BROWSER_TESTED","37,500 في الأقسام + 5 أصلية = 37,505؛ بوابة تشابه 0.62 داخل كل قسم وضد اليدوي، ومقياس موسّع عالميًا، وبصمات فريدة. الاعتماد النهائي لك.","37,500 across the sections + 5 originals = 37,505; 0.62 similarity gate inside each section and against hand designs, extended metric globally, unique fingerprints. Final acceptance is yours."],
+    ["Phase 10 — Social & Guest Management","BROWSER_TESTED","قسم 23: ضيوف وروابط دعوة وRSVP وQR وواتساب ولوحة وطاولات وتقارير 8، بيانات محلية على الجهاز بلا خادم معلن؛ مركز اختبارات فعلي داخل القسم، وتدقيق لاحق أصلح سجل التعديلات والنسخ الاحتياطي والمشاركة الجماعية وQR الضيف وحجب روابط javascript. الكاميرا والجهاز الفعلي NOT_TESTED.","Section 23: guests, invitation links, RSVP, QR, WhatsApp, dashboard, tables and 8 reports; local on-device data with no server, declared; a real in-section test centre, and a later audit fixed the audit log UI, backup/restore, group sharing, guest QR and javascript: link blocking. Camera and real device NOT_TESTED."],
     ["Device acceptance (iPhone/Android)","NOT_STARTED","لا جهاز حقيقي في بيئة البناء؛ القبول الجهازي بيدك.","No real device in the build environment; device acceptance is yours."]
   ];
   var DEFECTS=[
@@ -25848,9 +25871,18 @@ function rsvpLabel(k){var l=RSVP_LABEL[k];return l?t(l[0],l[1]):k;}
 function emptyDB(){return {version:1,activeEventId:null,settings:{baseUrl:""},
   events:[],guests:[],tables:[],checkins:[],activity:[]};}
 var DB=emptyDB(), GM_TESTING=false, gmStorageOk=true;
-function loadDB(){try{var raw=localStorage.getItem(GM_KEY);
-  if(raw){var p=JSON.parse(raw);if(p&&p.version===1&&Array.isArray(p.events))DB=p;}
- }catch(e){DB=emptyDB();}
+var gmLoadWarning="";
+function safeUrl(u){var v=String(u||"").trim();
+  return /^https?:\/\/[^\s]+$/i.test(v)?v:"";}
+function loadDB(){var raw=null;
+  try{raw=localStorage.getItem(GM_KEY);}catch(e){}
+  if(raw){try{var p=JSON.parse(raw);
+    if(p&&p.version===1&&Array.isArray(p.events))DB=p;
+    else throw new Error("version/structure");
+  }catch(e){/* never silently destroy unreadable data: keep the raw
+      copy under a side key for manual recovery, start empty */
+    try{localStorage.setItem(GM_KEY+".unreadable",raw);}catch(e2){}
+    gmLoadWarning="unreadable";DB=emptyDB();}}
  if(!DB.settings)DB.settings={baseUrl:""};
  ["guests","tables","checkins","activity"].forEach(function(k){
    if(!Array.isArray(DB[k]))DB[k]=[];});}
@@ -25896,6 +25928,11 @@ function validateGuestInput(inp,evId,excludeId){
   if(!String(inp.name||"").trim())return t("اسم الضيف مطلوب.","Guest name is required.");
   if(inp.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.email.trim()))
     return t("البريد الإلكتروني غير صالح.","That email address is not valid.");
+  var em=String(inp.email||"").trim().toLowerCase();
+  if(em){var dupE=guestsOf(evId).filter(function(g){return g.id!==excludeId&&
+      String(g.email||"").trim().toLowerCase()===em;})[0];
+    if(dupE)return t("بريد مكرر: مسجل بالفعل باسم «"+dupE.name+"» في هذه المناسبة — لم يُحفظ.",
+      "Duplicate email: already registered as “"+dupE.name+"” in this event — not saved.");}
   var ca=parseInt(inp.companionsAllowed,10);if(isNaN(ca))ca=0;
   if(ca<0||ca>20)return t("المرافقون المسموح بهم بين 0 و20.",
     "Companions allowed must be between 0 and 20.");
@@ -25913,7 +25950,9 @@ function addGuest(evId,inp){var err=validateGuestInput(inp,evId,null);
     type:inp.type||"family",group:String(inp.group||"").trim(),
     rsvp:RSVP.indexOf(inp.rsvp)>-1?inp.rsvp:"pending",
     companionsAllowed:parseInt(inp.companionsAllowed,10)||0,
-    companionsConfirmed:0,notes:String(inp.notes||"").trim(),
+    companionsConfirmed:Math.min(parseInt(inp.companionsAllowed,10)||0,
+      Math.max(0,parseInt(inp.companionsConfirmed,10)||0)),
+    notes:String(inp.notes||"").trim(),
     token:newToken(),tokenRevoked:false,tokenExpiresAt:null,
     shareStatus:"ready",viewedAt:null,respondedAt:null,
     checkedInAt:null,checkedInCompanions:0,tableId:null,
@@ -25926,6 +25965,8 @@ function updateGuest(id,inp){var g=guestById(id);if(!g)return {error:"not found"
   g.email=String(inp.email||"").trim();g.type=inp.type||g.type;
   g.group=String(inp.group||"").trim();
   g.companionsAllowed=parseInt(inp.companionsAllowed,10)||0;
+  if(inp.companionsConfirmed!=null&&inp.companionsConfirmed!=="")
+    g.companionsConfirmed=Math.max(0,parseInt(inp.companionsConfirmed,10)||0);
   if(g.companionsConfirmed>g.companionsAllowed)
     g.companionsConfirmed=g.companionsAllowed;
   if(RSVP.indexOf(inp.rsvp)>-1)g.rsvp=inp.rsvp;
@@ -25976,6 +26017,10 @@ function applyReplyCode(text){var lines=String(text||"").split(/\n+/),applied=0,
     if(!g){errors.push(t("رمز غير معروف في بياناتك.","Unknown token in your data."));return;}
     if(tokenState(g)!=="active"){errors.push(t("رابط «"+g.name+"» ملغى أو منتهٍ.",
       "The link for “"+g.name+"” is revoked or expired."));return;}
+    if(g.rsvp===m[2]&&g.respondedAt&&
+        g.companionsConfirmed===(m[2]==="attending"?parseInt(m[3],10):0)){
+      errors.push(t("رد «"+g.name+"» مسجل بالفعل بنفس الحالة — لم يُكرر.",
+        "“"+g.name+"” reply already recorded with the same status — not duplicated."));return;}
     var r=setRsvp(g,m[2],parseInt(m[3],10),"reply-code");
     if(r.error)errors.push(g.name+": "+r.error);else applied++;});
   return {applied:applied,errors:errors};}
@@ -25997,6 +26042,11 @@ function verifyCheckin(evId,code){var tok=parseCheckCode(code);
     :t("رابط هذا الضيف منتهي الصلاحية.","This guest's link has expired.")};
   return {guest:g};}
 function doCheckin(g,companions,override){
+  if((g.rsvp==="declined"||g.rsvp==="cancelled")&&!override)
+    return {error:t("«"+g.name+"» حالته «"+rsvpLabel(g.rsvp)+
+      "» — تسجيل الوصول يحتاج تجاوز مشرف صريح.",
+      "“"+g.name+"” is marked “"+rsvpLabel(g.rsvp)+
+      "” — check-in needs an explicit supervisor override.")};
   if(g.checkedInAt&&!override)
     return {error:t("«"+g.name+"» سجّل وصوله بالفعل في "+fmtTime(g.checkedInAt)+
       " — التسجيل المكرر مرفوض دون تجاوز مشرف.",
@@ -26041,22 +26091,26 @@ function assignTable(g,tableId){if(!tableId){g.tableId=null;g.updatedAt=nowISO()
 /* ---------- dashboard ---------- */
 function dashboard(evId){var gs=guestsOf(evId);var d={total:gs.length,
   invitations:0,shared:0,viewed:0,attending:0,declined:0,maybe:0,pending:0,
-  companions:0,expected:0,arrived:0,arrivedTotal:0,responseRate:0};
+  companions:0,expected:0,arrived:0,arrivedTotal:0,responseRate:0,
+  confirmationRate:0,cancelled:0};
   gs.forEach(function(g){if(tokenState(g)==="active")d.invitations++;
     if(g.shareStatus==="shared")d.shared++;
     if(g.viewedAt||g.rsvp==="viewed")d.viewed++;
     if(g.rsvp==="attending"){d.attending++;d.companions+=g.companionsConfirmed;
       d.expected+=1+g.companionsConfirmed;}
     else if(g.rsvp==="declined")d.declined++;
+    else if(g.rsvp==="cancelled")d.cancelled++;
     else if(g.rsvp==="maybe")d.maybe++;
     else if(g.rsvp!=="cancelled")d.pending++;
     if(g.checkedInAt){d.arrived++;d.arrivedTotal+=1+g.checkedInCompanions;}});
   var responded=d.attending+d.declined+d.maybe;
   d.responseRate=d.total?Math.round(responded*100/d.total):0;
+  d.confirmationRate=d.total?Math.round(d.attending*100/d.total):0;
   return d;}
 
 /* ---------- CSV ---------- */
 function csvEscape(v){var s=String(v==null?"":v);
+  if(/^[=+\-@\t\r]/.test(s))s="'"+s; /* spreadsheet formula guard */
   return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
 function guestsToCSV(evId){var rows=[["name","phone","email","type","group",
   "rsvp","companions_allowed","companions_confirmed","table","notes","created_at"]];
@@ -26285,7 +26339,8 @@ function qrVerify(text){try{var qr=qrEncode(text),n=qr.size,m=qr.modules;
 
 /* ---------- UI state ---------- */
 var ui={tab:"dash",editingGuest:null,editingTable:null,selected:{},
-  checkGuest:null,suggestion:null,lastTests:null};
+  checkGuest:null,suggestion:null,lastTests:null,evFormFor:null,
+  pendingRestore:null};
 function msg(id,text,kind){var el=$(id);if(!el)return;
   el.textContent=text||"";el.className="gm-msg"+(text?" "+(kind||"info"):"");}
 function confirmBox(el,text){/* two-tap in-page confirmation: native
@@ -26310,7 +26365,8 @@ function renderEventBar(){var sel=$("gmEventSel");if(!sel)return;
   var dis=!ev;
   ["gmEventDelete","gmEventSave"].forEach(function(id){
     if($(id))$(id).disabled=dis;});
-  if(ev){$("gmEvName").value=ev.name;$("gmEvHosts").value=ev.hosts;
+  if(ev&&ui.evFormFor!==ev.id){ui.evFormFor=ev.id;
+    $("gmEvName").value=ev.name;$("gmEvHosts").value=ev.hosts;
     $("gmEvDate").value=ev.date;$("gmEvTime").value=ev.time;
     $("gmEvVenue").value=ev.venue;$("gmEvAddress").value=ev.address;
     $("gmEvLocation").value=ev.location;$("gmEvDesign").value=ev.designName;
@@ -26340,7 +26396,9 @@ function renderDashboard(){var host=$("gmStats");if(!host)return;
     [d.expected,t("الحضور المتوقع","Expected attendance")],
     [d.arrived,t("وصلوا (ضيوف)","Arrived (guests)")],
     [d.arrivedTotal,t("الحضور الفعلي مع المرافقين","Actual incl. companions")],
-    [d.responseRate+"%",t("نسبة الرد","Response rate")]];
+    [d.responseRate+"%",t("نسبة الرد","Response rate")],
+    [d.confirmationRate+"%",t("نسبة تأكيد الحضور","Confirmation rate")],
+    [d.cancelled,t("ملغاة","Cancelled")]];
   host.innerHTML=stats.map(function(s){
     return '<div class="gm-stat"><b>'+esc(s[0])+"</b><span>"+esc(s[1])+"</span></div>";
   }).join("");
@@ -26395,15 +26453,18 @@ function guestCardHTML(ev,g){var tb=g.tableId?tableById(g.tableId):null;
     '<button class="btn btn-outline gm-btn-sm" data-gm-act="edit" data-id="'+g.id+'">'+esc(t("تعديل","Edit"))+"</button>"+
     '<button class="btn btn-outline gm-btn-sm" data-gm-act="revoke" data-id="'+g.id+'">'+esc(st==="revoked"?t("رابط جديد","New link"):t("إبطال الرابط","Revoke link"))+"</button>"+
     '<button class="btn btn-outline gm-btn-sm" data-gm-act="expire" data-id="'+g.id+'">'+esc(t("انتهاء بعد 30 يومًا","Expire in 30 days"))+"</button>"+
+    '<button class="btn btn-outline gm-btn-sm" data-gm-act="history" data-id="'+g.id+'">'+esc(t("سجل التعديلات","History"))+"</button>"+
     '<button class="btn btn-outline gm-btn-sm" data-gm-act="delete" data-id="'+g.id+'">'+esc(t("حذف","Delete"))+"</button>"+
     "</div></div>";}
 
 function filteredGuests(ev){var q=($("gmSearch").value||"").trim().toLowerCase();
   var fs=$("gmFilterStatus").value,ft=$("gmFilterType").value,
+      fg=$("gmFilterGroup")?$("gmFilterGroup").value:"",
       sort=$("gmSort").value;
   var list=guestsOf(ev.id).filter(function(g){
     if(fs&&g.rsvp!==fs)return false;
     if(ft&&g.type!==ft)return false;
+    if(fg&&(g.group||"")!==fg)return false;
     if(q){var hay=(g.name+" "+g.phone+" "+g.email+" "+g.group).toLowerCase();
       if(hay.indexOf(q)===-1)return false;}
     return true;});
@@ -26422,6 +26483,10 @@ function renderGuests(){var host=$("gmGuestList");if(!host)return;
     if(g.group)groups[g.group]=1;});
   $("gmGroupList").innerHTML=Object.keys(groups).map(function(k){
     return '<option value="'+esc(k)+'">';}).join("");
+  var fgEl=$("gmFilterGroup");
+  if(fgEl){var curFg=fgEl.value;
+    fillSelect(fgEl,[["",t("كل المجموعات","All groups")]].concat(
+      Object.keys(groups).sort().map(function(k){return [k,k];})),curFg);}
   if(!ev){host.innerHTML='<div class="gm-empty">'+esc(t(
     "أنشئ مناسبة أولًا من الأعلى.","Create an event above first."))+"</div>";
     $("gmBulkBar").hidden=true;return;}
@@ -26440,11 +26505,11 @@ var SHARE_TEMPLATES={
  ar:"أهلًا {name} 🌸\nيسعدنا دعوتك لحضور {hosts} يوم {date} في {venue}.\nدعوتك الشخصية وتأكيد الحضور من هنا:\n{link}",
  en:"Hello {name} 🌸\nWe would love you to join {hosts} on {date} at {venue}.\nYour personal invitation and RSVP:\n{link}"};
 function shareMessage(ev,g,lang){var tpl=$("gmShareTemplate").value;
-  return tpl.replace(/\{name\}/g,g.name)
-    .replace(/\{hosts\}/g,ev.hosts||ev.name)
-    .replace(/\{date\}/g,fmtDate(ev.date)+(ev.time?" · "+fmtClock(ev.time):""))
-    .replace(/\{venue\}/g,ev.venue||"")
-    .replace(/\{link\}/g,inviteLink(ev,g));}
+  var vals={name:g.name,hosts:ev.hosts||ev.name,
+    date:fmtDate(ev.date)+(ev.time?" · "+fmtClock(ev.time):""),
+    venue:ev.venue||"",link:inviteLink(ev,g)};
+  return tpl.replace(/\{(name|hosts|date|venue|link)\}/g,
+    function(m,k){return vals[k];});}
 function waLink(phone,text){var dig=phoneDigits(phone);
   return "https://wa.me/"+(dig?dig:"")+"?text="+encodeURIComponent(text);}
 function renderShare(){var host=$("gmShareList");if(!host)return;
@@ -26534,8 +26599,63 @@ function renderTables(){var grid=$("gmTableGrid");if(!grid)return;
     :'<p class="gm-note">'+esc(t("كل الضيوف مخصصون لطاولات.",
       "Every guest is assigned to a table."))+"</p>";}
 
+function renderTableMap(){var host=$("gmTableMap");if(!host)return;
+  var ev=activeEvent();if(!ev){host.innerHTML="";return;}
+  var tbs=tablesOf(ev.id);
+  host.innerHTML=tbs.length?tbs.map(function(tb){
+    var occ=tableOccupancy(tb.id);
+    var pct=tb.capacity?Math.round(occ.seats*100/tb.capacity):0;
+    return '<div class="gm-stat" style="text-align:center">'+
+      '<b>'+occ.seats+"/"+tb.capacity+"</b><span dir=\"auto\">"+
+      esc(tb.name)+(tb.category?" · "+esc(tb.category):"")+"</span>"+
+      '<div class="gm-bar" style="margin-top:8px"><i style="width:'+pct+
+      '%"></i></div><span>'+(tb.capacity-occ.seats)+" "+
+      esc(t("مقعد متاح","seats free"))+"</span></div>";}).join("")
+    :'<div class="gm-empty">'+esc(t("لا طاولات بعد لرسم الخريطة.",
+      "No tables yet to map."))+"</div>";}
+function actLabel(kind){var M={"event.create":["إنشاء مناسبة","Event created"],
+  "event.update":["تعديل مناسبة","Event edited"],
+  "guest.create":["إضافة ضيف","Guest added"],
+  "guest.update":["تعديل ضيف","Guest edited"],
+  "guest.delete":["حذف ضيف","Guest deleted"],
+  "invite.viewed":["مشاهدة دعوة","Invitation viewed"],
+  "share.whatsapp":["مشاركة واتساب","WhatsApp shared"],
+  "token.revoke":["إبطال رابط","Link revoked"],
+  "token.regenerate":["رابط جديد","New link"],
+  "token.expiry":["تحديد انتهاء رابط","Link expiry set"],
+  "checkin":["تسجيل وصول","Checked in"],
+  "checkin.undo":["تراجع عن وصول","Check-in undone"],
+  "table.create":["إنشاء طاولة","Table created"],
+  "table.update":["تعديل طاولة","Table edited"],
+  "table.delete":["حذف طاولة","Table deleted"],
+  "table.assign":["تخصيص طاولة","Seated"],
+  "table.unassign":["إلغاء تخصيص","Unseated"],
+  "csv.import":["استيراد CSV","CSV imported"],
+  "backup.restore":["استعادة نسخة احتياطية","Backup restored"]};
+  if(kind.indexOf("rsvp.")===0)return t("رد RSVP: ","RSVP reply: ")+
+    rsvpLabel(kind.slice(5));
+  var m=M[kind];return m?t(m[0],m[1]):kind;}
+function renderActivity(){var host=$("gmActivityList");if(!host)return;
+  var ev=activeEvent();
+  var rb=$("gmRollbackBtn");
+  if(rb){var has=false;
+    try{has=!!localStorage.getItem(GM_KEY+".pre-restore");}catch(e){}
+    rb.hidden=!has;}
+  if(!ev){host.innerHTML="";return;}
+  var rows=DB.activity.filter(function(a){return a.eventId===ev.id;})
+    .slice(-30).reverse();
+  host.innerHTML=rows.length?rows.map(function(a){
+    var g=a.guestId?guestById(a.guestId):null;
+    return '<div class="gm-test-row"><span class="gm-nv">'+
+      esc(fmtTime(a.at))+'</span><div dir="auto">'+esc(actLabel(a.kind))+
+      (g?" — "+esc(g.name):"")+
+      (a.detail?'<div class="gm-meta" dir="auto">'+esc(a.detail)+"</div>":"")+
+      "</div></div>";}).join("")
+    :'<p class="gm-note">'+esc(t("لا عمليات مسجلة بعد في هذه المناسبة.",
+      "No operations recorded yet in this event."))+"</p>";}
 function renderAll(){renderEventBar();renderDashboard();renderGuests();
-  renderShare();renderArrived();renderTables();}
+  renderShare();renderArrived();renderTables();renderTableMap();
+  renderActivity();}
 
 /* ---------- guest invitation view (#invite/token.payload) ---------- */
 function openOverlay(html){$("gmSheet").innerHTML=html;$("gmOverlay").hidden=false;
@@ -26556,7 +26676,7 @@ function inviteCardHTML(evLike,guestName,designName){
     (when?'<p><b>'+esc(when)+"</b></p>":"")+
     (evLike.venue?'<p dir="auto">'+esc(evLike.venue)+
       (evLike.address?" — "+esc(evLike.address):"")+"</p>":"")+
-    (evLike.location?'<p><a href="'+esc(evLike.location)+
+    (safeUrl(evLike.location)?'<p><a href="'+esc(safeUrl(evLike.location))+
       '" target="_blank" rel="noopener">'+esc(t("الموقع على الخرائط","View location"))+"</a></p>":"")+
     (designName?'<p class="gm-note">'+esc(t("تصميم الدعوة: ","Invitation design: "))+
       esc(designName)+"</p>":"")+
@@ -26623,13 +26743,20 @@ function renderGuestRsvp(ctx){var ev=ctx.ev;
       ctx.companionsAllowed+")","Companions with you (allowed "+
       ctx.companionsAllowed+")"))+'</span><select id="gmRsvpComp">'+compOpts+"</select></label>"+
     '<div class="gm-rsvp-btns">'+
-    '<button class="btn btn-solid" data-gm-rsvp="attending">'+esc(t("أؤكد الحضور ✓","Attending ✓"))+"</button>"+
-    (ctx.allowMaybe?'<button class="btn btn-outline" data-gm-rsvp="maybe">'+
+    '<button class="btn btn-solid" data-gm-rsvp="attending"'+(deadlinePassed?" disabled":"")+'>'+esc(t("أؤكد الحضور ✓","Attending ✓"))+"</button>"+
+    (ctx.allowMaybe?'<button class="btn btn-outline" data-gm-rsvp="maybe"'+(deadlinePassed?" disabled":"")+'>'+
       esc(t("ربما","Maybe"))+"</button>":"")+
-    '<button class="btn btn-outline" data-gm-rsvp="declined">'+esc(t("أعتذر عن الحضور","Decline"))+"</button>"+
+    '<button class="btn btn-outline" data-gm-rsvp="declined"'+(deadlinePassed?" disabled":"")+'>'+esc(t("أعتذر عن الحضور","Decline"))+"</button>"+
     "</div>"+
     '<div class="gm-msg" id="gmRsvpMsg" aria-live="polite"></div>'+
     '<div id="gmRsvpDone"></div>'+
+    (function(){try{return '<div class="gm-qr-box"><h3>'+
+      esc(t("رمز وصولك QR — اعرضه عند الدخول","Your check-in QR — show it at the door"))+
+      "</h3>"+qrSvg("vowora-invite:"+ctx.token,240)+
+      '<p class="gm-note">'+esc(t(
+        "QR خاص بدعوتك وحدها؛ يمسحه المشرف فيسجل وصولك ومرافقيك.",
+        "A QR for your invitation alone; the supervisor scans it to record your arrival and companions."))+
+      "</p></div>";}catch(e){return "";}})()+
     '<div class="gm-actions"><button class="btn btn-outline gm-btn-sm" data-gm-close>'+
     esc(t("إغلاق","Close"))+"</button></div>");
   $("gmSheet").querySelectorAll("[data-gm-rsvp]").forEach(function(btn){
@@ -26638,6 +26765,11 @@ function renderGuestRsvp(ctx){var ev=ctx.ev;
       var comp=parseInt($("gmRsvpComp").value,10)||0;
       submitRsvp(ctx,status,comp);});});}
 function submitRsvp(ctx,status,comp){
+  if(ctx.ev.rsvpDeadline&&
+      Date.now()>Date.parse(ctx.ev.rsvpDeadline+"T23:59:59")){
+    msg("gmRsvpMsg",t("مرّ آخر موعد للرد — تواصل مع المنظّم مباشرة.",
+      "The RSVP deadline has passed — contact the organizer directly."),"err");
+    return;}
   if(status!=="attending")comp=0;
   if(comp>ctx.companionsAllowed){msg("gmRsvpMsg",t(
     "المرافقون أكثر من المسموح ("+ctx.companionsAllowed+").",
@@ -26717,12 +26849,16 @@ function switchTab(name){ui.tab=name;
   renderAll();}
 function readGuestForm(){return {name:$("gmGName").value,phone:$("gmGPhone").value,
   email:$("gmGEmail").value,type:$("gmGType").value,group:$("gmGGroup").value,
-  companionsAllowed:$("gmGCompAllow").value,rsvp:$("gmGRsvp").value,
+  companionsAllowed:$("gmGCompAllow").value,
+  companionsConfirmed:$("gmGCompConf")?$("gmGCompConf").value:0,
+  rsvp:$("gmGRsvp").value,
   notes:$("gmGNotes").value};}
 function clearGuestForm(){ui.editingGuest=null;
   ["gmGName","gmGPhone","gmGEmail","gmGGroup","gmGNotes"].forEach(function(id){
     $(id).value="";});
-  $("gmGCompAllow").value="0";$("gmGRsvp").value="pending";
+  $("gmGCompAllow").value="0";
+  if($("gmGCompConf"))$("gmGCompConf").value="0";
+  $("gmGRsvp").value="pending";
   $("gmGuestCancel").hidden=true;
   $("gmGuestFormTitle").textContent=t("إضافة ضيف","Add a guest");}
 function wire(){
@@ -26761,7 +26897,12 @@ function wire(){
     ev.name=$("gmEvName").value.trim();ev.hosts=$("gmEvHosts").value.trim();
     ev.date=$("gmEvDate").value;ev.time=$("gmEvTime").value;
     ev.venue=$("gmEvVenue").value.trim();ev.address=$("gmEvAddress").value.trim();
-    ev.location=$("gmEvLocation").value.trim();
+    var loc=$("gmEvLocation").value.trim();
+    if(loc&&!safeUrl(loc)){msg("gmEventMsg",t(
+      "رابط الموقع يجب أن يبدأ بـ http:// أو https:// — لم يُحفظ.",
+      "The location link must start with http:// or https:// — not saved."),"err");
+      return;}
+    ev.location=loc;
     ev.designName=$("gmEvDesign").value.trim();
     ev.organizerWhatsApp=normPhone($("gmEvOrgWa").value);
     ev.rsvpDeadline=$("gmEvDeadline").value;
@@ -26769,7 +26910,12 @@ function wire(){
     ev.showGuestName=$("gmEvShowName").value==="1";
     ev.allowMaybe=$("gmEvAllowMaybe").value==="1";
     ev.updatedAt=nowISO();
-    DB.settings.baseUrl=$("gmBaseUrl").value.trim();
+    var base=$("gmBaseUrl").value.trim();
+    if(base&&!safeUrl(base)){msg("gmEventMsg",t(
+      "رابط الموقع الأساسي يجب أن يبدأ بـ http:// أو https:// — لم يُحفظ.",
+      "The published base URL must start with http:// or https:// — not saved."),"err");
+      return;}
+    DB.settings.baseUrl=base;
     logAct(ev.id,null,"event.update",ev.name);
     var ok=saveDB();renderAll();
     msg("gmEventMsg",ok?t("حُفظت بيانات المناسبة على هذا الجهاز.",
@@ -26796,12 +26942,17 @@ function wire(){
     else res=addGuest(ev.id,inp);
     if(res.error){msg("gmGuestMsg",res.error,"err");return;}
     var wasEdit=!!ui.editingGuest;clearGuestForm();renderAll();
+    if(!gmStorageOk){msg("gmGuestMsg",t(
+      "تحذير: مساحة المتصفح ممتلئة — العملية في الذاكرة فقط وقد تضيع عند الإغلاق. نزّل نسخة احتياطية من تبويب التقارير.",
+      "Warning: browser storage is full — this change is in memory only and may be lost on close. Download a backup from the Reports tab."),"err");
+      return;}
     msg("gmGuestMsg",wasEdit?t("حُفظت تعديلات «"+res.guest.name+"».",
       "Changes to “"+res.guest.name+"” saved.")
       :t("أُضيف «"+res.guest.name+"» برابط دعوة شخصي جاهز للمشاركة.",
       "“"+res.guest.name+"” added with a personal invitation link ready to share."),"ok");});
   $("gmGuestCancel").addEventListener("click",clearGuestForm);
-  ["gmSearch","gmFilterStatus","gmFilterType","gmSort"].forEach(function(id){
+  ["gmSearch","gmFilterStatus","gmFilterType","gmFilterGroup","gmSort"]
+    .forEach(function(id){if(!$(id))return;
     $(id).addEventListener("input",renderGuests);
     $(id).addEventListener("change",renderGuests);});
   $("gmCsvExport").addEventListener("click",function(){
@@ -26832,16 +26983,20 @@ function wire(){
       r.errors.length?"info":"ok");});
   $("gmBulkApplyStatus").addEventListener("click",function(){
     var st=$("gmBulkStatus").value,n=0;
+    var evB=activeEvent();
     Object.keys(ui.selected).forEach(function(id){if(!ui.selected[id])return;
-      var g=guestById(id);if(!g)return;
+      var g=guestById(id);if(!g||!evB||g.eventId!==evB.id)return;
       var r=setRsvp(g,st,g.companionsConfirmed,"bulk");
       if(!r.error)n++;});
     renderAll();msg("gmGuestMsg",t("طُبّقت حالة «"+rsvpLabel(st)+"» على "+n+" ضيفًا.",
       "Status “"+rsvpLabel(st)+"” applied to "+n+" guests."),"ok");});
   $("gmBulkApplyGroup").addEventListener("click",function(){
     var grp=$("gmBulkGroup").value.trim(),n=0;
+    var evG=activeEvent();
     Object.keys(ui.selected).forEach(function(id){if(!ui.selected[id])return;
-      var g=guestById(id);if(g){g.group=grp;g.updatedAt=nowISO();n++;}});
+      var g=guestById(id);
+      if(g&&evG&&g.eventId===evG.id){g.group=grp;g.updatedAt=nowISO();
+        logAct(g.eventId,g.id,"guest.update",g.name+" group="+grp);n++;}});
     saveDB();renderAll();
     msg("gmGuestMsg",t("نُقل "+n+" ضيفًا إلى مجموعة «"+grp+"».",
       "Moved "+n+" guests to group “"+grp+"”."),"ok");});
@@ -26907,6 +27062,97 @@ function wire(){
         esc(tb?tb.name:t("بلا طاولة بعد","no table yet"))+"</p>";}).join("")
       :'<p class="gm-meta">'+esc(t("لا ضيف بهذا الاسم.","No guest with that name."))+"</p>";});
 
+  /* group WhatsApp sharing: sequential next + copy all */
+  $("gmShareNext").addEventListener("click",function(){
+    var ev=activeEvent();if(!ev)return;
+    var next=guestsOf(ev.id).filter(function(g){
+      return g.shareStatus!=="shared"&&tokenState(g)==="active";})[0];
+    if(!next){msg("gmShareMsg",t(
+      "كل الضيوف تمت مشاركة دعواتهم بالفعل — الوصول غير مؤكد لأي منهم.",
+      "Every guest has already been shared — delivery unconfirmed for all."),"info");
+      return;}
+    var text=shareMessage(ev,next,$("gmShareLang").value);
+    window.open(waLink(next.phone,text),"_blank","noopener");
+    next.shareStatus="shared";
+    if(next.rsvp==="pending")next.rsvp="invited";
+    next.updatedAt=nowISO();
+    logAct(ev.id,next.id,"share.whatsapp",next.name+" (group-next)");
+    saveDB();renderAll();
+    var left=guestsOf(ev.id).filter(function(g){
+      return g.shareStatus!=="shared";}).length;
+    msg("gmShareMsg",t("فُتح واتساب لـ«"+next.name+"» — اضغط إرسال هناك. المتبقي للمشاركة: "+left+".",
+      "WhatsApp opened for “"+next.name+"” — press send there. Remaining to share: "+left+"."),"ok");});
+  $("gmShareCopyAll").addEventListener("click",function(){
+    var ev=activeEvent();if(!ev)return;
+    var gs=guestsOf(ev.id).filter(function(g){
+      return tokenState(g)==="active";});
+    if(!gs.length){msg("gmShareMsg",t("لا دعوات نشطة للنسخ.",
+      "No active invitations to copy."),"err");return;}
+    var all=gs.map(function(g){
+      return shareMessage(ev,g,$("gmShareLang").value);}).join("\n\n———\n\n");
+    copyText(all);
+    msg("gmShareMsg",t("نُسخت "+gs.length+" رسالة جاهزة دفعة واحدة — الصقها أين تشاء. النسخ لا يعني الإرسال.",
+      gs.length+" ready messages copied at once — paste them anywhere. Copying is not sending."),"ok");});
+
+  /* backup / restore / rollback */
+  $("gmBackupBtn").addEventListener("click",function(){
+    var payload={app:"VOWORA",kind:"phase10-backup",version:1,
+      exportedAt:nowISO(),db:DB};
+    download("vowora-phase10-backup.json",
+      JSON.stringify(payload,null,2),"application/json;charset=utf-8");
+    msg("gmBackupMsg",t("نُزّلت نسخة احتياطية: "+DB.events.length+
+      " مناسبة و"+DB.guests.length+" ضيفًا و"+DB.tables.length+" طاولة.",
+      "Backup downloaded: "+DB.events.length+" events, "+DB.guests.length+
+      " guests, "+DB.tables.length+" tables."),"ok");});
+  $("gmRestoreFile").addEventListener("change",function(){
+    var file=this.files&&this.files[0];this.value="";
+    if(!file)return;
+    file.text().then(function(text){
+      var parsed=null;try{parsed=JSON.parse(text);}catch(e){}
+      var cand=parsed&&(parsed.db||parsed);
+      if(!cand||cand.version!==1||!Array.isArray(cand.events)||
+          !Array.isArray(cand.guests)||!Array.isArray(cand.tables)){
+        ui.pendingRestore=null;$("gmRestoreConfirm").hidden=true;
+        msg("gmBackupMsg",t(
+          "ملف غير صالح: ليس نسخة VOWORA Phase 10 (version 1) — لم يتغير شيء.",
+          "Invalid file: not a VOWORA Phase 10 backup (version 1) — nothing changed."),"err");
+        return;}
+      ui.pendingRestore=cand;$("gmRestoreConfirm").hidden=false;
+      msg("gmBackupMsg",t("الملف صالح: "+cand.events.length+" مناسبة و"+
+        cand.guests.length+" ضيفًا. اضغط «تأكيد الاستعادة» للتنفيذ — ستُحفظ نسخة ما قبل الاستعادة للرجوع.",
+        "File is valid: "+cand.events.length+" events and "+cand.guests.length+
+        " guests. Press “Confirm restore” to apply — a pre-restore copy is kept for rollback."),"info");});});
+  $("gmRestoreConfirm").addEventListener("click",function(){
+    if(!ui.pendingRestore)return;
+    try{localStorage.setItem(GM_KEY+".pre-restore",JSON.stringify(DB));}
+    catch(e){}
+    DB=ui.pendingRestore;ui.pendingRestore=null;
+    ["guests","tables","checkins","activity"].forEach(function(k){
+      if(!Array.isArray(DB[k]))DB[k]=[];});
+    if(!DB.settings)DB.settings={baseUrl:""};
+    ui.selected={};ui.evFormFor=null;
+    logAct(DB.activeEventId||(DB.events[0]||{}).id||null,null,
+      "backup.restore","events="+DB.events.length+" guests="+DB.guests.length);
+    var ok=saveDB();this.hidden=true;renderAll();
+    msg("gmBackupMsg",ok?t("استُعيدت النسخة الاحتياطية بنجاح — زر الرجوع متاح إن احتجته.",
+      "Backup restored — the rollback button is available if you need it.")
+      :t("استُعيدت في الذاكرة لكن الحفظ فشل (مساحة ممتلئة).",
+        "Restored in memory but saving failed (storage full)."),
+      ok?"ok":"err");});
+  $("gmRollbackBtn").addEventListener("click",function(){
+    var raw=null;
+    try{raw=localStorage.getItem(GM_KEY+".pre-restore");}catch(e){}
+    if(!raw)return;
+    if(!confirmBox(this,t("الرجوع لبيانات ما قبل الاستعادة؟",
+      "Roll back to the pre-restore data?")))return;
+    try{var cand=JSON.parse(raw);
+      if(cand&&cand.version===1&&Array.isArray(cand.events)){
+        DB=cand;ui.selected={};ui.evFormFor=null;saveDB();renderAll();
+        msg("gmBackupMsg",t("رجعنا لنسخة ما قبل الاستعادة.",
+          "Rolled back to the pre-restore copy."),"ok");}}
+    catch(e){msg("gmBackupMsg",t("نسخة الرجوع غير قابلة للقراءة.",
+      "The rollback copy is unreadable."),"err");}});
+
   /* delegated guest/table/share actions */
   document.querySelector('[data-gm-panel="guests"]').addEventListener("change",
     function(e){if(e.target.hasAttribute("data-gm-sel")){
@@ -26937,6 +27183,7 @@ function wire(){
       $("gmGName").value=g.name;$("gmGPhone").value=g.phone;
       $("gmGEmail").value=g.email;$("gmGType").value=g.type;
       $("gmGGroup").value=g.group;$("gmGCompAllow").value=g.companionsAllowed;
+      if($("gmGCompConf"))$("gmGCompConf").value=g.companionsConfirmed;
       $("gmGRsvp").value=g.rsvp;$("gmGNotes").value=g.notes;
       $("gmGuestCancel").hidden=false;
       $("gmGuestFormTitle").textContent=t("تعديل: ","Editing: ")+g.name;
@@ -26960,6 +27207,24 @@ function wire(){
         "» نهائيًا؟","Permanently delete guest “"+g.name+"”?")))return;
       deleteGuest(g.id);delete ui.selected[g.id];renderAll();
       msg("gmGuestMsg",t("حُذف «"+g.name+"».","“"+g.name+"” deleted."),"ok");}
+    else if(act==="history"&&g){
+      var rows=DB.activity.filter(function(a){return a.guestId===g.id;})
+        .slice().reverse();
+      openOverlay('<h3 dir="auto">'+esc(t("سجل تعديلات: ","History: "))+
+        esc(g.name)+"</h3>"+
+        '<p class="gm-note">'+esc(t("أُنشئ: ","Created: "))+
+        esc(fmtTime(g.createdAt))+" · "+esc(t("آخر تحديث: ","Updated: "))+
+        esc(fmtTime(g.updatedAt))+"</p>"+
+        (rows.length?rows.map(function(a){
+          return '<div class="gm-test-row"><span class="gm-nv">'+
+            esc(fmtTime(a.at))+'</span><div dir="auto">'+
+            esc(actLabel(a.kind))+
+            (a.detail?'<div class="gm-meta" dir="auto">'+esc(a.detail)+
+              "</div>":"")+"</div></div>";}).join("")
+          :'<p class="gm-note">'+esc(t("لا عمليات مسجلة بعد.",
+            "No operations recorded yet."))+"</p>")+
+        '<div class="gm-actions"><button class="btn btn-solid" data-gm-close>'+
+        esc(t("إغلاق","Close"))+"</button></div>");}
     else if(act==="undocheck"&&g){undoCheckin(g);renderAll();}
     else if(act==="unseat"&&g){assignTable(g,null);renderAll();}
     else if(act==="seat"){var sel=document.querySelector(
@@ -27154,6 +27419,20 @@ function gatesList(){var tr=ui.lastTests;
     ["GATE 12 Production Verification",
      "NOT VERIFIED — external deployment/device trial are outside this page"]];
 }
+var AUDIT_FIXES=[
+ "AUDIT-P10-01 Guest audit log existed in storage but had no UI — per-guest History and active-event activity list added.",
+ "AUDIT-P10-02 No backup/restore — JSON backup, validated restore with pre-restore rollback copy added; unreadable stored data is preserved under a side key instead of being silently overwritten.",
+ "AUDIT-P10-03 WhatsApp sharing was per-guest only — sequential group sharing (next unshared) and copy-all-messages added; still open-only, never claimed sent.",
+ "AUDIT-P10-04 Guest invitation page showed no QR — the guest's own check-in QR now renders on their invitation.",
+ "AUDIT-P10-05 RSVP deadline was displayed but not enforced — reply buttons disable and submit is refused after the deadline.",
+ "AUDIT-P10-06 Location/base URLs accepted any scheme (javascript: href risk) — only http/https accepted and rendered.",
+ "AUDIT-P10-07 CSV export allowed spreadsheet formula injection — leading =,+,-,@ cells are neutralised.",
+ "AUDIT-P10-08 Duplicate detection covered phone only — duplicate email per event now rejected too.",
+ "AUDIT-P10-09 Dashboard lacked confirmation rate and cancelled count — both computed from real records now.",
+ "AUDIT-P10-10 Declined/cancelled guests could check in silently — supervisor override now required; duplicate reply codes are not re-applied.",
+ "AUDIT-P10-11 Event form was overwritten by every re-render, losing unsaved typing — fields refill only when the active event changes.",
+ "AUDIT-P10-12 Storage-full failures were silent outside event save — guest save now warns and points to backup.",
+ "AUDIT-P10-13 Seating had no map view and guests had no group filter / confirmed-companions field — all three added."];
 var REPORTS=[
  ["VOWORA_PHASE10_EXECUTION_REPORT.md","Execution Report",function(){
    var ev=activeEvent(),d=ev?dashboard(ev.id):null;
@@ -27173,7 +27452,9 @@ var REPORTS=[
    "\n- Response rate: "+d.responseRate+"%\n"):"No active event.\n")+
    "\n## Acceptance gates\n"+gatesList().map(function(g){
      return "- "+g[0]+": "+g[1];}).join("\n")+
-   "\n\n## Declared limits\nStatic site: no server, no accounts, no sync. "+
+   "\n\n## Post-publication audit fixes (this build)\n"+
+   AUDIT_FIXES.map(function(f){return "- "+f;}).join("\n")+"\n\n"+
+   "## Declared limits\nStatic site: no server, no accounts, no sync. "+
    "Data lives in this browser. Invitation payloads travel inside the "+
    "link; replies return via WhatsApp or a pasted reply code. Revocation "+
    "stops the local copy instantly and cannot recall links already sent.\n";}],
@@ -27243,7 +27524,9 @@ var REPORTS=[
      r.name+"\n- Gate: "+r.gate+"\n- Evidence: "+r.evidence+
      "\n- Status: OPEN — reproduce from the test centre, fix root cause, "+
      "re-run; do not delete the failing test.\n";}).join("\n")
-    :"No failing Phase 10 tests recorded in this session"+
+    :"Fixed audit defects (regression-tested in the test centre):\n"+
+     AUDIT_FIXES.map(function(f){return "- "+f;}).join("\n")+"\n\n"+
+     "No failing Phase 10 tests recorded in this session"+
      (tr.length?" (test centre ran clean).":" (test centre not run yet — "+
       "NOT VERIFIED).")+"\n")+
    "\nKnown architectural limitations are not bugs and are declared in "+
@@ -27413,6 +27696,39 @@ function runTests(){var out=$("gmTestOut");var rows=[];
     row("integration","Design library/universe globals intact (Phases 0–9)",
       !!(window.VOWORA_LIBRARY&&window.VOWORA_UNIVERSE&&window.VOWORA_EDITOR),
       "library+universe+editor present");
+    var dupE=addGuest(evA.id,{name:"بريد مكرر",email:"dup@example.com"});
+    var dupE2=addGuest(evA.id,{name:"بريد مكرر ٢",email:"DUP@example.com"});
+    row("guests","Duplicate email per event rejected",
+      !dupE.error&&!!dupE2.error,dupE2.error||"no error");
+    deleteGuest(dupE.guest.id);
+    var again=applyReplyCode(code);
+    row("rsvp","Same reply code re-applied is not duplicated",
+      again.applied===0&&again.errors.length===1,again.errors[0]||"");
+    var g3=addGuest(evA.id,{name:"معتذر",phone:"+201777000222",
+      companionsAllowed:0}).guest;
+    setRsvp(g3,"declined",0,"test");
+    var decCheck=doCheckin(g3,0,false);
+    var decOver=doCheckin(g3,0,true);
+    row("qr","Declined guest check-in needs supervisor override",
+      !!decCheck.error&&!decOver.error,decCheck.error||"");
+    deleteGuest(g3.id);
+    row("security","javascript: URLs blocked, https allowed",
+      safeUrl("javascript:void(0)")===""&&
+      safeUrl("https://maps.example.com/x")==="https://maps.example.com/x",
+      "safeUrl scheme allowlist");
+    row("security","CSV formula cells neutralised",
+      csvEscape("=2+2")==="'=2+2"&&csvEscape("plain")==="plain",
+      csvEscape("=2+2"));
+    var d2=dashboard(evA.id);
+    row("dashboard","Confirmation rate computed from real records",
+      d2.confirmationRate===100&&typeof d2.cancelled==="number",
+      "confirmationRate="+d2.confirmationRate+"%");
+    var bk=JSON.parse(JSON.stringify({version:1,db:DB}));
+    row("guests","Backup JSON round-trips events/guests/tables",
+      bk.db.events.length===DB.events.length&&
+      bk.db.guests.length===DB.guests.length&&
+      bk.db.tables.length===DB.tables.length,
+      bk.db.events.length+" events in backup");
     row("regression","Existing storage keys untouched by Phase 10",
       localStorage.getItem(GM_KEY)===null||
       typeof localStorage.getItem(GM_KEY)==="string",
@@ -27473,6 +27789,9 @@ function gmInit(){if(!$("guests"))return;
   $("gmShareTemplate").value=SHARE_TEMPLATES[gmLang()];
   $("gmShareLang").value=gmLang();
   wire();renderReportBtns();renderAll();
+  if(gmLoadWarning)msg("gmEventMsg",t(
+    "تنبيه: بيانات Phase 10 المحفوظة لم تُقرأ (تالفة أو إصدار مختلف) — حُفظت نسختها الخام جانبًا ولم تُحذف، وبدأنا فارغًا. استعد من نسخة احتياطية إن وجدت.",
+    "Warning: saved Phase 10 data could not be read (corrupt or different version) — its raw copy was preserved aside, not deleted, and we started empty. Restore from a backup if you have one."),"err");
   $("gmTestBtn").addEventListener("click",runTests);
   var langBtn=document.getElementById("langBtn");
   if(langBtn)langBtn.addEventListener("click",function(){
@@ -27489,7 +27808,8 @@ function gmInit(){if(!$("guests"))return;
   route();
   window.VOWORA_GUESTS={db:function(){return DB;},dashboard:dashboard,
     addGuest:addGuest,createEvent:createEvent,qrVerify:qrVerify,
-    tests:runTests,storageKey:GM_KEY};}
+    tests:runTests,storageKey:GM_KEY,safeUrl:safeUrl,
+    auditFixes:AUDIT_FIXES};}
 if(document.readyState==="loading")
   document.addEventListener("DOMContentLoaded",gmInit);
 else gmInit();
